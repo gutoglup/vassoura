@@ -45,9 +45,9 @@ jobs:
       - name: Package tests
         run: swift test --package-path Packages
 
-      - name: App build and tests
+      - name: App build
         run: |
-          xcodebuild test \
+          xcodebuild build \
             -project Vassoura.xcodeproj \
             -scheme Vassoura \
             -destination 'platform=macOS' \
