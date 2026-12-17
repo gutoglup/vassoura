@@ -1,0 +1,68 @@
+// swift-tools-version: 6.2
+
+import PackageDescription
+
+// One local package, many independent modules.
+//
+// Dependency rule: features depend on kits; kits never depend on features
+// or on SwiftUI. Only DesignSystem and the *Feature modules import SwiftUI.
+let package = Package(
+  name: "VassouraKit",
+  platforms: [.macOS(.v26)],
+  products: [
+    .library(name: "AppFeature", targets: ["AppFeature"]),
+    .library(name: "DesignSystem", targets: ["DesignSystem"]),
+    .library(name: "DiskAccessKit", targets: ["DiskAccessKit"]),
+    .library(name: "ScanKit", targets: ["ScanKit"]),
+    .library(name: "RulesKit", targets: ["RulesKit"]),
+    .library(name: "ClassifierKit", targets: ["ClassifierKit"]),
+    .library(name: "SecretsKit", targets: ["SecretsKit"]),
+    .library(name: "CleanKit", targets: ["CleanKit"]),
+  ],
+  dependencies: [
+    .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.27.0"),
+    .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.17.0"),
+  ],
+  targets: [
+    // MARK: Features (SwiftUI + TCA)
+
+    .target(
+      name: "AppFeature",
+      dependencies: [
+        "DesignSystem",
+        "DiskAccessKit",
+        .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+      ]
+    ),
+    .testTarget(
+      name: "AppFeatureTests",
+      dependencies: [
+        "AppFeature",
+        .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+      ]
+    ),
+
+    // MARK: UI foundation
+
+    .target(name: "DesignSystem"),
+    .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem"]),
+
+    // MARK: Kits (no SwiftUI)
+
+    .target(
+      name: "DiskAccessKit",
+      dependencies: [
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
+    .testTarget(name: "DiskAccessKitTests", dependencies: ["DiskAccessKit"]),
+
+    // Placeholders for phase 1 and 2. Each one owns one part of the Mac.
+    .target(name: "ScanKit"),
+    .target(name: "RulesKit"),
+    .target(name: "ClassifierKit", dependencies: ["RulesKit"]),
+    .target(name: "SecretsKit"),
+    .target(name: "CleanKit", dependencies: ["RulesKit"]),
+  ]
+)

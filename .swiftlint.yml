@@ -1,0 +1,50 @@
+# SwiftLint rules for Vassoura. CI runs `swiftlint lint --strict`.
+included:
+  - App
+  - Packages/Sources
+  - Packages/Tests
+  - Packages/Package.swift
+excluded:
+  - Packages/.build
+  - DerivedData
+
+opt_in_rules:
+  - closure_spacing
+  - empty_count
+  - explicit_init
+  - first_where
+  - force_unwrapping
+  - implicitly_unwrapped_optional
+  - modifier_order
+  - sorted_imports
+  - toggle_bool
+  - vertical_whitespace_closing_braces
+
+disabled_rules:
+  - trailing_comma
+  - unused_declaration # needs `swiftlint analyze`, not `lint`
+
+line_length:
+  warning: 120
+  error: 160
+  ignores_comments: true
+  ignores_urls: true
+
+identifier_name:
+  excluded:
+    - id
+    - to
+
+type_body_length:
+  warning: 300
+
+file_length:
+  warning: 500
+
+custom_rules:
+  no_print:
+    name: "No print"
+    regex: '^\s*print\('
+    message: "Use os.Logger instead of print, and never log keys or personal paths."
+    severity: error
+    included: "Packages/Sources/.*\\.swift|App/.*\\.swift"

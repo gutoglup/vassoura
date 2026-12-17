@@ -1,0 +1,261 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		19FDBC3E93FF4D88885C13C9 /* AppFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 18E46E7C7D9A6C16248CAD9F /* AppFeature */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		424EDE54FF4883822BFF9DE2 /* Vassoura.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Vassoura.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9DC3221A2957A74C323C0A9E /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		35E10D6075D90A1EA53EDBD4 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		95449DB5EC7E480EBABD29F8 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8AE237A8A08A7F0BBD3B26D7 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		88FC96C859518F66D1C88C8B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19FDBC3E93FF4D88885C13C9 /* AppFeature in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C02C92AACF25C94B8EB2EF08 = {
+			isa = PBXGroup;
+			children = (
+				8AE237A8A08A7F0BBD3B26D7 /* App */,
+				C302B2C0422A60F265392FDB /* Config */,
+				4CAACE3FED78F046D5DEE595 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C302B2C0422A60F265392FDB /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				9DC3221A2957A74C323C0A9E /* App.xcconfig */,
+				35E10D6075D90A1EA53EDBD4 /* Debug.xcconfig */,
+				95449DB5EC7E480EBABD29F8 /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		4CAACE3FED78F046D5DEE595 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				424EDE54FF4883822BFF9DE2 /* Vassoura.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		20DBAF48312D767A22518B6F /* Vassoura */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07006FA54F1C8A5BCDFEECB1 /* Build configuration list for PBXNativeTarget "Vassoura" */;
+			buildPhases = (
+				E7FA638D481A1700B9294245 /* Sources */,
+				88FC96C859518F66D1C88C8B /* Frameworks */,
+				8409353F4B662D4506033060 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8AE237A8A08A7F0BBD3B26D7 /* App */,
+			);
+			name = Vassoura;
+			packageProductDependencies = (
+				18E46E7C7D9A6C16248CAD9F /* AppFeature */,
+			);
+			productName = Vassoura;
+			productReference = 424EDE54FF4883822BFF9DE2 /* Vassoura.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		76140D290A7EE8C1BE1703DC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					20DBAF48312D767A22518B6F = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = E4D7A02EE2F4A335DE2CCF6B /* Build configuration list for PBXProject "Vassoura" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C02C92AACF25C94B8EB2EF08;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				179C2E1412AB6F5EB2DF18DA /* XCLocalSwiftPackageReference "Packages" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4CAACE3FED78F046D5DEE595 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				20DBAF48312D767A22518B6F /* Vassoura */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8409353F4B662D4506033060 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E7FA638D481A1700B9294245 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5002CB9019D804FD5F7B0570 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		0175566735CBF5636374E521 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+			};
+			name = Release;
+		};
+		DAAE163E6FC5BE4CDF3961C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 35E10D6075D90A1EA53EDBD4 /* Debug.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		75F45A81705986C07E32F7D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 95449DB5EC7E480EBABD29F8 /* Release.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E4D7A02EE2F4A335DE2CCF6B /* Build configuration list for PBXProject "Vassoura" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5002CB9019D804FD5F7B0570 /* Debug */,
+				0175566735CBF5636374E521 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		07006FA54F1C8A5BCDFEECB1 /* Build configuration list for PBXNativeTarget "Vassoura" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DAAE163E6FC5BE4CDF3961C0 /* Debug */,
+				75F45A81705986C07E32F7D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		179C2E1412AB6F5EB2DF18DA /* XCLocalSwiftPackageReference "Packages" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		18E46E7C7D9A6C16248CAD9F /* AppFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AppFeature;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 76140D290A7EE8C1BE1703DC /* Project object */;
+}
