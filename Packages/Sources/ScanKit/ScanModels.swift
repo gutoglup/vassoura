@@ -1,0 +1,96 @@
+import Foundation
+
+/// What to scan and how.
+public struct ScanRequest: Equatable, Sendable {
+  public var root: URL
+  /// Upper bound on folders being read at the same time.
+  public var maxConcurrentReads: Int
+  /// Whether to descend into folders that live on another volume than `root`.
+  /// Off by default, which also keeps the APFS Data volume from being counted
+  /// twice when it is reachable through firmlinks.
+  public var crossesVolumes: Bool
+
+  public init(
+    root: URL,
+    maxConcurrentReads: Int = Self.defaultConcurrency,
+    crossesVolumes: Bool = false
+  ) {
+    self.root = root
+    self.maxConcurrentReads = max(1, maxConcurrentReads)
+    self.crossesVolumes = crossesVolumes
+  }
+
+  public static var defaultConcurrency: Int {
+    min(8, max(2, ProcessInfo.processInfo.activeProcessorCount))
+  }
+}
+
+/// A folder with the files directly inside it.
+///
+/// Sizes are *allocated* bytes on disk, not logical sizes.
+public struct FolderNode: Equatable, Identifiable, Sendable {
+  public typealias ID = Int // swiftlint:disable:this type_name
+  public let id: ID
+  public let parentID: ID?
+  public let url: URL
+  /// Allocated bytes of the files directly in this folder (hard links counted once).
+  public internal(set) var ownBytes: Int64 = 0
+  /// Allocated bytes of this folder and everything below it.
+  public internal(set) var totalBytes: Int64 = 0
+  /// Part of `totalBytes` that is only approximate because the files may share blocks (APFS clones).
+  public internal(set) var approximateBytes: Int64 = 0
+  /// Purgeable bytes below this folder. They are *not* part of `totalBytes`.
+  public internal(set) var purgeableBytes: Int64 = 0
+  public internal(set) var fileCount = 0
+  /// Newest modification date of anything below this folder.
+  public internal(set) var lastModified: Date?
+  /// Newest access date of any file below this folder.
+  public internal(set) var lastAccessed: Date?
+  public internal(set) var childIDs: [ID] = []
+
+  public var name: String { url.lastPathComponent }
+}
+
+/// A folder the scanner could not read. Reported, never skipped silently.
+public struct UnreadableFolder: Equatable, Sendable {
+  public enum Reason: Equatable, Sendable {
+    /// Permission denied: typically Full Disk Access is missing.
+    case permissionDenied
+    case other(errno: Int32)
+  }
+
+  public let url: URL
+  public let reason: Reason
+}
+
+public struct ScanProgress: Equatable, Sendable {
+  public var foldersScanned = 0
+  public var filesScanned = 0
+  public var bytesFound: Int64 = 0
+  public var currentFolder: URL?
+}
+
+public struct ScanResult: Equatable, Sendable {
+  public let root: URL
+  /// Folders in discovery order; the first one is the root.
+  public let folders: [FolderNode]
+  public let unreadable: [UnreadableFolder]
+  public let totalBytes: Int64
+  public let approximateBytes: Int64
+  public let purgeableBytes: Int64
+  public let fileCount: Int
+  public let duration: Duration
+
+  public var rootNode: FolderNode? { folders.first }
+  /// Whether the scan is complete, or some folders were unreadable (limited mode).
+  public var isComplete: Bool { unreadable.isEmpty }
+}
+
+public enum ScanEvent: Equatable, Sendable {
+  case progress(ScanProgress)
+  case finished(ScanResult)
+}
+
+public enum ScanError: Error, Equatable, Sendable {
+  case rootNotReadable(UnreadableFolder)
+}

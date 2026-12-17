@@ -59,7 +59,14 @@ let package = Package(
     .testTarget(name: "DiskAccessKitTests", dependencies: ["DiskAccessKit"]),
 
     // Placeholders for phase 1 and 2. Each one owns one part of the Mac.
-    .target(name: "ScanKit"),
+    .target(
+      name: "ScanKit",
+      dependencies: [
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
+    .testTarget(name: "ScanKitTests", dependencies: ["ScanKit"]),
     .target(name: "RulesKit"),
     .target(name: "ClassifierKit", dependencies: ["RulesKit"]),
     .target(name: "SecretsKit"),
