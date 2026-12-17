@@ -1,0 +1,11 @@
+# Gitleaks configuration for Vassoura.
+# Extends the default rule set. Template files (.env.example and
+# Secrets.example.xcconfig) are scanned too, on purpose: they must only
+# ever hold empty placeholders.
+#
+# Add an allowlist entry only for a proven false positive, never for a real
+# secret. A real secret that reached Git must be revoked first.
+title = "Vassoura gitleaks config"
+
+[extend]
+useDefault = true

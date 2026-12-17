@@ -1,0 +1,42 @@
+# --- Secrets: never commit these -------------------------------------------
+.env
+.env.*
+!.env.example
+Config/Secrets.xcconfig
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+AuthKey_*.p8
+
+# --- Xcode -----------------------------------------------------------------
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+*.xcarchive
+*.dSYM
+*.dSYM.zip
+*.ipa
+
+# --- Swift Package Manager -------------------------------------------------
+.build/
+.swiftpm/
+Packages/.build/
+Packages/.swiftpm/
+
+# --- macOS -----------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# --- Editors ---------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
