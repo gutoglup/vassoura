@@ -42,13 +42,10 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Package tests
-        run: swift test --package-path Packages
-
-      - name: App build
+      - name: Build and test
         run: |
-          xcodebuild build \
-            -project Vassoura.xcodeproj \
+          xcodebuild test \
+            -workspace Vassoura.xcworkspace \
             -scheme Vassoura \
             -destination 'platform=macOS' \
             -skipMacroValidation \
