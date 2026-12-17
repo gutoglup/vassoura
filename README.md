@@ -38,7 +38,7 @@ suggests what is safe to remove: caches, build folders, simulators,
 git clone https://github.com/gutoglup/vassoura.git
 cd vassoura
 ./scripts/bootstrap.sh            # enables the secret-scanning git hook
-open Vassoura.xcodeproj           # then Run the "Vassoura" scheme
+open Vassoura.xcworkspace         # then Run the "Vassoura" scheme
 ```
 
 Run the package tests from the command line:
