@@ -1,0 +1,32 @@
+// Shared build settings for the Vassoura app target.
+// Local, per-developer values (team ID) live in the optional, git-ignored
+// Secrets.xcconfig. See Secrets.example.xcconfig.
+
+PRODUCT_NAME = Vassoura
+PRODUCT_BUNDLE_IDENTIFIER = io.github.gutoglup.Vassoura
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+MACOSX_DEPLOYMENT_TARGET = 26.0
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = Vassoura
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
+INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026 Augusto César Nascimento dos Reis
+
+// Distribution is not decided yet. The app is not sandboxed so it can read
+// the whole disk once the person grants Full Disk Access.
+ENABLE_APP_SANDBOX = NO
+ENABLE_HARDENED_RUNTIME = YES
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+ENABLE_PREVIEWS = YES
+COMBINE_HIDPI_IMAGES = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
+
+#include? "Secrets.xcconfig"
