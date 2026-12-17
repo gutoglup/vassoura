@@ -6,14 +6,13 @@ import Foundation
 /// Checks Full Disk Access and opens the matching pane in System Settings.
 @DependencyClient
 public struct DiskAccessClient: Sendable {
-  public var status: @Sendable () async -> DiskAccessStatus = .unknown
+  public var status: @Sendable () async -> DiskAccessStatus = { .unknown }
   public var openSettings: @Sendable () async -> Void
 }
 
 extension DiskAccessClient {
   /// Privacy & Security → Full Disk Access.
-  // swiftlint:disable:next force_unwrapping
-  public static let settingsURL = URL(string: settingsAddress)!
+  public static let settingsURL = URL(string: settingsAddress)! // swiftlint:disable:this force_unwrapping
 
   private static let settingsAddress =
     "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
