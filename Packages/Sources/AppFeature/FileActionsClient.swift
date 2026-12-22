@@ -1,0 +1,32 @@
+import AppKit
+import Dependencies
+import DependenciesMacros
+
+/// The harmless things a person can do with a folder. Nothing here removes it.
+@DependencyClient
+struct FileActionsClient: Sendable {
+  var reveal: @Sendable (_ folder: URL) async -> Void
+  var copyPath: @Sendable (_ folder: URL) async -> Void
+}
+
+extension FileActionsClient: DependencyKey {
+  static let liveValue = Self(
+    reveal: { folder in
+      await MainActor.run { NSWorkspace.shared.activateFileViewerSelecting([folder]) }
+    },
+    copyPath: { folder in
+      await MainActor.run {
+        NSPasteboard.general.clearContents()
+        _ = NSPasteboard.general.setString(folder.path(percentEncoded: false), forType: .string)
+      }
+    }
+  )
+  static let testValue = Self()
+}
+
+extension DependencyValues {
+  var fileActions: FileActionsClient {
+    get { self[FileActionsClient.self] }
+    set { self[FileActionsClient.self] = newValue }
+  }
+}

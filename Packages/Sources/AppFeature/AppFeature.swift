@@ -11,8 +11,12 @@ public struct AppFeature {
   public struct State: Equatable {
     public var section: Section
     public var diskAccess: DiskAccessStatus
+    public var folders = FoldersFeature.State()
     /// The last finished scan, from the index or from this run.
-    public var lastScan: IndexedScan?
+    public var lastScan: IndexedScan? {
+      get { folders.scan }
+      set { folders.scan = newValue }
+    }
     public var hasLoadedIndex = false
     public var isScanning = false
     public var progress: ScanProgress?
@@ -56,6 +60,7 @@ public struct AppFeature {
     case scanProgressed(ScanProgress)
     case scanSaved(IndexedScan?)
     case scanFailed
+    case folders(FoldersFeature.Action)
   }
 
   private enum CancelID { case scan }
@@ -68,6 +73,9 @@ public struct AppFeature {
   public init() {}
 
   public var body: some ReducerOf<Self> {
+    Scope(state: \.folders, action: \.folders) {
+      FoldersFeature()
+    }
     Reduce { state, action in
       switch action {
       case .onAppear:
@@ -120,6 +128,9 @@ public struct AppFeature {
         state.scanFailed = true
         state.isScanning = false
         state.progress = nil
+        return .none
+
+      case .folders:
         return .none
       }
     }
