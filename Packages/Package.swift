@@ -31,6 +31,7 @@ let package = Package(
       dependencies: [
         "DesignSystem",
         "DiskAccessKit",
+        "RulesKit",
         "ScanKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
       ]
@@ -68,7 +69,13 @@ let package = Package(
       ]
     ),
     .testTarget(name: "ScanKitTests", dependencies: ["ScanKit"]),
-    .target(name: "RulesKit"),
+    .target(
+      name: "RulesKit",
+      dependencies: [
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
     .target(name: "ClassifierKit", dependencies: ["RulesKit"]),
     .target(name: "SecretsKit"),
     .target(name: "CleanKit", dependencies: ["RulesKit"]),

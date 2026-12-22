@@ -1,0 +1,101 @@
+@testable import AppFeature
+import ComposableArchitecture
+import Foundation
+import RulesKit
+import ScanKit
+import Testing
+
+@MainActor
+@Suite("FoldersFeature")
+struct FoldersFeatureTests {
+  private let now = Date(timeIntervalSinceReferenceDate: 100_000_000)
+
+  private func folder(_ name: String, bytes: Int64, daysAgo: Double, children: Int = 0) -> IndexedFolder {
+    IndexedFolder(
+      id: 1,
+      name: name,
+      totalBytes: bytes,
+      lastModified: now.addingTimeInterval(-86_400 * daysAgo),
+      lastAccessed: nil,
+      childCount: children
+    )
+  }
+
+  private func store(_ folders: [IndexedFolder]) -> TestStoreOf<FoldersFeature> {
+    let scan = IndexedScan(
+      root: URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory),
+      finishedAt: now,
+      totalBytes: 100,
+      unreadableCount: 0,
+      folders: folders
+    )
+    let store = TestStore(initialState: FoldersFeature.State(scan: scan)) {
+      FoldersFeature()
+    } withDependencies: {
+      $0.date = .constant(now)
+      $0.volume.freeBytes = { _ in 500 }
+      $0.rules.verdict = { url in
+        url.lastPathComponent == "Caches"
+          ? FolderVerdict(status: .canSweep, owner: "Tests", explanation: "Rebuilt when needed.")
+          : .unrecognized
+      }
+    }
+    store.exhaustivity = .off
+    return store
+  }
+
+  @Test func showsTheTopLevelAndTheFreeSpace() async {
+    let store = store([folder("Projects", bytes: 90, daysAgo: 1), folder("Caches", bytes: 10, daysAgo: 60)])
+
+    await store.send(.scanChanged)
+    await store.receive(\.freeSpaceLoaded) { $0.freeBytes = 500 }
+    #expect(store.state.rows.map(\.name) == ["Projects", "Caches"])
+    #expect(store.state.rows.map(\.verdict.status) == [.review, .canSweep])
+  }
+
+  @Test func expandingLoadsTheChildrenAndCollapsingHidesThem() async {
+    let child = folder("app", bytes: 5, daysAgo: 1)
+    let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
+    store.dependencies.scanIndex.children = { path in path == ["Projects"] ? [child] : [] }
+
+    await store.send(.scanChanged)
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenLoaded)
+    #expect(store.state.rows.map(\.path) == [["Projects"], ["Projects", "app"]])
+    #expect(store.state.rows.last?.url.path(percentEncoded: false) == "/tmp/fake-home/Projects/app/")
+
+    await store.send(.disclosureTapped(["Projects"]))
+    #expect(store.state.rows.map(\.name) == ["Projects"])
+  }
+
+  @Test func filtersCombineAndKeepTheWayToAMatch() async {
+    let store = store([
+      folder("Projects", bytes: 90, daysAgo: 1, children: 1),
+      folder("Caches", bytes: 10, daysAgo: 1),
+    ])
+    let child = folder("Caches", bytes: 5, daysAgo: 60)
+    store.dependencies.scanIndex.children = { _ in [child] }
+    await store.send(.scanChanged)
+
+    await store.send(.onlySweepableToggled(true))
+    #expect(store.state.rows.map(\.path) == [["Caches"]])
+
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenLoaded)
+    await store.send(.onlyOldToggled(true))
+    #expect(store.state.rows.map(\.path) == [["Projects"], ["Projects", "Caches"]])
+  }
+
+  @Test func actionsOnlyRevealOrCopy() async {
+    let done = LockIsolated<[String]>([])
+    let store = store([])
+    store.dependencies.fileActions.reveal = { url in done.withValue { $0.append("reveal \(url.lastPathComponent)") } }
+    store.dependencies.fileActions.copyPath = { url in done.withValue { $0.append("copy \(url.lastPathComponent)") } }
+
+    await store.send(.revealTapped(URL(filePath: "/tmp/a")))
+    await store.finish()
+    await store.send(.copyPathTapped(URL(filePath: "/tmp/b")))
+    await store.finish()
+    #expect(done.value == ["reveal a", "copy b"])
+  }
+}

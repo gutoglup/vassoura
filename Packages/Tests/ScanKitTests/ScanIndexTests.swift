@@ -50,6 +50,24 @@ struct ScanIndexTests {
     #expect(scan.folders.first?.lastAccessed == nil)
   }
 
+  @Test func readsOneLevelByPath() async throws {
+    defer { cleanUp() }
+    let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
+    var parent = FolderNode(id: 1, parentID: 0, url: root.appending(path: "a"))
+    parent.totalBytes = 5
+    let child = FolderNode(id: 2, parentID: 1, url: root.appending(path: "a/b"))
+    let nested = ScanResult(
+      root: root, folders: [FolderNode(id: 0, parentID: nil, url: root), parent, child], unreadable: [],
+      totalBytes: 5, approximateBytes: 0, purgeableBytes: 0, fileCount: 0, duration: .zero
+    )
+    let index = ScanIndex(file: file)
+    try await index.save(nested, finishedAt: .now)
+
+    #expect(try await index.load()?.folders.map(\.childCount) == [1])
+    #expect(try await index.children(of: ["a"]).map(\.name) == ["b"])
+    #expect(try await index.children(of: ["missing"]).isEmpty)
+  }
+
   @Test func aNewScanReplacesThePreviousOne() async throws {
     defer { cleanUp() }
     let index = ScanIndex(file: file)

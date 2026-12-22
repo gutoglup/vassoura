@@ -53,8 +53,11 @@ final class SQLiteDatabase {
     try prepare(sql).run(values)
   }
 
-  func rows<T>(_ sql: String, _ transform: (SQLiteStatement) -> T) throws -> [T] {
+  func rows<T>(
+    _ sql: String, _ values: [SQLiteValue] = [], _ transform: (SQLiteStatement) -> T
+  ) throws -> [T] {
     let statement = try prepare(sql)
+    try statement.bind(values)
     var result: [T] = []
     while try statement.step() { result.append(transform(statement)) }
     return result
@@ -77,6 +80,11 @@ final class SQLiteStatement {
   }
 
   func run(_ values: [SQLiteValue]) throws {
+    try bind(values)
+    _ = try step()
+  }
+
+  func bind(_ values: [SQLiteValue]) throws {
     sqlite3_reset(statement)
     // Tells SQLite to copy the string before the call returns.
     let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
@@ -90,7 +98,6 @@ final class SQLiteStatement {
       }
       guard code == SQLITE_OK else { throw SQLiteError(code: code) }
     }
-    _ = try step()
   }
 
   /// True while there is a row to read.

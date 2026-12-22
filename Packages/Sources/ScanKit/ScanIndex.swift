@@ -8,13 +8,19 @@ public struct IndexedFolder: Equatable, Identifiable, Sendable {
   public let totalBytes: Int64
   public let lastModified: Date?
   public let lastAccessed: Date?
+  /// Folders directly inside this one.
+  public let childCount: Int
 
-  public init(id: FolderNode.ID, name: String, totalBytes: Int64, lastModified: Date?, lastAccessed: Date?) {
+  public init(
+    id: FolderNode.ID, name: String, totalBytes: Int64, lastModified: Date?, lastAccessed: Date?,
+    childCount: Int = 0
+  ) {
     self.id = id
     self.name = name
     self.totalBytes = totalBytes
     self.lastModified = lastModified
     self.lastAccessed = lastAccessed
+    self.childCount = childCount
   }
 }
 
@@ -60,20 +66,7 @@ actor ScanIndex {
     let database = try open()
     guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return nil }
 
-    let folders = try database.rows(
-      """
-      SELECT id, name, total_bytes, last_modified, last_accessed FROM folder
-      WHERE parent_id = 0 ORDER BY total_bytes DESC, name
-      """
-    ) { row in
-      IndexedFolder(
-        id: Int(row.integer(0)),
-        name: row.text(1),
-        totalBytes: row.integer(2),
-        lastModified: row.date(3),
-        lastAccessed: row.date(4)
-      )
-    }
+    let folders = try children(of: 0, in: database)
     return try database.rows("SELECT root, finished_at, total_bytes, unreadable_count FROM scan") { row in
       IndexedScan(
         root: URL(filePath: row.text(0), directoryHint: .isDirectory),
@@ -83,6 +76,44 @@ actor ScanIndex {
         folders: folders
       )
     }.first
+  }
+
+  /// The folders inside the one reached by following `path` from the root,
+  /// largest first. Empty if the stored scan has no such folder.
+  func children(of path: [String]) throws -> [IndexedFolder] {
+    guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return [] }
+    let database = try open()
+    guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return [] }
+
+    var parent: Int64 = 0
+    for name in path {
+      let found = try database.rows(
+        "SELECT id FROM folder WHERE parent_id = ? AND name = ?", [.integer(parent), .text(name)]
+      ) { $0.integer(0) }
+      guard let id = found.first else { return [] }
+      parent = id
+    }
+    return try children(of: parent, in: database)
+  }
+
+  private func children(of parent: Int64, in database: SQLiteDatabase) throws -> [IndexedFolder] {
+    try database.rows(
+      """
+      SELECT id, name, total_bytes, last_modified, last_accessed,
+        (SELECT COUNT(*) FROM folder AS child WHERE child.parent_id = folder.id)
+      FROM folder WHERE parent_id = ? ORDER BY total_bytes DESC, name
+      """,
+      [.integer(parent)]
+    ) { row in
+      IndexedFolder(
+        id: Int(row.integer(0)),
+        name: row.text(1),
+        totalBytes: row.integer(2),
+        lastModified: row.date(3),
+        lastAccessed: row.date(4),
+        childCount: Int(row.integer(5))
+      )
+    }
   }
 
   /// Replaces the stored scan. A damaged file is thrown away and rebuilt.
