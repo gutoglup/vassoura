@@ -13,19 +13,19 @@ public enum Palette {
 
   /// Status: safe to sweep.
   public static let canSweep = Color.adaptive(
-    light: NSColor(srgbRed: 0.16, green: 0.55, blue: 0.32, alpha: 1),
+    light: NSColor(srgbRed: 0.13, green: 0.46, blue: 0.27, alpha: 1),
     dark: NSColor(srgbRed: 0.40, green: 0.80, blue: 0.52, alpha: 1)
   )
 
   /// Status: a person should look before sweeping.
   public static let review = Color.adaptive(
-    light: NSColor(srgbRed: 0.80, green: 0.42, blue: 0.05, alpha: 1),
+    light: NSColor(srgbRed: 0.62, green: 0.33, blue: 0.04, alpha: 1),
     dark: NSColor(srgbRed: 1.00, green: 0.64, blue: 0.30, alpha: 1)
   )
 
   /// Status: never swept.
   public static let protected = Color.adaptive(
-    light: NSColor(srgbRed: 0.40, green: 0.42, blue: 0.48, alpha: 1),
+    light: NSColor(srgbRed: 0.38, green: 0.40, blue: 0.46, alpha: 1),
     dark: NSColor(srgbRed: 0.66, green: 0.68, blue: 0.74, alpha: 1)
   )
 
