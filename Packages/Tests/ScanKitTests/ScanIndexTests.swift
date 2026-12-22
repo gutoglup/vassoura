@@ -1,0 +1,85 @@
+import Foundation
+@testable import ScanKit
+import Testing
+
+struct ScanIndexTests {
+  private let folder = FileManager.default.temporaryDirectory
+    .appending(path: "vassoura-index-\(UUID().uuidString)", directoryHint: .isDirectory)
+  private var file: URL { folder.appending(path: "index.sqlite") }
+
+  private func result(_ children: [(String, Int64)]) -> ScanResult {
+    let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
+    var folders = [FolderNode(id: 0, parentID: nil, url: root)]
+    for (offset, child) in children.enumerated() {
+      var node = FolderNode(id: offset + 1, parentID: 0, url: root.appending(path: child.0))
+      node.totalBytes = child.1
+      node.lastModified = Date(timeIntervalSinceReferenceDate: 1_000)
+      folders.append(node)
+    }
+    return ScanResult(
+      root: root,
+      folders: folders,
+      unreadable: [],
+      totalBytes: children.reduce(0) { $0 + $1.1 },
+      approximateBytes: 0,
+      purgeableBytes: 0,
+      fileCount: children.count,
+      duration: .zero
+    )
+  }
+
+  private func cleanUp() {
+    try? FileManager.default.removeItem(at: folder)
+  }
+
+  @Test func hasNothingBeforeTheFirstScan() async throws {
+    defer { cleanUp() }
+    #expect(try await ScanIndex(file: file).load() == nil)
+  }
+
+  @Test func aNewInstanceReadsTheScanLargestFirst() async throws {
+    defer { cleanUp() }
+    let finished = Date(timeIntervalSinceReferenceDate: 5_000)
+    try await ScanIndex(file: file).save(result([("small", 10), ("Bibliotéca 'x'", 90)]), finishedAt: finished)
+
+    let scan = try #require(try await ScanIndex(file: file).load())
+    #expect(scan.finishedAt == finished)
+    #expect(scan.totalBytes == 100)
+    #expect(scan.folders.map(\.name) == ["Bibliotéca 'x'", "small"])
+    #expect(scan.folders.first?.lastModified == Date(timeIntervalSinceReferenceDate: 1_000))
+    #expect(scan.folders.first?.lastAccessed == nil)
+  }
+
+  @Test func aNewScanReplacesThePreviousOne() async throws {
+    defer { cleanUp() }
+    let index = ScanIndex(file: file)
+    try await index.save(result([("old", 1)]), finishedAt: .distantPast)
+    try await index.save(result([("new", 2)]), finishedAt: .now)
+    #expect(try await index.load()?.folders.map(\.name) == ["new"])
+  }
+
+  @Test func rebuildsADamagedFile() async throws {
+    defer { cleanUp() }
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    try Data(repeating: 0x7A, count: 4096).write(to: file)
+
+    let index = ScanIndex(file: file)
+    try await index.save(result([("a", 1)]), finishedAt: .now)
+    #expect(try await index.load()?.folders.map(\.name) == ["a"])
+  }
+
+  @Test func ignoresAFileFromAnotherSchemaVersion() async throws {
+    defer { cleanUp() }
+    let index = ScanIndex(file: file)
+    try await index.save(result([("a", 1)]), finishedAt: .now)
+    try SQLiteDatabase(path: file.path(percentEncoded: false)).execute("PRAGMA user_version = 99")
+    #expect(try await index.load() == nil)
+  }
+
+  @Test func keepsTheFilePrivate() async throws {
+    defer { cleanUp() }
+    try await ScanIndex(file: file).save(result([]), finishedAt: .now)
+    let attributes = try FileManager.default.attributesOfItem(atPath: file.path(percentEncoded: false))
+    #expect(attributes[.posixPermissions] as? Int == 0o600)
+  }
+}

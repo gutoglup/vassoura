@@ -44,11 +44,7 @@ public struct AppView: View {
   private var content: some View {
     switch store.section {
     case .folders:
-      ContentUnavailableView(
-        "No scan yet",
-        systemImage: "folder",
-        description: Text("The folder list arrives in the first release.")
-      )
+      FoldersView(store: store)
     case .sweep:
       ContentUnavailableView(
         "Nothing to sweep yet",

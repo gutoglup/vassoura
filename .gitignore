@@ -40,3 +40,7 @@ Packages/.swiftpm/
 .vscode/
 .idea/
 *.swp
+
+# --- Local scan index (holds folder names) ----------------------------------
+*.sqlite
+*.sqlite-*
