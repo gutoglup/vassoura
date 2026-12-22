@@ -45,6 +45,14 @@ jobs:
       - name: Package tests
         run: swift test --package-path Packages
 
+      # Resolve on its own first: Xcode 26.6 aborted while resolving
+      # during the app build when Package.resolved was present.
+      - name: Resolve packages
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project Vassoura.xcodeproj \
+            -scheme Vassoura
+
       - name: App build
         run: |
           xcodebuild build \
