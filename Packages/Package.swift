@@ -31,6 +31,7 @@ let package = Package(
       dependencies: [
         "DesignSystem",
         "DiskAccessKit",
+        "ScanKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
       ]
     ),

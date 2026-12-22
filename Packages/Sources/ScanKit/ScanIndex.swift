@@ -1,0 +1,189 @@
+import Foundation
+import SQLite3
+
+/// A folder as remembered from the last scan.
+public struct IndexedFolder: Equatable, Identifiable, Sendable {
+  public let id: FolderNode.ID
+  public let name: String
+  public let totalBytes: Int64
+  public let lastModified: Date?
+  public let lastAccessed: Date?
+
+  public init(id: FolderNode.ID, name: String, totalBytes: Int64, lastModified: Date?, lastAccessed: Date?) {
+    self.id = id
+    self.name = name
+    self.totalBytes = totalBytes
+    self.lastModified = lastModified
+    self.lastAccessed = lastAccessed
+  }
+}
+
+/// What the app needs to show the last scan without reading the disk again.
+public struct IndexedScan: Equatable, Sendable {
+  public let root: URL
+  public let finishedAt: Date
+  public let totalBytes: Int64
+  public let unreadableCount: Int
+  /// The folders directly inside `root`, largest first. Deeper levels stay
+  /// in the index until a screen asks for them.
+  public let folders: [IndexedFolder]
+
+  public init(root: URL, finishedAt: Date, totalBytes: Int64, unreadableCount: Int, folders: [IndexedFolder]) {
+    self.root = root
+    self.finishedAt = finishedAt
+    self.totalBytes = totalBytes
+    self.unreadableCount = unreadableCount
+    self.folders = folders
+  }
+}
+
+/// The last scan, stored in a local SQLite file.
+///
+/// The file is a cache: it can always be rebuilt by scanning again. It holds
+/// folder names, so it stays private to the user and out of backups.
+actor ScanIndex {
+  /// Bump when the schema changes; older files are rebuilt.
+  static let schemaVersion: Int32 = 1
+
+  let file: URL
+
+  init(file: URL) {
+    self.file = file
+  }
+
+  static var defaultFile: URL {
+    URL.applicationSupportDirectory.appending(path: "Vassoura/scan-index.sqlite")
+  }
+
+  func load() throws -> IndexedScan? {
+    guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return nil }
+    let database = try open()
+    guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return nil }
+
+    let folders = try database.rows(
+      """
+      SELECT id, name, total_bytes, last_modified, last_accessed FROM folder
+      WHERE parent_id = 0 ORDER BY total_bytes DESC, name
+      """
+    ) { row in
+      IndexedFolder(
+        id: Int(row.integer(0)),
+        name: row.text(1),
+        totalBytes: row.integer(2),
+        lastModified: row.date(3),
+        lastAccessed: row.date(4)
+      )
+    }
+    return try database.rows("SELECT root, finished_at, total_bytes, unreadable_count FROM scan") { row in
+      IndexedScan(
+        root: URL(filePath: row.text(0), directoryHint: .isDirectory),
+        finishedAt: row.date(1) ?? .distantPast,
+        totalBytes: row.integer(2),
+        unreadableCount: Int(row.integer(3)),
+        folders: folders
+      )
+    }.first
+  }
+
+  /// Replaces the stored scan. A damaged file is thrown away and rebuilt.
+  func save(_ result: ScanResult, finishedAt: Date) throws {
+    do {
+      try write(result, finishedAt: finishedAt)
+    } catch let error as SQLiteError where error.isDamagedFile {
+      try FileManager.default.removeItem(at: file)
+      try write(result, finishedAt: finishedAt)
+    }
+  }
+
+  private func write(_ result: ScanResult, finishedAt: Date) throws {
+    let database = try open()
+    // One transaction: a crash or a cancel leaves the previous scan intact.
+    try database.execute("BEGIN IMMEDIATE")
+    try createTables(in: database)
+    try database.run(
+      "INSERT INTO scan VALUES (?, ?, ?, ?, ?, ?, ?)",
+      [
+        .text(result.root.path(percentEncoded: false)),
+        .date(finishedAt),
+        .integer(result.totalBytes),
+        .integer(result.approximateBytes),
+        .integer(result.purgeableBytes),
+        .integer(Int64(result.fileCount)),
+        .integer(Int64(result.unreadable.count)),
+      ]
+    )
+    let insert = try database.prepare(
+      "INSERT INTO folder VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL)"
+    )
+    for folder in result.folders {
+      try insert.run([
+        .integer(Int64(folder.id)),
+        folder.parentID.map { .integer(Int64($0)) } ?? .null,
+        .text(folder.name),
+        .integer(folder.ownBytes),
+        .integer(folder.totalBytes),
+        .integer(folder.approximateBytes),
+        .integer(folder.purgeableBytes),
+        .integer(Int64(folder.fileCount)),
+        .date(folder.lastModified),
+        .date(folder.lastAccessed),
+      ])
+    }
+    try database.execute("CREATE INDEX folder_by_parent ON folder (parent_id, total_bytes DESC)")
+    try database.execute("PRAGMA user_version = \(Self.schemaVersion)")
+    try database.execute("COMMIT")
+  }
+
+  private func createTables(in database: SQLiteDatabase) throws {
+    try database.execute("DROP TABLE IF EXISTS scan")
+    try database.execute("DROP TABLE IF EXISTS folder")
+    try database.execute(
+      """
+      CREATE TABLE scan (
+        root TEXT NOT NULL,
+        finished_at REAL NOT NULL,
+        total_bytes INTEGER NOT NULL,
+        approximate_bytes INTEGER NOT NULL,
+        purgeable_bytes INTEGER NOT NULL,
+        file_count INTEGER NOT NULL,
+        unreadable_count INTEGER NOT NULL
+      )
+      """
+    )
+    // `owner` and `rule_id` stay empty until the rules engine fills them.
+    try database.execute(
+      """
+      CREATE TABLE folder (
+        id INTEGER PRIMARY KEY,
+        parent_id INTEGER,
+        name TEXT NOT NULL,
+        own_bytes INTEGER NOT NULL,
+        total_bytes INTEGER NOT NULL,
+        approximate_bytes INTEGER NOT NULL,
+        purgeable_bytes INTEGER NOT NULL,
+        file_count INTEGER NOT NULL,
+        last_modified REAL,
+        last_accessed REAL,
+        owner TEXT,
+        rule_id TEXT
+      )
+      """
+    )
+  }
+
+  private func open() throws -> SQLiteDatabase {
+    var directory = file.deletingLastPathComponent()
+    try FileManager.default.createDirectory(
+      at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700]
+    )
+    var values = URLResourceValues()
+    values.isExcludedFromBackup = true
+    try directory.setResourceValues(values)
+
+    let database = try SQLiteDatabase(path: file.path(percentEncoded: false))
+    try FileManager.default.setAttributes(
+      [.posixPermissions: 0o600], ofItemAtPath: file.path(percentEncoded: false)
+    )
+    return database
+  }
+}
