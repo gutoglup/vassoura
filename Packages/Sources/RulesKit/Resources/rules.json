@@ -1,0 +1,235 @@
+[
+  {
+    "id": "user.documents",
+    "owner": "You",
+    "kind": "userData",
+    "risk": "never",
+    "paths": [
+      "~/Documents",
+      "~/Desktop"
+    ],
+    "explanation": "Your own files. Vassoura never offers them."
+  },
+  {
+    "id": "user.pictures",
+    "owner": "Photos",
+    "kind": "userData",
+    "risk": "never",
+    "paths": [
+      "~/Pictures"
+    ],
+    "explanation": "Your photos. Vassoura never offers them."
+  },
+  {
+    "id": "user.mail",
+    "owner": "Mail",
+    "kind": "userData",
+    "risk": "never",
+    "paths": [
+      "~/Library/Mail"
+    ],
+    "explanation": "Your mail. Vassoura never offers it."
+  },
+  {
+    "id": "user.keychains",
+    "owner": "macOS",
+    "kind": "userData",
+    "risk": "never",
+    "paths": [
+      "~/Library/Keychains"
+    ],
+    "explanation": "Your passwords and keys. Vassoura never offers them."
+  },
+  {
+    "id": "user.icloud",
+    "owner": "iCloud Drive",
+    "kind": "userData",
+    "risk": "never",
+    "paths": [
+      "~/Library/Mobile Documents"
+    ],
+    "explanation": "Synced with iCloud: removing it here removes it everywhere."
+  },
+  {
+    "id": "xcode.derived-data",
+    "owner": "Xcode",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/Library/Developer/Xcode/DerivedData"
+    ],
+    "explanation": "Build output. Xcode recreates it on the next build."
+  },
+  {
+    "id": "xcode.device-support",
+    "owner": "Xcode",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/Library/Developer/Xcode/iOS DeviceSupport"
+    ],
+    "explanation": "Debug symbols copied from your devices. Copied again the next time a device is connected."
+  },
+  {
+    "id": "xcode.archives",
+    "owner": "Xcode",
+    "kind": "build",
+    "risk": "manual",
+    "paths": [
+      "~/Library/Developer/Xcode/Archives"
+    ],
+    "explanation": "Builds you archived, with the symbols needed to read their crash reports. They cannot be recreated."
+  },
+  {
+    "id": "simulators.caches",
+    "owner": "Simulator",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/Library/Developer/CoreSimulator/Caches"
+    ],
+    "explanation": "Simulator caches. Rebuilt when a simulator starts."
+  },
+  {
+    "id": "simulators.devices",
+    "owner": "Simulator",
+    "kind": "userData",
+    "risk": "manual",
+    "paths": [
+      "~/Library/Developer/CoreSimulator/Devices"
+    ],
+    "explanation": "Simulated devices and the data inside their apps. The command removes only those no runtime can run.",
+    "command": "xcrun simctl delete unavailable"
+  },
+  {
+    "id": "simulators.runtimes",
+    "owner": "Simulator",
+    "kind": "cache",
+    "risk": "manual",
+    "paths": [
+      "/Library/Developer/CoreSimulator/Volumes",
+      "/Library/Developer/CoreSimulator/Images"
+    ],
+    "explanation": "Installed simulator runtimes. Remove the ones you no longer test on; they can be downloaded again.",
+    "command": "xcrun simctl runtime delete <identifier>"
+  },
+  {
+    "id": "npm.cache",
+    "owner": "npm",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/.npm/_cacache"
+    ],
+    "explanation": "Downloaded packages. npm fetches them again when needed.",
+    "command": "npm cache clean --force"
+  },
+  {
+    "id": "pnpm.store",
+    "owner": "pnpm",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/Library/pnpm/store",
+      "~/.pnpm-store"
+    ],
+    "explanation": "Packages shared between projects. Prune removes the ones no project uses.",
+    "command": "pnpm store prune"
+  },
+  {
+    "id": "yarn.cache",
+    "owner": "Yarn",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/Library/Caches/Yarn",
+      "~/.yarn/berry/cache"
+    ],
+    "explanation": "Downloaded packages. Yarn fetches them again when needed.",
+    "command": "yarn cache clean"
+  },
+  {
+    "id": "gradle.cache",
+    "owner": "Gradle",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/.gradle/caches",
+      "~/.gradle/wrapper/dists"
+    ],
+    "explanation": "Dependencies and Gradle distributions. Downloaded again on the next build."
+  },
+  {
+    "id": "kotlin.konan",
+    "owner": "Kotlin/Native",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/.konan"
+    ],
+    "explanation": "Compiler toolchains and caches. Downloaded again on the next build."
+  },
+  {
+    "id": "android.avd",
+    "owner": "Android",
+    "kind": "userData",
+    "risk": "manual",
+    "paths": [
+      "~/.android/avd"
+    ],
+    "explanation": "Virtual devices and their data. Delete the ones you no longer use in Android Studio."
+  },
+  {
+    "id": "cocoapods.cache",
+    "owner": "CocoaPods",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/Library/Caches/CocoaPods"
+    ],
+    "explanation": "Downloaded pods. Fetched again by the next install.",
+    "command": "pod cache clean --all"
+  },
+  {
+    "id": "homebrew.cache",
+    "owner": "Homebrew",
+    "kind": "cache",
+    "risk": "safe",
+    "paths": [
+      "~/Library/Caches/Homebrew"
+    ],
+    "explanation": "Downloaded installers and bottles. Fetched again when needed.",
+    "command": "brew cleanup"
+  },
+  {
+    "id": "runner.work",
+    "owner": "GitHub Actions runner",
+    "kind": "build",
+    "risk": "manual",
+    "paths": [
+      "**/actions-runner*/_work"
+    ],
+    "explanation": "Checkouts and build output of CI jobs. A running job may be using them."
+  },
+  {
+    "id": "runner.diag",
+    "owner": "GitHub Actions runner",
+    "kind": "log",
+    "risk": "safe",
+    "paths": [
+      "**/actions-runner*/_diag"
+    ],
+    "explanation": "Runner logs. Only needed to investigate past jobs."
+  },
+  {
+    "id": "docker.data",
+    "owner": "Docker",
+    "kind": "userData",
+    "risk": "manual",
+    "paths": [
+      "~/Library/Containers/com.docker.docker"
+    ],
+    "explanation": "Holds Docker.raw: images, containers and volumes. Free space from Docker, not by deleting the file.",
+    "command": "docker system prune"
+  }
+]
