@@ -3,8 +3,33 @@ import Foundation
 /// Matches folders against rules. A folder takes the rule of its nearest
 /// recognized ancestor (or itself), and a `never` rule anywhere above wins.
 struct RuleEngine: Sendable {
-  let rules: [Rule]
-  let home: URL
+  /// A rule with its patterns already split into folder names.
+  private struct Compiled: Sendable {
+    let rule: Rule
+    let patterns: [(names: [String], anywhere: Bool)]
+  }
+
+  private let rules: [Compiled]
+
+  /// Patterns are prepared once: a search asks about every folder on the disk.
+  init(rules: [Rule], home: URL) {
+    let homeNames = Self.components(home)
+    self.rules = rules.map { rule in
+      Compiled(
+        rule: rule,
+        patterns: rule.paths.map { path in
+          var names = path.split(separator: "/").map(String.init)
+          let anywhere = names.first == "**"
+          if anywhere {
+            names.removeFirst()
+          } else if names.first == "~" {
+            names = homeNames + names.dropFirst()
+          }
+          return (names, anywhere)
+        }
+      )
+    }
+  }
 
   static func builtInRules() throws -> [Rule] {
     guard let file = Bundle.module.url(forResource: "rules", withExtension: "json") else {
@@ -28,7 +53,7 @@ struct RuleEngine: Sendable {
     var nearest: Rule?
     var forbidding: Rule?
     while !names.isEmpty {
-      if let rule = rules.first(where: { matches($0, names) }) {
+      if let rule = rules.first(where: { matches($0, names) })?.rule {
         if rule.risk == .never { forbidding = rule }
         nearest = nearest ?? rule
       }
@@ -52,20 +77,14 @@ struct RuleEngine: Sendable {
     }
   }
 
-  private func matches(_ rule: Rule, _ names: [String]) -> Bool {
+  private func matches(_ compiled: Compiled, _ names: [String]) -> Bool {
     // The default file system ignores case. Protection must too; offering to
     // sweep stays strict.
-    let flags = rule.risk == .never ? FNM_CASEFOLD : 0
-    return rule.paths.contains { path in
-      var pattern = path.split(separator: "/").map(String.init)
-      let anywhere = pattern.first == "**"
-      if anywhere {
-        pattern.removeFirst()
-      } else if pattern.first == "~" {
-        pattern = Self.components(home) + pattern.dropFirst()
-      }
+    let flags = compiled.rule.risk == .never ? FNM_CASEFOLD : 0
+    return compiled.patterns.contains { pattern, anywhere in
       guard anywhere ? names.count >= pattern.count : names.count == pattern.count else { return false }
-      return zip(pattern, names.suffix(pattern.count)).allSatisfy { fnmatch($0, $1, flags) == 0 }
+      // Compare from the folder itself upwards: most patterns fail at once.
+      return zip(pattern.reversed(), names.reversed()).allSatisfy { fnmatch($0, $1, flags) == 0 }
     }
   }
 

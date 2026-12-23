@@ -50,6 +50,38 @@ struct ScanIndexTests {
     #expect(scan.folders.first?.lastAccessed == nil)
   }
 
+  @Test func searchesEveryLevelAndRespectsTakeAndSkip() async throws {
+    defer { cleanUp() }
+    let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
+    func node(_ id: Int, _ parent: Int?, _ path: String, _ bytes: Int64) -> FolderNode {
+      var node = FolderNode(id: id, parentID: parent, url: root.appending(path: path))
+      node.totalBytes = bytes
+      return node
+    }
+    let tree = ScanResult(
+      root: root,
+      folders: [
+        FolderNode(id: 0, parentID: nil, url: root),
+        node(1, 0, "a", 30), node(2, 1, "a/cache", 20), node(3, 2, "a/cache/cache", 5),
+        node(4, 0, "private", 10), node(5, 4, "private/cache", 10),
+      ],
+      unreadable: [], totalBytes: 40, approximateBytes: 0, purgeableBytes: 0, fileCount: 0, duration: .zero
+    )
+    let index = ScanIndex(file: file)
+    try await index.save(tree, finishedAt: .now)
+
+    let found = try await index.find { path in
+      switch path.last {
+      case "cache": .take
+      case "private": .skip
+      default: .descend
+      }
+    }
+
+    #expect(found.map(\.path) == [["a", "cache"]])
+    #expect(found.first?.totalBytes == 20)
+  }
+
   @Test func readsOneLevelByPath() async throws {
     defer { cleanUp() }
     let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)

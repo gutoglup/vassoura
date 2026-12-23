@@ -35,11 +35,32 @@ public struct FoldersFeature {
     public var onlySweepable = false
     public var onlyOld = false
     public var freeBytes: Int64?
+    /// Every folder of the scan that can be swept, found anywhere in the tree.
+    public var sweepable: [FoundFolder]?
+    /// Folders opened by the filter to show what it found. Kept apart from
+    /// `expanded`, so turning the filter off restores the person's tree.
+    public var revealed: Set<Path> = []
     /// What the list shows, after expansion and filters.
     public var rows: [Row] = []
 
     public init(scan: IndexedScan? = nil) {
       self.scan = scan
+    }
+
+    /// Space in everything that can be swept. `nil` while still looking.
+    public var sweepableBytes: Int64? {
+      sweepable?.reduce(0) { $0 + $1.totalBytes }
+    }
+
+    public var isFiltering: Bool { onlySweepable || onlyOld }
+
+    /// True while "Only sweepable" is still looking, or reading what it found.
+    public var isSearching: Bool {
+      onlySweepable && (sweepable == nil || revealed.contains { children[$0] == nil })
+    }
+
+    func isOpen(_ path: Path) -> Bool {
+      expanded.contains(path) || (onlySweepable && revealed.contains(path))
     }
   }
 
@@ -47,6 +68,8 @@ public struct FoldersFeature {
     case scanChanged
     case freeSpaceLoaded(Int64?)
     case childrenLoaded(Path, [IndexedFolder])
+    case sweepableFound([FoundFolder])
+    case filtersTurnedOff
     case disclosureTapped(Path)
     case rowSelected(Path?)
     case onlySweepableToggled(Bool)
@@ -61,6 +84,8 @@ public struct FoldersFeature {
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
 
+  private enum CancelID { case search }
+
   public init() {}
 
   public var body: some ReducerOf<Self> {
@@ -72,7 +97,8 @@ public struct FoldersFeature {
         return .merge(
           .run { [volume] send in await send(.freeSpaceLoaded(volume.freeBytes(root))) },
           // Open folders stay open: read their new contents.
-          .merge(state.expanded.map(load))
+          .merge(state.expanded.union(state.revealed).map(load)),
+          search(root)
         )
 
       case let .freeSpaceLoaded(bytes):
@@ -84,8 +110,21 @@ public struct FoldersFeature {
         rebuild(&state)
         return .none
 
+      case let .sweepableFound(found):
+        state.sweepable = found
+        return reveal(&state)
+
+      case .filtersTurnedOff:
+        state.onlySweepable = false
+        state.onlyOld = false
+        state.revealed = []
+        rebuild(&state)
+        return .none
+
       case let .disclosureTapped(path):
-        if state.expanded.remove(path) != nil {
+        if state.isOpen(path) {
+          state.expanded.remove(path)
+          state.revealed.remove(path)
           rebuild(&state)
           return .none
         }
@@ -99,13 +138,11 @@ public struct FoldersFeature {
 
       case let .onlySweepableToggled(isOn):
         state.onlySweepable = isOn
-        rebuild(&state)
-        return .none
+        return reveal(&state)
 
       case let .onlyOldToggled(isOn):
         state.onlyOld = isOn
-        rebuild(&state)
-        return .none
+        return reveal(&state)
 
       case let .revealTapped(url):
         return .run { [fileActions] _ in await fileActions.reveal(url) }
@@ -114,6 +151,52 @@ public struct FoldersFeature {
         return .run { [fileActions] _ in await fileActions.copyPath(url) }
       }
     }
+  }
+
+  /// Looks through the whole scan for what the rules say can be swept.
+  private func search(_ root: URL) -> Effect<Action> {
+    .run { [scanIndex, rules] send in
+      let found = try await scanIndex.find { path in
+        switch rules.verdict(Self.url(of: path, in: root)).status {
+        case .canSweep: .take
+        // Nothing inside a protected folder is ever offered.
+        case .protected: .skip
+        case .review: .descend
+        }
+      }
+      await send(.sweepableFound(found))
+    } catch: { _, send in
+      await send(.sweepableFound([]))
+    }
+    .cancellable(id: CancelID.search, cancelInFlight: true)
+  }
+
+  private static func url(of path: Path, in root: URL) -> URL {
+    path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
+  }
+
+  /// With "Only sweepable" on, opens the way to every match.
+  private func reveal(_ state: inout State) -> Effect<Action> {
+    var wanted: Set<Path> = []
+    if state.onlySweepable {
+      let now = date.now
+      for folder in state.sweepable ?? [] where !state.onlyOld || isOld(lastUsed(folder), now: now) {
+        for length in 1..<max(folder.path.count, 1) {
+          wanted.insert(Array(folder.path.prefix(length)))
+        }
+      }
+    }
+    state.revealed = wanted
+    rebuild(&state)
+    return .merge(wanted.filter { state.children[$0] == nil }.map(load))
+  }
+
+  private func lastUsed(_ folder: FoundFolder) -> Date? {
+    [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
+  }
+
+  private func isOld(_ lastUsed: Date?, now: Date) -> Bool {
+    lastUsed.map { now.timeIntervalSince($0) > Self.oldAfter } ?? false
   }
 
   private func load(_ path: Path) -> Effect<Action> {
@@ -138,7 +221,7 @@ public struct FoldersFeature {
     folders.flatMap { folder -> [Row] in
       let path = parent + [folder.name]
       let folderURL = url.appending(path: folder.name, directoryHint: .isDirectory)
-      let isExpanded = state.expanded.contains(path)
+      let isExpanded = state.isOpen(path)
       let inside = isExpanded
         ? rows(of: state.children[path] ?? [], under: path, at: folderURL, state: state, now: now)
         : []
@@ -151,8 +234,8 @@ public struct FoldersFeature {
         isExpandable: folder.childCount > 0,
         isExpanded: isExpanded
       )
-      let isOld = row.lastUsed.map { now.timeIntervalSince($0) > Self.oldAfter } ?? false
-      let passes = (!state.onlySweepable || row.verdict.status == .canSweep) && (!state.onlyOld || isOld)
+      let passes = (!state.onlySweepable || row.verdict.status == .canSweep)
+        && (!state.onlyOld || isOld(row.lastUsed, now: now))
       return passes || !inside.isEmpty ? [row] + inside : []
     }
   }
