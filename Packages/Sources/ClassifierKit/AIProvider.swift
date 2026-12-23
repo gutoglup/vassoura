@@ -11,6 +11,10 @@ public enum ClassifierError: Error, Equatable, Sendable {
   case noProvider
   /// The fake provider has nothing recorded for this folder.
   case noRecordedAnswer
+  /// The chosen provider can't be used on this Mac right now.
+  case providerUnavailable
+  /// The provider declined this folder.
+  case noAnswer
 }
 
 /// "None", the choice after install: nothing is sent and nothing is guessed.
