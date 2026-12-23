@@ -12,10 +12,14 @@ public struct AppFeature {
     public var section: Section
     public var diskAccess: DiskAccessStatus
     public var folders = FoldersFeature.State()
+    public var sweep = SweepFeature.State()
     /// The last finished scan, from the index or from this run.
     public var lastScan: IndexedScan? {
       get { folders.scan }
-      set { folders.scan = newValue }
+      set {
+        folders.scan = newValue
+        sweep.scan = newValue
+      }
     }
     public var hasLoadedIndex = false
     public var isScanning = false
@@ -61,6 +65,7 @@ public struct AppFeature {
     case scanSaved(IndexedScan?)
     case scanFailed
     case folders(FoldersFeature.Action)
+    case sweep(SweepFeature.Action)
   }
 
   private enum CancelID { case scan }
@@ -75,6 +80,9 @@ public struct AppFeature {
   public var body: some ReducerOf<Self> {
     Scope(state: \.folders, action: \.folders) {
       FoldersFeature()
+    }
+    Scope(state: \.sweep, action: \.sweep) {
+      SweepFeature()
     }
     Reduce { state, action in
       switch action {
@@ -130,7 +138,12 @@ public struct AppFeature {
         state.progress = nil
         return .none
 
-      case .folders:
+      case .sweep(.delegate(.cleaned)):
+        // A scan already running may have read what is gone now: start over.
+        state.isScanning = false
+        return startScan(&state)
+
+      case .folders, .sweep:
         return .none
       }
     }

@@ -118,4 +118,24 @@ struct AppFeatureScanIndexTests {
       $0.scanFailed = true
     }
   }
+
+  @Test func cleaningSomethingStartsANewScan() async {
+    let requested = LockIsolated(0)
+    var state = AppFeature.State()
+    state.isScanning = true
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.scanClient.scan = { _ in
+        requested.withValue { $0 += 1 }
+        return AsyncThrowingStream { $0.finish() }
+      }
+      $0.date = .constant(.now)
+    }
+
+    // Even with a scan running: it may have read what is gone now.
+    await store.send(.sweep(.delegate(.cleaned)))
+    await store.finish()
+    #expect(requested.value == 1)
+  }
 }

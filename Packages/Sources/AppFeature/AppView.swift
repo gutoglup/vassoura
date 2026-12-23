@@ -46,11 +46,7 @@ public struct AppView: View {
     case .folders:
       FoldersView(store: store)
     case .sweep:
-      ContentUnavailableView(
-        "Nothing to sweep yet",
-        systemImage: "sparkles",
-        description: Text("Suggestions appear here after a scan.")
-      )
+      SweepView(store: store)
     case .history:
       ContentUnavailableView(
         "No history yet",
