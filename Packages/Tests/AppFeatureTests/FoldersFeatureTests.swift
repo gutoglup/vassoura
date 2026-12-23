@@ -36,6 +36,7 @@ struct FoldersFeatureTests {
       $0.volume.freeBytes = { _ in 500 }
       $0.scanIndex.children = { _ in [] }
       $0.scanIndex.find = { _ in [] }
+      $0.nodeProjects.inspect = { _ in nil }
       $0.rules.verdict = { url in
         url.lastPathComponent == "Caches"
           ? FolderVerdict(status: .canSweep, owner: "Tests", explanation: "Rebuilt when needed.")
@@ -122,6 +123,32 @@ struct FoldersFeatureTests {
     await store.send(.filtersTurnedOff)
     #expect(store.state.rows.map(\.path) == [["Projects"]])
     #expect(!store.state.isFiltering)
+  }
+
+  @Test(arguments: [
+    (NodeProject.Changes.none, FolderVerdict.Status.canSweep, Int64(40)),
+    (.uncommitted, .review, 0),
+  ])
+  func projectPackagesAreSweepableOnlyWithNothingUncommitted(
+    changes: NodeProject.Changes, status: FolderVerdict.Status, total: Int64
+  ) async {
+    let packages = folder("node_modules", bytes: 40, daysAgo: 1)
+    let store = store([packages])
+    let lastActive = now.addingTimeInterval(-86_400 * 120)
+    store.dependencies.scanIndex.find = { visit in
+      #expect(visit(["app", "node_modules"]) == .take)
+      return [FoundFolder(path: ["node_modules"], totalBytes: 40, lastModified: nil, lastAccessed: nil)]
+    }
+    store.dependencies.nodeProjects.inspect = { _ in
+      NodeProject(packageManager: .npm, lastActive: lastActive, changes: changes)
+    }
+
+    await store.send(.scanChanged)
+    await store.receive(\.projectsInspected)
+
+    #expect(store.state.sweepableBytes == total)
+    #expect(store.state.rows.map(\.verdict.status) == [status])
+    #expect(store.state.rows.first?.lastUsed == lastActive)
   }
 
   @Test func actionsOnlyRevealOrCopy() async {

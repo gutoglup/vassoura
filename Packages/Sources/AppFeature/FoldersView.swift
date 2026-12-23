@@ -176,7 +176,8 @@ private struct TreeRow: View {
           owner: row.verdict.owner,
           lastUsed: row.lastUsed,
           sizeInBytes: row.sizeInBytes,
-          status: status
+          status: status,
+          summary: projectSummary
         )
       }
       if isSelected { detail }
@@ -205,6 +206,22 @@ private struct TreeRow: View {
     }
     .padding(.leading, Spacing.xLarge)
     .padding(.bottom, Spacing.small)
+  }
+
+  /// "npm · project active 4 months ago · no uncommitted changes"
+  private var projectSummary: String? {
+    guard let project = row.project else { return nil }
+    var parts = [row.verdict.owner ?? "Node.js"]
+    if let lastActive = project.lastActive {
+      parts.append("project active \(lastActive.formatted(RelativeDate.style))")
+    }
+    switch project.changes {
+    case .none: parts.append("no uncommitted changes")
+    case .uncommitted: parts.append("uncommitted changes")
+    case .notTracked: parts.append("not in git")
+    case .unknown: parts.append("changes not checked")
+    }
+    return parts.joined(separator: " · ")
   }
 
   private var status: SweepStatus {
