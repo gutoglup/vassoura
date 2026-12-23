@@ -1,5 +1,11 @@
 import SwiftUI
 
+/// "3 months ago". The app's text is English, so its dates are too, whatever
+/// the language of the Mac. Sizes still follow the person's region.
+public enum RelativeDate {
+  public static let style = Date.RelativeFormatStyle(presentation: .named, locale: Locale(identifier: "en_US"))
+}
+
 /// One line of the folder list: name, owner, last use, size and status.
 ///
 /// The list is the center of the app, so this row is deliberately plain:
@@ -10,19 +16,23 @@ public struct FolderRow: View {
   let lastUsed: Date?
   let sizeInBytes: Int64
   let status: SweepStatus
+  let summary: String?
 
+  /// `summary` replaces the "owner · last use" line when there is more to say.
   public init(
     name: String,
     owner: String?,
     lastUsed: Date?,
     sizeInBytes: Int64,
-    status: SweepStatus
+    status: SweepStatus,
+    summary: String? = nil
   ) {
     self.name = name
     self.owner = owner
     self.lastUsed = lastUsed
     self.sizeInBytes = sizeInBytes
     self.status = status
+    self.summary = summary
   }
 
   public var body: some View {
@@ -33,26 +43,31 @@ public struct FolderRow: View {
           .foregroundStyle(Palette.primaryText)
           .lineLimit(1)
           .truncationMode(.middle)
+          .help(name)
         Text(details)
           .font(Typography.rowDetail)
           .foregroundStyle(Palette.secondaryText)
           .lineLimit(1)
       }
       Spacer(minLength: Spacing.large)
+      // Fixed columns, so badges and sizes scan straight down.
       StatusBadge(status)
+        .fixedSize()
+        .frame(width: 112, alignment: .leading)
       Text(sizeInBytes, format: .byteCount(style: .file))
         .font(Typography.size)
         .foregroundStyle(Palette.primaryText)
-        .frame(minWidth: 80, alignment: .trailing)
+        .frame(width: 80, alignment: .trailing)
     }
     .padding(.vertical, Spacing.small)
     .accessibilityElement(children: .combine)
   }
 
   private var details: String {
+    if let summary { return summary }
     let ownerText = owner ?? "Unknown owner"
     guard let lastUsed else { return ownerText }
-    let relative = lastUsed.formatted(.relative(presentation: .named))
+    let relative = lastUsed.formatted(RelativeDate.style)
     return "\(ownerText) · used \(relative)"
   }
 }

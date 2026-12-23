@@ -26,6 +26,8 @@ struct FoldersView: View {
         header(scan)
         Divider()
         list
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+        if scan.unreadableCount > 0 { footer(scan.unreadableCount) }
       }
     } else if store.isScanning {
       ProgressView("Scanning… \(store.progress?.foldersScanned ?? 0) folders")
@@ -42,12 +44,16 @@ struct FoldersView: View {
 
   @ViewBuilder
   private var list: some View {
-    if folders.rows.isEmpty {
-      ContentUnavailableView(
-        "Nothing matches",
-        systemImage: "line.3.horizontal.decrease.circle",
-        description: Text("Turn off a filter to see more folders.")
-      )
+    if folders.rows.isEmpty, folders.isSearching {
+      ProgressView("Looking for what can be swept…")
+    } else if folders.rows.isEmpty, folders.isFiltering {
+      ContentUnavailableView {
+        Label("Nothing matches", systemImage: "line.3.horizontal.decrease.circle")
+      } description: {
+        Text(noMatch)
+      } actions: {
+        Button("Turn Off Filters") { folders.send(.filtersTurnedOff) }
+      }
     } else {
       List(selection: Binding(get: { folders.selection }, set: { folders.send(.rowSelected($0)) })) {
         ForEach(folders.rows) { row in
@@ -55,6 +61,41 @@ struct FoldersView: View {
             .tag(row.path)
         }
       }
+      .onKeyPress(.rightArrow) { setSelection(open: true) }
+      .onKeyPress(.leftArrow) { setSelection(open: false) }
+    }
+  }
+
+  /// Arrow keys open and close the selected folder, as in Finder.
+  private func setSelection(open: Bool) -> KeyPress.Result {
+    guard let row = folders.rows.first(where: { $0.path == folders.selection }),
+      row.isExpandable, row.isExpanded != open
+    else { return .ignored }
+    folders.send(.disclosureTapped(row.path))
+    return .handled
+  }
+
+  private var noMatch: String {
+    switch (folders.onlySweepable, folders.onlyOld) {
+    case (true, true): "Nothing that can be swept is older than 30 days."
+    case (true, false): "Nothing in this scan can be swept."
+    default: "No folder here is older than 30 days."
+    }
+  }
+
+  private func footer(_ unreadable: Int) -> some View {
+    VStack(spacing: 0) {
+      Divider()
+      Text(
+        unreadable == 1
+          ? "1 folder couldn't be read, so it isn't counted."
+          : "\(unreadable) folders couldn't be read, so they aren't counted."
+      )
+      .font(Typography.rowDetail)
+      .foregroundStyle(Palette.secondaryText)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(.horizontal, Spacing.large)
+      .padding(.vertical, Spacing.small)
     }
   }
 
@@ -94,16 +135,19 @@ struct FoldersView: View {
   }
 
   private func summary(_ scan: IndexedScan) -> String {
-    let scanned = "\(scan.totalBytes.formatted(.byteCount(style: .file))) scanned"
-    guard let free = folders.freeBytes else { return scanned }
-    return "\(free.formatted(.byteCount(style: .file))) free · \(scanned)"
+    var parts: [String] = []
+    if let free = folders.freeBytes { parts.append("\(free.formatted(.byteCount(style: .file))) free") }
+    if let sweepable = folders.sweepableBytes {
+      parts.append("\(sweepable.formatted(.byteCount(style: .file))) can be swept")
+    }
+    return parts.isEmpty ? "Last scan" : parts.joined(separator: " · ")
   }
 
   private func details(_ scan: IndexedScan) -> String {
-    var parts = ["Scanned \(scan.finishedAt.formatted(.relative(presentation: .named)))"]
-    if scan.unreadableCount > 0 { parts.append("\(scan.unreadableCount) folders not readable") }
-    if store.scanFailed { parts.append("last refresh failed") }
-    return parts.joined(separator: " · ")
+    let size = scan.totalBytes.formatted(.byteCount(style: .file))
+    let when = scan.finishedAt.formatted(RelativeDate.style)
+    let details = "\(size) scanned \(when)"
+    return store.scanFailed ? "\(details) · last refresh failed" : details
   }
 }
 
@@ -124,6 +168,7 @@ private struct TreeRow: View {
         .buttonStyle(.plain)
         .accessibilityLabel(row.isExpanded ? "Collapse \(row.name)" : "Expand \(row.name)")
         .opacity(row.isExpandable ? 1 : 0)
+        .accessibilityHidden(!row.isExpandable)
         .disabled(!row.isExpandable)
 
         FolderRow(
@@ -131,7 +176,8 @@ private struct TreeRow: View {
           owner: row.verdict.owner,
           lastUsed: row.lastUsed,
           sizeInBytes: row.sizeInBytes,
-          status: status
+          status: status,
+          summary: projectSummary
         )
       }
       if isSelected { detail }
@@ -144,10 +190,14 @@ private struct TreeRow: View {
       Text(row.verdict.explanation)
         .font(Typography.rowDetail)
       if let command = row.verdict.command {
-        Text("Official command: \(command)")
-          .font(Typography.rowDetail.monospaced())
-          .foregroundStyle(Palette.secondaryText)
-          .textSelection(.enabled)
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
+          Text("Official command")
+            .font(Typography.rowDetail)
+            .foregroundStyle(Palette.secondaryText)
+          Text(command)
+            .font(Typography.rowDetail.monospaced())
+            .textSelection(.enabled)
+        }
       }
       HStack {
         Button("Reveal in Finder") { store.send(.revealTapped(row.url)) }
@@ -156,6 +206,22 @@ private struct TreeRow: View {
     }
     .padding(.leading, Spacing.xLarge)
     .padding(.bottom, Spacing.small)
+  }
+
+  /// "npm · project active 4 months ago · no uncommitted changes"
+  private var projectSummary: String? {
+    guard let project = row.project else { return nil }
+    var parts = [row.verdict.owner ?? "Node.js"]
+    if let lastActive = project.lastActive {
+      parts.append("project active \(lastActive.formatted(RelativeDate.style))")
+    }
+    switch project.changes {
+    case .none: parts.append("no uncommitted changes")
+    case .uncommitted: parts.append("uncommitted changes")
+    case .notTracked: parts.append("not in git")
+    case .unknown: parts.append("changes not checked")
+    }
+    return parts.joined(separator: " · ")
   }
 
   private var status: SweepStatus {

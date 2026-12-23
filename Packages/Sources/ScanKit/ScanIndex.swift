@@ -24,6 +24,32 @@ public struct IndexedFolder: Equatable, Identifiable, Sendable {
   }
 }
 
+/// What a search of the index does with a folder.
+public enum FolderVisit: Sendable {
+  /// Report it, and don't look inside.
+  case take
+  /// Neither report it nor look inside.
+  case skip
+  /// Look inside.
+  case descend
+}
+
+/// A folder reported by a search of the index.
+public struct FoundFolder: Equatable, Sendable {
+  /// Folder names from the scan root.
+  public let path: [String]
+  public let totalBytes: Int64
+  public let lastModified: Date?
+  public let lastAccessed: Date?
+
+  public init(path: [String], totalBytes: Int64, lastModified: Date?, lastAccessed: Date?) {
+    self.path = path
+    self.totalBytes = totalBytes
+    self.lastModified = lastModified
+    self.lastAccessed = lastAccessed
+  }
+}
+
 /// What the app needs to show the last scan without reading the disk again.
 public struct IndexedScan: Equatable, Sendable {
   public let root: URL
@@ -94,6 +120,61 @@ actor ScanIndex {
       parent = id
     }
     return try children(of: parent, in: database)
+  }
+
+  /// Walks the whole stored scan, asking `visit` what to do with each folder.
+  ///
+  /// The index is read in one query and walked outside the actor, so a long
+  /// search neither blocks the list nor holds the file while a scan is saved.
+  nonisolated func find(_ visit: @Sendable ([String]) -> FolderVisit) async throws -> [FoundFolder] {
+    let children = try await allFolders()
+    var found: [FoundFolder] = []
+    var pending: [(id: Int64, path: [String])] = [(0, [])]
+    while let parent = pending.popLast() {
+      try Task.checkCancellation()
+      for child in children[parent.id] ?? [] {
+        let path = parent.path + [child.name]
+        switch visit(path) {
+        case .take:
+          found.append(
+            FoundFolder(
+              path: path, totalBytes: child.totalBytes,
+              lastModified: child.lastModified, lastAccessed: child.lastAccessed
+            )
+          )
+        case .descend:
+          pending.append((Int64(child.id), path))
+        case .skip:
+          break
+        }
+      }
+    }
+    return found
+  }
+
+  /// Every folder of the stored scan, grouped by parent.
+  private func allFolders() throws -> [Int64: [IndexedFolder]] {
+    guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return [:] }
+    let database = try open()
+    guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return [:] }
+    let rows = try database.rows(
+      """
+      SELECT id, name, total_bytes, last_modified, last_accessed, parent_id
+      FROM folder WHERE parent_id IS NOT NULL
+      """
+    ) { row in
+      (
+        parent: row.integer(5),
+        folder: IndexedFolder(
+          id: Int(row.integer(0)),
+          name: row.text(1),
+          totalBytes: row.integer(2),
+          lastModified: row.date(3),
+          lastAccessed: row.date(4)
+        )
+      )
+    }
+    return Dictionary(grouping: rows, by: \.parent).mapValues { $0.map(\.folder) }
   }
 
   private func children(of parent: Int64, in database: SQLiteDatabase) throws -> [IndexedFolder] {
