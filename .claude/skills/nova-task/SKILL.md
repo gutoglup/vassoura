@@ -37,7 +37,9 @@ xcodebuild test -workspace Vassoura.xcworkspace -scheme Vassoura \
 ## 5. Publish
 - Commit with Conventional Commits.
 - Report what was done, what was checked, what was not, and the limits.
-- **Ask before pushing and opening the PR. Never merge unless asked.**
+- Once the checks in step 4 pass and the work is committed, push the branch and open the PR without asking, using `.github/pull_request_template.md`. If a check fails, do not open it: say what failed.
+- If the branch depends on one that is not merged, set that branch as the PR base and say which one to merge first.
+- **Never push to `main`, and never merge unless asked.**
 - Use `Closes #$ARGUMENTS` only if the whole issue is done, otherwise `Part of #$ARGUMENTS`.
 - If the PR needs screenshots, say where the files are and that they must be attached before merging.
 
@@ -45,3 +47,8 @@ xcodebuild test -workspace Vassoura.xcworkspace -scheme Vassoura \
 - Watch the run in the background.
 - `The job was not acquired by Runner` means no macOS runner was available: nothing was tested. Rerun the failed job (`gh run rerun <id> --failed`), and do not call it a code failure.
 - CI uses the `xcode-27` runner with the Xcode version set in `.github/workflows/ci.yml`.
+
+## 7. After the merge
+- Check the issue (`gh issue view $ARGUMENTS --json state,stateReason,projectItems`) and bring it up to date.
+- If the whole issue is done, make sure it is closed as completed and, when it is on a project board, move it to Done.
+- If part of it is still missing, keep it open and say what is left.
