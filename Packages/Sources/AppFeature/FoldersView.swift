@@ -143,6 +143,12 @@ private struct TreeRow: View {
     VStack(alignment: .leading, spacing: Spacing.small) {
       Text(row.verdict.explanation)
         .font(Typography.rowDetail)
+      if let command = row.verdict.command {
+        Text("Official command: \(command)")
+          .font(Typography.rowDetail.monospaced())
+          .foregroundStyle(Palette.secondaryText)
+          .textSelection(.enabled)
+      }
       HStack {
         Button("Reveal in Finder") { store.send(.revealTapped(row.url)) }
         Button("Copy Path") { store.send(.copyPathTapped(row.url)) }
