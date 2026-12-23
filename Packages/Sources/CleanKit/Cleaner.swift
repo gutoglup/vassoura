@@ -1,0 +1,145 @@
+import Foundation
+import RulesKit
+
+/// Removes reviewed items, one at a time. Every check is made again here,
+/// right before acting: what a screen showed may be minutes old.
+struct Cleaner: Sendable {
+  var protection: Protection
+  var history: CleanHistory
+  var apps: RunningApps
+  var commands: CommandRunner
+  var verdict: @Sendable (URL) -> FolderVerdict
+  var project: @Sendable (_ nodeModules: URL) async -> NodeProject?
+  var moveToTrash: @Sendable (URL) throws -> Void
+  var delete: @Sendable (URL) throws -> Void
+  var now: @Sendable () -> Date
+  var isRoot: @Sendable () -> Bool
+
+  func clean(_ item: CleanItem) async -> CleanOutcome {
+    var outcome = CleanOutcome(item: item)
+    do {
+      try history.prepare()
+    } catch {
+      outcome.refusal = .historyUnavailable
+      return outcome
+    }
+    do {
+      try await perform(item, &outcome)
+    } catch {
+      outcome.refusal = error
+    }
+    record(outcome)
+    return outcome
+  }
+
+  private func perform(_ item: CleanItem, _ outcome: inout CleanOutcome) async throws(CleanRefusal) {
+    guard !isRoot() else { throw .runningAsRoot }
+    let found = verdict(item.folder)
+    guard found.status != .protected, item.offeredAs != .protected else { throw .protected }
+    try await confirm(item, found)
+
+    switch item.method {
+    case .officialCommand:
+      try run(item, found, &outcome)
+    case .trash, .deletePermanently:
+      try remove(item, found, &outcome)
+    }
+  }
+
+  /// The folder must still deserve what it was offered as.
+  private func confirm(_ item: CleanItem, _ found: FolderVerdict) async throws(CleanRefusal) {
+    guard item.offeredAs == .canSweep, found.status != .canSweep else { return }
+    // Project packages are offered by looking at the project, so look again.
+    guard isProjectPackages(item.folder, found),
+      await project(item.folder)?.verdict(now: now()).status == .canSweep
+    else { throw .changedSinceReview }
+  }
+
+  private func run(
+    _ item: CleanItem, _ found: FolderVerdict, _ outcome: inout CleanOutcome
+  ) throws(CleanRefusal) {
+    guard let ruleID = found.ruleID, let command = OfficialCommand.byRule[ruleID] else {
+      throw .noOfficialCommand
+    }
+    if let app = apps.owner(ruleID) { throw .appRunning(app) }
+    let before = Self.size(of: item.folder)
+    try commands.run(command)
+    outcome.freedBytes = max(0, before - Self.size(of: item.folder))
+  }
+
+  private func remove(
+    _ item: CleanItem, _ found: FolderVerdict, _ outcome: inout CleanOutcome
+  ) throws(CleanRefusal) {
+    guard !found.isUserData else { throw .userData }
+    try protection.check(item.folder)
+    // Nobody knows this folder, so work in a repository could be lost.
+    if found.ruleID == nil, !isProjectPackages(item.folder, found),
+      protection.isInsideRepository(item.folder) || Self.containsRepository(item.folder) {
+      throw .repository
+    }
+    if let app = found.ruleID.flatMap(apps.owner) { throw .appRunning(app) }
+
+    let size = Self.size(of: item.folder)
+    // Once more, in case the folder was swapped for a link meanwhile.
+    try protection.check(item.folder)
+    do {
+      if item.method == .trash {
+        try moveToTrash(item.folder)
+        outcome.trashedBytes = size
+      } else {
+        try delete(item.folder)
+        outcome.freedBytes = size
+      }
+    } catch {
+      throw .failed(error.localizedDescription)
+    }
+  }
+
+  private func record(_ outcome: CleanOutcome) {
+    let result: CleanRecord.Result =
+      switch (outcome.refusal, outcome.item.method) {
+      case (.some, _): .notCleaned
+      case (nil, .trash): .movedToTrash
+      case (nil, .officialCommand): .officialCommand
+      case (nil, .deletePermanently): .deletedPermanently
+      }
+    try? history.append(
+      CleanRecord(
+        date: now(), path: outcome.item.folder.path(percentEncoded: false), result: result,
+        freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes, note: outcome.refusal?.message
+      )
+    )
+  }
+
+  private func isProjectPackages(_ folder: URL, _ verdict: FolderVerdict) -> Bool {
+    folder.lastPathComponent == "node_modules" && verdict.ruleID == nil
+  }
+
+  /// A `.git` at any depth. A folder that can't be read counts as having one.
+  private static func containsRepository(_ folder: URL) -> Bool {
+    var unreadable = false
+    let files = FileManager.default.enumerator(
+      at: folder, includingPropertiesForKeys: nil,
+      errorHandler: { _, _ in
+        unreadable = true
+        return true
+      }
+    )
+    while let url = files?.nextObject() as? URL {
+      if url.lastPathComponent == ".git" { return true }
+    }
+    return unreadable
+  }
+
+  /// Allocated bytes of the files below the folder. Links are not followed.
+  private static func size(of folder: URL) -> Int64 {
+    let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .isRegularFileKey]
+    let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: Array(keys))
+    var total: Int64 = 0
+    while let url = files?.nextObject() as? URL {
+      let values = try? url.resourceValues(forKeys: keys)
+      if values?.isRegularFile == true { total += Int64(values?.totalFileAllocatedSize ?? 0) }
+    }
+    return total
+  }
+}

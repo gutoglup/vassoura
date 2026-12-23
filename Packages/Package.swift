@@ -80,6 +80,14 @@ let package = Package(
     .testTarget(name: "RulesKitTests", dependencies: ["RulesKit"]),
     .target(name: "ClassifierKit", dependencies: ["RulesKit"]),
     .target(name: "SecretsKit"),
-    .target(name: "CleanKit", dependencies: ["RulesKit"]),
+    .target(
+      name: "CleanKit",
+      dependencies: [
+        "RulesKit",
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
+    .testTarget(name: "CleanKitTests", dependencies: ["CleanKit", "RulesKit"]),
   ]
 )

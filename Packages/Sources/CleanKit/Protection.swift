@@ -1,0 +1,84 @@
+import Foundation
+import RulesKit
+
+/// The folders that are never removed, whatever the screen or the rules say.
+struct Protection: Sendable {
+  private let home: [String]
+  /// Nothing inside these, and nothing that contains one of them.
+  private let protected: [[String]]
+  /// The same, for folders the rules mark as the person's data.
+  private let userData: [[String]]
+  /// Too broad to remove as a whole; folders inside them may be.
+  private let structural: [[String]]
+
+  private static let fixed = [
+    "Documents", "Desktop", "Pictures", "Movies", "Music", ".ssh", ".gnupg",
+    "Library/Mail", "Library/Messages", "Library/Keychains", "Library/Mobile Documents",
+    "Library/CloudStorage", "Library/Photos", "Library/Application Support/Vassoura",
+  ]
+
+  private static let whole = [
+    "Library", "Library/Application Support", "Library/Containers", "Library/Group Containers",
+    "Library/Preferences", "Library/Developer",
+  ]
+
+  init(home: URL, userDataFolders: [URL]) {
+    let homeFolder = Self.resolved(home)
+    self.home = Self.components(homeFolder)
+    // A protected folder may be a link: guard the name and where it leads.
+    let both = { (url: URL) in [Self.components(url), Self.components(Self.resolved(url))] }
+    protected = Self.fixed.flatMap { both(homeFolder.appending(path: $0)) }
+    structural = Self.whole.flatMap { both(homeFolder.appending(path: $0)) }
+    userData = userDataFolders.flatMap(both)
+  }
+
+  /// Checks the path as given and the place it really leads to.
+  func check(_ folder: URL) throws(CleanRefusal) {
+    var info = stat()
+    guard lstat(folder.path(percentEncoded: false).withoutTrailingSlash, &info) == 0 else { throw .missing }
+    guard info.st_mode & S_IFMT != S_IFLNK else { throw .symbolicLink }
+
+    for path in [Self.components(folder.standardizedFileURL), Self.components(Self.resolved(folder))] {
+      if protected.contains(where: { Self.overlaps(path, $0) }) || structural.contains(path) { throw .protected }
+      if userData.contains(where: { Self.overlaps(path, $0) }) { throw .userData }
+    }
+    let real = Self.components(Self.resolved(folder))
+    guard real.count > home.count, real.starts(with: home) else { throw .outsideHome }
+  }
+
+  /// Whether a folder between this one and the home folder is a git repository.
+  /// The home folder itself doesn't count: some people keep their settings there.
+  func isInsideRepository(_ folder: URL) -> Bool {
+    var parent = Self.resolved(folder).deletingLastPathComponent()
+    while Self.components(parent).count > home.count {
+      let git = parent.appending(path: ".git").path(percentEncoded: false)
+      if FileManager.default.fileExists(atPath: git) { return true }
+      parent.deleteLastPathComponent()
+    }
+    return false
+  }
+
+  /// One is inside the other, or they are the same folder.
+  private static func overlaps(_ first: [String], _ second: [String]) -> Bool {
+    first.starts(with: second) || second.starts(with: first)
+  }
+
+  /// Lowercased: the default file system ignores case.
+  private static func components(_ url: URL) -> [String] {
+    url.pathComponents.filter { $0 != "/" }.map { $0.lowercased() }
+  }
+
+  /// The path with every link followed.
+  private static func resolved(_ url: URL) -> URL {
+    let path = url.path(percentEncoded: false).withoutTrailingSlash
+    guard let real = realpath(path, nil) else { return url.standardizedFileURL }
+    defer { free(real) }
+    return URL(filePath: String(cString: real))
+  }
+}
+
+extension String {
+  var withoutTrailingSlash: String {
+    count > 1 && hasSuffix("/") ? String(dropLast()) : self
+  }
+}
