@@ -4,7 +4,7 @@ import Foundation
 import Testing
 
 /// A throwaway home folder, with a folder standing in for the Trash.
-private struct Sandbox {
+struct Sandbox {
   let root = FileManager.default.temporaryDirectory
     .appending(path: "vassoura-clean-\(UUID().uuidString)", directoryHint: .isDirectory)
   var home: URL { root.appending(path: "home", directoryHint: .isDirectory) }
@@ -53,7 +53,7 @@ private struct Sandbox {
   func cleanUp() { try? FileManager.default.removeItem(at: root) }
 }
 
-private final class Recorder: @unchecked Sendable {
+final class Recorder: @unchecked Sendable {
   private let lock = NSLock()
   private var values: [String] = []
   var all: [String] { lock.withLock { values } }
