@@ -80,7 +80,11 @@ let package = Package(
       resources: [.process("Resources")]
     ),
     .testTarget(name: "RulesKitTests", dependencies: ["RulesKit"]),
-    .target(name: "ClassifierKit", dependencies: ["RulesKit"]),
+    .target(
+      name: "ClassifierKit",
+      dependencies: [.product(name: "Dependencies", package: "swift-dependencies")]
+    ),
+    .testTarget(name: "ClassifierKitTests", dependencies: ["ClassifierKit"]),
     .target(name: "SecretsKit"),
     .target(
       name: "CleanKit",
