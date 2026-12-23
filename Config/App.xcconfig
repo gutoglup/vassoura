@@ -16,8 +16,8 @@ INFOPLIST_KEY_CFBundleDisplayName = Vassoura
 INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
 INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026 Augusto César Nascimento dos Reis
 
-// Distribution is not decided yet. The app is not sandboxed so it can read
-// the whole disk once the person grants Full Disk Access.
+// Vassoura will ship on the Mac App Store, which requires the sandbox. It stays
+// off until the app can work inside it: see docs/distribution.md.
 ENABLE_APP_SANDBOX = NO
 ENABLE_HARDENED_RUNTIME = YES
 CODE_SIGN_STYLE = Automatic
