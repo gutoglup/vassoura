@@ -27,21 +27,14 @@ struct RunningApps: Sendable {
     }
   }
 
-  static let live = Self { ruleID in
-    owners(of: ruleID).first { owner in
-      owner.bundleIDs.contains { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty }
-        || owner.processes.contains(where: isRunning)
-    }?.name
-  }
+  static let live = live(processes: .live)
 
-  private static func isRunning(_ pattern: String) -> Bool {
-    let process = Process()
-    process.executableURL = URL(filePath: "/usr/bin/pgrep")
-    process.arguments = ["-f", pattern]
-    process.standardOutput = FileHandle.nullDevice
-    guard (try? process.run()) != nil else { return true }
-    process.waitUntilExit()
-    // 1 means nothing matched. Any doubt counts as running.
-    return process.terminationStatus != 1
+  static func live(processes: ProcessList) -> Self {
+    Self { ruleID in
+      owners(of: ruleID).first { owner in
+        owner.bundleIDs.contains { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty }
+          || owner.processes.contains(where: processes.isRunning)
+      }?.name
+    }
   }
 }
