@@ -62,24 +62,14 @@ struct LimitedModeBanner: View {
   let openSettings: () -> Void
 
   var body: some View {
-    HStack(spacing: Spacing.medium) {
-      Image(systemName: "lock.shield")
-        .font(.title2)
-        .foregroundStyle(Palette.review)
-      VStack(alignment: .leading, spacing: Spacing.xSmall / 2) {
-        Text("Vassoura can't see the whole disk yet")
-          .font(Typography.rowTitle)
-        Text(
-          """
-          Without Full Disk Access some folders are skipped and their sizes are missing. \
-          Nothing is ever removed without your review.
-          """
-        )
-          .font(Typography.rowDetail)
-          .foregroundStyle(Palette.secondaryText)
-          .fixedSize(horizontal: false, vertical: true)
-      }
-      Spacer(minLength: Spacing.large)
+    NoticeRow(
+      title: "Vassoura can't see the whole disk yet",
+      message: """
+        Without Full Disk Access some folders are skipped and their sizes are missing. \
+        Nothing is ever removed without your review.
+        """,
+      systemImage: "lock.shield"
+    ) {
       Button("Open System Settings", action: openSettings)
     }
     .padding(Spacing.large)

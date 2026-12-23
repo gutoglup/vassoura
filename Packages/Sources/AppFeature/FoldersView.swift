@@ -84,31 +84,21 @@ struct FoldersView: View {
   }
 
   private func footer(_ unreadable: Int) -> some View {
-    VStack(spacing: 0) {
-      Divider()
+    BottomBar(verticalPadding: Spacing.small) {
       Text(
         unreadable == 1
           ? "1 folder couldn't be read, so it isn't counted."
           : "\(unreadable) folders couldn't be read, so they aren't counted."
       )
-      .font(Typography.rowDetail)
-      .foregroundStyle(Palette.secondaryText)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(.horizontal, Spacing.large)
-      .padding(.vertical, Spacing.small)
+      .detailStyle()
+      Spacer()
     }
   }
 
   private func header(_ scan: IndexedScan) -> some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       HStack(spacing: Spacing.medium) {
-        VStack(alignment: .leading, spacing: Spacing.xSmall / 2) {
-          Text(summary(scan))
-            .font(Typography.headline)
-          Text(details(scan))
-            .font(Typography.rowDetail)
-            .foregroundStyle(Palette.secondaryText)
-        }
+        Heading(summary(scan), subtitle: details(scan))
         Spacer()
         if store.isScanning {
           ProgressView()
@@ -180,32 +170,9 @@ private struct TreeRow: View {
           summary: projectSummary
         )
       }
-      if isSelected { detail }
+      if isSelected { FolderDetail(store: store, row: row) }
     }
     .padding(.leading, CGFloat(row.depth) * Spacing.xLarge)
-  }
-
-  private var detail: some View {
-    VStack(alignment: .leading, spacing: Spacing.small) {
-      Text(row.verdict.explanation)
-        .font(Typography.rowDetail)
-      if let command = row.verdict.command {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
-          Text("Official command")
-            .font(Typography.rowDetail)
-            .foregroundStyle(Palette.secondaryText)
-          Text(command)
-            .font(Typography.rowDetail.monospaced())
-            .textSelection(.enabled)
-        }
-      }
-      HStack {
-        Button("Reveal in Finder") { store.send(.revealTapped(row.url)) }
-        Button("Copy Path") { store.send(.copyPathTapped(row.url)) }
-      }
-    }
-    .padding(.leading, Spacing.xLarge)
-    .padding(.bottom, Spacing.small)
   }
 
   /// "npm · project active 4 months ago · no uncommitted changes"
@@ -230,5 +197,34 @@ private struct TreeRow: View {
     case .review: .review
     case .protected: .protected
     }
+  }
+}
+
+/// What opens under the selected folder: why it has its status, and what can
+/// be done with it without removing anything.
+private struct FolderDetail: View {
+  let store: StoreOf<FoldersFeature>
+  let row: FoldersFeature.Row
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: Spacing.small) {
+      Text(row.verdict.explanation)
+        .font(Typography.rowDetail)
+      if let command = row.verdict.command {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
+          Text("Official command")
+            .detailStyle()
+          Text(command)
+            .font(Typography.rowDetail.monospaced())
+            .textSelection(.enabled)
+        }
+      }
+      HStack {
+        Button("Reveal in Finder") { store.send(.revealTapped(row.url)) }
+        Button("Copy Path") { store.send(.copyPathTapped(row.url)) }
+      }
+    }
+    .padding(.leading, Spacing.xLarge)
+    .padding(.bottom, Spacing.small)
   }
 }
