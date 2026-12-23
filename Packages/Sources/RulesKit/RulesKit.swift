@@ -59,7 +59,8 @@ public struct RulesClient: Sendable {
 extension RulesClient: DependencyKey {
   public static var liveValue: Self {
     let engine = RuleEngine.builtIn(home: FileManager.default.homeDirectoryForCurrentUser)
-    return Self(verdict: { engine.verdict(for: $0) })
+    let heuristics = OwnerHeuristics.live()
+    return Self(verdict: { heuristics.hint(for: $0, engine.verdict(for: $0)) })
   }
 
   public static var previewValue: Self { liveValue }
