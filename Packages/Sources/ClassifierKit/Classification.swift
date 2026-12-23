@@ -2,8 +2,8 @@ import Foundation
 
 /// A provider's guess about a folder. It informs the person and nothing else:
 /// no answer selects or removes anything.
-public struct Classification: Decodable, Equatable, Sendable {
-  public enum Kind: String, Decodable, Sendable {
+public struct Classification: Codable, Equatable, Sendable {
+  public enum Kind: String, Codable, Sendable {
     case cache, build, log, model, userData, unknown
 
     /// A word the app does not know is `unknown`, not a failed answer.
