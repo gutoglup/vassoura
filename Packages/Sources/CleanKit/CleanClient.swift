@@ -1,0 +1,63 @@
+import Dependencies
+import DependenciesMacros
+import Foundation
+import RulesKit
+
+/// The only way to remove anything. Call it with what the person reviewed.
+@DependencyClient
+public struct CleanClient: Sendable {
+  /// One outcome per item, as each finishes. Cancelling lets the current item
+  /// finish and starts no other.
+  public var clean: @Sendable (_ items: [CleanItem]) -> AsyncStream<CleanOutcome> = { _ in
+    AsyncStream { $0.finish() }
+  }
+  /// Newest first.
+  public var history: @Sendable () async throws -> [CleanRecord]
+}
+
+extension CleanClient: DependencyKey {
+  public static var liveValue: Self {
+    @Dependency(\.rules) var rules
+    @Dependency(\.nodeProjects) var nodeProjects
+    let home = FileManager.default.homeDirectoryForCurrentUser
+    let history = CleanHistory(file: CleanHistory.defaultFile)
+    let cleaner = Cleaner(
+      protection: Protection(home: home, userDataFolders: UserData.folders(home: home)),
+      history: history,
+      apps: .live,
+      commands: .live(home: home),
+      verdict: { [rules] in rules.verdict($0) },
+      project: { [nodeProjects] in await nodeProjects.inspect($0) },
+      moveToTrash: { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) },
+      delete: { try FileManager.default.removeItem(at: $0) },
+      now: { Date() },
+      isRoot: { geteuid() == 0 }
+    )
+    return Self(
+      clean: { Self.stream($0, with: cleaner) },
+      history: { try history.records() }
+    )
+  }
+
+  public static let testValue = Self()
+
+  static func stream(_ items: [CleanItem], with cleaner: Cleaner) -> AsyncStream<CleanOutcome> {
+    AsyncStream { continuation in
+      let task = Task.detached(priority: .userInitiated) {
+        for item in items {
+          if Task.isCancelled { break }
+          continuation.yield(await cleaner.clean(item))
+        }
+        continuation.finish()
+      }
+      continuation.onTermination = { _ in task.cancel() }
+    }
+  }
+}
+
+extension DependencyValues {
+  public var cleaner: CleanClient {
+    get { self[CleanClient.self] }
+    set { self[CleanClient.self] = newValue }
+  }
+}

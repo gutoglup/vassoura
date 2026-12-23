@@ -52,10 +52,12 @@ struct RuleEngine: Sendable {
     var names = Self.components(folder)
     var nearest: Rule?
     var forbidding: Rule?
+    var isUserData = false
     while !names.isEmpty {
       if let rule = rules.first(where: { matches($0, names) })?.rule {
         if rule.risk == .never { forbidding = rule }
         nearest = nearest ?? rule
+        isUserData = isUserData || rule.kind == .userData
       }
       names.removeLast()
     }
@@ -65,7 +67,8 @@ struct RuleEngine: Sendable {
       owner: rule.owner,
       explanation: rule.explanation,
       command: rule.command,
-      ruleID: rule.id
+      ruleID: rule.id,
+      isUserData: isUserData
     )
   }
 

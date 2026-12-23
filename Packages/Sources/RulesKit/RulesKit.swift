@@ -16,15 +16,19 @@ public struct FolderVerdict: Equatable, Sendable {
   /// The official way to clean it, when the owning tool has one.
   public var command: String?
   public var ruleID: String?
+  /// The folder, or one above it, is marked as the person's data.
+  public var isUserData: Bool
 
   public init(
-    status: Status, owner: String? = nil, explanation: String, command: String? = nil, ruleID: String? = nil
+    status: Status, owner: String? = nil, explanation: String, command: String? = nil, ruleID: String? = nil,
+    isUserData: Bool = false
   ) {
     self.status = status
     self.owner = owner
     self.explanation = explanation
     self.command = command
     self.ruleID = ruleID
+    self.isUserData = isUserData
   }
 
   /// No rule knows the folder, so a person has to look.
@@ -32,6 +36,17 @@ public struct FolderVerdict: Equatable, Sendable {
     status: .review,
     explanation: "No rule recognizes this folder yet. Look inside before removing anything."
   )
+}
+
+/// Where the rules say the person's data lives.
+public enum UserData {
+  public static func folders(home: URL) -> [URL] {
+    let rules = (try? RuleEngine.builtInRules()) ?? []
+    return rules.filter { $0.kind == .userData || $0.risk == .never }.flatMap(\.paths).compactMap { path in
+      if path.hasPrefix("~/") { return home.appending(path: String(path.dropFirst(2))) }
+      return path.hasPrefix("/") ? URL(filePath: path) : nil
+    }
+  }
 }
 
 /// Recognizes known folders (Xcode, simulators, npm, Gradle, CI runners…)

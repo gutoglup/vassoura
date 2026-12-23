@@ -1,0 +1,52 @@
+import Foundation
+
+/// The cleanup commands Vassoura knows how to run. The list is fixed in code:
+/// text from a rules file is shown to the person, never executed.
+public struct OfficialCommand: Equatable, Sendable {
+  public let name: String
+  public let arguments: [String]
+
+  static let byRule: [String: Self] = [
+    "simulators.devices": Self(name: "xcrun", arguments: ["simctl", "delete", "unavailable"]),
+    "npm.cache": Self(name: "npm", arguments: ["cache", "clean", "--force"]),
+    "pnpm.store": Self(name: "pnpm", arguments: ["store", "prune"]),
+    "yarn.cache": Self(name: "yarn", arguments: ["cache", "clean"]),
+    "cocoapods.cache": Self(name: "pod", arguments: ["cache", "clean", "--all"]),
+    "homebrew.cache": Self(name: "brew", arguments: ["cleanup"]),
+    "docker.data": Self(name: "docker", arguments: ["system", "prune", "--force"]),
+  ]
+}
+
+/// Runs an official command as the person, never as root.
+struct CommandRunner: Sendable {
+  var run: @Sendable (_ command: OfficialCommand) throws(CleanRefusal) -> Void
+
+  static let searchPath = ["/usr/bin", "/opt/homebrew/bin", "/usr/local/bin", "/bin"]
+
+  static func live(home: URL) -> Self {
+    Self { command throws(CleanRefusal) in
+      let found = searchPath.map { "\($0)/\(command.name)" }
+        .first { FileManager.default.isExecutableFile(atPath: $0) }
+      guard let found else { throw .commandNotFound(command.name) }
+
+      let process = Process()
+      process.executableURL = URL(filePath: found)
+      process.arguments = command.arguments
+      // Away from any project, whose settings could pick another program.
+      process.currentDirectoryURL = URL(filePath: "/")
+      process.environment = [
+        "HOME": home.path(percentEncoded: false), "PATH": searchPath.joined(separator: ":"),
+      ]
+      process.standardInput = FileHandle.nullDevice
+      process.standardOutput = FileHandle.nullDevice
+      process.standardError = FileHandle.nullDevice
+      do {
+        try process.run()
+      } catch {
+        throw .commandFailed(command.name)
+      }
+      process.waitUntilExit()
+      guard process.terminationStatus == 0 else { throw .commandFailed(command.name) }
+    }
+  }
+}
