@@ -15,6 +15,7 @@ public struct FoldersFeature {
     public var sizeInBytes: Int64
     public var lastUsed: Date?
     public var verdict: FolderVerdict
+    public var project: NodeProject?
     public var isExpandable: Bool
     public var isExpanded: Bool
 
@@ -40,6 +41,9 @@ public struct FoldersFeature {
     /// Folders opened by the filter to show what it found. Kept apart from
     /// `expanded`, so turning the filter off restores the person's tree.
     public var revealed: Set<Path> = []
+    /// What was learned about the project behind each `node_modules`.
+    public var projects: [Path: NodeProject] = [:]
+    public var isInspectingProjects = false
     /// What the list shows, after expansion and filters.
     public var rows: [Row] = []
 
@@ -56,7 +60,8 @@ public struct FoldersFeature {
 
     /// True while "Only sweepable" is still looking, or reading what it found.
     public var isSearching: Bool {
-      onlySweepable && (sweepable == nil || revealed.contains { children[$0] == nil })
+      onlySweepable
+        && (sweepable == nil || isInspectingProjects || revealed.contains { children[$0] == nil })
     }
 
     func isOpen(_ path: Path) -> Bool {
@@ -69,6 +74,8 @@ public struct FoldersFeature {
     case freeSpaceLoaded(Int64?)
     case childrenLoaded(Path, [IndexedFolder])
     case sweepableFound([FoundFolder])
+    case projectInspected(FoundFolder, NodeProject)
+    case projectsInspected
     case filtersTurnedOff
     case disclosureTapped(Path)
     case rowSelected(Path?)
@@ -80,6 +87,7 @@ public struct FoldersFeature {
 
   @Dependency(\.scanIndex) var scanIndex
   @Dependency(\.rules) var rules
+  @Dependency(\.nodeProjects) var nodeProjects
   @Dependency(\.volume) var volume
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
@@ -93,6 +101,11 @@ public struct FoldersFeature {
       switch action {
       case .scanChanged:
         guard let root = state.scan?.root else { return .none }
+        // A project may have changed since: forget until it is read again.
+        let inspected = state.projects
+        state.sweepable?.removeAll { inspected[$0.path] != nil }
+        state.projects = [:]
+        state.isInspectingProjects = true
         rebuild(&state)
         return .merge(
           .run { [volume] send in await send(.freeSpaceLoaded(volume.freeBytes(root))) },
@@ -113,6 +126,17 @@ public struct FoldersFeature {
       case let .sweepableFound(found):
         state.sweepable = found
         return reveal(&state)
+
+      case let .projectInspected(folder, project):
+        state.projects[folder.path] = project
+        if project.verdict(now: date.now).status == .canSweep {
+          state.sweepable = (state.sweepable ?? []) + [folder]
+        }
+        return reveal(&state)
+
+      case .projectsInspected:
+        state.isInspectingProjects = false
+        return .none
 
       case .filtersTurnedOff:
         state.onlySweepable = false
@@ -153,22 +177,40 @@ public struct FoldersFeature {
     }
   }
 
-  /// Looks through the whole scan for what the rules say can be swept.
+  /// Looks through the whole scan for what can be swept: first what the rules
+  /// know, then each project that owns a `node_modules`.
   private func search(_ root: URL) -> Effect<Action> {
-    .run { [scanIndex, rules] send in
+    .run { [scanIndex, rules, nodeProjects] send in
       let found = try await scanIndex.find { path in
-        switch rules.verdict(Self.url(of: path, in: root)).status {
-        case .canSweep: .take
+        let verdict = rules.verdict(Self.url(of: path, in: root))
+        switch verdict.status {
+        case .canSweep: return .take
         // Nothing inside a protected folder is ever offered.
-        case .protected: .skip
-        case .review: .descend
+        case .protected: return .skip
+        case .review: return Self.isProjectPackages(path, verdict) ? .take : .descend
         }
       }
-      await send(.sweepableFound(found))
-    } catch: { _, send in
+      let packages = found.filter { Self.isProjectPackages($0.path, rules.verdict(Self.url(of: $0.path, in: root))) }
+      await send(.sweepableFound(found.filter { !packages.contains($0) }))
+      // Largest first, one at a time, so results arrive where they matter.
+      for folder in packages.sorted(by: { $0.totalBytes > $1.totalBytes }) {
+        try Task.checkCancellation()
+        if let project = await nodeProjects.inspect(Self.url(of: folder.path, in: root)) {
+          await send(.projectInspected(folder, project))
+        }
+      }
+      await send(.projectsInspected)
+    } catch: { error, send in
+      guard !(error is CancellationError) else { return }
       await send(.sweepableFound([]))
+      await send(.projectsInspected)
     }
     .cancellable(id: CancelID.search, cancelInFlight: true)
+  }
+
+  /// A `node_modules` that no rule speaks for.
+  private static func isProjectPackages(_ path: Path, _ verdict: FolderVerdict) -> Bool {
+    path.last == "node_modules" && verdict.ruleID == nil
   }
 
   private static func url(of path: Path, in root: URL) -> URL {
@@ -180,7 +222,7 @@ public struct FoldersFeature {
     var wanted: Set<Path> = []
     if state.onlySweepable {
       let now = date.now
-      for folder in state.sweepable ?? [] where !state.onlyOld || isOld(lastUsed(folder), now: now) {
+      for folder in state.sweepable ?? [] where !state.onlyOld || isOld(lastUsed(folder, state), now: now) {
         for length in 1..<max(folder.path.count, 1) {
           wanted.insert(Array(folder.path.prefix(length)))
         }
@@ -191,8 +233,10 @@ public struct FoldersFeature {
     return .merge(wanted.filter { state.children[$0] == nil }.map(load))
   }
 
-  private func lastUsed(_ folder: FoundFolder) -> Date? {
-    [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
+  /// For project packages only the project's activity counts.
+  private func lastUsed(_ folder: FoundFolder, _ state: State) -> Date? {
+    if let project = state.projects[folder.path] { return project.lastActive }
+    return [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
   }
 
   private func isOld(_ lastUsed: Date?, now: Date) -> Bool {
@@ -225,12 +269,22 @@ public struct FoldersFeature {
       let inside = isExpanded
         ? rows(of: state.children[path] ?? [], under: path, at: folderURL, state: state, now: now)
         : []
+      var verdict = rules.verdict(folderURL)
+      var lastUsed = [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
+      // The dates of installed packages say nothing about use.
+      if Self.isProjectPackages(path, verdict) { lastUsed = nil }
+      let project = verdict.status == .protected ? nil : state.projects[path]
+      if let project {
+        verdict = project.verdict(now: now)
+        lastUsed = project.lastActive
+      }
       let row = Row(
         path: path,
         url: folderURL,
         sizeInBytes: folder.totalBytes,
-        lastUsed: [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max(),
-        verdict: rules.verdict(folderURL),
+        lastUsed: lastUsed,
+        verdict: verdict,
+        project: project,
         isExpandable: folder.childCount > 0,
         isExpanded: isExpanded
       )

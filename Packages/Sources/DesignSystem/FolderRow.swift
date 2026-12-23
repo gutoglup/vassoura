@@ -16,19 +16,23 @@ public struct FolderRow: View {
   let lastUsed: Date?
   let sizeInBytes: Int64
   let status: SweepStatus
+  let summary: String?
 
+  /// `summary` replaces the "owner · last use" line when there is more to say.
   public init(
     name: String,
     owner: String?,
     lastUsed: Date?,
     sizeInBytes: Int64,
-    status: SweepStatus
+    status: SweepStatus,
+    summary: String? = nil
   ) {
     self.name = name
     self.owner = owner
     self.lastUsed = lastUsed
     self.sizeInBytes = sizeInBytes
     self.status = status
+    self.summary = summary
   }
 
   public var body: some View {
@@ -60,6 +64,7 @@ public struct FolderRow: View {
   }
 
   private var details: String {
+    if let summary { return summary }
     let ownerText = owner ?? "Unknown owner"
     guard let lastUsed else { return ownerText }
     let relative = lastUsed.formatted(RelativeDate.style)
