@@ -14,6 +14,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # "Build and test" is a required check, so the workflow can't be filtered by
+  # path: it would stay pending and block the merge. A skipped job passes.
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Look for anything the build could depend on
+        id: diff
+        env:
+          # A pull request is checked out as a merge commit: its first parent is the base.
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: |
+          # Only these are known not to affect the build. Anything else runs it.
+          skip='^(\.claude/|design/|[^/]+\.md$|\.github/pull_request_template\.md$|\.github/dependabot\.yml$)'
+          code=true
+          if files=$(git diff --name-only --no-renames "$BASE" HEAD) && ! grep -qvE "$skip" <<< "$files"; then
+            code=false
+          fi
+          printf '%s\n' "$files"
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
   lint:
     name: Lint
     # SwiftLint runs in its Linux container, so it costs no macOS minutes.
@@ -30,6 +59,9 @@ jobs:
 
   test:
     name: Build and test
+    needs: changes
+    # If "Changes" fails there is no answer, and the tests run.
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     runs-on: xcode-27
     timeout-minutes: 40
     env:
