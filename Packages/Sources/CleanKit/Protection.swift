@@ -4,6 +4,8 @@ import RulesKit
 /// The folders that are never removed, whatever the screen or the rules say.
 struct Protection: Sendable {
   private let home: [String]
+  /// The home folder as it was given, which may itself go through a link.
+  private let homeAsGiven: [String]
   /// Nothing inside these, and nothing that contains one of them.
   private let protected: [[String]]
   /// The same, for folders the rules mark as the person's data.
@@ -25,6 +27,7 @@ struct Protection: Sendable {
   init(home: URL, userDataFolders: [URL]) {
     let homeFolder = Self.resolved(home)
     self.home = Self.components(homeFolder)
+    homeAsGiven = Self.components(home)
     // A protected folder may be a link: guard the name and where it leads.
     let both = { (url: URL) in [Self.components(url), Self.components(Self.resolved(url))] }
     protected = Self.fixed.flatMap { both(homeFolder.appending(path: $0)) }
@@ -44,6 +47,11 @@ struct Protection: Sendable {
     }
     let real = Self.components(Self.resolved(folder))
     guard real.count > home.count, real.starts(with: home) else { throw .outsideHome }
+    // The rules judge the path as written. Through a link or a "..", a folder
+    // would borrow the verdict of a place it isn't in.
+    let below = real.dropFirst(home.count)
+    let written = Self.components(folder)
+    guard written == home + below || written == homeAsGiven + below else { throw .symbolicLink }
   }
 
   /// Whether a folder between this one and the home folder is a git repository.
