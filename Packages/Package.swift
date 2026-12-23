@@ -89,7 +89,14 @@ let package = Package(
       dependencies: ["ClassifierKit"],
       resources: [.process("Resources")]
     ),
-    .target(name: "SecretsKit"),
+    .target(
+      name: "SecretsKit",
+      dependencies: [
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
+    .testTarget(name: "SecretsKitTests", dependencies: ["SecretsKit"]),
     .target(
       name: "CleanKit",
       dependencies: [
