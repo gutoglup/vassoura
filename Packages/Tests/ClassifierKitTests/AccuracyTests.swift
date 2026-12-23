@@ -26,8 +26,9 @@ struct LabeledFolder: Decodable {
     return owners.contains { $0.caseInsensitiveCompare(owner) == .orderedSame }
   }
 
-  static func all() throws -> [Self] {
-    let file = try #require(Bundle.module.url(forResource: "labeled-folders", withExtension: "json"))
+  /// `labeled-folders-holdout` is for checking a change to a prompt: don't tune against it.
+  static func all(_ name: String = "labeled-folders") throws -> [Self] {
+    let file = try #require(Bundle.module.url(forResource: name, withExtension: "json"))
     return try JSONDecoder().decode([Self].self, from: Data(contentsOf: file))
   }
 }

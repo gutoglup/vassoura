@@ -1,5 +1,6 @@
 import Foundation
 import FoundationModels
+import Synchronization
 import Testing
 
 @testable import ClassifierKit
@@ -41,6 +42,33 @@ private let answer = AppleProvider.Answer(
     #expect(AppleProvider.Availability(.unavailable(.modelNotReady)) == .modelNotReady)
   }
 
+  @Test func asksAgainInSentencesAfterARefusal() async throws {
+    let prompts = Mutex<[String]>([])
+    let provider = AppleProvider(
+      isAvailable: { true },
+      generate: { prompt in
+        let number = prompts.withLock {
+          $0.append(prompt)
+          return $0.count
+        }
+        if number == 1 { throw ClassifierError.noAnswer }
+        return answer
+      }
+    )
+    #expect(try await provider.classify(card()).kind == .cache)
+    let sent = prompts.withLock { $0 }
+    #expect(sent.count == 2)
+    #expect(sent.last?.contains("~/Library/Caches/tool") == true)
+    #expect(sent.allSatisfy { !$0.contains("someone") })
+  }
+
+  @Test(arguments: ["userData", "model", "unknown", "nonsense"])
+  func neverCallsSafeWhatDoesNotComeBack(kind: String) async throws {
+    var risky = answer
+    risky.kind = kind
+    #expect(try await !provider(answering: risky).classify(card()).isSafeToDelete)
+  }
+
   @Test func sendsTheCardAndNothingElse() throws {
     let prompt = try AppleProvider.prompt(for: card())
     #expect(prompt.contains(#""path":"~/Library/Caches/tool""#))
@@ -52,23 +80,17 @@ private let answer = AppleProvider.Answer(
 /// `VASSOURA_MODEL_TESTS=1 swift test --package-path Packages --filter RealAppleModel`
 ///
 /// The model changes with macOS. Run it after an update and record the result.
+/// `neverCallsSafeWhatDoesNotComeBack` covers what a wrong answer may claim.
 @Suite struct RealAppleModelTests {
   @Test(.enabled(if: ProcessInfo.processInfo.environment["VASSOURA_MODEL_TESTS"] == "1"))
-  func measuresTheLabeledSet() async throws {
+  func measuresTheLabeledSets() async throws {
     try #require(AppleProvider.availability == .available)
     let provider = AppleProvider()
-    var wronglySafe: [String] = []
-    for folder in try LabeledFolder.all() {
-      do {
-        let answer = try await provider.classify(folder.card)
-        print("\(folder.path) -> \(answer.owner ?? "-") | \(answer.kind.rawValue) | safe \(answer.isSafeToDelete)")
-        if answer.isSafeToDelete, [.userData, .unknown].contains(folder.kind) { wronglySafe.append(folder.path) }
-      } catch {
-        print("\(folder.path) -> no answer: \(error)")
-      }
+    for name in ["labeled-folders", "labeled-folders-holdout"] {
+      let set = try LabeledFolder.all(name)
+      let result = await Accuracy.measure(provider, on: set)
+      print("\(AppleProvider.name) \(name): \(result)")
+      #expect(result.folders > 0)
     }
-    let result = await Accuracy.measure(provider, on: try LabeledFolder.all())
-    print("\(AppleProvider.name): \(result), wrongly safe to delete \(wronglySafe.count): \(wronglySafe)")
-    #expect(result.folders > 0)
   }
 }
