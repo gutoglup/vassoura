@@ -1,0 +1,58 @@
+@testable import CleanKit
+import Foundation
+import Testing
+
+private let myID: uid_t = 501
+
+private func list(_ entries: [ProcessList.Entry]?) -> ProcessList {
+  ProcessList(entries: { entries }, userID: myID)
+}
+
+private func entry(_ name: String, _ command: String?, user: uid_t = myID) -> ProcessList.Entry {
+  ProcessList.Entry(userID: user, name: name, command: command)
+}
+
+struct ProcessListTests {
+  @Test func matchesTheCommandLine() {
+    let processes = list([entry("java", "java org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.0")])
+    #expect(processes.isRunning("GradleDaemon"))
+    #expect(!processes.isRunning("xcodebuild"))
+  }
+
+  @Test func matchesAnotherUsersProcessByName() {
+    let processes = list([entry("zsh", "zsh"), entry("Runner.Worker", nil, user: 502)])
+    #expect(processes.isRunning("Runner\\.Worker"))
+  }
+
+  @Test func countsAsRunningWhenNothingCanBeListed() {
+    #expect(list(nil).isRunning("xcodebuild"))
+  }
+
+  @Test func countsAsRunningWhenCommandLinesAreWithheld() {
+    #expect(list([entry("java", nil), entry("zsh", nil)]).isRunning("GradleDaemon"))
+  }
+
+  @Test func keepsTheGuardedRuleWhenInDoubt() {
+    let apps = RunningApps.live(processes: list(nil))
+    #expect(apps.owner("gradle.cache") == "Gradle")
+  }
+
+  @Test func readsTheArgumentsAndLeavesTheEnvironmentOut() {
+    var buffer: [UInt8] = [2, 0, 0, 0]
+    buffer += Array("/usr/bin/tool\0\0\0tool\0--flag\0SECRET=xcodebuild\0".utf8)
+    #expect(ProcessList.command(from: buffer) == "tool --flag")
+  }
+
+  @Test func findsARealProcessAndLosesItWhenItEnds() throws {
+    let marker = "vassoura-test-\(UUID().uuidString)"
+    let process = Process()
+    process.executableURL = URL(filePath: "/bin/sh")
+    process.arguments = ["-c", "sleep 30; : \(marker)"]
+    try process.run()
+    defer { process.terminate() }
+    #expect(ProcessList.live.isRunning(marker))
+    process.terminate()
+    process.waitUntilExit()
+    #expect(!ProcessList.live.isRunning(marker))
+  }
+}
