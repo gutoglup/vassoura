@@ -20,18 +20,24 @@ through App Review.
 | Folders not picked | Denied | Ask with a folder picker (`DiskAccessKit`, `AppFeature`) |
 | Picked folder, also after a new launch | Readable, through a security-scoped bookmark | Keep the bookmark |
 | Move to Trash inside the picked folder | Works | Nothing |
-| `brew`, `npm` from nvm | Could not be launched | Drop the official commands, or show them to copy (`CleanKit/OfficialCommand.swift`) |
+| `brew`, `npm` from nvm | Could not be launched | Move to Trash, or a command to copy (#62) |
 | `xcrun simctl` | Refused: "cannot be used within an App Sandbox" | Same |
-| `pgrep` | Fails: "Cannot get process list" | See below (`CleanKit/RunningApps.swift`) |
+| `pgrep` | Fails: "Cannot get process list" | Use `sysctl` (#61) |
 | `NSRunningApplication` | Works | Nothing |
 | `git` as the app runs it, from Xcode or the Command Line Tools | Works | Check again in the real app (`RulesKit/NodeProjects/Git.swift`) |
 | `/usr/bin/git` | Refused | Already avoided |
 
 **Cleaning would be blocked by mistake.** `RunningApps` takes any answer from
-`pgrep` other than "nothing matched" as "running". In the sandbox `pgrep` fails,
-so folders guarded by a process name (Xcode build output, Gradle, CI runners)
-would always be refused. It has to change before the sandbox is turned on,
-without offering a folder that is in use.
+`pgrep` other than "nothing matched" as "running", so folders guarded by a
+process name would always be refused. `sysctl` can list processes and their
+command lines inside the sandbox, and replaces `pgrep` (#61). Whether App Review
+accepts that is not known.
+
+## Decided about official commands
+
+The app will not run `brew`, `npm` or `simctl`, not even through a script the
+person installs (`NSUserUnixTask`): the review risk is not worth it. It offers
+Move to Trash where that is safe and a command to copy and run in Terminal (#62).
 
 **`git` reads less configuration.** With the container as its home it does not
 see the person's global ignore file or filters. Ignored files may then count as
@@ -55,5 +61,5 @@ grant Full Disk Access gets an app rejected.
 
 1. Pick folders and keep access to them.
 2. Replace the home folder lookups.
-3. Replace the process check and drop the official commands.
+3. Replace the process check (#61) and the official commands (#62).
 4. Turn on the sandbox, then sign and submit.
