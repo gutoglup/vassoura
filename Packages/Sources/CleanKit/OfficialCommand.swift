@@ -6,6 +6,16 @@ public struct OfficialCommand: Equatable, Sendable {
   public let name: String
   public let arguments: [String]
 
+  /// The command for a folder matched by this rule, if there is one.
+  public static func forRule(_ ruleID: String?) -> Self? {
+    ruleID.flatMap { byRule[$0] }
+  }
+
+  /// As it would be typed.
+  public var line: String {
+    ([name] + arguments).joined(separator: " ")
+  }
+
   static let byRule: [String: Self] = [
     "simulators.devices": Self(name: "xcrun", arguments: ["simctl", "delete", "unavailable"]),
     "npm.cache": Self(name: "npm", arguments: ["cache", "clean", "--force"]),

@@ -29,6 +29,7 @@ let package = Package(
     .target(
       name: "AppFeature",
       dependencies: [
+        "CleanKit",
         "DesignSystem",
         "DiskAccessKit",
         "RulesKit",
@@ -40,6 +41,7 @@ let package = Package(
       name: "AppFeatureTests",
       dependencies: [
         "AppFeature",
+        "CleanKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
       ]
     ),

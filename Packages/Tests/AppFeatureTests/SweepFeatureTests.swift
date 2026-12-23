@@ -1,0 +1,206 @@
+@testable import AppFeature
+import CleanKit
+import ComposableArchitecture
+import Foundation
+import RulesKit
+import ScanKit
+import Testing
+
+@MainActor
+@Suite("SweepFeature")
+struct SweepFeatureTests {
+  private let now = Date(timeIntervalSinceReferenceDate: 100_000_000)
+  private let derived = ["DerivedData"]
+  private let archives = ["Archives"]
+  private let brew = ["Homebrew"]
+
+  private var scan: IndexedScan {
+    IndexedScan(
+      root: URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory),
+      finishedAt: now, totalBytes: 100, unreadableCount: 0, folders: []
+    )
+  }
+
+  nonisolated private static func verdict(_ url: URL) -> FolderVerdict {
+    func rule(_ status: FolderVerdict.Status, _ id: String, userData: Bool = false) -> FolderVerdict {
+      FolderVerdict(status: status, owner: "Tests", explanation: "A test folder.", ruleID: id, isUserData: userData)
+    }
+    return switch url.lastPathComponent {
+    case "DerivedData": rule(.canSweep, "xcode.derived-data")
+    case "Archives": rule(.review, "xcode.archives")
+    case "Homebrew": rule(.canSweep, "homebrew.cache")
+    case "avd": rule(.review, "android.avd", userData: true)
+    case "Documents": rule(.protected, "user.documents", userData: true)
+    default: .unrecognized
+    }
+  }
+
+  /// A store that has already looked through a scan with the given folders.
+  private func store(
+    _ folders: [(path: [String], bytes: Int64)],
+    configure: (inout DependencyValues) -> Void = { _ in }
+  ) async -> TestStoreOf<SweepFeature> {
+    let store = TestStore(initialState: SweepFeature.State(scan: scan)) {
+      SweepFeature()
+    } withDependencies: {
+      $0.date = .constant(now)
+      $0.volume.freeBytes = { _ in 1_000 }
+      $0.rules.verdict = { Self.verdict($0) }
+      $0.nodeProjects.inspect = { _ in nil }
+      $0.cleaner.blockingApp = { _ in nil }
+      $0.scanIndex.find = { visit in
+        folders.compactMap { folder in
+          visit(folder.path) == .take
+            ? FoundFolder(path: folder.path, totalBytes: folder.bytes, lastModified: nil, lastAccessed: nil)
+            : nil
+        }
+      }
+      configure(&$0)
+    }
+    store.exhaustivity = .off
+    await store.send(.scanChanged)
+    await store.finish()
+    await store.skipReceivedActions()
+    return store
+  }
+
+  private var usual: [(path: [String], bytes: Int64)] {
+    [(derived, 30), (archives, 20), (brew, 10)]
+  }
+
+  /// Records what is asked to be cleaned, and answers with what `refusal` says.
+  private func cleaning(
+    _ asked: LockIsolated<[CleanItem]>,
+    refusing refusal: @escaping @Sendable (CleanItem) -> CleanRefusal? = { _ in nil }
+  ) -> @Sendable ([CleanItem]) -> AsyncStream<CleanOutcome> {
+    { items in
+      asked.withValue { $0 += items }
+      return AsyncStream { continuation in
+        for item in items { continuation.yield(CleanOutcome(item: item, trashedBytes: 1, refusal: refusal(item))) }
+        continuation.finish()
+      }
+    }
+  }
+
+  @Test func onlyCanSweepStartsSelected() async {
+    let store = await store(usual + [(["avd"], 5), (["Documents"], 50), (["Projects"], 70)])
+
+    // Virtual devices have no command and Documents is protected: never offered.
+    #expect(store.state.items.map(\.path).sorted { $0[0] < $1[0] } == [archives, derived, brew])
+    #expect(store.state.selected.map(\.id) == [derived, brew])
+    #expect(store.state.selected.map(\.method) == [.trash, .officialCommand])
+  }
+
+  @Test func suggestsProjectPackagesOnlyWhenTheProjectIsQuietAndClean() async {
+    let quiet = NodeProject(packageManager: .npm, lastActive: .distantPast, changes: .none)
+    var dirty = quiet
+    dirty.changes = .uncommitted
+    let store = await store([(["a", "node_modules"], 5), (["b", "node_modules"], 4)]) {
+      $0.nodeProjects.inspect = { [dirty] url in url.path.contains("/a/") ? quiet : dirty }
+    }
+
+    #expect(store.state.items.map(\.name) == ["a/node_modules"])
+  }
+
+  @Test func neverCleansBeforeTheReviewIsConfirmed() async {
+    // `clean` is left unimplemented: calling it would fail the test.
+    let store = await store(usual)
+
+    await store.send(.simulateTapped) { $0.phase = .simulation }
+    await store.send(.reviewTapped)
+    await store.send(.reviewCancelled) { $0.review = nil }
+    await store.send(.confirmTapped)
+    await store.finish()
+  }
+
+  @Test func cleansExactlyWhatWasReviewed() async {
+    let asked = LockIsolated<[CleanItem]>([])
+    let store = await store(usual)
+    store.dependencies.cleaner.clean = cleaning(asked)
+
+    await store.send(.methodChosen(derived, .deletePermanently))
+    await store.send(.reviewTapped)
+    // Ticked after the review: not part of it.
+    await store.send(.itemToggled(archives, true))
+    await store.send(.confirmTapped)
+    await store.receive(\.delegate.cleaned)
+
+    #expect(asked.value.map(\.folder.lastPathComponent) == ["DerivedData", "Homebrew"])
+    #expect(asked.value.map(\.method) == [.deletePermanently, .officialCommand])
+    #expect(asked.value.map(\.offeredAs) == [.canSweep, .canSweep])
+    #expect(store.state.items.map(\.path) == [archives])
+  }
+
+  @Test func stopLetsTheCurrentItemFinishAndStartsNoOther() async {
+    let asked = LockIsolated<[CleanItem]>([])
+    let current = AsyncStream.makeStream(of: CleanOutcome.self)
+    let store = await store(usual)
+    store.dependencies.cleaner.clean = { items in
+      asked.withValue { $0 += items }
+      return current.stream
+    }
+
+    await store.send(.reviewTapped)
+    await store.send(.confirmTapped)
+    await store.send(.stopTapped)
+    current.continuation.yield(CleanOutcome(item: asked.value[0]))
+    current.continuation.finish()
+    await store.receive(\.itemCleaned)
+
+    #expect(asked.value.count == 1)
+    guard case let .result(run) = store.state.phase else {
+      Issue.record("No result")
+      return
+    }
+    #expect(run.notStarted == 1)
+  }
+
+  @Test func offersToTryAgainWhatFailed() async {
+    let asked = LockIsolated<[CleanItem]>([])
+    let store = await store(usual)
+    store.dependencies.cleaner.clean = cleaning(asked) { $0.method == .trash ? .missing : nil }
+    await store.send(.reviewTapped)
+    await store.send(.confirmTapped)
+    await store.finish()
+    await store.skipReceivedActions()
+
+    store.dependencies.cleaner.clean = cleaning(asked)
+    await store.send(.retryTapped(derived))
+    await store.receive(\.itemCleaned)
+
+    #expect(asked.value.map(\.folder.lastPathComponent) == ["DerivedData", "Homebrew", "DerivedData"])
+    guard case let .result(run) = store.state.phase else {
+      Issue.record("No result")
+      return
+    }
+    #expect(run.failed.isEmpty)
+    #expect(run.cleaned.count == 2)
+  }
+
+  @Test func neverCleansWhatARunningAppBlocks() async {
+    let running = LockIsolated(true)
+    let store = await store(usual) {
+      $0.cleaner.blockingApp = { url in
+        running.value && url.lastPathComponent == "DerivedData" ? "Xcode" : nil
+      }
+    }
+    #expect(store.state.selected.map(\.id) == [brew])
+    await store.send(.itemToggled(derived, true))
+    #expect(store.state.selected.map(\.id) == [brew])
+
+    running.setValue(false)
+    await store.send(.retryBlockedTapped(derived))
+    await store.receive(\.blockedChecked)
+    #expect(store.state.selected.map(\.id) == [derived, brew])
+  }
+
+  @Test func theGroupCheckboxSelectsAndClearsItsItems() async throws {
+    let store = await store(usual)
+    let xcode = try #require(store.state.groups.first { $0.items.count == 2 })
+
+    await store.send(.groupToggled(xcode.id, true))
+    #expect(store.state.selected.map(\.id) == [derived, archives, brew])
+    await store.send(.groupToggled(xcode.id, false))
+    #expect(store.state.selected.map(\.id) == [brew])
+  }
+}

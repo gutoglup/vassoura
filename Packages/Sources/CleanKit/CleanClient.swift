@@ -11,6 +11,8 @@ public struct CleanClient: Sendable {
   public var clean: @Sendable (_ items: [CleanItem]) -> AsyncStream<CleanOutcome> = { _ in
     AsyncStream { $0.finish() }
   }
+  /// The running app or job that keeps this folder from being cleaned, if any.
+  public var blockingApp: @Sendable (_ folder: URL) async -> String? = { _ in nil }
   /// Newest first.
   public var history: @Sendable () async throws -> [CleanRecord]
 }
@@ -35,6 +37,7 @@ extension CleanClient: DependencyKey {
     )
     return Self(
       clean: { Self.stream($0, with: cleaner) },
+      blockingApp: { [rules] in rules.verdict($0).ruleID.flatMap(RunningApps.live.owner) },
       history: { try history.records() }
     )
   }

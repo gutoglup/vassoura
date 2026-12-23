@@ -37,27 +37,15 @@ public struct FolderRow: View {
 
   public var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
-      VStack(alignment: .leading, spacing: Spacing.xSmall / 2) {
-        Text(name)
-          .font(Typography.rowTitle)
-          .foregroundStyle(Palette.primaryText)
-          .lineLimit(1)
-          .truncationMode(.middle)
-          .help(name)
+      RowLabel(name) {
         Text(details)
-          .font(Typography.rowDetail)
-          .foregroundStyle(Palette.secondaryText)
+          .detailStyle()
           .lineLimit(1)
       }
       Spacer(minLength: Spacing.large)
-      // Fixed columns, so badges and sizes scan straight down.
-      StatusBadge(status)
-        .fixedSize()
-        .frame(width: 112, alignment: .leading)
-      Text(sizeInBytes, format: .byteCount(style: .file))
-        .font(Typography.size)
+      StatusColumn(status)
+      SizeText(sizeInBytes, isColumn: true)
         .foregroundStyle(Palette.primaryText)
-        .frame(width: 80, alignment: .trailing)
     }
     .padding(.vertical, Spacing.small)
     .accessibilityElement(children: .combine)
