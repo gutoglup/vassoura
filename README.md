@@ -8,6 +8,8 @@ suggests what is safe to remove: caches, build folders, simulators,
 
 > **Status:** early development (phase 0, foundation). There is no release
 > to download yet.
+> Vassoura will be distributed on the Mac App Store
+> ([what that changes](docs/distribution.md)).
 
 ## What it will do
 
