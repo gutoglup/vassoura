@@ -47,3 +47,8 @@ xcodebuild test -workspace Vassoura.xcworkspace -scheme Vassoura \
 - Watch the run in the background.
 - `The job was not acquired by Runner` means no macOS runner was available: nothing was tested. Rerun the failed job (`gh run rerun <id> --failed`), and do not call it a code failure.
 - CI uses the `xcode-27` runner with the Xcode version set in `.github/workflows/ci.yml`.
+
+## 7. After the merge
+- Check the issue (`gh issue view $ARGUMENTS --json state,stateReason,projectItems`) and bring it up to date.
+- If the whole issue is done, make sure it is closed as completed and, when it is on a project board, move it to Done.
+- If part of it is still missing, keep it open and say what is left.
