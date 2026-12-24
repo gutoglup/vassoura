@@ -28,7 +28,7 @@ public struct MenuBarLabel: View {
     Image(nsImage: MenuBarIcon.image(free: store.shortFree, isLow: store.isLow))
       .task { store.send(.task) }
       // The alert says how much can be swept, so it is looked for after each scan.
-      .onChange(of: app.lastScan?.finishedAt, initial: true) { app.send(.sweep(.scanChanged)) }
+      .onChange(of: app.lastScan?.updatedAt, initial: true) { app.send(.sweep(.scanChanged)) }
       .onChange(of: app.sweepableBytes) { store.send(.sweepableChanged(app.sweepableBytes)) }
       .onChange(of: store.openRequests) {
         openWindow(id: mainWindowID)
@@ -55,7 +55,7 @@ public struct MenuBarRootView: View {
       freeBytes: menuBar.freeBytes,
       limitGB: menuBar.limitGB,
       isLow: menuBar.isLow,
-      scannedAt: app.lastScan?.finishedAt,
+      scannedAt: app.lastScan?.updatedAt,
       isScanning: app.isScanning,
       sweepableBytes: app.sweepableBytes,
       open: {
@@ -73,6 +73,6 @@ public struct MenuBarRootView: View {
       app.send(.onAppear)
     }
     // The window may be closed, so the panel asks for the suggestions itself.
-    .onChange(of: app.lastScan?.finishedAt, initial: true) { app.send(.sweep(.scanChanged)) }
+    .onChange(of: app.lastScan?.updatedAt, initial: true) { app.send(.sweep(.scanChanged)) }
   }
 }
