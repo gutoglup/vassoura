@@ -69,6 +69,23 @@
         }
       }
     },
+    "%@ can be swept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ can be swept."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ podem ser limpos."
+          }
+        }
+      }
+    },
     "%@ free" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -82,6 +99,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ livres"
+          }
+        }
+      }
+    },
+    "%@ free, below your %lld GB limit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ free, below your %lld GB limit."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ livres, abaixo do seu limite de %2$lld GB."
           }
         }
       }
@@ -630,6 +664,23 @@
         }
       }
     },
+    "Below the limit, the menu bar shows a warning and a notification is sent." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Below the limit, the menu bar shows a warning and a notification is sent."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abaixo do limite, a barra de menus mostra um aviso e uma notificação é enviada."
+          }
+        }
+      }
+    },
     "Below your %lld GB limit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1051,6 +1102,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos e caches"
+          }
+        }
+      }
+    },
+    "Disk space is low" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk space is low"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouco espaço em disco"
           }
         }
       }
@@ -1616,19 +1684,19 @@
         }
       }
     },
-    "Low disk space warning in the menu bar" : {
+    "Low disk space" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Low disk space warning in the menu bar"
+            "value" : "Low disk space"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aviso de pouco espaço na barra de menus"
+            "value" : "Pouco espaço em disco"
           }
         }
       }
@@ -2037,6 +2105,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada para limpar ainda"
+          }
+        }
+      }
+    },
+    "Notifications are off for Vassoura. Allow them in System Settings, Notifications." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are off for Vassoura. Allow them in System Settings, Notifications."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações do Vassoura estão desativadas. Permita-as em Ajustes do Sistema, Notificações."
           }
         }
       }
@@ -2496,6 +2581,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizando…"
+          }
+        }
+      }
+    },
+    "Remind Me Later" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind Me Later"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembrar Mais Tarde"
           }
         }
       }
