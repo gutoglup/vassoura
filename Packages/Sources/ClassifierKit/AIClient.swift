@@ -21,9 +21,9 @@ public struct AIClient: Sendable {
   public var settings: @Sendable () -> AISettings = { AISettings() }
   public var saveSettings: @Sendable (_ settings: AISettings) -> Void
   public var isAppleAvailable: @Sendable () -> Bool = { false }
-  public var hasKey: @Sendable () -> Bool = { false }
-  public var saveKey: @Sendable (_ key: APIKey) throws -> Void
-  public var removeKey: @Sendable () throws -> Void
+  public var hasKey: @Sendable (_ provider: AISettings.Provider) -> Bool = { _ in false }
+  public var saveKey: @Sendable (_ key: APIKey, _ provider: AISettings.Provider) throws -> Void
+  public var removeKey: @Sendable (_ provider: AISettings.Provider) throws -> Void
   public var test: @Sendable (_ settings: AISettings) async throws -> Void
   public var contents: @Sendable (_ folder: URL) async -> FolderContents = { _ in
     FolderContents(fileCount: 0, commonExtensions: [])
@@ -89,10 +89,20 @@ extension AIClient: DependencyKey {
   private static func keys() -> Self {
     @Dependency(\.secrets) var secrets
     var client = Self()
-    client.hasKey = { (try? secrets.read(.openAICompatible)) != nil }
-    client.saveKey = { try secrets.save($0, .openAICompatible) }
-    client.removeKey = { try secrets.remove(.openAICompatible) }
+    client.hasKey = { provider in
+      provider.keyed.map { (try? secrets.read($0)) != nil } ?? false
+    }
+    client.saveKey = { key, provider in
+      if let keyed = provider.keyed { try secrets.save(key, keyed) }
+    }
+    client.removeKey = { provider in
+      if let keyed = provider.keyed { try secrets.remove(keyed) }
+    }
     client.test = { settings in
+      if settings.provider == .anthropic {
+        try await anthropic(settings).test()
+        return
+      }
       guard let server = settings.server else { throw ClassifierError.providerUnavailable }
       let key = settings.isKeyForThisAddress ? try secrets.read(.openAICompatible) : nil
       try await OpenAICompatibleProvider(server: server, key: key).test()
@@ -100,9 +110,22 @@ extension AIClient: DependencyKey {
     return client
   }
 
+  private static func anthropic(_ settings: AISettings) throws -> AnthropicProvider {
+    guard let provider = try AnthropicProvider.withSavedKey(model: settings.claudeModel) else {
+      throw ClassifierError.missingKey
+    }
+    return provider
+  }
+
   /// Tells whether a later question would be the same one.
   private static func question(_ card: FolderCard, _ settings: AISettings) -> String {
-    let model = settings.provider == .apple ? AppleProvider.name : (settings.server?.cacheName ?? "")
+    let model =
+      switch settings.provider {
+      case .off: ""
+      case .apple: AppleProvider.name
+      case .openAICompatible: settings.server?.cacheName ?? ""
+      case .anthropic: "anthropic/\(settings.claudeModel)"
+      }
     return "\(model)\n\(card.signature)"
   }
 
@@ -110,16 +133,18 @@ extension AIClient: DependencyKey {
     switch settings.provider {
     case .off: throw ClassifierError.noProvider
     case .apple: AppleProvider.instructions + "\n\n" + (try AppleProvider.prompt(for: card))
-    case .openAICompatible:
-      OpenAICompatibleProvider.instructions + "\n\n" + (try OpenAICompatibleProvider.userMessage(for: card))
+    case .openAICompatible, .anthropic:
+      ModelPrompt.instructions + "\n\n" + (try ModelPrompt.message(for: card))
     }
   }
+
   @Sendable
   private static func liveProvider(_ settings: AISettings) throws -> any AIProvider {
     @Dependency(\.secrets) var secrets
     switch settings.provider {
     case .off: throw ClassifierError.noProvider
     case .apple: return AppleProvider()
+    case .anthropic: return try anthropic(settings)
     case .openAICompatible:
       guard let server = settings.server else { throw ClassifierError.providerUnavailable }
       let key = settings.isKeyForThisAddress ? try secrets.read(.openAICompatible) : nil
@@ -127,18 +152,22 @@ extension AIClient: DependencyKey {
     }
   }
 
+  private static func words(for error: ClassifierError) -> String {
+    switch error {
+    case .noProvider: "No provider is chosen."
+    case .providerUnavailable: "The provider isn't ready. Check the address, the model and the settings."
+    case .noAnswer: "The provider gave no answer for this folder."
+    case .requestLimitReached: "This scan already made all the requests you allow."
+    case .insecureAddress: "A key is only sent to another computer over https."
+    case .noRecordedAnswer: "There is no answer for this folder."
+    case .missingKey: "Save an API key first."
+    }
+  }
+
   /// An error for the person. It never repeats what a server said.
   public static func words(for error: any Error) -> String {
     switch error {
-    case let error as ClassifierError:
-      switch error {
-      case .noProvider: "No provider is chosen."
-      case .providerUnavailable: "The provider isn't ready. Check the address, the model and the settings."
-      case .noAnswer: "The provider gave no answer for this folder."
-      case .requestLimitReached: "This scan already made all the requests you allow."
-      case .insecureAddress: "A key is only sent to another computer over https."
-      case .noRecordedAnswer: "There is no answer for this folder."
-      }
+    case let error as ClassifierError: words(for: error)
     case let error as KeyTestFailure: error.localizedDescription
     case let error as SecretsError: error.localizedDescription
     default: "The request could not be completed."

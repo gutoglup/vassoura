@@ -74,10 +74,14 @@ struct SendConfirmationView: View {
   let send: () -> Void
   let dontSend: () -> Void
 
+  private var recipient: String {
+    confirmation.settings.provider == .anthropic ? "Anthropic" : confirmation.settings.destination
+  }
+
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       Heading(
-        "Send this to \(confirmation.settings.destination)?",
+        "Send this to \(recipient)?",
         subtitle: "This is the first request that leaves your Mac. Below is the whole message, word for word. "
           + "Nothing inside your files is included."
       )

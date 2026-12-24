@@ -19,6 +19,8 @@ public enum ClassifierError: Error, Equatable, Sendable {
   case requestLimitReached
   /// A key is never sent unencrypted to another computer.
   case insecureAddress
+  /// The provider needs a key and none is saved.
+  case missingKey
 }
 
 /// "None", the choice after install: nothing is sent and nothing is guessed.

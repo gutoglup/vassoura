@@ -134,6 +134,7 @@ private func store(
       AISettingsFeature()
     } withDependencies: {
       $0.aiClient.saveSettings = { _ in }
+      $0.aiClient.hasKey = { _ in false }
     }
     await store.send(.addressChanged("https://other.example.com/v1")) {
       $0.settings.address = "https://other.example.com/v1"
@@ -144,6 +145,35 @@ private func store(
     }
   }
 
+  @Test func anAnthropicKeyIsKeptApartFromTheServerKey() async {
+    let saved = LockIsolated<[AISettings.Provider]>([])
+    var initial = AISettingsFeature.State()
+    initial.settings = settings()
+    initial.keyText = "typed-for-the-server"
+    let store = TestStore(initialState: initial) {
+      AISettingsFeature()
+    } withDependencies: {
+      $0.aiClient.hasKey = { _ in false }
+      $0.aiClient.saveKey = { _, provider in saved.withValue { $0.append(provider) } }
+      $0.aiClient.saveSettings = { _ in }
+      $0.aiClient.test = { _ in }
+    }
+    await store.send(.providerSelected(.anthropic)) {
+      $0.keyText = ""
+      $0.settings.provider = .anthropic
+    }
+    await store.send(.keyTextChanged("sk-ant-test-not-a-real-key")) {
+      $0.keyText = "sk-ant-test-not-a-real-key"
+    }
+    await store.send(.testTapped) {
+      $0.keyText = ""
+      $0.hasKey = true
+      $0.test = .testing
+    }
+    await store.receive(\.tested) { $0.test = .works }
+    #expect(saved.value == [.anthropic])
+  }
+
   @Test func testSavesTheKeyForTheAddressAndForgetsTheText() async {
     let keys = LockIsolated<[APIKey]>([])
     var initial = AISettingsFeature.State()
@@ -152,7 +182,7 @@ private func store(
     let store = TestStore(initialState: initial) {
       AISettingsFeature()
     } withDependencies: {
-      $0.aiClient.saveKey = { key in keys.withValue { $0.append(key) } }
+      $0.aiClient.saveKey = { key, _ in keys.withValue { $0.append(key) } }
       $0.aiClient.saveSettings = { _ in }
       $0.aiClient.test = { _ in }
     }

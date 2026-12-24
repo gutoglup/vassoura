@@ -107,6 +107,25 @@ private func run<T>(_ body: () async throws -> T) async rethrows -> T {
     #expect(!settings.needsApproval)
   }
 
+  @Test func asksBeforeSendingToAnthropicWithTheSameMessageItLogs() throws {
+    var settings = AISettings()
+    settings.provider = .anthropic
+    #expect(settings.needsApproval)
+    settings.approvedAddress = settings.approvalAddress
+    #expect(!settings.needsApproval)
+    #expect(settings.destination == "api.anthropic.com")
+    let aiClient = client(SentLog(file: temporaryFile()), Stub { answer })
+    let expected = ModelPrompt.instructions + "\n\n" + (try ModelPrompt.message(for: card()))
+    #expect(try aiClient.message(card(), settings) == expected)
+  }
+
+  @Test func readsSettingsSavedBeforeAnthropic() throws {
+    let saved = #"{"provider":"openAICompatible","address":"http://localhost:1/v1","model":"m","requestsPerScan":7}"#
+    let settings = try JSONDecoder().decode(AISettings.self, from: Data(saved.utf8))
+    #expect(settings.requestsPerScan == 7)
+    #expect(settings.claudeModel == AnthropicProvider.defaultModel)
+  }
+
   @Test(arguments: [
     ("https://api.example.com/v1/other", true), ("https://api.example.com:8443/v1", false),
     ("http://api.example.com/v1", false), ("https://api.example.com.evil.test/v1", false),
