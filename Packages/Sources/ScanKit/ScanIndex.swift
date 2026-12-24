@@ -53,16 +53,23 @@ public struct FoundFolder: Equatable, Sendable {
 /// What the app needs to show the last scan without reading the disk again.
 public struct IndexedScan: Equatable, Sendable {
   public let root: URL
+  /// When the last full scan ended.
   public let finishedAt: Date
+  /// When what is stored last changed: a full scan or an update.
+  public let updatedAt: Date
   public let totalBytes: Int64
   public let unreadableCount: Int
   /// The folders directly inside `root`, largest first. Deeper levels stay
   /// in the index until a screen asks for them.
   public let folders: [IndexedFolder]
 
-  public init(root: URL, finishedAt: Date, totalBytes: Int64, unreadableCount: Int, folders: [IndexedFolder]) {
+  public init(
+    root: URL, finishedAt: Date, totalBytes: Int64, unreadableCount: Int, folders: [IndexedFolder],
+    updatedAt: Date? = nil
+  ) {
     self.root = root
     self.finishedAt = finishedAt
+    self.updatedAt = updatedAt ?? finishedAt
     self.totalBytes = totalBytes
     self.unreadableCount = unreadableCount
     self.folders = folders
@@ -93,13 +100,18 @@ actor ScanIndex {
     guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return nil }
 
     let folders = try children(of: 0, in: database)
+    // Kept apart from `scan`, so that an index without it still opens.
+    let updated = try hasCursor(database)
+      ? database.rows("SELECT updated_at FROM sync") { $0.date(0) }.first ?? nil
+      : nil
     return try database.rows("SELECT root, finished_at, total_bytes, unreadable_count FROM scan") { row in
       IndexedScan(
         root: URL(filePath: row.text(0), directoryHint: .isDirectory),
         finishedAt: row.date(1) ?? .distantPast,
         totalBytes: row.integer(2),
         unreadableCount: Int(row.integer(3)),
-        folders: folders
+        folders: folders,
+        updatedAt: updated
       )
     }.first
   }
@@ -177,7 +189,7 @@ actor ScanIndex {
     return Dictionary(grouping: rows, by: \.parent).mapValues { $0.map(\.folder) }
   }
 
-  private func children(of parent: Int64, in database: SQLiteDatabase) throws -> [IndexedFolder] {
+  func children(of parent: Int64, in database: SQLiteDatabase) throws -> [IndexedFolder] {
     try database.rows(
       """
       SELECT id, name, total_bytes, last_modified, last_accessed,
@@ -198,16 +210,32 @@ actor ScanIndex {
   }
 
   /// Replaces the stored scan. A damaged file is thrown away and rebuilt.
-  func save(_ result: ScanResult, finishedAt: Date) throws {
+  func save(_ result: ScanResult, finishedAt: Date, cursor: EventCursor? = nil) throws {
     do {
-      try write(result, finishedAt: finishedAt)
+      try write(result, finishedAt: finishedAt, cursor: cursor)
     } catch let error as SQLiteError where error.isDamagedFile {
       try FileManager.default.removeItem(at: file)
-      try write(result, finishedAt: finishedAt)
+      try write(result, finishedAt: finishedAt, cursor: cursor)
     }
   }
 
-  private func write(_ result: ScanResult, finishedAt: Date) throws {
+  /// Where to read changes from. `nil` if the stored scan can't be updated.
+  func cursor() throws -> EventCursor? {
+    guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return nil }
+    let database = try open()
+    guard try database.integer("PRAGMA user_version") == Self.schemaVersion, try hasCursor(database) else {
+      return nil
+    }
+    return try database.rows("SELECT event_id, volume FROM sync") { row in
+      EventCursor(eventID: UInt64(bitPattern: row.integer(0)), volume: row.text(1))
+    }.first
+  }
+
+  private func hasCursor(_ database: SQLiteDatabase) throws -> Bool {
+    try database.integer("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sync'") > 0
+  }
+
+  private func write(_ result: ScanResult, finishedAt: Date, cursor: EventCursor?) throws {
     let database = try open()
     // One transaction: a crash or a cancel leaves the previous scan intact.
     try database.execute("BEGIN IMMEDIATE")
@@ -224,31 +252,74 @@ actor ScanIndex {
         .integer(Int64(result.unreadable.count)),
       ]
     )
-    let insert = try database.prepare(
-      "INSERT INTO folder VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL)"
-    )
+    let insert = try database.prepare(Self.insertFolder)
     for folder in result.folders {
-      try insert.run([
-        .integer(Int64(folder.id)),
-        folder.parentID.map { .integer(Int64($0)) } ?? .null,
-        .text(folder.name),
-        .integer(folder.ownBytes),
-        .integer(folder.totalBytes),
-        .integer(folder.approximateBytes),
-        .integer(folder.purgeableBytes),
-        .integer(Int64(folder.fileCount)),
-        .date(folder.lastModified),
-        .date(folder.lastAccessed),
-      ])
+      try insert.run(Self.values(of: folder, id: folder.id, parent: folder.parentID, name: folder.name))
+    }
+    try Self.markUnreadableAndLinks(of: result, firstID: 0, in: database)
+    if let cursor {
+      try database.run(
+        "INSERT INTO sync VALUES (?, ?, ?)",
+        [.integer(Int64(bitPattern: cursor.eventID)), .text(cursor.volume), .date(finishedAt)]
+      )
     }
     try database.execute("CREATE INDEX folder_by_parent ON folder (parent_id, total_bytes DESC)")
     try database.execute("PRAGMA user_version = \(Self.schemaVersion)")
     try database.execute("COMMIT")
   }
 
+  static let insertFolder = """
+    INSERT INTO folder (
+      id, parent_id, name, own_bytes, total_bytes, approximate_bytes, purgeable_bytes, file_count,
+      last_modified, last_accessed, file_id, own_approximate_bytes, own_purgeable_bytes,
+      own_modified, own_accessed
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """
+
+  static func values(of folder: FolderNode, id: Int, parent: Int?, name: String) -> [SQLiteValue] {
+    [
+      .integer(Int64(id)),
+      parent.map { .integer(Int64($0)) } ?? .null,
+      .text(name),
+      .integer(folder.ownBytes),
+      .integer(folder.totalBytes),
+      .integer(folder.approximateBytes),
+      .integer(folder.purgeableBytes),
+      .integer(Int64(folder.fileCount)),
+      .date(folder.lastModified),
+      .date(folder.lastAccessed),
+      .integer(Int64(bitPattern: folder.fileID)),
+      .integer(folder.own.approximateBytes),
+      .integer(folder.own.purgeableBytes),
+      .date(folder.own.lastModified),
+      .date(folder.own.lastAccessed),
+    ]
+  }
+
+  /// What a scan found besides sizes, for folders stored from `firstID` on.
+  static func markUnreadableAndLinks(of result: ScanResult, firstID: Int, in database: SQLiteDatabase) throws {
+    for folder in result.unreadable {
+      guard let node = result.folders.first(where: { $0.url == folder.url }) else { continue }
+      try database.run("UPDATE folder SET unreadable = 1 WHERE id = ?", [.integer(Int64(firstID + node.id))])
+    }
+    for link in result.links {
+      try insertLink(link.file, folder: Int64(firstID + link.folderID), in: database)
+    }
+  }
+
+  static func insertLink(_ file: FileKey, folder: Int64, in database: SQLiteDatabase) throws {
+    try database.run(
+      "INSERT OR IGNORE INTO link VALUES (?, ?, ?)",
+      [.integer(Int64(file.device)), .integer(Int64(bitPattern: file.fileID)), .integer(folder)]
+    )
+  }
+
   private func createTables(in database: SQLiteDatabase) throws {
     try database.execute("DROP TABLE IF EXISTS scan")
     try database.execute("DROP TABLE IF EXISTS folder")
+    try database.execute("DROP TABLE IF EXISTS link")
+    try database.execute("DROP TABLE IF EXISTS sync")
+    try createUpdateTables(in: database)
     try database.execute(
       """
       CREATE TABLE scan (
@@ -277,13 +348,33 @@ actor ScanIndex {
         last_modified REAL,
         last_accessed REAL,
         owner TEXT,
-        rule_id TEXT
+        rule_id TEXT,
+        file_id INTEGER NOT NULL,
+        own_approximate_bytes INTEGER NOT NULL,
+        own_purgeable_bytes INTEGER NOT NULL,
+        own_modified REAL,
+        own_accessed REAL,
+        unreadable INTEGER NOT NULL DEFAULT 0
       )
       """
     )
   }
 
-  private func open() throws -> SQLiteDatabase {
+  /// What updating the scan needs besides the folders.
+  private func createUpdateTables(in database: SQLiteDatabase) throws {
+    try database.execute("CREATE TABLE sync (event_id INTEGER NOT NULL, volume TEXT NOT NULL, updated_at REAL)")
+    try database.execute(
+      """
+      CREATE TABLE link (
+        device INTEGER NOT NULL, file_id INTEGER NOT NULL, folder_id INTEGER NOT NULL,
+        PRIMARY KEY (device, file_id)
+      );
+      CREATE INDEX link_by_folder ON link (folder_id)
+      """
+    )
+  }
+
+  func open() throws -> SQLiteDatabase {
     var directory = file.deletingLastPathComponent()
     try FileManager.default.createDirectory(
       at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700]

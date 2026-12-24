@@ -121,7 +121,7 @@ public struct GuessFeature {
         // What was shown is for the settings of that moment.
         guard aiClient.settings() == confirmation.settings else { return .none }
         var settings = confirmation.settings
-        settings.approvedAddress = settings.server?.baseURL.absoluteString
+        settings.approvedAddress = settings.approvalAddress
         aiClient.saveSettings(settings)
         return ask(&state, confirmation.card, settings)
 

@@ -20,11 +20,29 @@ public struct SettingsRootView: View {
         AISettingsView(store: store)
       }
       Tab("Automation", systemImage: "clock") {
-        ContentUnavailableView("Nothing to set yet", systemImage: "clock")
+        AlertSettingsView()
       }
     }
     .frame(width: 640, height: 680)
     .tint(Palette.accent)
+  }
+}
+
+/// The alerts part of Automation: for now, the limit the menu bar warns below.
+struct AlertSettingsView: View {
+  @Shared(.appStorage("lowSpaceLimitGB")) private var limitGB = 20
+
+  var body: some View {
+    Form {
+      Section("Alerts") {
+        Picker("Low disk space warning in the menu bar", selection: Binding($limitGB)) {
+          ForEach(MenuBarFeature.limits, id: \.self) { limit in
+            Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
+          }
+        }
+      }
+    }
+    .formStyle(.grouped)
   }
 }
 
@@ -51,11 +69,13 @@ struct AISettingsView: View {
             .openAICompatible, "Ollama or LM Studio on this Mac, OpenAI, or your own.",
             "Depends on the server", "arrow.up.forward.square"
           )
+          option(.anthropic, "Claude, with your own API key.", "Leaves this Mac", "arrow.up.forward.square")
         }
         .pickerStyle(.radioGroup)
         .labelsHidden()
       }
       if store.settings.provider == .openAICompatible { server }
+      if store.settings.provider == .anthropic { anthropic }
       Section {
         Text(
           """
@@ -78,31 +98,60 @@ struct AISettingsView: View {
       Text(addressNote)
         .detailStyle()
       TextField("Model", text: Binding(get: { store.settings.model }, set: { store.send(.modelChanged($0)) }))
-      HStack {
-        SecureField(
-          "API key, optional",
-          text: Binding(get: { store.keyText }, set: { store.send(.keyTextChanged($0)) }),
-          prompt: Text(store.hasKey ? "Saved in your Keychain" : "Most local servers don't need one")
-        )
-        Button("Test") { store.send(.testTapped) }
-          .disabled(store.settings.server == nil || store.test == .testing)
-        if store.hasKey {
-          Button("Remove Key") { store.send(.removeKeyTapped) }
-        }
-      }
+      keyRow(
+        "API key, optional", empty: "Most local servers don't need one",
+        canTest: store.settings.server != nil
+      )
       if store.hasKey, !store.settings.isKeyForThisAddress {
         Text("The saved key was typed for another address, so it isn't sent. Type a key for this one.")
           .detailStyle()
       }
       testResult
-      Stepper(
-        "Requests per scan: \(store.settings.requestsPerScan)",
-        value: Binding(get: { store.settings.requestsPerScan }, set: { store.send(.limitChanged($0)) }),
-        in: 1...200
+      requestLimit
+    }
+  }
+
+  private var anthropic: some View {
+    Section {
+      TextField(
+        "Model",
+        text: Binding(get: { store.settings.claudeModel }, set: { store.send(.modelChanged($0)) })
       )
-      Text("Vassoura stops asking after this many folders in one scan.")
+      keyRow(
+        "API key", empty: "Paste your key",
+        canTest: !store.settings.claudeModel.isEmpty && (store.hasKey || !store.keyText.isEmpty)
+      )
+      testResult
+      requestLimit
+      Text("Each request is billed to your Anthropic account.")
         .detailStyle()
     }
+  }
+
+  private func keyRow(_ title: String, empty: String, canTest: Bool) -> some View {
+    HStack {
+      SecureField(
+        title,
+        text: Binding(get: { store.keyText }, set: { store.send(.keyTextChanged($0)) }),
+        prompt: Text(store.hasKey ? "Saved in your Keychain" : empty)
+      )
+      Button("Test") { store.send(.testTapped) }
+        .disabled(!canTest || store.test == .testing)
+      if store.hasKey {
+        Button("Remove Key") { store.send(.removeKeyTapped) }
+      }
+    }
+  }
+
+  @ViewBuilder
+  private var requestLimit: some View {
+    Stepper(
+      "Requests per scan: \(store.settings.requestsPerScan)",
+      value: Binding(get: { store.settings.requestsPerScan }, set: { store.send(.limitChanged($0)) }),
+      in: 1...200
+    )
+    Text("Vassoura stops asking after this many folders in one scan.")
+      .detailStyle()
   }
 
   @ViewBuilder

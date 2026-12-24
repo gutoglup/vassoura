@@ -11,7 +11,11 @@ public struct ScanIndexClient: Sendable {
   public var children: @Sendable (_ path: [String]) async throws -> [IndexedFolder]
   /// Searches the whole stored scan.
   public var find: @Sendable (_ visit: @escaping @Sendable ([String]) -> FolderVisit) async throws -> [FoundFolder]
-  public var save: @Sendable (_ result: ScanResult, _ finishedAt: Date) async throws -> Void
+  public var save: @Sendable (_ result: ScanResult, _ finishedAt: Date, _ cursor: EventCursor?) async throws -> Void
+  /// Where to read changes from, or `nil` if only a full scan can refresh.
+  public var cursor: @Sendable () async throws -> EventCursor?
+  /// Reads again only the folders that changed.
+  public var update: @Sendable (_ changes: FileChanges, _ date: Date) async throws -> IndexUpdate
 }
 
 extension ScanIndexClient: DependencyKey {
@@ -21,12 +25,15 @@ extension ScanIndexClient: DependencyKey {
       load: { try await index.load() },
       children: { try await index.children(of: $0) },
       find: { try await index.find($0) },
-      save: { try await index.save($0, finishedAt: $1) }
+      save: { try await index.save($0, finishedAt: $1, cursor: $2) },
+      cursor: { try await index.cursor() },
+      update: { try await index.update($0, at: $1) }
     )
   }
 
   public static let previewValue = Self(
-    load: { nil }, children: { _ in [] }, find: { _ in [] }, save: { _, _ in }
+    load: { nil }, children: { _ in [] }, find: { _ in [] }, save: { _, _, _ in },
+    cursor: { nil }, update: { _, _ in .unchanged }
   )
 
   public static let testValue = Self()

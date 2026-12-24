@@ -180,8 +180,8 @@ public struct SweepFeature {
     Reduce { state, action in
       switch action {
       case .scanChanged:
-        guard let scan = state.scan, scan.finishedAt != state.searchedScan else { return .none }
-        state.searchedScan = scan.finishedAt
+        guard let scan = state.scan, scan.updatedAt != state.searchedScan else { return .none }
+        state.searchedScan = scan.updatedAt
         state.isSearching = true
         return .merge(loadFreeSpace(scan.root), search(scan.root))
 

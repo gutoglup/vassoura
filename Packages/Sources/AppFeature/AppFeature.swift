@@ -65,6 +65,8 @@ public struct AppFeature {
     case scanProgressed(ScanProgress)
     case scanSaved(IndexedScan?)
     case scanFailed
+    case indexUpdated(IndexedScan?)
+    case fullScanNeeded
     case folders(FoldersFeature.Action)
     case sweep(SweepFeature.Action)
     case history(HistoryFeature.Action)
@@ -75,6 +77,7 @@ public struct AppFeature {
   @Dependency(\.diskAccess) var diskAccess
   @Dependency(\.scanClient) var scanClient
   @Dependency(\.scanIndex) var scanIndex
+  @Dependency(\.fileEvents) var fileEvents
   @Dependency(\.date) var date
   @Dependency(\.scanHistory) var scanHistory
 
@@ -102,9 +105,12 @@ public struct AppFeature {
         }
 
       case .becameActive:
-        return .run { [diskAccess] send in
-          await send(.diskAccessChecked(diskAccess.status()))
-        }
+        return .merge(
+          .run { [diskAccess] send in
+            await send(.diskAccessChecked(diskAccess.status()))
+          },
+          updateScan(state)
+        )
 
       case let .diskAccessChecked(status):
         state.diskAccess = status
@@ -123,7 +129,14 @@ public struct AppFeature {
         state.lastScan = scan
         // Refresh in the background. The first scan waits for the person to
         // ask, so macOS doesn't prompt for folders as soon as the app opens.
-        return scan == nil ? .none : startScan(&state)
+        return updateScan(state)
+
+      case let .indexUpdated(scan):
+        state.lastScan = scan
+        return .none
+
+      case .fullScanNeeded:
+        return startScan(&state)
 
       case .scanButtonTapped:
         return startScan(&state)
@@ -168,11 +181,39 @@ public struct AppFeature {
 
   /// The history shows what could be swept after each scan.
   private func recordSweepable(_ state: State) -> Effect<Action> {
-    guard let scan = state.sweep.scan else { return .none }
+    // After an update the totals in the history are older than what is swept.
+    guard let scan = state.sweep.scan, scan.updatedAt == scan.finishedAt else { return .none }
     let bytes = state.sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes }
     return .run { [scanHistory] _ in
       try? await scanHistory.setSweepable(bytes, scan.finishedAt)
     }
+  }
+
+  /// Reads again only what changed since the stored scan. A full scan
+  /// cancels this, and replaces whatever it did.
+  private func updateScan(_ state: State) -> Effect<Action> {
+    guard let root = state.lastScan?.root, !state.isScanning else { return .none }
+    // What is being cleaned is scanned again when it ends.
+    if case .cleaning = state.sweep.phase { return .none }
+    return .run { [fileEvents, scanIndex, date] send in
+      guard let cursor = try await scanIndex.cursor(),
+        let changes = await fileEvents.changes(root, cursor)
+      else {
+        // Without a complete list of changes, only a full scan is right.
+        try Task.checkCancellation()
+        await send(.fullScanNeeded)
+        return
+      }
+      switch try await scanIndex.update(changes, date.now) {
+      case .unchanged: break
+      case .changed: await send(.indexUpdated(try await scanIndex.load()))
+      case .needsFullScan: await send(.fullScanNeeded)
+      }
+    } catch: { error, send in
+      guard !(error is CancellationError) else { return }
+      await send(.fullScanNeeded)
+    }
+    .cancellable(id: CancelID.scan, cancelInFlight: true)
   }
 
   private func startScan(_ state: inout State) -> Effect<Action> {
@@ -180,14 +221,16 @@ public struct AppFeature {
     state.isScanning = true
     state.scanFailed = false
     let request = ScanRequest(root: state.lastScan?.root ?? .homeDirectory)
-    return .run { [scanClient, scanIndex, scanHistory, date] send in
+    return .run { [scanClient, scanIndex, scanHistory, fileEvents, date] send in
+      // Taken before reading, so that what changes during the scan is read again.
+      let cursor = await fileEvents.cursor(request.root)
       for try await event in scanClient.scan(request) {
         switch event {
         case .progress(let progress):
           await send(.scanProgressed(progress))
         case .finished(let result):
           let finishedAt = date.now
-          try await scanIndex.save(result, finishedAt)
+          try await scanIndex.save(result, finishedAt, cursor)
           // A history that can't be written doesn't fail the scan.
           try? await scanHistory.record(result, finishedAt)
           await send(.scanSaved(try await scanIndex.load()))

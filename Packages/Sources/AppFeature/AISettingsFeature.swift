@@ -49,12 +49,15 @@ public struct AISettingsFeature {
         // The main window may have saved an approval since.
         state.settings = aiClient.settings()
         state.isAppleAvailable = aiClient.isAppleAvailable()
-        state.hasKey = aiClient.hasKey()
+        state.hasKey = aiClient.hasKey(state.settings.provider)
         return .none
 
       case let .providerSelected(provider):
         guard provider != state.settings.provider else { return .none }
         // A new choice asks again before anything leaves the Mac.
+        // What was typed belongs to the provider it was typed for.
+        state.keyText = ""
+        state.hasKey = aiClient.hasKey(provider)
         return change(&state) {
           $0.provider = provider
           $0.approvedAddress = nil
@@ -68,7 +71,9 @@ public struct AISettingsFeature {
         }
 
       case let .modelChanged(model):
-        return change(&state) { $0.model = model }
+        return change(&state) {
+          if $0.provider == .anthropic { $0.anthropicModel = model } else { $0.model = model }
+        }
 
       case let .limitChanged(limit):
         return change(&state) { $0.requestsPerScan = min(max(limit, 1), 200) }
@@ -81,15 +86,17 @@ public struct AISettingsFeature {
       case .testTapped:
         if let key = APIKey(state.keyText) {
           do {
-            try aiClient.saveKey(key)
+            try aiClient.saveKey(key, state.settings.provider)
           } catch {
             state.test = .failed(AIClient.words(for: error))
             return .none
           }
           state.keyText = ""
           state.hasKey = true
-          state.settings.keyAddress = state.settings.address
-          aiClient.saveSettings(state.settings)
+          if state.settings.provider == .openAICompatible {
+            state.settings.keyAddress = state.settings.address
+            aiClient.saveSettings(state.settings)
+          }
         }
         state.test = .testing
         return .run { [aiClient, settings = state.settings] send in
@@ -106,15 +113,17 @@ public struct AISettingsFeature {
 
       case .removeKeyTapped:
         do {
-          try aiClient.removeKey()
+          try aiClient.removeKey(state.settings.provider)
         } catch {
           state.test = .failed(AIClient.words(for: error))
           return .none
         }
         state.hasKey = false
         state.test = nil
-        state.settings.keyAddress = nil
-        aiClient.saveSettings(state.settings)
+        if state.settings.provider == .openAICompatible {
+          state.settings.keyAddress = nil
+          aiClient.saveSettings(state.settings)
+        }
         return .none
       }
     }
