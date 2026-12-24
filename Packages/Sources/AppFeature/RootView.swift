@@ -1,12 +1,10 @@
 import ComposableArchitecture
 import SwiftUI
 
-/// The app's entry view. It owns the single store for the main window, so
-/// the app target only needs to import this module.
+/// The app's entry view. Its store is shared with the menu bar item, so the
+/// app target only needs to import this module.
 public struct RootView: View {
-  @State private var store = Store(initialState: AppFeature.State()) {
-    AppFeature()
-  }
+  private let store = Stores.app
 
   public init() {}
 
