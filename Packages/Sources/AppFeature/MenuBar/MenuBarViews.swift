@@ -15,13 +15,25 @@ enum Stores {
 
 /// The item in the menu bar.
 public struct MenuBarLabel: View {
+  private let app = Stores.app
   private let store = Stores.menuBar
+  private let mainWindowID: String
+  @Environment(\.openWindow) private var openWindow
 
-  public init() {}
+  public init(mainWindowID: String) {
+    self.mainWindowID = mainWindowID
+  }
 
   public var body: some View {
     Image(nsImage: MenuBarIcon.image(free: store.shortFree, isLow: store.isLow))
       .task { store.send(.task) }
+      // The alert says how much can be swept, so it is looked for after each scan.
+      .onChange(of: app.lastScan?.updatedAt, initial: true) { app.send(.sweep(.scanChanged)) }
+      .onChange(of: app.sweepableBytes) { store.send(.sweepableChanged(app.sweepableBytes)) }
+      .onChange(of: store.openRequests) {
+        openWindow(id: mainWindowID)
+        NSApp.activate()
+      }
   }
 }
 
@@ -39,16 +51,13 @@ public struct MenuBarRootView: View {
   }
 
   public var body: some View {
-    let sweep = app.sweep
     MenuBarPanel(
       freeBytes: menuBar.freeBytes,
       limitGB: menuBar.limitGB,
       isLow: menuBar.isLow,
-      scannedAt: app.lastScan?.finishedAt,
+      scannedAt: app.lastScan?.updatedAt,
       isScanning: app.isScanning,
-      sweepableBytes: sweep.isSearching
-        ? nil
-        : sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes },
+      sweepableBytes: app.sweepableBytes,
       open: {
         openWindow(id: mainWindowID)
         NSApp.activate()
@@ -64,6 +73,6 @@ public struct MenuBarRootView: View {
       app.send(.onAppear)
     }
     // The window may be closed, so the panel asks for the suggestions itself.
-    .onChange(of: app.lastScan?.finishedAt, initial: true) { app.send(.sweep(.scanChanged)) }
+    .onChange(of: app.lastScan?.updatedAt, initial: true) { app.send(.sweep(.scanChanged)) }
   }
 }

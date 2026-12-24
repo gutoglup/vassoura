@@ -35,10 +35,16 @@ struct AlertSettingsView: View {
   var body: some View {
     Form {
       Section("Alerts") {
-        Picker("Low disk space warning in the menu bar", selection: Binding($limitGB)) {
+        Picker("Low disk space", selection: Binding($limitGB)) {
           ForEach(MenuBarFeature.limits, id: \.self) { limit in
             Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
           }
+        }
+        Text("Below the limit, the menu bar shows a warning and a notification is sent.")
+          .detailStyle()
+        if Stores.menuBar.notificationsDenied {
+          Text("Notifications are off for Vassoura. Allow them in System Settings, Notifications.")
+            .detailStyle()
         }
       }
     }
