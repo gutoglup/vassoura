@@ -64,6 +64,8 @@ public struct AppFeature {
     case scanProgressed(ScanProgress)
     case scanSaved(IndexedScan?)
     case scanFailed
+    case indexUpdated(IndexedScan?)
+    case fullScanNeeded
     case folders(FoldersFeature.Action)
     case sweep(SweepFeature.Action)
   }
@@ -73,6 +75,7 @@ public struct AppFeature {
   @Dependency(\.diskAccess) var diskAccess
   @Dependency(\.scanClient) var scanClient
   @Dependency(\.scanIndex) var scanIndex
+  @Dependency(\.fileEvents) var fileEvents
   @Dependency(\.date) var date
 
   public init() {}
@@ -96,9 +99,12 @@ public struct AppFeature {
         }
 
       case .becameActive:
-        return .run { [diskAccess] send in
-          await send(.diskAccessChecked(diskAccess.status()))
-        }
+        return .merge(
+          .run { [diskAccess] send in
+            await send(.diskAccessChecked(diskAccess.status()))
+          },
+          updateScan(state)
+        )
 
       case let .diskAccessChecked(status):
         state.diskAccess = status
@@ -117,7 +123,14 @@ public struct AppFeature {
         state.lastScan = scan
         // Refresh in the background. The first scan waits for the person to
         // ask, so macOS doesn't prompt for folders as soon as the app opens.
-        return scan == nil ? .none : startScan(&state)
+        return updateScan(state)
+
+      case let .indexUpdated(scan):
+        state.lastScan = scan
+        return .none
+
+      case .fullScanNeeded:
+        return startScan(&state)
 
       case .scanButtonTapped:
         return startScan(&state)
@@ -149,18 +162,47 @@ public struct AppFeature {
     }
   }
 
+  /// Reads again only what changed since the stored scan. A full scan
+  /// cancels this, and replaces whatever it did.
+  private func updateScan(_ state: State) -> Effect<Action> {
+    guard let root = state.lastScan?.root, !state.isScanning else { return .none }
+    // What is being cleaned is scanned again when it ends.
+    if case .cleaning = state.sweep.phase { return .none }
+    return .run { [fileEvents, scanIndex, date] send in
+      guard let cursor = try await scanIndex.cursor(),
+        let changes = await fileEvents.changes(root, cursor)
+      else {
+        // Without a complete list of changes, only a full scan is right.
+        try Task.checkCancellation()
+        await send(.fullScanNeeded)
+        return
+      }
+      switch try await scanIndex.update(changes, date.now) {
+      case .unchanged: break
+      case .changed: await send(.indexUpdated(try await scanIndex.load()))
+      case .needsFullScan: await send(.fullScanNeeded)
+      }
+    } catch: { error, send in
+      guard !(error is CancellationError) else { return }
+      await send(.fullScanNeeded)
+    }
+    .cancellable(id: CancelID.scan, cancelInFlight: true)
+  }
+
   private func startScan(_ state: inout State) -> Effect<Action> {
     guard !state.isScanning else { return .none }
     state.isScanning = true
     state.scanFailed = false
     let request = ScanRequest(root: state.lastScan?.root ?? .homeDirectory)
-    return .run { [scanClient, scanIndex, date] send in
+    return .run { [scanClient, scanIndex, fileEvents, date] send in
+      // Taken before reading, so that what changes during the scan is read again.
+      let cursor = await fileEvents.cursor(request.root)
       for try await event in scanClient.scan(request) {
         switch event {
         case .progress(let progress):
           await send(.scanProgressed(progress))
         case .finished(let result):
-          try await scanIndex.save(result, date.now)
+          try await scanIndex.save(result, date.now, cursor)
           await send(.scanSaved(try await scanIndex.load()))
         }
       }

@@ -47,8 +47,30 @@ public struct FolderNode: Equatable, Identifiable, Sendable {
   /// Newest access date of any file below this folder.
   public internal(set) var lastAccessed: Date?
   public internal(set) var childIDs: [ID] = []
+  /// Inode of the folder, to notice another folder that took its name.
+  var fileID: UInt64 = 0
+  /// What the folder says by itself, before adding what is below it.
+  var own = OwnValues()
 
   public var name: String { url.lastPathComponent }
+}
+
+struct OwnValues: Equatable, Sendable {
+  var approximateBytes: Int64 = 0
+  var purgeableBytes: Int64 = 0
+  var lastModified: Date?
+  var lastAccessed: Date?
+}
+
+/// A file with several names, and the folder its bytes were counted in.
+struct LinkClaim: Equatable, Sendable {
+  let file: FileKey
+  let folderID: FolderNode.ID
+}
+
+struct FileKey: Hashable, Sendable {
+  let device: UInt32
+  let fileID: UInt64
 }
 
 /// A folder the scanner could not read. Reported, never skipped silently.
@@ -80,6 +102,7 @@ public struct ScanResult: Equatable, Sendable {
   public let purgeableBytes: Int64
   public let fileCount: Int
   public let duration: Duration
+  var links: [LinkClaim] = []
 
   public var rootNode: FolderNode? { folders.first }
   /// Whether the scan is complete, or some folders were unreadable (limited mode).

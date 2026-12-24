@@ -1,4 +1,4 @@
-import AppFeature
+@testable import AppFeature
 import ComposableArchitecture
 import DiskAccessKit
 import Foundation
@@ -85,6 +85,8 @@ struct AppFeatureScanIndexTests {
     } withDependencies: {
       $0.diskAccess.status = { .granted }
       $0.scanIndex.load = { [previous] in previous }
+      $0.scanIndex.cursor = { nil }
+      $0.fileEvents.cursor = { _ in nil }
       // A refresh that never reports anything: the old scan must stay.
       $0.scanClient.scan = { request in
         requested.withValue { $0.append(request.root) }
@@ -97,8 +99,8 @@ struct AppFeatureScanIndexTests {
     await store.receive(.diskAccessChecked(.granted)) { $0.diskAccess = .granted }
     await store.receive(.indexLoaded(previous)) {
       $0.lastScan = previous
-      $0.isScanning = true
     }
+    await store.receive(.fullScanNeeded) { $0.isScanning = true }
     await store.finish()
     #expect(requested.value == [previous.root])
   }
@@ -109,6 +111,7 @@ struct AppFeatureScanIndexTests {
       AppFeature()
     } withDependencies: {
       $0.scanClient.scan = { _ in AsyncThrowingStream { $0.finish(throwing: Failure()) } }
+      $0.fileEvents.cursor = { _ in nil }
       $0.date = .constant(.now)
     }
 
@@ -130,6 +133,7 @@ struct AppFeatureScanIndexTests {
         requested.withValue { $0 += 1 }
         return AsyncThrowingStream { $0.finish() }
       }
+      $0.fileEvents.cursor = { _ in nil }
       $0.date = .constant(.now)
     }
 
@@ -137,5 +141,64 @@ struct AppFeatureScanIndexTests {
     await store.send(.sweep(.delegate(.cleaned)))
     await store.finish()
     #expect(requested.value == 1)
+  }
+
+  @Test func comingBackUpdatesOnlyWhatChanged() async {
+    let cursor = EventCursor(eventID: 1, volume: "volume")
+    let changes = FileChanges(folders: [["a"]], cursor: cursor)
+    let updated = IndexedScan(
+      root: previous.root, finishedAt: previous.finishedAt, totalBytes: 20, unreadableCount: 0, folders: [],
+      updatedAt: Date(timeIntervalSinceReferenceDate: 60)
+    )
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = previous
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.diskAccess.status = { .granted }
+      $0.scanIndex.cursor = { cursor }
+      $0.fileEvents.changes = { _, _ in changes }
+      $0.scanIndex.update = { _, _ in .changed }
+      $0.scanIndex.load = { updated }
+      $0.date = .constant(.now)
+    }
+
+    // No full scan: `scanClient` is left unimplemented.
+    await store.send(.becameActive)
+    await store.receive(.diskAccessChecked(.granted))
+    await store.receive(.indexUpdated(updated)) { $0.lastScan = updated }
+  }
+
+  @Test func nothingIsUpdatedWhileCleaning() async {
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = previous
+    state.sweep.phase = .cleaning(SweepFeature.Run(batch: []))
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.diskAccess.status = { .granted }
+    }
+
+    await store.send(.becameActive)
+    await store.receive(.diskAccessChecked(.granted))
+  }
+
+  @Test func droppedEventsFallBackToAFullScan() async {
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = previous
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.diskAccess.status = { .granted }
+      $0.scanIndex.cursor = { EventCursor(eventID: 1, volume: "volume") }
+      $0.fileEvents.changes = { _, _ in nil }
+      $0.fileEvents.cursor = { _ in nil }
+      $0.scanClient.scan = { _ in AsyncThrowingStream { $0.finish() } }
+      $0.date = .constant(.now)
+    }
+
+    await store.send(.becameActive)
+    await store.receive(.diskAccessChecked(.granted))
+    await store.receive(.fullScanNeeded) { $0.isScanning = true }
   }
 }
