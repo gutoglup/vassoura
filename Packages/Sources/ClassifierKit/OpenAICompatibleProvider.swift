@@ -118,17 +118,21 @@ private struct Message: Decodable {
 }
 
 extension OpenAICompatibleProvider {
-  private func body(for card: FolderCard) throws -> Data {
+  /// The part of the request about the folder.
+  static func userMessage(for card: FolderCard) throws -> String {
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
     encoder.dateEncodingStrategy = .iso8601
-    let metadata = String(bytes: try encoder.encode(card), encoding: .utf8) ?? ""
+    return "Folder metadata:\n" + (String(bytes: try encoder.encode(card), encoding: .utf8) ?? "")
+  }
+
+  private func body(for card: FolderCard) throws -> Data {
     let request: [String: Any] = [
       "model": server.model,
       "stream": false,
       "messages": [
         ["role": "system", "content": Self.instructions],
-        ["role": "user", "content": "Folder metadata:\n" + metadata],
+        ["role": "user", "content": try Self.userMessage(for: card)],
       ],
       "response_format": [
         "type": "json_schema",

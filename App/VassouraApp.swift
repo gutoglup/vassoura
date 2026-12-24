@@ -8,5 +8,13 @@ struct VassouraApp: App {
       RootView()
     }
     .windowToolbarStyle(.unified)
+
+    Window("What Was Sent", id: SentLogRootView.windowID) {
+      SentLogRootView()
+    }
+
+    Settings {
+      SettingsRootView()
+    }
   }
 }

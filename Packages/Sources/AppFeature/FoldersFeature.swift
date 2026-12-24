@@ -46,6 +46,8 @@ public struct FoldersFeature {
     public var isInspectingProjects = false
     /// What the list shows, after expansion and filters.
     public var rows: [Row] = []
+    /// The AI guess about the selected folder.
+    public var guess = GuessFeature.State()
 
     public init(scan: IndexedScan? = nil) {
       self.scan = scan
@@ -83,6 +85,7 @@ public struct FoldersFeature {
     case onlyOldToggled(Bool)
     case revealTapped(URL)
     case copyPathTapped(URL)
+    case guess(GuessFeature.Action)
   }
 
   @Dependency(\.scanIndex) var scanIndex
@@ -97,10 +100,14 @@ public struct FoldersFeature {
   public init() {}
 
   public var body: some ReducerOf<Self> {
+    Scope(state: \.guess, action: \.guess) {
+      GuessFeature()
+    }
     Reduce { state, action in
       switch action {
       case .scanChanged:
-        guard let root = state.scan?.root else { return .none }
+        guard let scan = state.scan else { return .none }
+        let root = scan.root
         // A project may have changed since: forget until it is read again.
         let inspected = state.projects
         state.sweepable?.removeAll { inspected[$0.path] != nil }
@@ -108,6 +115,7 @@ public struct FoldersFeature {
         state.isInspectingProjects = true
         rebuild(&state)
         return .merge(
+          .send(.guess(.scanChanged(scan.finishedAt))),
           .run { [volume] send in await send(.freeSpaceLoaded(volume.freeBytes(root))) },
           // Open folders stay open: read their new contents.
           .merge(state.expanded.union(state.revealed).map(load)),
@@ -158,6 +166,9 @@ public struct FoldersFeature {
 
       case let .rowSelected(path):
         state.selection = path
+        return .send(.guess(.selected(target(path, state))))
+
+      case .guess:
         return .none
 
       case let .onlySweepableToggled(isOn):
@@ -175,6 +186,14 @@ public struct FoldersFeature {
         return .run { [fileActions] _ in await fileActions.copyPath(url) }
       }
     }
+  }
+
+  /// Only a folder that no rule knows is worth a guess.
+  private func target(_ path: Path?, _ state: State) -> GuessFeature.Target? {
+    guard let row = state.rows.first(where: { $0.path == path }),
+      row.verdict.ruleID == nil, row.verdict.status == .review, row.project == nil
+    else { return nil }
+    return GuessFeature.Target(path: row.path, url: row.url, sizeInBytes: row.sizeInBytes, lastUsed: row.lastUsed)
   }
 
   /// Looks through the whole scan for what can be swept: first what the rules
