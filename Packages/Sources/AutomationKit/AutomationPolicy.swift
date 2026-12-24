@@ -125,6 +125,15 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
   /// How late a run may start, for a Mac that was asleep at the chosen time.
   static let tolerance: TimeInterval = 3 * 60 * 60
 
+  /// When the next run is planned, or `nil` if there is none to announce.
+  public func nextRun(after now: Date, calendar: Calendar) -> Date? {
+    guard isEnabled, Category.allCases.contains(where: { self[$0].isOn }) else { return nil }
+    return (0...7).lazy
+      .compactMap { calendar.date(byAdding: .day, value: $0, to: now) }
+      .compactMap { calendar.date(bySettingHour: hour, minute: 0, second: 0, of: $0) }
+      .first { $0 > now && frequency.includes(weekday: calendar.component(.weekday, from: $0)) }
+  }
+
   /// Whether a run should happen now.
   public func isDue(at now: Date, lastRun: Date?, calendar: Calendar) -> Bool {
     guard isEnabled,

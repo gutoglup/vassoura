@@ -16,11 +16,6 @@ struct Scanner: Sendable {
     let outcome: Result<[RawEntry], DirectoryReader.ReadFailure>
   }
 
-  private struct FileKey: Hashable {
-    let device: UInt32
-    let fileID: UInt64
-  }
-
   /// Everything the coordinating task accumulates. Only that task touches it.
   private struct State {
     var folders: [FolderNode]
@@ -28,6 +23,7 @@ struct Scanner: Sendable {
     var unreadable: [UnreadableFolder] = []
     var progress = ScanProgress()
     var seenLinks: Set<FileKey> = []
+    var links: [LinkClaim] = []
     let rootDevice: UInt32?
     let crossesVolumes: Bool
 
@@ -50,6 +46,7 @@ struct Scanner: Sendable {
         let id = folders.count
         let url = folders[folderID].url.appending(path: entry.name, directoryHint: .isDirectory)
         var child = FolderNode(id: id, parentID: folderID, url: url)
+        child.fileID = entry.fileID
         child.lastModified = entry.modified
         folders.append(child)
         folders[folderID].childIDs.append(id)
@@ -63,9 +60,13 @@ struct Scanner: Sendable {
     private mutating func addFile(_ entry: RawEntry, to folderID: FolderNode.ID) {
       // A symlink is a small file of its own: its target is never followed.
       var bytes = entry.allocatedBytes
-      if entry.kind == .file, entry.linkCount > 1,
-         !seenLinks.insert(FileKey(device: entry.device, fileID: entry.fileID)).inserted {
-        bytes = 0 // another name of a file already counted
+      if entry.kind == .file, entry.linkCount > 1 {
+        let key = FileKey(device: entry.device, fileID: entry.fileID)
+        if seenLinks.insert(key).inserted {
+          links.append(LinkClaim(file: key, folderID: folderID))
+        } else {
+          bytes = 0 // another name of a file already counted
+        }
       }
       progress.filesScanned += 1
       var node = folders[folderID]
@@ -83,15 +84,57 @@ struct Scanner: Sendable {
     }
   }
 
+  /// Reads the tree one folder at a time, without suspending, for the small
+  /// trees an update of the index adds. `counted` are files whose bytes some
+  /// folder outside the tree already has.
+  func walk(counted: Set<FileKey>) throws -> ScanResult {
+    let rootURL = request.root.standardizedFileURL
+    var state = state(at: rootURL)
+    state.seenLinks = counted
+    while let id = state.pending.popLast() {
+      try Task.checkCancellation()
+      let url = state.folders[id].url
+      state.apply(FolderRead(folderID: id, url: url, outcome: DirectoryReader.read(url.path)))
+    }
+    return result(state, root: rootURL, duration: .zero)
+  }
+
+  private func state(at rootURL: URL) -> State {
+    var root = FolderNode(id: 0, parentID: nil, url: rootURL)
+    var info = stat()
+    if lstat(rootURL.path, &info) == 0 {
+      root.fileID = UInt64(info.st_ino)
+      root.lastModified = Self.modified(info)
+    }
+    return State(
+      folders: [root],
+      rootDevice: Self.device(of: rootURL.path),
+      crossesVolumes: request.crossesVolumes
+    )
+  }
+
+  private func result(_ finished: State, root rootURL: URL, duration: Duration) -> ScanResult {
+    var state = finished
+    Self.rollUp(&state.folders)
+    let root = state.folders[0]
+    return ScanResult(
+      root: rootURL,
+      folders: state.folders,
+      unreadable: state.unreadable,
+      totalBytes: root.totalBytes,
+      approximateBytes: root.approximateBytes,
+      purgeableBytes: root.purgeableBytes,
+      fileCount: state.progress.filesScanned,
+      duration: duration,
+      links: state.links
+    )
+  }
+
   func run() async throws -> ScanResult {
     let clock = ContinuousClock()
     let started = clock.now
     let rootURL = request.root.standardizedFileURL
-    var state = State(
-      folders: [FolderNode(id: 0, parentID: nil, url: rootURL)],
-      rootDevice: Self.device(of: rootURL.path),
-      crossesVolumes: request.crossesVolumes
-    )
+    var state = state(at: rootURL)
     var lastReport = clock.now
     var inFlight = 0
 
@@ -123,23 +166,19 @@ struct Scanner: Sendable {
     if let first = state.unreadable.first, first.url == rootURL {
       throw ScanError.rootNotReadable(first)
     }
-    Self.rollUp(&state.folders)
-    let root = state.folders[0]
-    return ScanResult(
-      root: rootURL,
-      folders: state.folders,
-      unreadable: state.unreadable,
-      totalBytes: root.totalBytes,
-      approximateBytes: root.approximateBytes,
-      purgeableBytes: root.purgeableBytes,
-      fileCount: state.progress.filesScanned,
-      duration: clock.now - started
-    )
+    return result(state, root: rootURL, duration: clock.now - started)
   }
 
   /// Folders are appended after their parent, so walking backwards sees every
   /// child before its parent.
   private static func rollUp(_ folders: inout [FolderNode]) {
+    for index in folders.indices {
+      let node = folders[index]
+      folders[index].own = OwnValues(
+        approximateBytes: node.approximateBytes, purgeableBytes: node.purgeableBytes,
+        lastModified: node.lastModified, lastAccessed: node.lastAccessed
+      )
+    }
     for index in folders.indices.reversed() {
       folders[index].totalBytes += folders[index].ownBytes
       guard let parent = folders[index].parentID else { continue }
@@ -156,7 +195,12 @@ struct Scanner: Sendable {
     code == EACCES || code == EPERM ? .permissionDenied : .other(errno: code)
   }
 
-  private static func device(of path: String) -> UInt32? {
+  static func modified(_ info: stat) -> Date {
+    let time = info.st_mtimespec
+    return Date(timeIntervalSince1970: TimeInterval(time.tv_sec) + TimeInterval(time.tv_nsec) / 1e9)
+  }
+
+  static func device(of path: String) -> UInt32? {
     var info = stat()
     guard lstat(path, &info) == 0 else { return nil }
     return UInt32(truncatingIfNeeded: info.st_dev)

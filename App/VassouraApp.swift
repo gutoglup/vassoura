@@ -1,6 +1,13 @@
 import AppFeature
 import SwiftUI
 
+/// Closing the window leaves the app in the menu bar.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+  func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+    false
+  }
+}
+
 /// Starts the app, or only the nightly cleanup when the launch agent asks.
 @main
 enum Launcher {
@@ -18,6 +25,8 @@ enum Launcher {
 }
 
 struct VassouraApp: App {
+  @NSApplicationDelegateAdaptor private var delegate: AppDelegate
+
   var body: some Scene {
     Window("Vassoura", id: "main") {
       RootView()
@@ -31,5 +40,12 @@ struct VassouraApp: App {
     Settings {
       SettingsRootView()
     }
+
+    MenuBarExtra {
+      MenuBarRootView(mainWindowID: "main")
+    } label: {
+      MenuBarLabel()
+    }
+    .menuBarExtraStyle(.window)
   }
 }

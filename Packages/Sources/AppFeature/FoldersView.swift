@@ -14,7 +14,7 @@ struct FoldersView: View {
 
   var body: some View {
     content
-      .onChange(of: store.lastScan?.finishedAt, initial: true) {
+      .onChange(of: store.lastScan?.updatedAt, initial: true) {
         folders.send(.scanChanged)
       }
       .sheet(item: confirmation) { confirmation in
@@ -150,7 +150,7 @@ struct FoldersView: View {
 
   private func details(_ scan: IndexedScan) -> String {
     let size = scan.totalBytes.formatted(.byteCount(style: .file))
-    let when = scan.finishedAt.formatted(RelativeDate.style)
+    let when = scan.updatedAt.formatted(RelativeDate.style)
     let details = "\(size) scanned \(when)"
     return store.scanFailed ? "\(details) · last refresh failed" : details
   }

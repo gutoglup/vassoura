@@ -32,6 +32,21 @@ public struct SettingsRootView: View {
   }
 }
 
+/// The alerts part of Automation: for now, the limit the menu bar warns below.
+struct AlertSettingsView: View {
+  @Shared(.appStorage("lowSpaceLimitGB")) private var limitGB = 20
+
+  var body: some View {
+    Section("Alerts") {
+      Picker("Low disk space warning in the menu bar", selection: Binding($limitGB)) {
+        ForEach(MenuBarFeature.limits, id: \.self) { limit in
+          Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
+        }
+      }
+    }
+  }
+}
+
 struct AISettingsView: View {
   let store: StoreOf<AISettingsFeature>
   @Environment(\.openWindow) private var openWindow

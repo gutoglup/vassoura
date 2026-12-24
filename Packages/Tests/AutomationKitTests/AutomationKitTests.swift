@@ -47,6 +47,16 @@ struct AutomationPolicyTests {
     #expect(!policy.isDue(at: time(3, day: 26), lastRun: nil, calendar: calendar))
   }
 
+  @Test func announcesTheNextRun() {
+    var policy = AutomationPolicy()
+    #expect(policy.nextRun(after: time(1), calendar: calendar) == nil)
+    policy.isEnabled = true
+    #expect(policy.nextRun(after: time(1), calendar: calendar) == time(3))
+    #expect(policy.nextRun(after: time(3), calendar: calendar) == time(3, day: 25))
+    policy.frequency = .saturdayNight
+    #expect(policy.nextRun(after: time(1), calendar: calendar) == time(3, day: 27))
+  }
+
   @Test func saysWhatWillHappen() {
     var policy = AutomationPolicy()
     policy.isEnabled = true

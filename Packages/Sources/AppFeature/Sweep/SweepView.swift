@@ -17,7 +17,7 @@ struct SweepView: View {
   var body: some View {
     content
       .frame(maxWidth: .infinity, maxHeight: .infinity)
-      .onChange(of: store.lastScan?.finishedAt, initial: true) { sweep.send(.scanChanged) }
+      .onChange(of: store.lastScan?.updatedAt, initial: true) { sweep.send(.scanChanged) }
       .onAppear { sweep.send(.appeared) }
       .onChange(of: scenePhase) { _, phase in
         if phase == .active { sweep.send(.appeared) }

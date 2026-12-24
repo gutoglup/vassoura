@@ -52,6 +52,7 @@ struct AutomationSettingsView: View {
           .detailStyle()
       }
       .disabled(!store.policy.isEnabled)
+      AlertSettingsView()
     }
     .formStyle(.grouped)
     .onAppear { store.send(.onAppear) }
