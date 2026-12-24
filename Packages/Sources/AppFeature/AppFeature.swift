@@ -13,6 +13,7 @@ public struct AppFeature {
     public var diskAccess: DiskAccessStatus
     public var folders = FoldersFeature.State()
     public var sweep = SweepFeature.State()
+    public var history = HistoryFeature.State()
     /// The last finished scan, from the index or from this run.
     public var lastScan: IndexedScan? {
       get { folders.scan }
@@ -66,6 +67,7 @@ public struct AppFeature {
     case scanFailed
     case folders(FoldersFeature.Action)
     case sweep(SweepFeature.Action)
+    case history(HistoryFeature.Action)
   }
 
   private enum CancelID { case scan }
@@ -74,6 +76,7 @@ public struct AppFeature {
   @Dependency(\.scanClient) var scanClient
   @Dependency(\.scanIndex) var scanIndex
   @Dependency(\.date) var date
+  @Dependency(\.scanHistory) var scanHistory
 
   public init() {}
 
@@ -83,6 +86,9 @@ public struct AppFeature {
     }
     Scope(state: \.sweep, action: \.sweep) {
       SweepFeature()
+    }
+    Scope(state: \.history, action: \.history) {
+      HistoryFeature()
     }
     Reduce { state, action in
       switch action {
@@ -130,7 +136,7 @@ public struct AppFeature {
         state.lastScan = scan
         state.isScanning = false
         state.progress = nil
-        return .none
+        return refreshHistory(state)
 
       case .scanFailed:
         state.scanFailed = true
@@ -143,9 +149,29 @@ public struct AppFeature {
         state.isScanning = false
         return startScan(&state)
 
-      case .folders, .sweep:
+      case .sweep(.searchFinished):
+        return recordSweepable(state)
+
+      case .history(.delegate(.scanRequested)):
+        state.section = .folders
+        return startScan(&state)
+
+      case .folders, .sweep, .history:
         return .none
       }
+    }
+  }
+
+  private func refreshHistory(_ state: State) -> Effect<Action> {
+    state.section == .history ? .send(.history(.appeared)) : .none
+  }
+
+  /// The history shows what could be swept after each scan.
+  private func recordSweepable(_ state: State) -> Effect<Action> {
+    guard let scan = state.sweep.scan else { return .none }
+    let bytes = state.sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes }
+    return .run { [scanHistory] _ in
+      try? await scanHistory.setSweepable(bytes, scan.finishedAt)
     }
   }
 
@@ -154,13 +180,16 @@ public struct AppFeature {
     state.isScanning = true
     state.scanFailed = false
     let request = ScanRequest(root: state.lastScan?.root ?? .homeDirectory)
-    return .run { [scanClient, scanIndex, date] send in
+    return .run { [scanClient, scanIndex, scanHistory, date] send in
       for try await event in scanClient.scan(request) {
         switch event {
         case .progress(let progress):
           await send(.scanProgressed(progress))
         case .finished(let result):
-          try await scanIndex.save(result, date.now)
+          let finishedAt = date.now
+          try await scanIndex.save(result, finishedAt)
+          // A history that can't be written doesn't fail the scan.
+          try? await scanHistory.record(result, finishedAt)
           await send(.scanSaved(try await scanIndex.load()))
         }
       }
