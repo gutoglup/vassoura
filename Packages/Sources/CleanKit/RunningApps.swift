@@ -2,7 +2,8 @@ import AppKit
 
 /// Tells whether the owner of a folder is at work.
 struct RunningApps: Sendable {
-  /// The name of the app or job using what the rule covers, if any.
+  /// The name of the app or job using what the rule covers, if any. Pass an
+  /// empty rule for a folder no rule knows.
   var owner: @Sendable (_ ruleID: String) -> String?
 
   private struct Owner {
@@ -20,7 +21,6 @@ struct RunningApps: Sendable {
     switch ruleID.split(separator: ".").first {
     case "xcode": [xcode]
     case "simulators": [simulator, xcode]
-    case "runner": [runner]
     case "gradle": [Owner(name: "Gradle", processes: ["GradleDaemon"])]
     case "android": [Owner(name: "Android Studio", bundleIDs: ["com.google.android.studio"])]
     default: []
@@ -31,7 +31,8 @@ struct RunningApps: Sendable {
 
   static func live(processes: ProcessList) -> Self {
     Self { ruleID in
-      owners(of: ruleID).first { owner in
+      // A job may be using any cache of any language, so it holds back everything.
+      (owners(of: ruleID) + [runner]).first { owner in
         owner.bundleIDs.contains { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty }
           || owner.processes.contains(where: processes.isRunning)
       }?.name

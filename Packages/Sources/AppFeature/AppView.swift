@@ -48,11 +48,7 @@ public struct AppView: View {
     case .sweep:
       SweepView(store: store)
     case .history:
-      ContentUnavailableView(
-        "No history yet",
-        systemImage: "clock.arrow.circlepath",
-        description: Text("Every cleanup is recorded here.")
-      )
+      HistoryView(store: store.scope(state: \.history, action: \.history))
     }
   }
 }
