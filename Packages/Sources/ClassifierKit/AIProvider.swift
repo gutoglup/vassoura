@@ -11,6 +11,12 @@ public enum ClassifierError: Error, Equatable, Sendable {
   case noProvider
   /// The fake provider has nothing recorded for this folder.
   case noRecordedAnswer
+  /// The provider declined this folder.
+  case noAnswer
+  /// This scan already made all the requests the person allows.
+  case requestLimitReached
+  /// A key is never sent unencrypted to another computer.
+  case insecureAddress
 }
 
 /// "None", the choice after install: nothing is sent and nothing is guessed.

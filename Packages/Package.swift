@@ -82,11 +82,14 @@ let package = Package(
     .testTarget(name: "RulesKitTests", dependencies: ["RulesKit"]),
     .target(
       name: "ClassifierKit",
-      dependencies: [.product(name: "Dependencies", package: "swift-dependencies")]
+      dependencies: [
+        "SecretsKit",
+        .product(name: "Dependencies", package: "swift-dependencies"),
+      ]
     ),
     .testTarget(
       name: "ClassifierKitTests",
-      dependencies: ["ClassifierKit"],
+      dependencies: ["ClassifierKit", "SecretsKit"],
       resources: [.process("Resources")]
     ),
     .target(
