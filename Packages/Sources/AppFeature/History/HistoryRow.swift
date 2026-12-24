@@ -42,10 +42,14 @@ struct HistoryRow: View {
     switch entry.kind {
     case let .cleanup(items):
       let cleaned = items.filter { $0.result != .notCleaned }.count
-      let count = cleaned == items.count ? "\(cleaned)" : "\(cleaned) of \(items.count)"
-      return "Cleanup, \(count) \(items.count == 1 ? "item" : "items")"
+      if cleaned < items.count {
+        return String(localized: "Cleanup, \(cleaned) of \(items.count) items")
+      }
+      return cleaned == 1
+        ? String(localized: "Cleanup, 1 item")
+        : String(localized: "Cleanup, \(cleaned) items")
     case .scan:
-      return "Scan"
+      return String(localized: "Scan")
     }
   }
 
@@ -53,11 +57,15 @@ struct HistoryRow: View {
     switch entry.kind {
     case let .cleanup(items):
       let trashed = items.reduce(0) { $0 + $1.trashedBytes }
-      return trashed > 0 ? "\(size(trashed)) moved to the Trash" : "Nothing went to the Trash"
+      return trashed > 0
+        ? String(localized: "\(size(trashed)) moved to the Trash")
+        : String(localized: "Nothing went to the Trash")
     case let .scan(scan, _):
-      var text = "\(size(scan.totalBytes)) scanned"
-      if let sweepable = scan.sweepableBytes { text += ", \(size(sweepable)) could be swept" }
-      if scan.unreadableCount > 0 { text += ", some folders unreadable" }
+      var text = String(localized: "\(size(scan.totalBytes)) scanned")
+      if let sweepable = scan.sweepableBytes {
+        text += ", " + String(localized: "\(size(sweepable)) could be swept")
+      }
+      if scan.unreadableCount > 0 { text += ", " + String(localized: "some folders unreadable") }
       return text
     }
   }
@@ -65,11 +73,13 @@ struct HistoryRow: View {
   private var figure: String {
     switch entry.kind {
     case let .cleanup(items):
-      return "\(size(items.reduce(0) { $0 + $1.freedBytes })) freed"
+      return String(localized: "\(size(items.reduce(0) { $0 + $1.freedBytes })) freed")
     case let .scan(scan, previous):
-      guard let previous else { return "First scan" }
+      guard let previous else { return String(localized: "First scan") }
       let delta = scan.totalBytes - previous.totalBytes
-      return "\(size(abs(delta))) \(delta < 0 ? "less" : "more")"
+      return delta < 0
+        ? String(localized: "\(size(abs(delta))) less")
+        : String(localized: "\(size(abs(delta))) more")
     }
   }
 
@@ -121,10 +131,10 @@ private struct CleanedItemRow: View {
 
   private var label: (String, String) {
     switch item.result {
-    case .movedToTrash: ("Moved to Trash", "trash")
-    case .officialCommand: ("Official command", "terminal")
-    case .deletedPermanently: ("Deleted permanently", "exclamationmark.triangle")
-    case .notCleaned: ("Not cleaned", "pause.circle")
+    case .movedToTrash: (String(localized: "Moved to Trash"), "trash")
+    case .officialCommand: (String(localized: "Official command"), "terminal")
+    case .deletedPermanently: (String(localized: "Deleted permanently"), "exclamationmark.triangle")
+    case .notCleaned: (String(localized: "Not cleaned"), "pause.circle")
     }
   }
 }
