@@ -20,11 +20,29 @@ public struct SettingsRootView: View {
         AISettingsView(store: store)
       }
       Tab("Automation", systemImage: "clock") {
-        ContentUnavailableView("Nothing to set yet", systemImage: "clock")
+        AlertSettingsView()
       }
     }
     .frame(width: 640, height: 680)
     .tint(Palette.accent)
+  }
+}
+
+/// The alerts part of Automation: for now, the limit the menu bar warns below.
+struct AlertSettingsView: View {
+  @Shared(.appStorage("lowSpaceLimitGB")) private var limitGB = 20
+
+  var body: some View {
+    Form {
+      Section("Alerts") {
+        Picker("Low disk space warning in the menu bar", selection: Binding($limitGB)) {
+          ForEach(MenuBarFeature.limits, id: \.self) { limit in
+            Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
+          }
+        }
+      }
+    }
+    .formStyle(.grouped)
   }
 }
 
