@@ -22,6 +22,10 @@ struct VassouraApp: App {
       SentLogRootView()
     }
 
+    Window("GitHub Actions Runner", id: RunnerRootView.windowID) {
+      RunnerRootView()
+    }
+
     Settings {
       SettingsRootView()
     }

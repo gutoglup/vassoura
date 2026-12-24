@@ -37,7 +37,7 @@ extension CleanClient: DependencyKey {
     )
     return Self(
       clean: { Self.stream($0, with: cleaner) },
-      blockingApp: { [rules] in rules.verdict($0).ruleID.flatMap(RunningApps.live.owner) },
+      blockingApp: { [rules] in RunningApps.live.owner(rules.verdict($0).ruleID ?? "") },
       history: { try history.records() }
     )
   }

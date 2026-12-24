@@ -19,6 +19,7 @@ let package = Package(
     .library(name: "ClassifierKit", targets: ["ClassifierKit"]),
     .library(name: "SecretsKit", targets: ["SecretsKit"]),
     .library(name: "CleanKit", targets: ["CleanKit"]),
+    .library(name: "RunnerKit", targets: ["RunnerKit"]),
   ],
   dependencies: [
     .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.27.0"),
@@ -36,6 +37,7 @@ let package = Package(
         "DesignSystem",
         "DiskAccessKit",
         "RulesKit",
+        "RunnerKit",
         "ScanKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
       ]
@@ -47,6 +49,7 @@ let package = Package(
         "AppFeature",
         "ClassifierKit",
         "CleanKit",
+        "RunnerKit",
         "SecretsKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
       ]
@@ -124,5 +127,15 @@ let package = Package(
       ]
     ),
     .testTarget(name: "CleanKitTests", dependencies: ["CleanKit", "RulesKit"]),
+    .target(
+      name: "RunnerKit",
+      dependencies: [
+        "CleanKit",
+        "ScanKit",
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
+    .testTarget(name: "RunnerKitTests", dependencies: ["RunnerKit"]),
   ]
 )
