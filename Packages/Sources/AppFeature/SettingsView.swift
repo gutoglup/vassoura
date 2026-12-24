@@ -9,6 +9,10 @@ public struct SettingsRootView: View {
     AISettingsFeature()
   }
 
+  @State private var automation = Store(initialState: AutomationFeature.State()) {
+    AutomationFeature()
+  }
+
   public init() {}
 
   public var body: some View {
@@ -20,7 +24,7 @@ public struct SettingsRootView: View {
         AISettingsView(store: store)
       }
       Tab("Automation", systemImage: "clock") {
-        ContentUnavailableView("Nothing to set yet", systemImage: "clock")
+        AutomationSettingsView(store: automation)
       }
     }
     .frame(width: 640, height: 680)

@@ -13,6 +13,8 @@ public struct CleanClient: Sendable {
   }
   /// The running app or job that keeps this folder from being cleaned, if any.
   public var blockingApp: @Sendable (_ folder: URL) async -> String? = { _ in nil }
+  /// Whether a CI runner job is in progress. Counts as yes when in doubt.
+  public var runnerJob: @Sendable () -> Bool = { true }
   /// Newest first.
   public var history: @Sendable () async throws -> [CleanRecord]
 }
@@ -38,6 +40,7 @@ extension CleanClient: DependencyKey {
     return Self(
       clean: { Self.stream($0, with: cleaner) },
       blockingApp: { [rules] in rules.verdict($0).ruleID.flatMap(RunningApps.live.owner) },
+      runnerJob: { RunningApps.live.owner("runner.work") != nil },
       history: { try history.records() }
     )
   }

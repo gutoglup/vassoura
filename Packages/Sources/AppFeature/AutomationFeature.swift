@@ -1,0 +1,96 @@
+import AutomationKit
+import ComposableArchitecture
+import Foundation
+
+/// The settings of the scheduled cleanup. Saving them is all it does: the
+/// cleanup itself runs in the launch agent.
+@Reducer
+public struct AutomationFeature {
+  @ObservableState
+  public struct State: Equatable {
+    public var policy = AutomationPolicy()
+    public var needsApproval = false
+    public var problem: String?
+
+    public init() {}
+  }
+
+  public enum Action: Equatable {
+    case onAppear
+    case enabledToggled(Bool)
+    case frequencySelected(AutomationPolicy.Frequency)
+    case hourSelected(Int)
+    case limitChanged(AutomationPolicy.Category, AutomationPolicy.Limit)
+    case agentChanged(AgentStatus)
+    case agentFailed
+  }
+
+  private enum CancelID { case agent }
+
+  @Dependency(\.automation) var automation
+
+  public init() {}
+
+  public var body: some ReducerOf<Self> {
+    Reduce { state, action in
+      switch action {
+      case .onAppear:
+        state.policy = automation.policy()
+        // The system may have dropped or blocked the agent since.
+        return state.policy.isEnabled ? setAgent(true) : .none
+
+      case let .enabledToggled(isOn):
+        state.policy.isEnabled = isOn
+        state.problem = nil
+        guard save(&state) else { return .none }
+        return setAgent(isOn)
+
+      case let .frequencySelected(frequency):
+        state.policy.frequency = frequency
+        _ = save(&state)
+        return .none
+
+      case let .hourSelected(hour):
+        state.policy.hour = hour
+        _ = save(&state)
+        return .none
+
+      case let .limitChanged(category, limit):
+        state.policy[category] = limit
+        _ = save(&state)
+        return .none
+
+      case let .agentChanged(status):
+        state.needsApproval = status == .needsApproval
+        return .none
+
+      case .agentFailed:
+        state.problem = "macOS didn't accept the scheduled cleanup, so it is off."
+        state.policy.isEnabled = false
+        _ = save(&state)
+        return .none
+      }
+    }
+  }
+
+  private func save(_ state: inout State) -> Bool {
+    do {
+      try automation.save(state.policy)
+      return true
+    } catch {
+      state.problem = "The settings couldn't be saved."
+      state.policy = automation.policy()
+      return false
+    }
+  }
+
+  private func setAgent(_ isOn: Bool) -> Effect<Action> {
+    .run { [automation] send in
+      await send(.agentChanged(try await automation.setAgent(isOn)))
+    } catch: { _, send in
+      // Turning it off can fail too; the saved policy already stops any run.
+      if isOn { await send(.agentFailed) }
+    }
+    .cancellable(id: CancelID.agent, cancelInFlight: true)
+  }
+}

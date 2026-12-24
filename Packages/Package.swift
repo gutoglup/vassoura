@@ -11,6 +11,7 @@ let package = Package(
   platforms: [.macOS(.v26)],
   products: [
     .library(name: "AppFeature", targets: ["AppFeature"]),
+    .library(name: "AutomationKit", targets: ["AutomationKit"]),
     .library(name: "DesignSystem", targets: ["DesignSystem"]),
     .library(name: "DiskAccessKit", targets: ["DiskAccessKit"]),
     .library(name: "ScanKit", targets: ["ScanKit"]),
@@ -29,6 +30,7 @@ let package = Package(
     .target(
       name: "AppFeature",
       dependencies: [
+        "AutomationKit",
         "ClassifierKit",
         "CleanKit",
         "DesignSystem",
@@ -42,6 +44,7 @@ let package = Package(
       name: "AppFeatureTests",
       dependencies: [
         "AppFeature",
+        "AutomationKit",
         "ClassifierKit",
         "CleanKit",
         "SecretsKit",
@@ -113,5 +116,16 @@ let package = Package(
       ]
     ),
     .testTarget(name: "CleanKitTests", dependencies: ["CleanKit", "RulesKit"]),
+    .target(
+      name: "AutomationKit",
+      dependencies: [
+        "CleanKit",
+        "RulesKit",
+        "ScanKit",
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
+    .testTarget(name: "AutomationKitTests", dependencies: ["AutomationKit", "CleanKit", "RulesKit", "ScanKit"]),
   ]
 )

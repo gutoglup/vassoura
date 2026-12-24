@@ -1,0 +1,147 @@
+@testable import AutomationKit
+import CleanKit
+import Dependencies
+import Foundation
+import RulesKit
+import ScanKit
+import Testing
+
+private var calendar: Calendar {
+  var calendar = Calendar(identifier: .gregorian)
+  calendar.timeZone = .gmt
+  return calendar
+}
+
+/// Thursday, 24 December 2026.
+private func time(_ hour: Int, day: Int = 24) -> Date {
+  calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour)) ?? .distantPast
+}
+
+struct AutomationPolicyTests {
+  @Test func isOffUntilTurnedOn() {
+    let policy = AutomationPolicy()
+    #expect(!policy.isEnabled)
+    #expect(!policy.isDue(at: time(3), lastRun: nil, calendar: calendar))
+    #expect(policy.summary.hasPrefix("Nothing."))
+  }
+
+  @Test func runsOnceAtTheChosenTime() {
+    var policy = AutomationPolicy()
+    policy.isEnabled = true
+    #expect(!policy.isDue(at: time(1), lastRun: nil, calendar: calendar))
+    #expect(policy.isDue(at: time(3), lastRun: nil, calendar: calendar))
+    #expect(policy.isDue(at: time(5), lastRun: time(3, day: 23), calendar: calendar))
+    #expect(!policy.isDue(at: time(5), lastRun: time(3), calendar: calendar))
+    // A Mac that wakes in the afternoon doesn't clean then.
+    #expect(!policy.isDue(at: time(14), lastRun: nil, calendar: calendar))
+  }
+
+  @Test func followsTheChosenNights() {
+    var policy = AutomationPolicy()
+    policy.isEnabled = true
+    policy.frequency = .saturdayNight
+    #expect(!policy.isDue(at: time(3), lastRun: nil, calendar: calendar))
+    #expect(policy.isDue(at: time(3, day: 27), lastRun: nil, calendar: calendar))
+    policy.frequency = .weeknights
+    #expect(policy.isDue(at: time(3), lastRun: nil, calendar: calendar))
+    #expect(!policy.isDue(at: time(3, day: 26), lastRun: nil, calendar: calendar))
+  }
+
+  @Test func saysWhatWillHappen() {
+    var policy = AutomationPolicy()
+    policy.isEnabled = true
+    policy[.runnerLogs].isOn = false
+    #expect(policy.summary.hasPrefix(
+      "Every night at 3:00 AM, Vassoura cleans Xcode build output over 40 GB and package downloads over 10 GB."
+    ))
+  }
+}
+
+/// The cleaner is a fake: these tests see what it is asked, and nothing is removed.
+struct NightlyRunTests {
+  private let asked = LockIsolated<[CleanItem]>([])
+
+  private func run(
+    enabled: Bool = true,
+    runnerBusy: Bool = false,
+    gigabytes: Int64 = 100,
+    status: FolderVerdict.Status = .canSweep,
+    change: (inout AutomationPolicy) -> Void = { _ in }
+  ) async throws -> NightlyRun.Result {
+    var settings = AutomationSettings()
+    settings.policy.isEnabled = enabled
+    change(&settings.policy)
+    let initial = settings
+    let saved = LockIsolated(initial)
+
+    var cleaner = CleanClient()
+    cleaner.runnerJob = { runnerBusy }
+    cleaner.clean = { items in
+      asked.withValue { $0 += items }
+      return AsyncStream { continuation in
+        for item in items { continuation.yield(CleanOutcome(item: item)) }
+        continuation.finish()
+      }
+    }
+    let ids = [
+      "DerivedData": "xcode.derived-data", "npm": "npm.cache", "_diag": "runner.diag",
+      "Archives": "xcode.archives", "Devices": "simulators.devices", "node_modules": "",
+    ]
+    var rules = RulesClient()
+    rules.verdict = { url in
+      guard let id = ids[url.lastPathComponent], !id.isEmpty else { return .unrecognized }
+      var verdict = FolderVerdict.unrecognized
+      verdict.ruleID = id
+      verdict.status = status
+      return verdict
+    }
+    let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
+    var index = ScanIndexClient()
+    index.load = {
+      IndexedScan(root: root, finishedAt: time(1), totalBytes: 0, unreadableCount: 0, folders: [])
+    }
+    index.find = { visit in
+      ids.keys.sorted().compactMap { name in
+        visit([name]) == .take
+          ? FoundFolder(path: [name], totalBytes: 0, lastModified: nil, lastAccessed: nil)
+          : nil
+      }
+    }
+    return try await NightlyRun(
+      store: AutomationStore(load: { saved.value }, save: { saved.setValue($0) }),
+      cleaner: cleaner, rules: rules, scanIndex: index,
+      size: { _ in gigabytes * 1_000_000_000 }, now: { time(3) }, calendar: calendar
+    ).run()
+  }
+
+  @Test func cleansOnlyWhatTheCategoriesCoverAndNeverForGood() async throws {
+    _ = try await run()
+    #expect(asked.value.map(\.folder.lastPathComponent) == ["DerivedData", "npm", "_diag"])
+    #expect(asked.value.map(\.method) == [.trash, .officialCommand, .trash])
+    #expect(!asked.value.contains { $0.method == .deletePermanently })
+  }
+
+  @Test func neverDeletesWhenItIsOffOrARunnerJobIsInProgress() async throws {
+    #expect(try await run(enabled: false) == .notDue)
+    #expect(try await run(runnerBusy: true) == .runnerBusy)
+    #expect(asked.value.isEmpty)
+  }
+
+  @Test func neverDeletesBelowTheLimitOrWithTheRuleOff() async throws {
+    _ = try await run(gigabytes: 1) { $0[.runnerLogs].isOn = false }
+    #expect(asked.value.isEmpty)
+  }
+
+  @Test(arguments: [FolderVerdict.Status.review, .protected])
+  func neverDeletesWhatIsNotSafeToSweep(status: FolderVerdict.Status) async throws {
+    _ = try await run(status: status)
+    #expect(asked.value.isEmpty)
+  }
+
+  @Test func aDamagedSettingsFileReadsAsOff() throws {
+    let file = FileManager.default.temporaryDirectory.appending(path: "vassoura-auto-\(UUID().uuidString).json")
+    defer { try? FileManager.default.removeItem(at: file) }
+    try Data("{".utf8).write(to: file)
+    #expect(!AutomationStore.file(file).load().policy.isEnabled)
+  }
+}
