@@ -16,7 +16,11 @@ struct MenuBarPanel: View {
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       VStack(alignment: .leading, spacing: Spacing.xSmall) {
-        Text(freeBytes.map { "\($0.formatted(.byteCount(style: .file))) free" } ?? "Free space unknown")
+        Text(freeBytes.map { String(localized: """
+          \($0.formatted(.byteCount(style: .file))) free
+          """) } ?? String(localized: """
+          Free space unknown
+          """))
           .font(Typography.headline)
         Text(scanned)
           .detailStyle()
@@ -30,7 +34,7 @@ struct MenuBarPanel: View {
         HStack {
           Text("Can be swept")
           Spacer()
-          Text(sweepableBytes?.formatted(.byteCount(style: .file)) ?? "Looking…")
+          Text(sweepableBytes?.formatted(.byteCount(style: .file)) ?? String(localized: "Looking…"))
             .font(Typography.size)
         }
         .accessibilityElement(children: .combine)
@@ -39,11 +43,11 @@ struct MenuBarPanel: View {
       Text("Automatic cleanup is off")
         .detailStyle()
       Divider()
-      item("Open Vassoura", action: open)
-      item("Settings…", shortcut: "⌘,", action: settings)
+      item(String(localized: "Open Vassoura"), action: open)
+      item(String(localized: "Settings…"), shortcut: "⌘,", action: settings)
         .keyboardShortcut(",")
       Divider()
-      item("Quit Vassoura", shortcut: "⌘Q", action: quit)
+      item(String(localized: "Quit Vassoura"), shortcut: "⌘Q", action: quit)
         .keyboardShortcut("q")
     }
     .padding(Spacing.large)
@@ -51,9 +55,9 @@ struct MenuBarPanel: View {
   }
 
   private var scanned: String {
-    if isScanning { return "Scanning…" }
-    guard let scannedAt else { return "Not scanned yet" }
-    return "Scanned \(scannedAt.formatted(RelativeDate.style))"
+    if isScanning { return String(localized: "Scanning…") }
+    guard let scannedAt else { return String(localized: "Not scanned yet") }
+    return String(localized: "Scanned \(scannedAt.formatted(RelativeDate.style))")
   }
 
   private func item(_ title: String, shortcut: String = "", action: @escaping () -> Void) -> some View {

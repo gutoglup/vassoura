@@ -92,9 +92,9 @@ struct FoldersView: View {
 
   private var noMatch: String {
     switch (folders.onlySweepable, folders.onlyOld) {
-    case (true, true): "Nothing that can be swept is older than 30 days."
-    case (true, false): "Nothing in this scan can be swept."
-    default: "No folder here is older than 30 days."
+    case (true, true): String(localized: "Nothing that can be swept is older than 30 days.")
+    case (true, false): String(localized: "Nothing in this scan can be swept.")
+    default: String(localized: "No folder here is older than 30 days.")
     }
   }
 
@@ -102,8 +102,8 @@ struct FoldersView: View {
     BottomBar(verticalPadding: Spacing.small) {
       Text(
         unreadable == 1
-          ? "1 folder couldn't be read, so it isn't counted."
-          : "\(unreadable) folders couldn't be read, so they aren't counted."
+          ? String(localized: "1 folder couldn't be read, so it isn't counted.")
+          : String(localized: "\(unreadable) folders couldn't be read, so they aren't counted.")
       )
       .detailStyle()
       Spacer()
@@ -141,18 +141,20 @@ struct FoldersView: View {
 
   private func summary(_ scan: IndexedScan) -> String {
     var parts: [String] = []
-    if let free = folders.freeBytes { parts.append("\(free.formatted(.byteCount(style: .file))) free") }
+    if let free = folders.freeBytes { parts.append(String(localized: """
+      \(free.formatted(.byteCount(style: .file))) free
+      """)) }
     if let sweepable = folders.sweepableBytes {
-      parts.append("\(sweepable.formatted(.byteCount(style: .file))) can be swept")
+      parts.append(String(localized: "\(sweepable.formatted(.byteCount(style: .file))) can be swept"))
     }
-    return parts.isEmpty ? "Last scan" : parts.joined(separator: " · ")
+    return parts.isEmpty ? String(localized: "Last scan") : parts.joined(separator: " · ")
   }
 
   private func details(_ scan: IndexedScan) -> String {
     let size = scan.totalBytes.formatted(.byteCount(style: .file))
     let when = scan.updatedAt.formatted(RelativeDate.style)
-    let details = "\(size) scanned \(when)"
-    return store.scanFailed ? "\(details) · last refresh failed" : details
+    let details = String(localized: "\(size) scanned \(when)")
+    return store.scanFailed ? String(localized: "\(details) · last refresh failed") : details
   }
 }
 
@@ -195,13 +197,13 @@ private struct TreeRow: View {
     guard let project = row.project else { return nil }
     var parts = [row.verdict.owner ?? "Node.js"]
     if let lastActive = project.lastActive {
-      parts.append("project active \(lastActive.formatted(RelativeDate.style))")
+      parts.append(String(localized: "project active \(lastActive.formatted(RelativeDate.style))"))
     }
     switch project.changes {
-    case .none: parts.append("no uncommitted changes")
-    case .uncommitted: parts.append("uncommitted changes")
-    case .notTracked: parts.append("not in git")
-    case .unknown: parts.append("changes not checked")
+    case .none: parts.append(String(localized: "no uncommitted changes"))
+    case .uncommitted: parts.append(String(localized: "uncommitted changes"))
+    case .notTracked: parts.append(String(localized: "not in git"))
+    case .unknown: parts.append(String(localized: "changes not checked"))
     }
     return parts.joined(separator: " · ")
   }

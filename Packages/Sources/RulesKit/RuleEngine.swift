@@ -64,12 +64,21 @@ struct RuleEngine: Sendable {
     guard let rule = forbidding ?? nearest else { return .unrecognized }
     return FolderVerdict(
       status: status(rule.risk),
-      owner: rule.owner,
-      explanation: rule.explanation,
+      owner: localizedOwner(rule.owner),
+      explanation: String(localized: String.LocalizationValue(rule.explanation)),
       command: rule.command,
       ruleID: rule.id,
       isUserData: isUserData
     )
+  }
+
+  /// Most owners are product names. These two are words.
+  private func localizedOwner(_ owner: String) -> String {
+    switch owner {
+    case "You": String(localized: "You")
+    case "Photos": String(localized: "Photos")
+    default: owner
+    }
   }
 
   private func status(_ risk: Rule.Risk) -> FolderVerdict.Status {

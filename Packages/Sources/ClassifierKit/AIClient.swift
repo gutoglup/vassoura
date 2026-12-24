@@ -121,10 +121,10 @@ extension AIClient: DependencyKey {
   private static func question(_ card: FolderCard, _ settings: AISettings) -> String {
     let model =
       switch settings.provider {
-      case .off: ""
+      case .off: String(localized: "")
       case .apple: AppleProvider.name
       case .openAICompatible: settings.server?.cacheName ?? ""
-      case .anthropic: "anthropic/\(settings.claudeModel)"
+      case .anthropic: String(localized: "anthropic/\(settings.claudeModel)")
       }
     return "\(model)\n\(card.signature)"
   }
@@ -154,13 +154,15 @@ extension AIClient: DependencyKey {
 
   private static func words(for error: ClassifierError) -> String {
     switch error {
-    case .noProvider: "No provider is chosen."
-    case .providerUnavailable: "The provider isn't ready. Check the address, the model and the settings."
-    case .noAnswer: "The provider gave no answer for this folder."
-    case .requestLimitReached: "This scan already made all the requests you allow."
-    case .insecureAddress: "A key is only sent to another computer over https."
-    case .noRecordedAnswer: "There is no answer for this folder."
-    case .missingKey: "Save an API key first."
+    case .noProvider: String(localized: "No provider is chosen.")
+    case .providerUnavailable: String(localized: """
+      The provider isn't ready. Check the address, the model and the settings.
+      """)
+    case .noAnswer: String(localized: "The provider gave no answer for this folder.")
+    case .requestLimitReached: String(localized: "This scan already made all the requests you allow.")
+    case .insecureAddress: String(localized: "A key is only sent to another computer over https.")
+    case .noRecordedAnswer: String(localized: "There is no answer for this folder.")
+    case .missingKey: String(localized: "Save an API key first.")
     }
   }
 
@@ -170,7 +172,7 @@ extension AIClient: DependencyKey {
     case let error as ClassifierError: words(for: error)
     case let error as KeyTestFailure: error.localizedDescription
     case let error as SecretsError: error.localizedDescription
-    default: "The request could not be completed."
+    default: String(localized: "The request could not be completed.")
     }
   }
 }
