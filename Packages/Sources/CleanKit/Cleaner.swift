@@ -77,7 +77,7 @@ struct Cleaner: Sendable {
       protection.isInsideRepository(item.folder) || Self.containsRepository(item.folder) {
       throw .repository
     }
-    if let app = found.ruleID.flatMap(apps.owner) { throw .appRunning(app) }
+    if let app = apps.owner(found.ruleID ?? "") { throw .appRunning(app) }
 
     let size = Self.size(of: item.folder)
     // Once more, in case the folder was swapped for a link meanwhile.

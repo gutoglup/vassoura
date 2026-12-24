@@ -14,7 +14,7 @@ struct Protection: Sendable {
   private let structural: [[String]]
 
   private static let fixed = [
-    "Documents", "Desktop", "Pictures", "Movies", "Music", ".ssh", ".gnupg",
+    "Documents", "Desktop", "Pictures", "Movies", "Music", ".ssh", ".gnupg", ".vassoura",
     "Library/Mail", "Library/Messages", "Library/Keychains", "Library/Mobile Documents",
     "Library/CloudStorage", "Library/Photos", "Library/Application Support/Vassoura",
   ]
