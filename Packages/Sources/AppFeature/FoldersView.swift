@@ -17,6 +17,21 @@ struct FoldersView: View {
       .onChange(of: store.lastScan?.finishedAt, initial: true) {
         folders.send(.scanChanged)
       }
+      .sheet(item: confirmation) { confirmation in
+        SendConfirmationView(
+          confirmation: confirmation,
+          send: { folders.send(.guess(.sendTapped)) },
+          dontSend: { folders.send(.guess(.dontSendTapped)) }
+        )
+      }
+  }
+
+  /// Closing the sheet any other way sends nothing.
+  private var confirmation: Binding<GuessFeature.Confirmation?> {
+    Binding(
+      get: { folders.guess.confirmation },
+      set: { if $0 == nil, folders.guess.confirmation != nil { folders.send(.guess(.dontSendTapped)) } }
+    )
   }
 
   @ViewBuilder
@@ -205,6 +220,7 @@ private struct TreeRow: View {
 private struct FolderDetail: View {
   let store: StoreOf<FoldersFeature>
   let row: FoldersFeature.Row
+  @Environment(\.openWindow) private var openWindow
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.small) {
@@ -219,9 +235,13 @@ private struct FolderDetail: View {
             .textSelection(.enabled)
         }
       }
+      GuessSection(status: store.guess.status) { store.send(.guess(.askTapped)) }
       HStack {
         Button("Reveal in Finder") { store.send(.revealTapped(row.url)) }
         Button("Copy Path") { store.send(.copyPathTapped(row.url)) }
+        if case .answered = store.guess.status {
+          Button("What Was Sent…") { openWindow(id: SentLogRootView.windowID) }
+        }
       }
     }
     .padding(.leading, Spacing.xLarge)

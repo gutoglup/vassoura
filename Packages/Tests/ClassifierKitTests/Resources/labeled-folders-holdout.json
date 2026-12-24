@@ -1,0 +1,22 @@
+[
+  {"path": "~/Library/Caches/com.microsoft.VSCode.ShipIt", "extensions": ["zip"], "owners": ["Visual Studio Code", "VS Code"], "kind": "cache"},
+  {"path": "~/Library/Caches/org.mozilla.firefox", "subfolders": ["Profiles"], "owners": ["Firefox", "Mozilla Firefox"], "kind": "cache"},
+  {"path": "~/.npm/_npx", "subfolders": ["node_modules"], "extensions": ["js", "json"], "owners": ["npm", "npx", "Node.js"], "kind": "cache"},
+  {"path": "~/Library/Application Support/discord/Code Cache", "subfolders": ["js", "wasm"], "owners": ["Discord"], "kind": "cache"},
+  {"path": "~/.gradle/native", "subfolders": ["jansi", "native-platform"], "extensions": ["dylib"], "owners": ["Gradle"], "kind": "cache"},
+  {"path": "~/.pub-cache", "subfolders": ["hosted", "git"], "extensions": ["dart", "yaml"], "owners": ["Dart", "Flutter", "pub"], "kind": "cache"},
+  {"path": "~/projects/blog/dist", "subfolders": ["assets"], "extensions": ["js", "css", "html"], "owners": [], "kind": "build"},
+  {"path": "~/projects/api/__pycache__", "extensions": ["pyc"], "owners": ["Python"], "kind": "build"},
+  {"path": "~/projects/game/DerivedDataCache", "subfolders": ["Boot", "VT"], "extensions": ["udd"], "owners": ["Unreal Engine", "Unreal"], "kind": "build"},
+  {"path": "~/Library/Logs/Homebrew", "subfolders": ["llvm", "python"], "extensions": ["log"], "owners": ["Homebrew"], "kind": "log"},
+  {"path": "~/Library/Logs/Zoom", "extensions": ["log"], "owners": ["Zoom"], "kind": "log"},
+  {"path": "~/Library/Application Support/LM Studio/models", "subfolders": ["publisher"], "extensions": ["gguf"], "owners": ["LM Studio"], "kind": "model"},
+  {"path": "~/.cache/whisper", "extensions": ["pt"], "owners": ["Whisper", "OpenAI Whisper", "OpenAI"], "kind": "model"},
+  {"path": "~/Library/Application Support/Signal", "subfolders": ["attachments.noindex", "sql"], "extensions": ["sqlite", "json"], "owners": ["Signal"], "kind": "userData"},
+  {"path": "~/Library/Messages", "subfolders": ["Attachments"], "extensions": ["db", "heic", "mov"], "owners": ["Messages", "Apple", "iMessage"], "kind": "userData"},
+  {"path": "~/Documents/Zoom", "subfolders": ["2026-11-02 Weekly"], "extensions": ["mp4", "m4a"], "owners": ["Zoom"], "kind": "userData"},
+  {"path": "~/Library/Application Support/Obsidian", "subfolders": ["IndexedDB"], "extensions": ["json"], "owners": ["Obsidian"], "kind": "userData"},
+  {"path": "~/Desktop/untitled folder", "extensions": ["tmp"], "owners": [], "kind": "unknown"},
+  {"path": "~/x", "subfolders": ["y", "z"], "owners": [], "kind": "unknown"},
+  {"path": "~/backup-old-2", "subfolders": ["files"], "extensions": ["bin", "dat"], "owners": [], "kind": "unknown"}
+]
