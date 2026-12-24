@@ -10,6 +10,7 @@ let package = Package(
   name: "VassouraKit",
   platforms: [.macOS(.v26)],
   products: [
+    .library(name: "AlertKit", targets: ["AlertKit"]),
     .library(name: "AppFeature", targets: ["AppFeature"]),
     .library(name: "AutomationKit", targets: ["AutomationKit"]),
     .library(name: "DesignSystem", targets: ["DesignSystem"]),
@@ -19,6 +20,7 @@ let package = Package(
     .library(name: "ClassifierKit", targets: ["ClassifierKit"]),
     .library(name: "SecretsKit", targets: ["SecretsKit"]),
     .library(name: "CleanKit", targets: ["CleanKit"]),
+    .library(name: "RunnerKit", targets: ["RunnerKit"]),
   ],
   dependencies: [
     .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.27.0"),
@@ -30,12 +32,14 @@ let package = Package(
     .target(
       name: "AppFeature",
       dependencies: [
+        "AlertKit",
         "AutomationKit",
         "ClassifierKit",
         "CleanKit",
         "DesignSystem",
         "DiskAccessKit",
         "RulesKit",
+        "RunnerKit",
         "ScanKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
       ]
@@ -43,12 +47,22 @@ let package = Package(
     .testTarget(
       name: "AppFeatureTests",
       dependencies: [
+        "AlertKit",
         "AppFeature",
         "AutomationKit",
         "ClassifierKit",
         "CleanKit",
+        "RunnerKit",
         "SecretsKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+      ]
+    ),
+
+    .target(
+      name: "AlertKit",
+      dependencies: [
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
       ]
     ),
 
@@ -126,6 +140,16 @@ let package = Package(
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
       ]
     ),
+    .target(
+      name: "RunnerKit",
+      dependencies: [
+        "CleanKit",
+        "ScanKit",
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
     .testTarget(name: "AutomationKitTests", dependencies: ["AutomationKit", "CleanKit", "RulesKit", "ScanKit"]),
+    .testTarget(name: "RunnerKitTests", dependencies: ["RunnerKit"]),
   ]
 )

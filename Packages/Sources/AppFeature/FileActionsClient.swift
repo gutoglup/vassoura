@@ -8,6 +8,7 @@ struct FileActionsClient: Sendable {
   var reveal: @Sendable (_ folder: URL) async -> Void
   var copyPath: @Sendable (_ folder: URL) async -> Void
   var openTrash: @Sendable () async -> Void
+  var copyText: @Sendable (_ text: String) async -> Void
 }
 
 extension FileActionsClient: DependencyKey {
@@ -24,6 +25,12 @@ extension FileActionsClient: DependencyKey {
     openTrash: {
       await MainActor.run {
         _ = NSWorkspace.shared.open(URL.homeDirectory.appending(path: ".Trash", directoryHint: .isDirectory))
+      }
+    },
+    copyText: { text in
+      await MainActor.run {
+        NSPasteboard.general.clearContents()
+        _ = NSPasteboard.general.setString(text, forType: .string)
       }
     }
   )

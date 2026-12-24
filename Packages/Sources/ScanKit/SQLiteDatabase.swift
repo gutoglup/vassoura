@@ -117,8 +117,12 @@ final class SQLiteStatement {
     sqlite3_column_text(statement, column).map { String(cString: $0) } ?? ""
   }
 
+  func isNull(_ column: Int32) -> Bool {
+    sqlite3_column_type(statement, column) == SQLITE_NULL
+  }
+
   func date(_ column: Int32) -> Date? {
-    guard sqlite3_column_type(statement, column) != SQLITE_NULL else { return nil }
+    guard !isNull(column) else { return nil }
     return Date(timeIntervalSinceReferenceDate: sqlite3_column_double(statement, column))
   }
 }

@@ -2,23 +2,23 @@ import Darwin
 
 /// The processes running on this Mac, asked to the system with `sysctl`, which
 /// also works inside the App Sandbox.
-struct ProcessList: Sendable {
-  struct Entry: Equatable, Sendable {
-    var userID: uid_t
+package struct ProcessList: Sendable {
+  package struct Entry: Equatable, Sendable {
+    package var userID: uid_t
     /// The executable's name, cut by the system at 16 characters.
-    var name: String
+    package var name: String
     /// Arguments joined by spaces. `nil` when the system does not tell, as for
     /// another person's process.
-    var command: String?
+    package var command: String?
   }
 
   /// Every process but this one. `nil` when they can't be listed.
-  var entries: @Sendable () -> [Entry]?
+  package var entries: @Sendable () -> [Entry]?
   var userID: uid_t = getuid()
 
   /// Whether a process matches the pattern, by name or command line, as
   /// `pgrep -f` does. Any doubt counts as running.
-  func isRunning(_ pattern: String) -> Bool {
+  package func isRunning(_ pattern: String) -> Bool {
     guard let entries = entries() else { return true }
     let isFound = entries.contains { entry in
       [entry.name, entry.command].compactMap { $0 }
@@ -33,7 +33,7 @@ struct ProcessList: Sendable {
 }
 
 extension ProcessList {
-  static let live = Self(entries: { systemEntries() })
+  package static let live = Self(entries: { systemEntries() })
 
   private static func systemEntries() -> [Entry]? {
     var query = [CTL_KERN, KERN_PROC, KERN_PROC_ALL]

@@ -37,6 +37,10 @@ struct VassouraApp: App {
       SentLogRootView()
     }
 
+    Window("GitHub Actions Runner", id: RunnerRootView.windowID) {
+      RunnerRootView()
+    }
+
     Settings {
       SettingsRootView()
     }
@@ -44,7 +48,7 @@ struct VassouraApp: App {
     MenuBarExtra {
       MenuBarRootView(mainWindowID: "main")
     } label: {
-      MenuBarLabel()
+      MenuBarLabel(mainWindowID: "main")
     }
     .menuBarExtraStyle(.window)
   }

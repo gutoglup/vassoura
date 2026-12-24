@@ -34,15 +34,27 @@ public struct SettingsRootView: View {
 
 /// The alerts part of Automation: for now, the limit the menu bar warns below.
 struct AlertSettingsView: View {
+  @Environment(\.openWindow) private var openWindow
   @Shared(.appStorage("lowSpaceLimitGB")) private var limitGB = 20
 
   var body: some View {
     Section("Alerts") {
-      Picker("Low disk space warning in the menu bar", selection: Binding($limitGB)) {
+      Picker("Low disk space", selection: Binding($limitGB)) {
         ForEach(MenuBarFeature.limits, id: \.self) { limit in
           Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
         }
       }
+      Text("Below the limit, the menu bar shows a warning and a notification is sent.")
+        .detailStyle()
+      if Stores.menuBar.notificationsDenied {
+        Text("Notifications are off for Vassoura. Allow them in System Settings, Notifications.")
+          .detailStyle()
+      }
+    }
+    Section("Self-hosted runner") {
+      Text("For a Mac that runs GitHub Actions jobs: what the runner takes up, and a history of jobs.")
+        .detailStyle()
+      Button("GitHub Actions Runner…") { openWindow(id: RunnerRootView.windowID) }
     }
   }
 }
