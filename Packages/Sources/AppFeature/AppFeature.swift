@@ -31,6 +31,12 @@ public struct AppFeature {
       self.diskAccess = diskAccess
     }
 
+    /// Space in what can be swept, or `nil` while it isn't known.
+    public var sweepableBytes: Int64? {
+      guard lastScan != nil, !sweep.isSearching else { return nil }
+      return sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes }
+    }
+
     /// True when the app should explain that some folders can't be read.
     public var isLimitedMode: Bool { diskAccess == .limited }
   }

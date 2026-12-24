@@ -10,6 +10,7 @@ let package = Package(
   name: "VassouraKit",
   platforms: [.macOS(.v26)],
   products: [
+    .library(name: "AlertKit", targets: ["AlertKit"]),
     .library(name: "AppFeature", targets: ["AppFeature"]),
     .library(name: "DesignSystem", targets: ["DesignSystem"]),
     .library(name: "DiskAccessKit", targets: ["DiskAccessKit"]),
@@ -29,6 +30,7 @@ let package = Package(
     .target(
       name: "AppFeature",
       dependencies: [
+        "AlertKit",
         "ClassifierKit",
         "CleanKit",
         "DesignSystem",
@@ -41,11 +43,20 @@ let package = Package(
     .testTarget(
       name: "AppFeatureTests",
       dependencies: [
+        "AlertKit",
         "AppFeature",
         "ClassifierKit",
         "CleanKit",
         "SecretsKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+      ]
+    ),
+
+    .target(
+      name: "AlertKit",
+      dependencies: [
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
       ]
     ),
 
