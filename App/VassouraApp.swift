@@ -29,7 +29,7 @@ struct VassouraApp: App {
     MenuBarExtra {
       MenuBarRootView(mainWindowID: "main")
     } label: {
-      MenuBarLabel()
+      MenuBarLabel(mainWindowID: "main")
     }
     .menuBarExtraStyle(.window)
   }
