@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "npm.cache",
+      "owner": "npm",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/.npm/_cacache"
+      ],
+      "explanation": "Downloaded packages. npm fetches them again when needed.",
+      "command": "npm cache clean --force",
+      "examples": {
+        "matching": [
+          "~/.npm/_cacache/content-v2"
+        ],
+        "other": [
+          "~/.npm",
+          "~/app/_cacache"
+        ]
+      }
+    },
+    {
+      "id": "pnpm.store",
+      "owner": "pnpm",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/pnpm/store",
+        "~/.pnpm-store"
+      ],
+      "explanation": "Packages shared between projects. Prune removes the ones no project uses.",
+      "command": "pnpm store prune",
+      "examples": {
+        "matching": [
+          "~/Library/pnpm/store/v3",
+          "~/.pnpm-store"
+        ],
+        "other": [
+          "~/Library/pnpm"
+        ]
+      }
+    },
+    {
+      "id": "yarn.cache",
+      "owner": "Yarn",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Caches/Yarn",
+        "~/.yarn/berry/cache"
+      ],
+      "explanation": "Downloaded packages. Yarn fetches them again when needed.",
+      "command": "yarn cache clean",
+      "examples": {
+        "matching": [
+          "~/Library/Caches/Yarn",
+          "~/.yarn/berry/cache"
+        ],
+        "other": [
+          "~/.yarn"
+        ]
+      }
+    },
+    {
+      "id": "cocoapods.cache",
+      "owner": "CocoaPods",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Caches/CocoaPods"
+      ],
+      "explanation": "Downloaded pods. Fetched again by the next install.",
+      "command": "pod cache clean --all",
+      "examples": {
+        "matching": [
+          "~/Library/Caches/CocoaPods/Pods"
+        ],
+        "other": [
+          "~/.cocoapods"
+        ]
+      }
+    },
+    {
+      "id": "homebrew.cache",
+      "owner": "Homebrew",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Caches/Homebrew"
+      ],
+      "explanation": "Downloaded installers and bottles. Fetched again when needed.",
+      "command": "brew cleanup",
+      "examples": {
+        "matching": [
+          "~/Library/Caches/Homebrew/downloads"
+        ],
+        "other": [
+          "~/Library/Caches"
+        ]
+      }
+    }
+  ]
+}

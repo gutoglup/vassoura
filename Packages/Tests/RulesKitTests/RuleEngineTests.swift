@@ -2,62 +2,6 @@ import Foundation
 @testable import RulesKit
 import Testing
 
-/// Every rule needs paths it must match and paths it must not.
-private struct Example {
-  let matching: [String]
-  let other: [String]
-}
-
-private let examples: [String: Example] = [
-  "user.documents": Example(
-    matching: ["~/Documents", "~/Desktop", "~/documents/taxes"], other: ["~/Documents-old", "/tmp/Documents"]
-  ),
-  "user.pictures": Example(matching: ["~/Pictures/Library.photoslibrary"], other: ["~/Movies"]),
-  "user.mail": Example(matching: ["~/Library/Mail/V10"], other: ["~/Library/Mail Downloads"]),
-  "user.keychains": Example(matching: ["~/Library/Keychains"], other: ["~/Library/Keys"]),
-  "user.icloud": Example(matching: ["~/Library/Mobile Documents/com~apple~CloudDocs"], other: ["~/Library/Mobile"]),
-  "xcode.derived-data": Example(
-    matching: ["~/Library/Developer/Xcode/DerivedData", "~/Library/Developer/Xcode/DerivedData/App-abc/Build"],
-    other: ["~/Library/Developer/Xcode", "~/Projects/DerivedData"]
-  ),
-  "xcode.device-support": Example(
-    matching: ["~/Library/Developer/Xcode/iOS DeviceSupport/iPhone 27.0"],
-    other: ["~/Library/Developer/Xcode/UserData"]
-  ),
-  "xcode.archives": Example(
-    matching: ["~/Library/Developer/Xcode/Archives/2026-12-22"], other: ["~/Library/Developer/Xcode/Products"]
-  ),
-  "simulators.caches": Example(
-    matching: ["~/Library/Developer/CoreSimulator/Caches/dyld"], other: ["~/Library/Developer/CoreSimulator"]
-  ),
-  "simulators.devices": Example(
-    matching: ["~/Library/Developer/CoreSimulator/Devices/ABC"], other: ["~/Library/Developer/CoreSimulator/Temp"]
-  ),
-  "simulators.runtimes": Example(
-    matching: ["/Library/Developer/CoreSimulator/Volumes/iOS_23A", "/Library/Developer/CoreSimulator/Images"],
-    other: ["/Library/Developer/CoreSimulator", "~/Library/Developer/CoreSimulator/Images"]
-  ),
-  "npm.cache": Example(matching: ["~/.npm/_cacache/content-v2"], other: ["~/.npm", "~/app/_cacache"]),
-  "pnpm.store": Example(matching: ["~/Library/pnpm/store/v3", "~/.pnpm-store"], other: ["~/Library/pnpm"]),
-  "yarn.cache": Example(matching: ["~/Library/Caches/Yarn", "~/.yarn/berry/cache"], other: ["~/.yarn"]),
-  "gradle.cache": Example(
-    matching: ["~/.gradle/caches/modules-2", "~/.gradle/wrapper/dists"], other: ["~/.gradle", "~/app/.gradle/caches"]
-  ),
-  "kotlin.konan": Example(matching: ["~/.konan/dependencies"], other: ["~/app/.konan"]),
-  "android.avd": Example(matching: ["~/.android/avd/Pixel.avd"], other: ["~/.android"]),
-  "cocoapods.cache": Example(matching: ["~/Library/Caches/CocoaPods/Pods"], other: ["~/.cocoapods"]),
-  "homebrew.cache": Example(matching: ["~/Library/Caches/Homebrew/downloads"], other: ["~/Library/Caches"]),
-  "runner.work": Example(
-    matching: ["~/actions-runner/_work/repo", "/opt/actions-runner-2/_work"],
-    other: ["~/actions-runner", "~/project/_work"]
-  ),
-  "runner.diag": Example(matching: ["~/ci/actions-runner/_diag"], other: ["~/project/_diag"]),
-  "docker.data": Example(
-    matching: ["~/Library/Containers/com.docker.docker/Data/vms"],
-    other: ["~/Library/Containers/com.example.app"]
-  ),
-]
-
 struct RuleEngineTests {
   private let home = URL(filePath: "/Users/someone", directoryHint: .isDirectory)
 
@@ -69,22 +13,56 @@ struct RuleEngineTests {
     RuleEngine(rules: try RuleEngine.builtInRules(), home: home)
   }
 
-  @Test func everyRuleHasExamples() throws {
-    let ids = try RuleEngine.builtInRules().map(\.id)
-    #expect(Set(ids).count == ids.count)
-    #expect(Set(ids) == Set(examples.keys))
+  @Test func everyRuleHasAUniqueIdAndExamples() throws {
+    let rules = try RuleEngine.builtInRules()
+    #expect(Set(rules.map(\.id)).count == rules.count)
+    for rule in rules {
+      #expect(rule.examples?.matching.isEmpty == false, "\(rule.id)")
+      #expect(rule.examples?.other.isEmpty == false, "\(rule.id)")
+    }
   }
 
-  @Test(arguments: examples.keys.sorted())
-  func matchesItsExamplesAndNothingElse(id: String) throws {
-    let example = try #require(examples[id])
+  @Test func everyRuleMatchesItsExamplesAndNothingElse() throws {
     let engine = try engine()
-    for path in example.matching {
-      #expect(engine.verdict(for: url(path)).ruleID == id, "\(path)")
+    for rule in try RuleEngine.builtInRules() {
+      for path in rule.examples?.matching ?? [] {
+        #expect(engine.verdict(for: url(path)).ruleID == rule.id, "\(rule.id): \(path)")
+      }
+      for path in rule.examples?.other ?? [] {
+        #expect(engine.verdict(for: url(path)).ruleID != rule.id, "\(rule.id): \(path)")
+      }
     }
-    for path in example.other {
-      #expect(engine.verdict(for: url(path)).ruleID != id, "\(path)")
+  }
+
+  /// Two rules for the same folder would make the order of the files matter.
+  @Test func noExampleIsClaimedByTwoRules() throws {
+    let rules = try RuleEngine.builtInRules()
+    for path in rules.flatMap({ $0.examples?.matching ?? [] }) {
+      let ids = rules.filter { RuleEngine(rules: [$0], home: home).verdict(for: url(path)).ruleID != nil }.map(\.id)
+      #expect(ids.count == 1, "\(path): \(ids)")
     }
+  }
+
+  /// A suggested command is copied to a terminal, so it is held to known tools.
+  @Test func commandsOnlyCallKnownTools() throws {
+    let tools: Set = ["brew", "docker", "npm", "pnpm", "pod", "xcrun", "yarn"]
+    for command in try RuleEngine.builtInRules().compactMap(\.command) {
+      #expect(tools.contains(String(command.prefix { $0 != " " })), "\(command)")
+      #expect(!command.contains { ";|&$`\n\\".contains($0) }, "\(command)")
+    }
+  }
+
+  @Test func aSafeRuleNeverCoversAWholeHomeOrLibraryFolder() throws {
+    let tooBroad = ["~", "~/Library", "~/Library/Caches", "~/Library/Application Support", "~/Library/Developer"]
+    for rule in try RuleEngine.builtInRules() where rule.risk == .safe {
+      for path in rule.paths {
+        #expect(!tooBroad.contains(path) && !path.hasSuffix("/*"), "\(rule.id): \(path)")
+      }
+    }
+  }
+
+  @Test func aFileOfAnotherVersionIsRejected() {
+    #expect(throws: (any Error).self) { try RuleEngine.rules(in: Data(#"{"version":2,"rules":[]}"#.utf8)) }
   }
 
   @Test func protectionWinsOverAnythingInsideIt() throws {

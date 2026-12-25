@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "runner.work",
+      "owner": "GitHub Actions runner",
+      "kind": "build",
+      "risk": "manual",
+      "paths": [
+        "**/actions-runner*/_work"
+      ],
+      "explanation": "Checkouts and build output of CI jobs. A running job may be using them.",
+      "examples": {
+        "matching": [
+          "~/actions-runner/_work/repo",
+          "/opt/actions-runner-2/_work"
+        ],
+        "other": [
+          "~/actions-runner",
+          "~/project/_work"
+        ]
+      }
+    },
+    {
+      "id": "runner.diag",
+      "owner": "GitHub Actions runner",
+      "kind": "log",
+      "risk": "safe",
+      "paths": [
+        "**/actions-runner*/_diag"
+      ],
+      "explanation": "Runner logs. Only needed to investigate past jobs.",
+      "examples": {
+        "matching": [
+          "~/ci/actions-runner/_diag"
+        ],
+        "other": [
+          "~/project/_diag"
+        ]
+      }
+    }
+  ]
+}

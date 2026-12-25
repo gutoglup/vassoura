@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "xcode.derived-data",
+      "owner": "Xcode",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Developer/Xcode/DerivedData"
+      ],
+      "explanation": "Build output. Xcode recreates it on the next build.",
+      "examples": {
+        "matching": [
+          "~/Library/Developer/Xcode/DerivedData",
+          "~/Library/Developer/Xcode/DerivedData/App-abc/Build"
+        ],
+        "other": [
+          "~/Library/Developer/Xcode",
+          "~/Projects/DerivedData"
+        ]
+      }
+    },
+    {
+      "id": "xcode.device-support",
+      "owner": "Xcode",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Developer/Xcode/iOS DeviceSupport"
+      ],
+      "explanation": "Debug symbols copied from your devices. Copied again the next time a device is connected.",
+      "examples": {
+        "matching": [
+          "~/Library/Developer/Xcode/iOS DeviceSupport/iPhone 27.0"
+        ],
+        "other": [
+          "~/Library/Developer/Xcode/UserData"
+        ]
+      }
+    },
+    {
+      "id": "xcode.archives",
+      "owner": "Xcode",
+      "kind": "build",
+      "risk": "manual",
+      "paths": [
+        "~/Library/Developer/Xcode/Archives"
+      ],
+      "explanation": "Builds you archived, with the symbols needed to read their crash reports. They cannot be recreated.",
+      "examples": {
+        "matching": [
+          "~/Library/Developer/Xcode/Archives/2026-12-22"
+        ],
+        "other": [
+          "~/Library/Developer/Xcode/Products"
+        ]
+      }
+    },
+    {
+      "id": "simulators.caches",
+      "owner": "Simulator",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Developer/CoreSimulator/Caches"
+      ],
+      "explanation": "Simulator caches. Rebuilt when a simulator starts.",
+      "examples": {
+        "matching": [
+          "~/Library/Developer/CoreSimulator/Caches/dyld"
+        ],
+        "other": [
+          "~/Library/Developer/CoreSimulator"
+        ]
+      }
+    },
+    {
+      "id": "simulators.devices",
+      "owner": "Simulator",
+      "kind": "userData",
+      "risk": "manual",
+      "paths": [
+        "~/Library/Developer/CoreSimulator/Devices"
+      ],
+      "explanation": "Simulated devices and the data inside their apps. The command removes only those no runtime can run.",
+      "command": "xcrun simctl delete unavailable",
+      "examples": {
+        "matching": [
+          "~/Library/Developer/CoreSimulator/Devices/ABC"
+        ],
+        "other": [
+          "~/Library/Developer/CoreSimulator/Temp"
+        ]
+      }
+    },
+    {
+      "id": "simulators.runtimes",
+      "owner": "Simulator",
+      "kind": "cache",
+      "risk": "manual",
+      "paths": [
+        "/Library/Developer/CoreSimulator/Volumes",
+        "/Library/Developer/CoreSimulator/Images"
+      ],
+      "explanation": "Installed simulator runtimes. Remove the ones you no longer test on; they can be downloaded again.",
+      "command": "xcrun simctl runtime delete <identifier>",
+      "examples": {
+        "matching": [
+          "/Library/Developer/CoreSimulator/Volumes/iOS_23A",
+          "/Library/Developer/CoreSimulator/Images"
+        ],
+        "other": [
+          "/Library/Developer/CoreSimulator",
+          "~/Library/Developer/CoreSimulator/Images"
+        ]
+      }
+    }
+  ]
+}

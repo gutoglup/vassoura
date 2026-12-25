@@ -14,6 +14,15 @@ contribution.
 The CLA is not published yet. Until it is, pull requests from outside
 contributors cannot be merged. Please open an issue instead.
 
+## Suggesting a rule
+
+Open an issue with the "Suggest a rule" form.
+
+Rules live in `Packages/Sources/RulesKit/Resources/rules-*.json`. Each file has a
+format `version`, and each rule carries its own `examples`: paths it must match
+(`matching`) and look-alikes it must not (`other`). A new explanation also needs
+its Portuguese text in `App/Localizable.xcstrings`.
+
 ## Working on the code
 
 - Run `./scripts/bootstrap.sh` once after cloning. It turns on the
