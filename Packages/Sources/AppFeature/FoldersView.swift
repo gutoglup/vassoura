@@ -40,19 +40,18 @@ struct FoldersView: View {
       VStack(spacing: 0) {
         header(scan)
         Divider()
+        if store.scanFailed, !store.isScanning { failedRefresh(scan) }
         list
           .frame(maxWidth: .infinity, maxHeight: .infinity)
         if scan.unreadableCount > 0 { footer(scan.unreadableCount) }
       }
     } else if store.isScanning {
-      ProgressView("Scanning… \(store.progress?.foldersScanned ?? 0) folders")
+      FirstScanView(folders: store.progress?.foldersScanned ?? 0) {
+        store.send(.cancelScanTapped)
+      }
     } else {
-      ContentUnavailableView {
-        Label("No scan yet", systemImage: "folder")
-      } description: {
-        Text(store.scanFailed ? "The scan could not finish." : "See what takes up space in your home folder.")
-      } actions: {
-        Button("Scan Home Folder") { store.send(.scanButtonTapped) }
+      WelcomeView(scanFailed: store.scanFailed) {
+        store.send(.scanButtonTapped)
       }
     }
   }
@@ -153,8 +152,22 @@ struct FoldersView: View {
   private func details(_ scan: IndexedScan) -> String {
     let size = scan.totalBytes.formatted(.byteCount(style: .file))
     let when = scan.updatedAt.formatted(RelativeDate.style)
-    let details = String(localized: "\(size) scanned \(when)")
-    return store.scanFailed ? String(localized: "\(details) · last refresh failed") : details
+    return String(localized: "\(size) scanned \(when)")
+  }
+
+  /// The previous results stay on screen: this says how old they are.
+  private func failedRefresh(_ scan: IndexedScan) -> some View {
+    let when = scan.updatedAt.formatted(date: .abbreviated, time: .shortened)
+    return NoticeRow(
+      title: String(localized: "The last refresh didn't finish"),
+      message: String(localized: "These are the results from \(when)."),
+      systemImage: "info.circle"
+    ) {
+      Button("Try Again") { store.send(.scanButtonTapped) }
+    }
+    .padding(Spacing.medium)
+    .background(Palette.rowBackground, in: RoundedRectangle(cornerRadius: Spacing.small))
+    .padding([.horizontal, .top], Spacing.medium)
   }
 }
 
