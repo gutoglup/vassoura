@@ -10,6 +10,11 @@ struct SweepResultView: View {
   var body: some View {
     ScrollView {
       VStack(spacing: Spacing.large) {
+        if run.celebrates {
+          BroomView(.done, size: 160)
+        } else {
+          BroomView(.idle, size: 120, held: true)
+        }
         Text("\(run.cleaned.count) of \(itemCount(run.reports.count + run.notStarted)) cleaned")
           .font(Typography.headline)
         Text(freed)
