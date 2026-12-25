@@ -55,8 +55,9 @@ struct MenuBarPanel: View {
   }
 
   private var cleanup: String {
-    guard let nextCleanup else { return "Automatic cleanup is off" }
-    return "Next cleanup: \(nextCleanup.formatted(.dateTime.weekday(.abbreviated).hour().minute()))"
+    guard let nextCleanup else { return String(localized: "Automatic cleanup is off") }
+    let when = nextCleanup.formatted(.dateTime.weekday(.abbreviated).hour().minute())
+    return String(localized: "Next cleanup: \(when)")
   }
 
   private var scanned: String {

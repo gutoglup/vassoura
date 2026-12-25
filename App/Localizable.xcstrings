@@ -2415,23 +2415,6 @@
         }
       }
     },
-    "Every cleanup is recorded here." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every cleanup is recorded here."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toda limpeza fica registrada aqui."
-          }
-        }
-      }
-    },
     "Every night" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3431,6 +3414,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Movido para o Lixo"
+          }
+        }
+      }
+    },
+    "Next cleanup: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next cleanup: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima limpeza: %@"
           }
         }
       }
@@ -6763,6 +6763,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Relatório do Vassoura, %@"
+          }
+        }
+      }
+    },
+    "Vassoura report.md" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura report.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatório do Vassoura.md"
           }
         }
       }
