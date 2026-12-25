@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import DiskAccessKit
+import FolderAccessKit
 import Foundation
 import ScanKit
 
@@ -14,6 +15,8 @@ public struct AppFeature {
     public var folders = FoldersFeature.State()
     public var sweep = SweepFeature.State()
     public var history = HistoryFeature.State()
+    /// The setup of folder access, while it is open.
+    @Presents public var folderAccess: FolderAccessFeature.State?
     /// The last finished scan, from the index or from this run.
     public var lastScan: IndexedScan? {
       get { folders.scan }
@@ -26,6 +29,8 @@ public struct AppFeature {
     public var isScanning = false
     public var progress: ScanProgress?
     public var scanFailed = false
+    /// The App Store edition: Full Disk Access doesn't exist there.
+    public var isSandboxed = false
 
     public init(section: Section = .folders, diskAccess: DiskAccessStatus = .unknown) {
       self.section = section
@@ -39,7 +44,7 @@ public struct AppFeature {
     }
 
     /// True when the app should explain that some folders can't be read.
-    public var isLimitedMode: Bool { diskAccess == .limited }
+    public var isLimitedMode: Bool { diskAccess == .limited && !isSandboxed }
   }
 
   public enum Section: String, CaseIterable, Identifiable, Sendable {
@@ -76,6 +81,7 @@ public struct AppFeature {
     case folders(FoldersFeature.Action)
     case sweep(SweepFeature.Action)
     case history(HistoryFeature.Action)
+    case folderAccess(PresentationAction<FolderAccessFeature.Action>)
   }
 
   private enum CancelID { case scan }
@@ -86,6 +92,7 @@ public struct AppFeature {
   @Dependency(\.fileEvents) var fileEvents
   @Dependency(\.date) var date
   @Dependency(\.scanHistory) var scanHistory
+  @Dependency(\.folderAccess) var folderAccess
 
   public init() {}
 
@@ -104,6 +111,12 @@ public struct AppFeature {
       case .onAppear:
         guard !state.hasLoadedIndex else { return .none }
         state.hasLoadedIndex = true
+        // Only the sandboxed edition needs it: the other has Full Disk Access.
+        @Shared(.appStorage("folderAccessSetUp")) var isSetUp = false
+        state.isSandboxed = folderAccess.isSandboxed()
+        if state.isSandboxed, !isSetUp {
+          state.folderAccess = FolderAccessFeature.State()
+        }
         return .run { [diskAccess, scanIndex] send in
           await send(.diskAccessChecked(diskAccess.status()))
           // An index that can't be read is the same as no index: scan again.
@@ -175,9 +188,18 @@ public struct AppFeature {
         state.section = .folders
         return startScan(&state)
 
-      case .folders, .sweep, .history:
+      case .folderAccess(.dismiss):
+        // Asked once; Settings keeps it at hand.
+        @Shared(.appStorage("folderAccessSetUp")) var isSetUp = false
+        $isSetUp.withLock { $0 = true }
+        return .none
+
+      case .folders, .sweep, .history, .folderAccess:
         return .none
       }
+    }
+    .ifLet(\.$folderAccess, action: \.folderAccess) {
+      FolderAccessFeature()
     }
   }
 

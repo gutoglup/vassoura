@@ -1,6 +1,7 @@
 import ClassifierKit
 import ComposableArchitecture
 import DesignSystem
+import FolderAccessKit
 import SwiftUI
 
 /// The Settings window. The app target only needs to put it in a `Settings` scene.
@@ -13,12 +14,21 @@ public struct SettingsRootView: View {
     AutomationFeature()
   }
 
+  @State private var access = Store(initialState: FolderAccessFeature.State()) {
+    FolderAccessFeature()
+  }
+  @Dependency(\.folderAccess) private var folderAccess
+
   public init() {}
 
   public var body: some View {
     TabView {
       Tab("General", systemImage: "gearshape") {
-        ContentUnavailableView("Nothing to set yet", systemImage: "gearshape")
+        if folderAccess.isSandboxed() {
+          FolderAccessView(store: access, isSheet: false)
+        } else {
+          ContentUnavailableView("Nothing to set yet", systemImage: "gearshape")
+        }
       }
       Tab("AI", systemImage: "sparkle") {
         AISettingsView(store: store)
