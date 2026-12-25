@@ -9,6 +9,9 @@ struct SweepCleaningView: View {
 
   var body: some View {
     VStack(spacing: Spacing.medium) {
+      if run.showsMotion {
+        BroomView(.sweeping, size: 96)
+      }
       Text("Cleaning \(min(run.done + 1, run.batch.count)) of \(run.batch.count)")
         .font(Typography.headline)
       if let current = run.current {

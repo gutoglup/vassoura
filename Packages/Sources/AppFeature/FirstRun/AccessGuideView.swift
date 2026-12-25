@@ -9,18 +9,24 @@ struct AccessGuideView: View {
   let openSettings: () -> Void
 
   var body: some View {
-    VStack(alignment: .leading, spacing: Spacing.large) {
-      VStack(alignment: .leading, spacing: Spacing.small) {
-        Text("Turn on Full Disk Access")
-          .font(.title2.bold())
-        Text("""
-          This lets Vassoura measure every folder. It still removes nothing without your review, \
-          and you can turn it off at any time.
-          """)
-          .foregroundStyle(Palette.secondaryText)
-          .fixedSize(horizontal: false, vertical: true)
+    VStack(alignment: .leading, spacing: Spacing.large + Spacing.xSmall) {
+      HStack(alignment: .center, spacing: Spacing.large) {
+        BroomView(.permission, size: 135)
+          // The drawing sits in the lower part of its square.
+          .frame(width: 115, height: 92, alignment: .bottom)
+          .clipped()
+        VStack(alignment: .leading, spacing: Spacing.small) {
+          Text("Turn on Full Disk Access")
+            .font(.title2.bold())
+          Text("""
+            This lets Vassoura measure every folder. It still removes nothing without your review, \
+            and you can turn it off at any time.
+            """)
+            .foregroundStyle(Palette.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
+        }
       }
-      HStack(alignment: .top, spacing: Spacing.medium) {
+      HStack(alignment: .top, spacing: Spacing.large) {
         step(
           String(localized: "1. Open the setting"),
           String(localized: "In Privacy & Security, choose Full Disk Access.")
@@ -29,8 +35,8 @@ struct AccessGuideView: View {
           Text("Full Disk Access")
             .font(Typography.rowDetail.bold())
             .foregroundStyle(.white)
-            .padding(Spacing.small)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Spacing.small)
+            .frame(maxWidth: .infinity, minHeight: Spacing.xLarge, alignment: .leading)
             .background(.blue, in: RoundedRectangle(cornerRadius: Spacing.xSmall))
           row()
         }
@@ -67,6 +73,7 @@ struct AccessGuideView: View {
           .detailStyle()
         Spacer()
         Button("Not Now", action: notNow)
+          .tint(Palette.neutralButton)
           .keyboardShortcut(.cancelAction)
         Button("Open System Settings", action: openSettings)
           .buttonStyle(.borderedProminent)
@@ -114,14 +121,15 @@ struct AccessGuideView: View {
   private func step(
     _ title: String, _ detail: String, @ViewBuilder sketch: () -> some View
   ) -> some View {
-    VStack(alignment: .leading, spacing: Spacing.small) {
-      VStack(spacing: Spacing.medium, content: sketch)
+    VStack(alignment: .leading, spacing: Spacing.xSmall) {
+      VStack(spacing: Spacing.small, content: sketch)
         .padding(Spacing.medium)
-        .frame(maxWidth: .infinity, minHeight: 124)
+        .frame(maxWidth: .infinity, minHeight: 117)
         .background(Palette.rowBackground, in: RoundedRectangle(cornerRadius: Spacing.small))
         // The fill alone is lost against a light sheet.
         .overlay(RoundedRectangle(cornerRadius: Spacing.small).stroke(Palette.secondaryText.opacity(0.25)))
         .accessibilityHidden(true)
+        .padding(.bottom, Spacing.small)
       Text(title).font(Typography.rowTitle)
       Text(detail)
         .detailStyle()

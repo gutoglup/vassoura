@@ -43,14 +43,13 @@ struct FoldersView: View {
         if store.scanFailed, !store.isScanning { failedRefresh(scan) }
         list
           .frame(maxWidth: .infinity, maxHeight: .infinity)
-        if scan.unreadableCount > 0 { footer(scan.unreadableCount) }
       }
     } else if store.isScanning {
       FirstScanView(folders: store.progress?.foldersScanned ?? 0) {
         store.send(.cancelScanTapped)
       }
     } else {
-      WelcomeView(scanFailed: store.scanFailed) {
+      WelcomeView(scanFailed: store.scanFailed, isBroomHeld: store.isShowingAccessGuide) {
         store.send(.scanButtonTapped)
       }
     }
@@ -62,7 +61,7 @@ struct FoldersView: View {
       ProgressView("Looking for what can be swept…")
     } else if folders.rows.isEmpty, folders.isFiltering {
       ContentUnavailableView {
-        Label("Nothing matches", systemImage: "line.3.horizontal.decrease.circle")
+        BroomLabel(Text("Nothing matches"))
       } description: {
         Text(noMatch)
       } actions: {
@@ -71,7 +70,9 @@ struct FoldersView: View {
     } else {
       List(selection: Binding(get: { folders.selection }, set: { folders.send(.rowSelected($0)) })) {
         ForEach(folders.rows) { row in
-          TreeRow(store: folders, row: row, isSelected: folders.selection == row.path)
+          TreeRow(
+            store: folders, row: row, isSelected: folders.selection == row.path, isLimited: store.isLimitedMode
+          )
             .tag(row.path)
         }
       }
@@ -97,18 +98,6 @@ struct FoldersView: View {
     }
   }
 
-  private func footer(_ unreadable: Int) -> some View {
-    BottomBar(verticalPadding: Spacing.small) {
-      Text(
-        unreadable == 1
-          ? String(localized: "1 folder couldn't be read, so it isn't counted.")
-          : String(localized: "\(unreadable) folders couldn't be read, so they aren't counted.")
-      )
-      .detailStyle()
-      Spacer()
-    }
-  }
-
   private func header(_ scan: IndexedScan) -> some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       HStack(spacing: Spacing.medium) {
@@ -121,6 +110,7 @@ struct FoldersView: View {
             .foregroundStyle(Palette.secondaryText)
         } else {
           Button("Scan Again") { store.send(.scanButtonTapped) }
+            .tint(Palette.neutralButton)
         }
       }
       HStack(spacing: Spacing.large) {
@@ -152,7 +142,21 @@ struct FoldersView: View {
   private func details(_ scan: IndexedScan) -> String {
     let size = scan.totalBytes.formatted(.byteCount(style: .file))
     let when = scan.updatedAt.formatted(RelativeDate.style)
-    return String(localized: "\(size) scanned \(when)")
+    let scanned = String(localized: "\(size) scanned \(when)")
+    guard let skipped = skipped(scan.unreadableCount) else { return scanned }
+    return "\(scanned) · \(skipped)"
+  }
+
+  private func skipped(_ count: Int) -> String? {
+    guard count > 0 else { return nil }
+    if store.isLimitedMode {
+      return count == 1
+        ? String(localized: "1 folder skipped")
+        : String(localized: "\(count) folders skipped")
+    }
+    return count == 1
+      ? String(localized: "1 folder not readable")
+      : String(localized: "\(count) folders not readable")
   }
 
   /// The previous results stay on screen: this says how old they are.
@@ -169,6 +173,7 @@ struct FoldersView: View {
         .fixedSize(horizontal: false, vertical: true)
       Spacer(minLength: Spacing.large)
       Button("Try Again") { store.send(.scanButtonTapped) }
+        .tint(Palette.neutralButton)
     }
     .padding(Spacing.medium)
     .background(Palette.secondaryText.opacity(0.08), in: RoundedRectangle(cornerRadius: Spacing.small))
@@ -180,6 +185,7 @@ private struct TreeRow: View {
   let store: StoreOf<FoldersFeature>
   let row: FoldersFeature.Row
   let isSelected: Bool
+  let isLimited: Bool
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.small) {
@@ -200,14 +206,22 @@ private struct TreeRow: View {
           name: row.name,
           owner: row.verdict.owner,
           lastUsed: row.lastUsed,
-          sizeInBytes: row.sizeInBytes,
+          sizeInBytes: row.isUnreadable ? nil : row.sizeInBytes,
           status: status,
-          summary: projectSummary
+          summary: row.isUnreadable ? unreadableSummary : projectSummary
         )
       }
       if isSelected { FolderDetail(store: store, row: row) }
     }
     .padding(.leading, CGFloat(row.depth) * Spacing.xLarge)
+  }
+
+  /// Its size isn't known: say why instead of showing zero.
+  private var unreadableSummary: String {
+    let owner = row.verdict.owner ?? String(localized: "Unknown owner")
+    return isLimited
+      ? String(localized: "\(owner) · skipped, needs Full Disk Access")
+      : String(localized: "\(owner) · couldn't be read")
   }
 
   /// "npm · project active 4 months ago · no uncommitted changes"

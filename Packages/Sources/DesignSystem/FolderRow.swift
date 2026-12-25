@@ -17,7 +17,7 @@ public struct FolderRow: View {
   let name: String
   let owner: String?
   let lastUsed: Date?
-  let sizeInBytes: Int64
+  let sizeInBytes: Int64?
   let status: SweepStatus
   let summary: String?
 
@@ -26,7 +26,7 @@ public struct FolderRow: View {
     name: String,
     owner: String?,
     lastUsed: Date?,
-    sizeInBytes: Int64,
+    sizeInBytes: Int64?,
     status: SweepStatus,
     summary: String? = nil
   ) {
@@ -47,8 +47,15 @@ public struct FolderRow: View {
       }
       Spacer(minLength: Spacing.large)
       StatusColumn(status)
-      SizeText(sizeInBytes, isColumn: true)
-        .foregroundStyle(Palette.primaryText)
+      if let sizeInBytes {
+        SizeText(sizeInBytes, isColumn: true)
+          .foregroundStyle(Palette.primaryText)
+      } else {
+        // Not zero: unknown.
+        Text(verbatim: "–")
+          .frame(width: SizeText.columnWidth, alignment: .trailing)
+          .accessibilityLabel(String(localized: "Size unknown"))
+      }
     }
     .padding(.vertical, Spacing.small)
     .accessibilityElement(children: .combine)

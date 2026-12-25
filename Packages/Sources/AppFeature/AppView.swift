@@ -85,6 +85,7 @@ struct LimitedModeBanner: View {
       link: NoticeLink(title: String(localized: "How to turn on access"), action: showGuide)
     ) {
       Button("Open System Settings", action: openSettings)
+        .tint(Palette.neutralButton)
     }
     .padding(Spacing.large)
   }

@@ -562,6 +562,40 @@
         }
       }
     },
+    "%@ · couldn't be read" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · couldn't be read"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · não pôde ser lida"
+          }
+        }
+      }
+    },
+    "%@ · skipped, needs Full Disk Access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · skipped, needs Full Disk Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · pulada, precisa do Acesso Total ao Disco"
+          }
+        }
+      }
+    },
     "%@ · used %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -613,19 +647,19 @@
         }
       }
     },
-    "%lld folders couldn't be read, so they aren't counted." : {
+    "%lld folders not readable" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld folders couldn't be read, so they aren't counted."
+            "value" : "%lld folders not readable"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld pastas não puderam ser lidas e não entram na conta."
+            "value" : "%lld pastas não puderam ser lidas"
           }
         }
       }
@@ -643,6 +677,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld pastas lidas"
+          }
+        }
+      }
+    },
+    "%lld folders skipped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld folders skipped"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pastas puladas"
           }
         }
       }
@@ -766,19 +817,36 @@
         }
       }
     },
-    "1 folder couldn't be read, so it isn't counted." : {
+    "1 folder not readable" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 folder couldn't be read, so it isn't counted."
+            "value" : "1 folder not readable"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 pasta não pôde ser lida e não entra na conta."
+            "value" : "1 pasta não pôde ser lida"
+          }
+        }
+      }
+    },
+    "1 folder skipped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 folder skipped"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 pasta pulada"
           }
         }
       }
@@ -5556,6 +5624,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamanho"
+          }
+        }
+      }
+    },
+    "Size unknown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size unknown"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho desconhecido"
           }
         }
       }

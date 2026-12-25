@@ -5,6 +5,9 @@ import SwiftUI
 ///
 /// Use these instead of literal colors, so the look can change in one place.
 public enum Palette {
+  /// For the buttons that aren't the main one, which would otherwise take the accent.
+  public static let neutralButton = Color.primary
+
   /// Brand accent: a warm straw yellow, like a broom's bristles.
   public static let accent = Color.adaptive(
     light: NSColor(srgbRed: 0.78, green: 0.55, blue: 0.10, alpha: 1),
