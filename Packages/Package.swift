@@ -21,6 +21,8 @@ let package = Package(
     .library(name: "SecretsKit", targets: ["SecretsKit"]),
     .library(name: "CleanKit", targets: ["CleanKit"]),
     .library(name: "RunnerKit", targets: ["RunnerKit"]),
+    .library(name: "CommandKit", targets: ["CommandKit"]),
+    .executable(name: "vassoura", targets: ["VassouraCLI"]),
   ],
   dependencies: [
     .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.27.0"),
@@ -151,5 +153,24 @@ let package = Package(
     ),
     .testTarget(name: "AutomationKitTests", dependencies: ["AutomationKit", "CleanKit", "RulesKit", "ScanKit"]),
     .testTarget(name: "RunnerKitTests", dependencies: ["RunnerKit"]),
+
+    // MARK: Command line and MCP server
+
+    .target(
+      name: "CommandKit",
+      dependencies: [
+        "CleanKit",
+        "RulesKit",
+        "ScanKit",
+        .product(name: "Dependencies", package: "swift-dependencies"),
+      ]
+    ),
+    // Named apart from the app's module: the file system ignores case.
+    .executableTarget(name: "VassouraCLI", dependencies: ["CommandKit"]),
+    // Depends on the executable so that CI builds it too.
+    .testTarget(
+      name: "CommandKitTests",
+      dependencies: ["CommandKit", "VassouraCLI", "CleanKit", "RulesKit", "ScanKit"]
+    ),
   ]
 )

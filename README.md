@@ -86,6 +86,31 @@ Developer team, copy `Config/Secrets.example.xcconfig` to
 Vassoura asks for **Full Disk Access** to measure the whole disk. Without
 it, the app runs in a limited mode and tells you which folders it skipped.
 
+## Command line and MCP server
+
+The same scan, rules and cleanup are available as `vassoura`. The app doesn't
+install it: build it from source.
+
+```sh
+swift build -c release --package-path Packages --product vassoura
+cd Packages/.build/release        # keep the binary next to its .bundle folders
+./vassoura scan ~/Library/Developer
+./vassoura clean ~/Library/Developer/Xcode/DerivedData
+```
+
+`clean` shows what it would remove and waits for you to type `yes`. Folders go
+to the Trash, and the cleanup shows up in the app's history.
+
+`vassoura mcp` is a [Model Context Protocol](https://modelcontextprotocol.io)
+server with two read-only tools, `scan_folder` and `explain_folder`; it has no
+tool that removes anything. It reads your home folder unless you pass
+`--root <folder>`. **The folder names it returns go to whatever model your
+client uses.** For Claude Code:
+
+```sh
+claude mcp add vassoura -- /path/to/vassoura mcp --root ~/Library/Developer
+```
+
 ## Project layout
 
 ```
@@ -99,6 +124,8 @@ Packages/             one Swift package, independent modules
     ScanKit/          disk scan, index and scan history
     RulesKit/         rules for known folders
     CleanKit/         Trash, official commands, cleanup history
+    CommandKit/       command line and MCP server
+    VassouraCLI/      the `vassoura` executable
     ClassifierKit/    your AI provider, folder cards
     SecretsKit/       Keychain storage for your keys
     AlertKit/         low free space notification
