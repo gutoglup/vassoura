@@ -16,6 +16,7 @@ public struct NightlyRun: Sendable {
   var cleaner: CleanClient
   var rules: RulesClient
   var scanIndex: ScanIndexClient
+  var record: @Sendable (AutomationRun) throws -> Void
   var size: @Sendable (_ folder: URL) -> Int64
   var now: @Sendable () -> Date
   var calendar: Calendar
@@ -27,7 +28,11 @@ public struct NightlyRun: Sendable {
     // Saved first: a run that fails is not tried again the same night.
     saved.lastRun = started
     try store.save(saved)
-    guard !cleaner.runnerJob() else { return .runnerBusy }
+    guard !cleaner.runnerJob() else {
+      // The report is extra: failing to write it changes nothing else.
+      try? record(AutomationRun(date: started, skippedForRunner: true))
+      return .runnerBusy
+    }
 
     var outcomes: [CleanOutcome] = []
     let found = try await candidates()
@@ -48,7 +53,34 @@ public struct NightlyRun: Sendable {
       }
       for await outcome in cleaner.clean(items) { outcomes.append(outcome) }
     }
+    try? record(await report(of: outcomes, at: started))
     return .finished(outcomes)
+  }
+
+  /// What was removed and what each category holds afterwards. Read only.
+  private func report(of outcomes: [CleanOutcome], at date: Date) async -> AutomationRun {
+    let removals = outcomes.filter { $0.refusal == nil }.map { outcome in
+      let folder = outcome.item.folder
+      let verdict = rules.verdict(folder)
+      let isCommand = outcome.item.method == .officialCommand
+      return AutomationRun.Removal(
+        name: isCommand
+          ? verdict.owner ?? folder.lastPathComponent
+          : folder.pathComponents.suffix(2).joined(separator: "/"),
+        command: isCommand ? verdict.ruleID.flatMap(OfficialCommand.forRule)?.line : nil,
+        freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes
+      )
+    }
+    let left = (try? await candidates()) ?? []
+    var used: [String: Int64] = [:]
+    for category in AutomationPolicy.Category.allCases {
+      used[category.rawValue] = left.filter { category.ruleIDs.contains($0.ruleID) }.reduce(0) { $0 + size($1.url) }
+    }
+    let simulators = (try? await folders { $0.hasPrefix("simulators.") }) ?? []
+    return AutomationRun(
+      date: date, removals: removals, used: used,
+      simulatorBytes: simulators.reduce(0) { $0 + size($1.url) }
+    )
   }
 
   private struct Candidate {
@@ -58,15 +90,21 @@ public struct NightlyRun: Sendable {
 
   /// The folders of the last scan that one of the categories covers.
   private func candidates() async throws -> [Candidate] {
-    guard let root = try await scanIndex.load()?.root else { return [] }
     let allowed = AutomationPolicy.Category.allCases.reduce(into: Set<String>()) { $0.formUnion($1.ruleIDs) }
+    return try await folders(onlySweepable: true) { allowed.contains($0) }
+  }
+
+  private func folders(
+    onlySweepable: Bool = false, where isWanted: @escaping @Sendable (_ ruleID: String) -> Bool
+  ) async throws -> [Candidate] {
+    guard let root = try await scanIndex.load()?.root else { return [] }
     let url = { @Sendable (path: [String]) in
       path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
     }
     let found = try await scanIndex.find { [rules] path in
       let verdict = rules.verdict(url(path))
       if verdict.status == .protected { return .skip }
-      if let id = verdict.ruleID, allowed.contains(id), verdict.status == .canSweep { return .take }
+      if let id = verdict.ruleID, isWanted(id), !onlySweepable || verdict.status == .canSweep { return .take }
       return .descend
     }
     return found.compactMap { folder in
@@ -84,6 +122,7 @@ extension NightlyRun {
       cleaner: CleanClient.liveValue,
       rules: RulesClient.liveValue,
       scanIndex: ScanIndexClient.liveValue,
+      record: { try RunLog.live.append($0) },
       size: { allocatedBytes(in: $0) },
       now: { Date() },
       calendar: .current

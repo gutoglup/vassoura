@@ -7,6 +7,7 @@ import UserNotifications
 public enum AlertResponse: Equatable, Sendable {
   case open
   case remindLater
+  case openReport
 }
 
 public struct LowSpaceAlert: Equatable, Sendable {
@@ -39,6 +40,8 @@ public struct LowSpaceAlert: Equatable, Sendable {
 public struct AlertClient: Sendable {
   /// Asks for permission the first time. False if the person doesn't allow it.
   public var post: @Sendable (_ alert: LowSpaceAlert) async -> Bool = { _ in false }
+  /// The weekly report is ready. Same rules as `post`.
+  public var postReport: @Sendable (_ body: String) async -> Bool = { _ in false }
   public var responses: @Sendable () -> AsyncStream<AlertResponse> = { AsyncStream { $0.finish() } }
 }
 
@@ -46,11 +49,14 @@ extension AlertClient: DependencyKey {
   public static var liveValue: Self {
     Self(
       post: { await NotificationCenterDelegate.shared.post($0) },
+      postReport: { await NotificationCenterDelegate.shared.postReport($0) },
       responses: { NotificationCenterDelegate.shared.responses() }
     )
   }
 
-  public static let previewValue = Self(post: { _ in false }, responses: { AsyncStream { $0.finish() } })
+  public static let previewValue = Self(
+    post: { _ in false }, postReport: { _ in false }, responses: { AsyncStream { $0.finish() } }
+  )
 
   public static let testValue = Self()
 }
@@ -68,6 +74,7 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
   private static let category = "low-space"
   private static let openAction = "open"
   private static let laterAction = "remind-later"
+  static let report = "weekly-report"
 
   private let stream = AsyncStream.makeStream(of: AlertResponse.self)
 
@@ -100,6 +107,17 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
     return (try? await center.add(request)) != nil
   }
 
+  func postReport(_ body: String) async -> Bool {
+    let center = UNUserNotificationCenter.current()
+    center.delegate = self
+    guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
+    let content = UNMutableNotificationContent()
+    content.title = String(localized: "Weekly report")
+    content.body = body
+    let request = UNNotificationRequest(identifier: Self.report, content: content, trigger: nil)
+    return (try? await center.add(request)) != nil
+  }
+
   /// What an action of the notification means. Dismissing it means nothing.
   static func response(to action: String) -> AlertResponse? {
     switch action {
@@ -112,7 +130,9 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
   func userNotificationCenter(
     _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
   ) async {
-    if let answer = Self.response(to: response.actionIdentifier) { stream.continuation.yield(answer) }
+    var answer = Self.response(to: response.actionIdentifier)
+    if answer == .open, response.notification.request.identifier == Self.report { answer = .openReport }
+    if let answer { stream.continuation.yield(answer) }
   }
 
   func userNotificationCenter(

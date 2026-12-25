@@ -52,6 +52,23 @@
         }
       }
     },
+    "%@ and %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ and %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ e %@"
+          }
+        }
+      }
+    },
     "%@ and %@ since %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -65,6 +82,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ e %2$@ desde %3$@"
+          }
+        }
+      }
+    },
+    "%@ at %lld:00 AM, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ at %lld:00 AM, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ às %lld:00, o Vassoura limpa %@. Usa o comando oficial quando existe e move o restante para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
           }
         }
       }
@@ -167,6 +201,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ liberados"
+          }
+        }
+      }
+    },
+    "%@ freed automatically" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ freed automatically"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ liberados automaticamente"
+          }
+        }
+      }
+    },
+    "%@ freed automatically this week." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ freed automatically this week."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ liberados automaticamente nesta semana."
           }
         }
       }
@@ -337,6 +405,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ movidos para o Lixo"
+          }
+        }
+      }
+    },
+    "%@ of %lld GB" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of %lld GB"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de %lld GB"
+          }
+        }
+      }
+    },
+    "%@ over %lld GB" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ over %lld GB"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ acima de %lld GB"
           }
         }
       }
@@ -562,6 +664,23 @@
         }
       }
     },
+    "%lld nights were skipped." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nights were skipped."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld noites foram puladas."
+          }
+        }
+      }
+    },
     "%lld of %@ cleaned" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -609,6 +728,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld · %@"
+          }
+        }
+      }
+    },
+    "%lld:00 AM" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld:00 AM"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld:00"
           }
         }
       }
@@ -868,6 +1004,40 @@
         }
       }
     },
+    "Allow Vassoura in System Settings, General, Login Items, so it can run at night." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Vassoura in System Settings, General, Login Items, so it can run at night."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita o Vassoura em Ajustes do Sistema, Geral, Itens de Início, para que ele rode à noite."
+          }
+        }
+      }
+    },
+    "Another %@ is in the Trash." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another %@ is in the Trash."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outros %@ estão no Lixo."
+          }
+        }
+      }
+    },
     "Apple on-device model" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -949,6 +1119,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automação"
+          }
+        }
+      }
+    },
+    "Automation Settings…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automation Settings…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de Automação…"
           }
         }
       }
@@ -1310,6 +1497,23 @@
         }
       }
     },
+    "Clean automatically" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clean automatically"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar automaticamente"
+          }
+        }
+      }
+    },
     "Cleaning %lld of %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1582,6 +1786,23 @@
         }
       }
     },
+    "Days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dias"
+          }
+        }
+      }
+    },
     "Debug symbols copied from your devices. Copied again the next time a device is connected." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1697,6 +1918,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Depende do servidor"
+          }
+        }
+      }
+    },
+    "DerivedData and iOS DeviceSupport" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DerivedData and iOS DeviceSupport"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DerivedData e iOS DeviceSupport"
           }
         }
       }
@@ -1871,6 +2109,23 @@
         }
       }
     },
+    "Every Saturday night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every Saturday night"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo sábado à noite"
+          }
+        }
+      }
+    },
     "Every cleanup is recorded here." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1884,6 +2139,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toda limpeza fica registrada aqui."
+          }
+        }
+      }
+    },
+    "Every night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every night"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toda noite"
           }
         }
       }
@@ -2347,6 +2619,23 @@
         }
       }
     },
+    "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew, CocoaPods, Yarn, npm, pnpm e Gradle"
+          }
+        }
+      }
+    },
     "Idle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2615,6 +2904,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pouco espaço em disco"
+          }
+        }
+      }
+    },
+    "Low-risk rules only. Off until you turn it on." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low-risk rules only. Off until you turn it on."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só regras de baixo risco. Desligado até você ligar."
+          }
+        }
+      }
+    },
+    "Measured at the next scheduled cleanup." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measured at the next scheduled cleanup."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Será medido na próxima limpeza agendada."
           }
         }
       }
@@ -3163,6 +3486,23 @@
         }
       }
     },
+    "Nothing was removed automatically this week." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing was removed automatically this week."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada foi removido automaticamente nesta semana."
+          }
+        }
+      }
+    },
     "Nothing went to the Trash" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3180,6 +3520,40 @@
         }
       }
     },
+    "Nothing. Vassoura cleans only when you do it yourself in Sweep." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing. Vassoura cleans only when you do it yourself in Sweep."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada. O Vassoura só limpa quando você mesmo faz isso em Limpeza."
+          }
+        }
+      }
+    },
+    "Nothing: no rule is selected." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing: no rule is selected."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada: nenhuma regra está selecionada."
+          }
+        }
+      }
+    },
     "Notifications are off for Vassoura. Allow them in System Settings, Notifications." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3193,6 +3567,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As notificações do Vassoura estão desativadas. Permita-as em Ajustes do Sistema, Notificações."
+          }
+        }
+      }
+    },
+    "Notify me once a week of what was cleaned automatically" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify me once a week of what was cleaned automatically"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisar uma vez por semana o que foi limpo automaticamente"
           }
         }
       }
@@ -3350,6 +3741,40 @@
         }
       }
     },
+    "On weeknights" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On weeknights"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nas noites de semana"
+          }
+        }
+      }
+    },
+    "One night was skipped." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One night was skipped."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma noite foi pulada."
+          }
+        }
+      }
+    },
     "Only folders inside your home folder can be removed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3380,6 +3805,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Só o que pode limpar"
+          }
+        }
+      }
+    },
+    "Open History" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open History"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Histórico"
           }
         }
       }
@@ -3469,6 +3911,23 @@
         }
       }
     },
+    "Over %lld GB" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over %lld GB"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acima de %lld GB"
+          }
+        }
+      }
+    },
     "Owner" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3482,6 +3941,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dono"
+          }
+        }
+      }
+    },
+    "Package downloads" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package downloads"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads de pacotes"
           }
         }
       }
@@ -3826,6 +4302,23 @@
         }
       }
     },
+    "Rules it may use, and when" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules it may use, and when"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regras que pode usar, e quando"
+          }
+        }
+      }
+    },
     "Runner" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3839,6 +4332,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runner"
+          }
+        }
+      }
+    },
+    "Runner logs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner logs"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logs do runner"
           }
         }
       }
@@ -3907,6 +4417,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Itens seguros começam selecionados. O que está marcado como Revisar espera por você."
+          }
+        }
+      }
+    },
+    "Saturday night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saturday night"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sábado à noite"
           }
         }
       }
@@ -4081,6 +4608,23 @@
         }
       }
     },
+    "Schedule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schedule"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agendamento"
+          }
+        }
+      }
+    },
     "Section" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4234,6 +4778,23 @@
         }
       }
     },
+    "Show Report…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Report…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar Relatório…"
+          }
+        }
+      }
+    },
     "Shrank" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4319,6 +4880,74 @@
         }
       }
     },
+    "Simulators, archives, node_modules and anything marked Review can't be automated." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulators, archives, node_modules and anything marked Review can't be automated."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simuladores, archives, node_modules e tudo marcado como Revisar não podem ser automatizados."
+          }
+        }
+      }
+    },
+    "Simulators, never automated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulators, never automated"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simuladores, nunca automatizados"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho"
+          }
+        }
+      }
+    },
+    "Skipped. A runner job was in progress." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped. A runner job was in progress."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulada. Havia um job do runner em andamento."
+          }
+        }
+      }
+    },
     "Skips the Trash. This can't be undone." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4349,6 +4978,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Algumas pastas não puderam ser lidas, então uma mudança pode ser falta de acesso e não crescimento real."
+          }
+        }
+      }
+    },
+    "Space used, against your limits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space used, against your limits"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espaço usado, em relação aos seus limites"
           }
         }
       }
@@ -4587,6 +5233,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível usar as Chaves (erro %d)."
+          }
+        }
+      }
+    },
+    "The _diag folder of GitHub Actions runners" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The _diag folder of GitHub Actions runners"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pasta _diag dos runners do GitHub Actions"
           }
         }
       }
@@ -4914,6 +5577,23 @@
         }
       }
     },
+    "The settings couldn't be saved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The settings couldn't be saved."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível salvar os ajustes."
+          }
+        }
+      }
+    },
     "There is no answer for this folder." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5148,6 +5828,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta análise já fez todos os pedidos que você permite."
+          }
+        }
+      }
+    },
+    "Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horário"
           }
         }
       }
@@ -5475,6 +6172,57 @@
         }
       }
     },
+    "Weekly Report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly Report"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatório Semanal"
+          }
+        }
+      }
+    },
+    "Weekly report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly report"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatório semanal"
+          }
+        }
+      }
+    },
+    "Weeknights" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weeknights"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noites de semana"
+          }
+        }
+      }
+    },
     "What Was Sent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5573,6 +6321,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O que diminuiu"
+          }
+        }
+      }
+    },
+    "What was removed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What was removed"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que foi removido"
+          }
+        }
+      }
+    },
+    "What will happen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What will happen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que vai acontecer"
           }
         }
       }
@@ -5968,6 +6750,23 @@
         }
       }
     },
+    "macOS didn't accept the scheduled cleanup, so it is off." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS didn't accept the scheduled cleanup, so it is off."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS não aceitou a limpeza agendada, por isso ela está desligada."
+          }
+        }
+      }
+    },
     "medium" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6036,6 +6835,23 @@
         }
       }
     },
+    "package downloads" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "package downloads"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "downloads de pacotes"
+          }
+        }
+      }
+    },
     "project active %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6049,6 +6865,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "projeto ativo %@"
+          }
+        }
+      }
+    },
+    "runner logs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "runner logs"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "logs do runner"
           }
         }
       }

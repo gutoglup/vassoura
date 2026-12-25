@@ -36,6 +36,7 @@ public struct SettingsRootView: View {
 struct AlertSettingsView: View {
   @Environment(\.openWindow) private var openWindow
   @Shared(.appStorage("lowSpaceLimitGB")) private var limitGB = 20
+  @Shared(.appStorage("weeklyReport")) private var isReportOn = true
 
   var body: some View {
     Section("Alerts") {
@@ -50,6 +51,10 @@ struct AlertSettingsView: View {
         Text("Notifications are off for Vassoura. Allow them in System Settings, Notifications.")
           .detailStyle()
       }
+    }
+    Section("Weekly report") {
+      Toggle("Notify me once a week of what was cleaned automatically", isOn: Binding($isReportOn))
+      Button("Show Report…") { openWindow(id: WeeklyReportRootView.windowID) }
     }
     Section("Self-hosted runner") {
       Text("For a Mac that runs GitHub Actions jobs: what the runner takes up, and a history of jobs.")
