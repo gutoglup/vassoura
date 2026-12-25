@@ -1,11 +1,23 @@
-# Distribution: Mac App Store
+# Distribution: two editions
 
-Decided on 2026-12-23 ([issue #22](https://github.com/gutoglup/vassoura/issues/22)).
-The other options were a notarized direct download and source only.
+Decided on 2026-12-25, replacing the decision of 2026-12-23 to ship only on the
+Mac App Store ([issue #22](https://github.com/gutoglup/vassoura/issues/22)).
+One code base, two builds:
 
-Publishing needs the paid Apple Developer Program. The app must run in the App
-Sandbox. It does not yet: turning it on before the changes below would leave the
-app unable to scan.
+| | Direct download | Mac App Store |
+| --- | --- | --- |
+| Signing | Developer ID, notarized | App Store |
+| App Sandbox | Off | On |
+| Access | Full Disk Access | The folders the person picks (#81) |
+| Official commands | Run by the app | Move to Trash, or a command to copy (#62) |
+| Scheduled cleanup and runner hooks | As today | To be tested (#83) |
+| Updates | By hand, for now | The App Store |
+
+The direct download keeps what the app does today. The sections below are about
+the App Store edition, which does not exist yet: the app must not get the sandbox
+before the changes below, or it can't scan.
+
+Publishing either one needs the paid Apple Developer Program.
 
 ## What the sandbox changes
 
@@ -50,8 +62,8 @@ grant Full Disk Access gets an app rejected.
 
 ## Issues to revisit
 
-- #26, automatic updates: the App Store does them.
-- #45, first run: a folder picker replaces the Full Disk Access guide.
+- #26, automatic updates: the App Store does them there; the direct download has none yet.
+- #45, first run: an onboarding with the folder choices replaces the Full Disk Access guide (#81).
 - #28 and #30, scheduled cleanup and runner hooks: a `launchd` agent and shell
   hooks have to be rethought.
 - #32, command line tool and MCP server: can't be installed by the app.
@@ -59,7 +71,7 @@ grant Full Disk Access gets an app rejected.
 
 ## Order of work
 
-1. Pick folders and keep access to them.
-2. Replace the home folder lookups.
+1. Pick folders and keep access to them (#81), after a sandboxed prototype.
+2. Replace the home folder lookups (#82).
 3. Replace the process check (#61) and the official commands (#62).
-4. Turn on the sandbox, then sign and submit.
+4. Turn on the sandbox, then sign and submit (#84).
