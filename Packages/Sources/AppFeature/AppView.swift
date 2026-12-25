@@ -33,6 +33,9 @@ public struct AppView: View {
         .labelsHidden()
       }
     }
+    .sheet(item: $store.scope(state: \.folderAccess, action: \.folderAccess)) { access in
+      FolderAccessView(store: access)
+    }
     .tint(Palette.accent)
     .task { store.send(.onAppear) }
     .onChange(of: scenePhase) { _, phase in
