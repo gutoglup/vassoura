@@ -171,6 +171,23 @@
         }
       }
     },
+    "%@ free of %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ free of %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ livres de %@"
+          }
+        }
+      }
+    },
     "%@ free, below your %lld GB limit." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -303,6 +320,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ no total. Confira a lista antes de continuar."
+          }
+        }
+      }
+    },
+    "%@ in use" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in use"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ em uso"
           }
         }
       }
@@ -630,6 +664,23 @@
         }
       }
     },
+    "%lld folders couldn't be read, so sizes are incomplete." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld folders couldn't be read, so sizes are incomplete."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler %lld pastas, então os tamanhos estão incompletos."
+          }
+        }
+      }
+    },
     "%lld folders couldn't be read, so they aren't counted." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -643,6 +694,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld pastas não puderam ser lidas e não entram na conta."
+          }
+        }
+      }
+    },
+    "%lld folders, %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld folders, %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pastas, %@"
           }
         }
       }
@@ -1429,6 +1497,23 @@
         }
       }
     },
+    "Choose a disk to scan it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a disk to scan it"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha um disco para varrê-lo"
+          }
+        }
+      }
+    },
     "Claude, with your own API key." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1969,6 +2054,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pouco espaço em disco"
+          }
+        }
+      }
+    },
+    "Disks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disks"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discos"
           }
         }
       }
@@ -3146,6 +3248,23 @@
         }
       }
     },
+    "No other disk connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No other disk connected"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum outro disco conectado"
+          }
+        }
+      }
+    },
     "No provider is chosen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3907,6 +4026,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opcional. A IA só dá um palpite sobre o dono da pasta e para que ela serve. Ela nunca seleciona nem remove nada."
+          }
+        }
+      }
+    },
+    "Other disks connected to this Mac" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other disks connected to this Mac"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outros discos conectados a este Mac"
           }
         }
       }
@@ -4795,6 +4931,23 @@
         }
       }
     },
+    "Show in Finder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar no Finder"
+          }
+        }
+      }
+    },
     "Shrank" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5254,6 +5407,23 @@
         }
       }
     },
+    "The disk couldn't be read" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The disk couldn't be read"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler o disco"
+          }
+        }
+      }
+    },
     "The files were left as they are." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5590,6 +5760,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível salvar os ajustes."
+          }
+        }
+      }
+    },
+    "The startup disk is in the main window." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The startup disk is in the main window."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O disco de inicialização está na janela principal."
           }
         }
       }
@@ -6083,6 +6270,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Vassoura nunca limpa como root. Nada foi removido."
+          }
+        }
+      }
+    },
+    "Vassoura only reads other disks. Remove files in the Finder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura only reads other disks. Remove files in the Finder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Vassoura apenas lê outros discos. Remova arquivos no Finder."
           }
         }
       }

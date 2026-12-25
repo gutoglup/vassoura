@@ -5,6 +5,7 @@ import SwiftUI
 public struct AppView: View {
   @Bindable var store: StoreOf<AppFeature>
   @Environment(\.scenePhase) private var scenePhase
+  @Environment(\.openWindow) private var openWindow
 
   public init(store: StoreOf<AppFeature>) {
     self.store = store
@@ -31,6 +32,10 @@ public struct AppView: View {
         }
         .pickerStyle(.segmented)
         .labelsHidden()
+      }
+      ToolbarItem(placement: .primaryAction) {
+        Button("Disks", systemImage: "externaldrive") { openWindow(id: DisksRootView.windowID) }
+          .help("Other disks connected to this Mac")
       }
     }
     .tint(Palette.accent)
