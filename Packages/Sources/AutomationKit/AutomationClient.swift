@@ -46,6 +46,8 @@ public enum AgentStatus: Equatable, Sendable {
 @DependencyClient
 public struct AutomationClient: Sendable {
   public var policy: @Sendable () -> AutomationPolicy = { AutomationPolicy() }
+  /// The scheduled cleanups that were recorded, oldest first.
+  public var runs: @Sendable () -> [AutomationRun] = { [] }
   public var save: @Sendable (_ policy: AutomationPolicy) throws -> Void
   /// Registers or removes the launch agent.
   public var setAgent: @Sendable (_ isOn: Bool) async throws -> AgentStatus
@@ -58,6 +60,7 @@ extension AutomationClient: DependencyKey {
     let store = AutomationStore.live
     return Self(
       policy: { store.load().policy },
+      runs: { RunLog.live.load() },
       save: { policy in
         var settings = store.load()
         settings.policy = policy

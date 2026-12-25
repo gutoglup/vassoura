@@ -30,6 +30,10 @@ public struct MenuBarLabel: View {
       // The alert says how much can be swept, so it is looked for after each scan.
       .onChange(of: app.lastScan?.updatedAt, initial: true) { app.send(.sweep(.scanChanged)) }
       .onChange(of: app.sweepableBytes) { store.send(.sweepableChanged(app.sweepableBytes)) }
+      .onChange(of: store.reportRequests) {
+        openWindow(id: WeeklyReportRootView.windowID)
+        NSApp.activate()
+      }
       .onChange(of: store.openRequests) {
         openWindow(id: mainWindowID)
         NSApp.activate()

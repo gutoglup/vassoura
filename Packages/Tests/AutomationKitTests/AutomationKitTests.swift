@@ -70,6 +70,7 @@ struct AutomationPolicyTests {
 /// The cleaner is a fake: these tests see what it is asked, and nothing is removed.
 struct NightlyRunTests {
   private let asked = LockIsolated<[CleanItem]>([])
+  private let recorded = LockIsolated<[AutomationRun]>([])
 
   private func run(
     enabled: Bool = true,
@@ -120,6 +121,7 @@ struct NightlyRunTests {
     return try await NightlyRun(
       store: AutomationStore(load: { saved.value }, save: { saved.setValue($0) }),
       cleaner: cleaner, rules: rules, scanIndex: index,
+      record: { run in recorded.withValue { $0.append(run) } },
       size: { _ in gigabytes * 1_000_000_000 }, now: { time(3) }, calendar: calendar
     ).run()
   }
@@ -146,6 +148,46 @@ struct NightlyRunTests {
   func neverDeletesWhatIsNotSafeToSweep(status: FolderVerdict.Status) async throws {
     _ = try await run(status: status)
     #expect(asked.value.isEmpty)
+  }
+
+  @Test func recordsTheRunForTheReport() async throws {
+    _ = try await run()
+    let entry = try #require(recorded.value.first)
+    #expect(!entry.skippedForRunner)
+    #expect(entry.used["runnerLogs"] == 100_000_000_000)
+    #expect(entry.simulatorBytes == 100_000_000_000)
+  }
+
+  @Test func recordsANightSkippedForARunnerJob() async throws {
+    _ = try await run(runnerBusy: true)
+    #expect(recorded.value.map(\.skippedForRunner) == [true])
+  }
+
+  @Test func addsUpTheLastSevenDays() {
+    let removal = AutomationRun.Removal(name: "npm", freedBytes: 5, trashedBytes: 2)
+    let runs = [
+      AutomationRun(date: time(3, day: 10), removals: [removal]),
+      AutomationRun(date: time(3, day: 20), skippedForRunner: true),
+      AutomationRun(date: time(3, day: 22), removals: [removal, removal], used: ["runnerLogs": 1]),
+      AutomationRun(date: time(3, day: 23)),
+    ]
+
+    let report = WeeklyReport(runs: runs, now: time(12), calendar: calendar)
+
+    #expect(report.freedBytes == 10)
+    #expect(report.trashedBytes == 4)
+    #expect(report.skippedNights == 1)
+    #expect(report.nights.count == 2)
+    #expect(report.latest?.date == time(3, day: 23))
+  }
+
+  @Test func keepsTheRunLogShort() throws {
+    let file = FileManager.default.temporaryDirectory.appending(path: "vassoura-runs-\(UUID().uuidString).json")
+    defer { try? FileManager.default.removeItem(at: file) }
+    let log = RunLog(file: file)
+    #expect(log.load().isEmpty)
+    for _ in 0...RunLog.limit { try log.append(AutomationRun(date: time(3))) }
+    #expect(log.load().count == RunLog.limit)
   }
 
   @Test func aDamagedSettingsFileReadsAsOff() throws {

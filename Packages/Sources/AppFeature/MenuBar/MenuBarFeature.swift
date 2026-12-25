@@ -12,6 +12,7 @@ public struct MenuBarFeature {
   /// The limits offered, in GB. Zero turns the warning off.
   public static let limits = [0, 10, 20, 50]
   public static let refreshEvery = Duration.seconds(60)
+  static let reportEvery: TimeInterval = 7 * 24 * 60 * 60
   /// How long "Remind Me Later" waits.
   public static let remindAfter: TimeInterval = 4 * 60 * 60
   /// Above the limit by this much, the next drop is a new one. It keeps a
@@ -28,6 +29,11 @@ public struct MenuBarFeature {
     @Shared(.appStorage("lowSpaceAlertedGB")) public var alertedGB = 0
     @Shared(.appStorage("lowSpaceRemindAt")) public var remindAt = 0.0
     public var sweepableBytes: Int64?
+    @Shared(.appStorage("weeklyReport")) public var isReportOn = true
+    /// When the last report was announced, or zero.
+    @Shared(.appStorage("weeklyReportSentAt")) public var reportSentAt = 0.0
+    /// Grows each time the notification asks for the report.
+    public var reportRequests = 0
     public var notificationsDenied = false
     /// Grows each time the alert asks for the window.
     public var openRequests = 0
@@ -88,10 +94,14 @@ public struct MenuBarFeature {
         )
 
       case .refresh:
-        state.nextCleanup = automation.policy().nextRun(after: date.now, calendar: calendar)
-        return .run { [volume] send in
-          await send(.freeSpaceLoaded(volume.freeBytes(.homeDirectory)))
-        }
+        let policy = automation.policy()
+        state.nextCleanup = policy.nextRun(after: date.now, calendar: calendar)
+        return .merge(
+          .run { [volume] send in
+            await send(.freeSpaceLoaded(volume.freeBytes(.homeDirectory)))
+          },
+          policy.isEnabled ? announceReport(&state) : .none
+        )
 
       case let .freeSpaceLoaded(bytes):
         state.freeBytes = bytes
@@ -109,6 +119,10 @@ public struct MenuBarFeature {
         state.openRequests += 1
         return .none
 
+      case .alertAnswered(.openReport):
+        state.reportRequests += 1
+        return .none
+
       case .alertAnswered(.remindLater):
         let next = date.now.addingTimeInterval(Self.remindAfter).timeIntervalSinceReferenceDate
         state.$remindAt.withLock { $0 = next }
@@ -117,6 +131,20 @@ public struct MenuBarFeature {
       }
     }
   }
+  /// A week after the first run, and then once a week.
+  private func announceReport(_ state: inout State) -> Effect<Action> {
+    guard state.isReportOn else { return .none }
+    let runs = automation.runs()
+    guard let first = runs.map(\.date).min() else { return .none }
+    let since = max(state.reportSentAt, first.timeIntervalSinceReferenceDate)
+    guard date.now.timeIntervalSinceReferenceDate - since >= Self.reportEvery else { return .none }
+    let report = WeeklyReport(runs: runs, now: date.now, calendar: calendar)
+    guard !report.nights.isEmpty else { return .none }
+    state.$reportSentAt.withLock { $0 = date.now.timeIntervalSinceReferenceDate }
+    let body = "\(report.freedBytes.formatted(.byteCount(style: .file))) freed automatically this week."
+    return .run { [alerts] _ in _ = await alerts.postReport(body) }
+  }
+
   /// Once for each time the free space drops below the limit.
   private func alertIfNeeded(_ state: inout State) -> Effect<Action> {
     guard let free = state.freeBytes else { return .none }

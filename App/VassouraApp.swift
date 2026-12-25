@@ -41,6 +41,10 @@ struct VassouraApp: App {
       RunnerRootView()
     }
 
+    Window("Weekly Report", id: WeeklyReportRootView.windowID) {
+      WeeklyReportRootView(mainWindowID: "main")
+    }
+
     Settings {
       SettingsRootView()
     }
