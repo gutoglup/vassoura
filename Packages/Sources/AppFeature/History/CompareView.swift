@@ -28,15 +28,17 @@ struct CompareView: View {
     return VStack(alignment: .leading, spacing: Spacing.medium) {
       HStack {
         Heading(
-          "\(change) \(delta < 0 ? "less" : "more") than on \(day(compare.from))",
+          delta < 0
+            ? String(localized: "\(change) less than on \(day(compare.from))")
+            : String(localized: "\(change) more than on \(day(compare.from))"),
           subtitle: summary(compare)
         )
         Spacer()
         Button("Back to History") { store.send(.backTapped) }
       }
       HStack {
-        picker("From", selected: compare.from.id) { store.send(.fromSelected($0)) }
-        picker("To", selected: compare.to.id) { store.send(.toSelected($0)) }
+        picker(String(localized: "From"), selected: compare.from.id) { store.send(.fromSelected($0)) }
+        picker(String(localized: "To"), selected: compare.to.id) { store.send(.toSelected($0)) }
       }
       if compare.from.unreadableCount > 0 || compare.to.unreadableCount > 0 {
         Text("Some folders couldn't be read, so a change may be missing access rather than real growth.")
@@ -49,8 +51,10 @@ struct CompareView: View {
   private func summary(_ compare: HistoryFeature.Compare) -> String {
     let before = compare.from.totalBytes.formatted(.byteCount(style: .file))
     let after = compare.to.totalBytes.formatted(.byteCount(style: .file))
-    var text = "\(before) then, \(after) on \(day(compare.to))."
-    if let name = compare.comparison?.grew.first?.path.last { text += " \(name) grew the most." }
+    var text = String(localized: "\(before) then, \(after) on \(day(compare.to)).")
+    if let name = compare.comparison?.grew.first?.path.last { text += " " + String(localized: """
+      \(name) grew the most.
+      """) }
     return text
   }
 
@@ -70,8 +74,8 @@ struct CompareView: View {
         ContentUnavailableView("No folder changed by 0.1 GB or more", systemImage: "equal.circle")
       } else {
         List {
-          section("Grew", comparison.grew, total: comparison.grownBytes)
-          section("Shrank", comparison.shrank, total: comparison.shrunkBytes)
+          section(String(localized: "Grew"), comparison.grew, total: comparison.grownBytes)
+          section(String(localized: "Shrank"), comparison.shrank, total: comparison.shrunkBytes)
         }
       }
     } else {

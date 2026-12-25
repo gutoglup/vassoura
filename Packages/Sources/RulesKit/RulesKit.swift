@@ -34,7 +34,7 @@ public struct FolderVerdict: Equatable, Sendable {
   /// No rule knows the folder, so a person has to look.
   public static let unrecognized = Self(
     status: .review,
-    explanation: "No rule recognizes this folder yet. Look inside before removing anything."
+    explanation: String(localized: "No rule recognizes this folder yet. Look inside before removing anything.")
   )
 }
 

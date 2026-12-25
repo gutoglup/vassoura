@@ -9,8 +9,8 @@ struct SweepListView: View {
     let selected = store.selected
     VStack(spacing: 0) {
       Heading(
-        "\(itemCount(selected.count)) selected · \(size(selected.total))",
-        subtitle: "Safe items start selected. Anything marked Review waits for you."
+        String(localized: "Selected: \(itemCount(selected.count)) · \(size(selected.total))"),
+        subtitle: String(localized: "Safe items start selected. Anything marked Review waits for you.")
       )
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(Spacing.large)

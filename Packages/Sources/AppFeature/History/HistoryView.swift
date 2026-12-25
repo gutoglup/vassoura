@@ -49,7 +49,7 @@ struct HistoryView: View {
   private var timeline: some View {
     VStack(spacing: 0) {
       HStack {
-        Heading("History", subtitle: summary)
+        Heading(String(localized: "History"), subtitle: summary)
         Spacer()
         Button("Export Report…") { store.send(.exportTapped) }
         Button("Compare Scans") { store.send(.compareTapped) }
@@ -85,7 +85,8 @@ struct HistoryView: View {
     let scans = store.scans.count
     let cleanups = store.entries.count - scans
     let since = store.entries.last.map { $0.date.formatted(.dateTime.month(.wide).day()) } ?? ""
-    let scanned = "\(scans) \(scans == 1 ? "scan" : "scans")"
-    return "\(scanned) and \(cleanups) \(cleanups == 1 ? "cleanup" : "cleanups") since \(since)"
+    let scanned = scans == 1 ? String(localized: "1 scan") : String(localized: "\(scans) scans")
+    let cleaned = cleanups == 1 ? String(localized: "1 cleanup") : String(localized: "\(cleanups) cleanups")
+    return String(localized: "\(scanned) and \(cleaned) since \(since)")
   }
 }

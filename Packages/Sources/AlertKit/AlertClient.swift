@@ -21,13 +21,14 @@ public struct LowSpaceAlert: Equatable, Sendable {
     self.sweepableBytes = sweepableBytes
   }
 
-  public static let title = "Disk space is low"
+  public static let title = String(localized: "Disk space is low")
 
   public var body: String {
     let free = freeBytes.formatted(.byteCount(style: .file))
-    var text = "\(free) free, below your \(limitGB) GB limit."
+    var text = String(localized: "\(free) free, below your \(limitGB) GB limit.")
     if let sweepableBytes, sweepableBytes > 0 {
-      text += " \(sweepableBytes.formatted(.byteCount(style: .file))) can be swept."
+      let sweepable = sweepableBytes.formatted(.byteCount(style: .file))
+      text += " " + String(localized: "\(sweepable) can be swept.")
     }
     return text
   }
@@ -82,8 +83,10 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
       UNNotificationCategory(
         identifier: Self.category,
         actions: [
-          UNNotificationAction(identifier: Self.openAction, title: "Open Vassoura", options: [.foreground]),
-          UNNotificationAction(identifier: Self.laterAction, title: "Remind Me Later"),
+          UNNotificationAction(identifier: Self.openAction, title: String(localized: """
+            Open Vassoura
+            """), options: [.foreground]),
+          UNNotificationAction(identifier: Self.laterAction, title: String(localized: "Remind Me Later")),
         ],
         intentIdentifiers: []
       ),

@@ -15,7 +15,7 @@ struct RunningApps: Sendable {
 
   private static let xcode = Owner(name: "Xcode", bundleIDs: ["com.apple.dt.Xcode"], processes: ["xcodebuild"])
   private static let simulator = Owner(name: "Simulator", bundleIDs: ["com.apple.iphonesimulator"])
-  private static let runner = Owner(name: "A GitHub Actions job", processes: ["Runner\\.Worker"])
+  private static let runner = Owner(name: String(localized: "A GitHub Actions job"), processes: ["Runner\\.Worker"])
 
   private static func owners(of ruleID: String) -> [Owner] {
     switch ruleID.split(separator: ".").first {

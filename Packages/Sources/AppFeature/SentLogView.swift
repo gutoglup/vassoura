@@ -115,7 +115,7 @@ struct SentLogView: View {
   }
 
   private func reply(_ record: SentRecord) -> String {
-    guard let answer = record.answer else { return record.failure ?? "No answer yet." }
+    guard let answer = record.answer else { return record.failure ?? String(localized: "No answer yet.") }
     return """
       owner: \(answer.owner ?? "unknown")
       confidence: \(answer.confidenceWord)

@@ -59,11 +59,11 @@ struct LimitedModeBanner: View {
 
   var body: some View {
     NoticeRow(
-      title: "Vassoura can't see the whole disk yet",
-      message: """
+      title: String(localized: "Vassoura can't see the whole disk yet"),
+      message: String(localized: """
         Without Full Disk Access some folders are skipped and their sizes are missing. \
         Nothing is ever removed without your review.
-        """,
+        """),
       systemImage: "lock.shield"
     ) {
       Button("Open System Settings", action: openSettings)

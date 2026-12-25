@@ -13,7 +13,7 @@ public struct SecretsError: Error, Equatable, Sendable, LocalizedError {
   public let status: Int32
 
   public var errorDescription: String? {
-    "The Keychain could not be used (error \(status))."
+    String(localized: "The Keychain could not be used (error \(status)).")
   }
 }
 
