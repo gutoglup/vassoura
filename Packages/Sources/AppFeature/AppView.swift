@@ -13,9 +13,10 @@ public struct AppView: View {
   public var body: some View {
     VStack(spacing: 0) {
       if store.isLimitedMode {
-        LimitedModeBanner {
-          store.send(.openDiskAccessSettingsTapped)
-        }
+        LimitedModeBanner(
+          openSettings: { store.send(.openDiskAccessSettingsTapped) },
+          showGuide: { store.send(.accessGuideTapped) }
+        )
         Divider()
       }
       content
@@ -35,6 +36,18 @@ public struct AppView: View {
     }
     .sheet(item: $store.scope(state: \.folderAccess, action: \.folderAccess)) { access in
       FolderAccessView(store: access)
+    }
+    .sheet(
+      isPresented: Binding(
+        get: { store.isShowingAccessGuide },
+        set: { if !$0 { store.send(.accessGuideDismissed) } }
+      )
+    ) {
+      AccessGuideView(
+        notNow: { store.send(.accessGuideDismissed) },
+        openSettings: { store.send(.openDiskAccessSettingsTapped) }
+      )
+      .tint(Palette.accent)
     }
     .tint(Palette.accent)
     .task { store.send(.onAppear) }
@@ -59,6 +72,7 @@ public struct AppView: View {
 /// Explains limited mode and opens the right pane in System Settings.
 struct LimitedModeBanner: View {
   let openSettings: () -> Void
+  let showGuide: () -> Void
 
   var body: some View {
     NoticeRow(
@@ -67,9 +81,11 @@ struct LimitedModeBanner: View {
         Without Full Disk Access some folders are skipped and their sizes are missing. \
         Nothing is ever removed without your review.
         """),
-      systemImage: "lock.shield"
+      systemImage: "lock.shield",
+      link: NoticeLink(title: String(localized: "How to turn on access"), action: showGuide)
     ) {
       Button("Open System Settings", action: openSettings)
+        .tint(Palette.neutralButton)
     }
     .padding(Spacing.large)
   }

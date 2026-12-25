@@ -29,6 +29,8 @@ public struct AppFeature {
     public var isScanning = false
     public var progress: ScanProgress?
     public var scanFailed = false
+    /// The steps to turn on Full Disk Access.
+    public var isShowingAccessGuide = false
     /// The App Store edition: Full Disk Access doesn't exist there.
     public var isSandboxed = false
 
@@ -70,6 +72,10 @@ public struct AppFeature {
     case becameActive
     case diskAccessChecked(DiskAccessStatus)
     case openDiskAccessSettingsTapped
+    case accessGuideTapped
+    /// "Not Now", or the sheet closed.
+    case accessGuideDismissed
+    case cancelScanTapped
     case sectionSelected(Section)
     case indexLoaded(IndexedScan?)
     case scanButtonTapped
@@ -133,12 +139,27 @@ public struct AppFeature {
 
       case let .diskAccessChecked(status):
         state.diskAccess = status
+        // Nothing left to explain once access is there.
+        if status == .granted { state.isShowingAccessGuide = false }
         return .none
 
       case .openDiskAccessSettingsTapped:
         return .run { [diskAccess] _ in
           await diskAccess.openSettings()
         }
+
+      case .accessGuideTapped:
+        state.isShowingAccessGuide = true
+        return .none
+
+      case .accessGuideDismissed:
+        state.isShowingAccessGuide = false
+        return .none
+
+      case .cancelScanTapped:
+        state.isScanning = false
+        state.progress = nil
+        return .cancel(id: CancelID.scan)
 
       case let .sectionSelected(section):
         state.section = section

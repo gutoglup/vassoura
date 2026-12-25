@@ -10,10 +10,12 @@ public struct IndexedFolder: Equatable, Identifiable, Sendable {
   public let lastAccessed: Date?
   /// Folders directly inside this one.
   public let childCount: Int
+  /// The scan couldn't list it, so its size is unknown.
+  public let isUnreadable: Bool
 
   public init(
     id: FolderNode.ID, name: String, totalBytes: Int64, lastModified: Date?, lastAccessed: Date?,
-    childCount: Int = 0
+    childCount: Int = 0, isUnreadable: Bool = false
   ) {
     self.id = id
     self.name = name
@@ -21,6 +23,7 @@ public struct IndexedFolder: Equatable, Identifiable, Sendable {
     self.lastModified = lastModified
     self.lastAccessed = lastAccessed
     self.childCount = childCount
+    self.isUnreadable = isUnreadable
   }
 }
 
@@ -193,7 +196,7 @@ actor ScanIndex {
     try database.rows(
       """
       SELECT id, name, total_bytes, last_modified, last_accessed,
-        (SELECT COUNT(*) FROM folder AS child WHERE child.parent_id = folder.id)
+        (SELECT COUNT(*) FROM folder AS child WHERE child.parent_id = folder.id), unreadable
       FROM folder WHERE parent_id = ? ORDER BY total_bytes DESC, name
       """,
       [.integer(parent)]
@@ -204,7 +207,8 @@ actor ScanIndex {
         totalBytes: row.integer(2),
         lastModified: row.date(3),
         lastAccessed: row.date(4),
-        childCount: Int(row.integer(5))
+        childCount: Int(row.integer(5)),
+        isUnreadable: row.integer(6) != 0
       )
     }
   }

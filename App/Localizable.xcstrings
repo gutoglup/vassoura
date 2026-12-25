@@ -562,19 +562,36 @@
         }
       }
     },
-    "%@ · last refresh failed" : {
+    "%@ · couldn't be read" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · last refresh failed"
+            "value" : "%@ · couldn't be read"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · a última atualização falhou"
+            "value" : "%@ · não pôde ser lida"
+          }
+        }
+      }
+    },
+    "%@ · skipped, needs Full Disk Access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · skipped, needs Full Disk Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · pulada, precisa do Acesso Total ao Disco"
           }
         }
       }
@@ -630,19 +647,53 @@
         }
       }
     },
-    "%lld folders couldn't be read, so they aren't counted." : {
+    "%lld folders not readable" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld folders couldn't be read, so they aren't counted."
+            "value" : "%lld folders not readable"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld pastas não puderam ser lidas e não entram na conta."
+            "value" : "%lld pastas não puderam ser lidas"
+          }
+        }
+      }
+    },
+    "%lld folders read" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld folders read"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pastas lidas"
+          }
+        }
+      }
+    },
+    "%lld folders skipped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld folders skipped"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pastas puladas"
           }
         }
       }
@@ -766,19 +817,36 @@
         }
       }
     },
-    "1 folder couldn't be read, so it isn't counted." : {
+    "1 folder not readable" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 folder couldn't be read, so it isn't counted."
+            "value" : "1 folder not readable"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 pasta não pôde ser lida e não entra na conta."
+            "value" : "1 pasta não pôde ser lida"
+          }
+        }
+      }
+    },
+    "1 folder skipped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 folder skipped"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 pasta pulada"
           }
         }
       }
@@ -834,6 +902,23 @@
         }
       }
     },
+    "1. Open the setting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Open the setting"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Abra o ajuste"
+          }
+        }
+      }
+    },
     "2. Add these lines to the runner's .env file" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -847,6 +932,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2. Adicione estas linhas ao arquivo .env do runner"
+          }
+        }
+      }
+    },
+    "2. Turn on Vassoura" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Turn on Vassoura"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Ative o Vassoura"
           }
         }
       }
@@ -1429,6 +1531,23 @@
         }
       }
     },
+    "Caches, build folders, old node_modules." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches, build folders, old node_modules."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches, pastas de compilação, node_modules antigos."
+          }
+        }
+      }
+    },
     "Can be swept" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1765,6 +1884,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpezas, com todos os itens"
+          }
+        }
+      }
+    },
+    "Click +, choose Vassoura in Applications, then turn it on." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click +, choose Vassoura in Applications, then turn it on."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em +, escolha o Vassoura em Aplicativos e ative-o."
           }
         }
       }
@@ -2483,6 +2619,23 @@
         }
       }
     },
+    "Finds the biggest folders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finds the biggest folders"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontra as maiores pastas"
+          }
+        }
+      }
+    },
     "First scan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2683,6 +2836,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De %1$@, %2$@. Pode estar errado."
+          }
+        }
+      }
+    },
+    "Full Disk Access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full Disk Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso Total ao Disco"
           }
         }
       }
@@ -2891,6 +3061,23 @@
         }
       }
     },
+    "How to turn on access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to turn on access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como ativar o acesso"
+          }
+        }
+      }
+    },
     "Idle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2921,6 +3108,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imagens e contêineres"
+          }
+        }
+      }
+    },
+    "In Privacy & Security, choose Full Disk Access." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Privacy & Security, choose Full Disk Access."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em Privacidade e Segurança, escolha Acesso Total ao Disco."
           }
         }
       }
@@ -3108,6 +3312,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Última análise"
+          }
+        }
+      }
+    },
+    "Leaves the decision to you" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaves the decision to you"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixa a decisão com você"
           }
         }
       }
@@ -3503,23 +3724,6 @@
         }
       }
     },
-    "No scan yet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No scan yet"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhuma análise ainda"
-          }
-        }
-      }
-    },
     "None" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3584,6 +3788,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não limpo"
+          }
+        }
+      }
+    },
+    "Not in the list?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not in the list?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não está na lista?"
           }
         }
       }
@@ -3686,6 +3907,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada é removido até você confirmar a revisão."
+          }
+        }
+      }
+    },
+    "Nothing is removed without your review." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is removed without your review."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada é removido sem a sua revisão."
           }
         }
       }
@@ -4455,6 +4693,23 @@
         }
       }
     },
+    "Points out what can be swept" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Points out what can be swept"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aponta o que pode ser limpo"
+          }
+        }
+      }
+    },
     "Preview" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4536,6 +4791,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encerrar o Vassoura"
+          }
+        }
+      }
+    },
+    "Reads your home folder and sorts it by size." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reads your home folder and sorts it by size."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lê sua pasta pessoal e a ordena por tamanho."
           }
         }
       }
@@ -4948,6 +5220,23 @@
         }
       }
     },
+    "Scanning your home folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning your home folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisando sua pasta pessoal"
+          }
+        }
+      }
+    },
     "Scanning…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4961,23 +5250,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analisando…"
-          }
-        }
-      }
-    },
-    "Scanning… %lld folders" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scanning… %lld folders"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Analisando… %lld pastas"
           }
         }
       }
@@ -5033,19 +5305,19 @@
         }
       }
     },
-    "See what takes up space in your home folder." : {
+    "See what takes up space on your Mac" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See what takes up space in your home folder."
+            "value" : "See what takes up space on your Mac"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Veja o que ocupa espaço na sua pasta pessoal."
+            "value" : "Veja o que ocupa espaço no seu Mac"
           }
         }
       }
@@ -5352,6 +5624,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamanho"
+          }
+        }
+      }
+    },
+    "Size unknown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size unknown"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho desconhecido"
           }
         }
       }
@@ -5815,6 +6104,23 @@
         }
       }
     },
+    "The last refresh didn't finish." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last refresh didn't finish."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A última atualização não terminou."
+          }
+        }
+      }
+    },
     "The last scan found nothing to suggest. Other folders are still in Folders." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6121,6 +6427,23 @@
         }
       }
     },
+    "These are the results from %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These are the results from %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estes são os resultados de %@."
+          }
+        }
+      }
+    },
     "These couldn't be put back." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6185,6 +6508,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este endereço é deste Mac, então nada sai dele."
+          }
+        }
+      }
+    },
+    "This can take a few minutes. You can keep using your Mac." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can take a few minutes. You can keep using your Mac."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso pode levar alguns minutos. Você pode continuar usando o Mac."
           }
         }
       }
@@ -6270,6 +6610,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este é o primeiro pedido que sai do seu Mac. Abaixo está a mensagem inteira, palavra por palavra. Nada de dentro dos seus arquivos é incluído."
+          }
+        }
+      }
+    },
+    "This lets Vassoura measure every folder. It still removes nothing without your review, and you can turn it off at any time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This lets Vassoura measure every folder. It still removes nothing without your review, and you can turn it off at any time."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assim o Vassoura consegue medir todas as pastas. Ele continua sem remover nada sem a sua revisão, e você pode desativar quando quiser."
           }
         }
       }
@@ -6389,6 +6746,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativar Filtros"
+          }
+        }
+      }
+    },
+    "Turn on Full Disk Access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Full Disk Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative o Acesso Total ao Disco"
           }
         }
       }
@@ -7243,6 +7617,23 @@
         }
       }
     },
+    "macOS asks for your password or Touch ID." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS asks for your password or Touch ID."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pede sua senha ou o Touch ID."
+          }
+        }
+      }
+    },
     "macOS didn't accept the scheduled cleanup, so it is off." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7256,6 +7647,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O macOS não aceitou a limpeza agendada, por isso ela está desligada."
+          }
+        }
+      }
+    },
+    "macOS may ask for access to some folders after you start." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS may ask for access to some folders after you start."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pode pedir acesso a algumas pastas depois que você começar."
+          }
+        }
+      }
+    },
+    "macOS may ask to quit and reopen Vassoura." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS may ask to quit and reopen Vassoura."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pode pedir para encerrar e reabrir o Vassoura."
           }
         }
       }
