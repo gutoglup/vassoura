@@ -158,15 +158,20 @@ struct FoldersView: View {
   /// The previous results stay on screen: this says how old they are.
   private func failedRefresh(_ scan: IndexedScan) -> some View {
     let when = scan.updatedAt.formatted(date: .abbreviated, time: .shortened)
-    return NoticeRow(
-      title: String(localized: "The last refresh didn't finish"),
-      message: String(localized: "These are the results from \(when)."),
-      systemImage: "info.circle"
-    ) {
+    var text = AttributedString(String(localized: "The last refresh didn't finish."))
+    text.inlinePresentationIntent = .stronglyEmphasized
+    text += AttributedString(" " + String(localized: "These are the results from \(when)."))
+    return HStack(spacing: Spacing.medium) {
+      Image(systemName: "info.circle")
+        .foregroundStyle(Palette.secondaryText)
+        .accessibilityHidden(true)
+      Text(text)
+        .fixedSize(horizontal: false, vertical: true)
+      Spacer(minLength: Spacing.large)
       Button("Try Again") { store.send(.scanButtonTapped) }
     }
     .padding(Spacing.medium)
-    .background(Palette.rowBackground, in: RoundedRectangle(cornerRadius: Spacing.small))
+    .background(Palette.secondaryText.opacity(0.08), in: RoundedRectangle(cornerRadius: Spacing.small))
     .padding([.horizontal, .top], Spacing.medium)
   }
 }

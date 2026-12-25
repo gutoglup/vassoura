@@ -6019,19 +6019,19 @@
         }
       }
     },
-    "The last refresh didn't finish" : {
+    "The last refresh didn't finish." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The last refresh didn't finish"
+            "value" : "The last refresh didn't finish."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A última atualização não terminou"
+            "value" : "A última atualização não terminou."
           }
         }
       }

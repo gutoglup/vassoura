@@ -30,6 +30,18 @@ public struct NoticeRow<Action: View>: View {
     self.action = action()
   }
 
+  private var messageAndLink: AttributedString {
+    var text = AttributedString(message)
+    guard let link else { return text }
+    var action = AttributedString(link.title)
+    // Never opened: the handler above runs the action instead.
+    action.link = URL(string: "vassoura:notice")
+    action.underlineStyle = .single
+    text += " "
+    text += action
+    return text
+  }
+
   public var body: some View {
     HStack(spacing: Spacing.medium) {
       Image(systemName: systemImage)
@@ -38,14 +50,14 @@ public struct NoticeRow<Action: View>: View {
       VStack(alignment: .leading, spacing: Spacing.xSmall / 2) {
         Text(title)
           .font(Typography.rowTitle)
-        Text(message)
+        Text(messageAndLink)
           .detailStyle()
           .fixedSize(horizontal: false, vertical: true)
-        if let link {
-          Button(link.title, action: link.action)
-            .buttonStyle(.link)
-            .font(Typography.rowDetail)
-        }
+          .tint(Palette.review)
+          .environment(\.openURL, OpenURLAction { _ in
+            link?.action()
+            return .handled
+          })
       }
       Spacer(minLength: Spacing.large)
       action

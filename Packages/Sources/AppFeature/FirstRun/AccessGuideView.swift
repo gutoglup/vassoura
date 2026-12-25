@@ -1,3 +1,4 @@
+import AppKit
 import DesignSystem
 import SwiftUI
 
@@ -24,36 +25,41 @@ struct AccessGuideView: View {
           String(localized: "1. Open the setting"),
           String(localized: "In Privacy & Security, choose Full Disk Access.")
         ) {
-          placeholder
+          row()
           Text("Full Disk Access")
             .font(Typography.rowDetail.bold())
-            .padding(.horizontal, Spacing.small)
+            .foregroundStyle(.white)
+            .padding(Spacing.small)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.accentColor.opacity(0.35), in: RoundedRectangle(cornerRadius: Spacing.xSmall))
-          placeholder
+            .background(.blue, in: RoundedRectangle(cornerRadius: Spacing.xSmall))
+          row()
         }
         step(
           String(localized: "2. Turn on Vassoura"),
           String(localized: "macOS asks for your password or Touch ID.")
         ) {
-          placeholder
-          HStack {
+          row(toggle: true)
+          HStack(spacing: Spacing.small) {
+            Image(nsImage: NSApplication.shared.applicationIconImage)
+              .resizable()
+              .frame(width: Spacing.xLarge, height: Spacing.xLarge)
             Text(verbatim: "Vassoura").font(Typography.rowDetail.bold())
             Spacer()
-            Image(systemName: "switch.2").foregroundStyle(Color.accentColor)
+            toggle.overlay(highlight(Capsule()))
           }
-          placeholder
+          row(toggle: true)
         }
         step(
           String(localized: "Not in the list?"),
           String(localized: "Click +, choose Vassoura in Applications, then turn it on.")
         ) {
-          placeholder
-          placeholder
-          Image(systemName: "plus")
-            .padding(Spacing.xSmall)
-            .overlay(RoundedRectangle(cornerRadius: Spacing.xSmall).stroke(Color.accentColor, lineWidth: 2))
-            .frame(maxWidth: .infinity, alignment: .leading)
+          row(toggle: true)
+          row(toggle: true)
+          HStack(spacing: Spacing.xSmall) {
+            listButton("plus").overlay(highlight(RoundedRectangle(cornerRadius: Spacing.xSmall)))
+            listButton("minus")
+            Spacer()
+          }
         }
       }
       HStack {
@@ -70,11 +76,39 @@ struct AccessGuideView: View {
     .frame(width: 640)
   }
 
-  private var placeholder: some View {
+  /// Another app in the list, drawn as blanks.
+  private func row(toggle showsToggle: Bool = false) -> some View {
+    HStack(spacing: Spacing.small) {
+      RoundedRectangle(cornerRadius: Spacing.xSmall)
+        .fill(Palette.secondaryText.opacity(0.2))
+        .frame(width: Spacing.xLarge, height: Spacing.xLarge)
+      Capsule()
+        .fill(Palette.secondaryText.opacity(0.25))
+        .frame(width: 80, height: 6)
+      Spacer()
+      if showsToggle { toggle }
+    }
+  }
+
+  /// A switch that is off: the guide never shows access as granted.
+  private var toggle: some View {
     Capsule()
-      .fill(Palette.secondaryText.opacity(0.25))
-      .frame(width: 100, height: 6)
-      .frame(maxWidth: .infinity, alignment: .leading)
+      .fill(Palette.secondaryText.opacity(0.55))
+      .frame(width: 32, height: 18)
+      .overlay(alignment: .leading) {
+        Circle().fill(.white).padding(2)
+      }
+  }
+
+  private func listButton(_ systemImage: String) -> some View {
+    Image(systemName: systemImage)
+      .frame(width: Spacing.xLarge, height: Spacing.xLarge)
+      .background(Palette.secondaryText.opacity(0.15), in: RoundedRectangle(cornerRadius: Spacing.xSmall))
+  }
+
+  /// Where to click.
+  private func highlight(_ shape: some Shape) -> some View {
+    shape.stroke(.blue, lineWidth: 2).padding(-2)
   }
 
   private func step(
@@ -83,7 +117,7 @@ struct AccessGuideView: View {
     VStack(alignment: .leading, spacing: Spacing.small) {
       VStack(spacing: Spacing.medium, content: sketch)
         .padding(Spacing.medium)
-        .frame(maxWidth: .infinity, minHeight: 110)
+        .frame(maxWidth: .infinity, minHeight: 124)
         .background(Palette.rowBackground, in: RoundedRectangle(cornerRadius: Spacing.small))
         // The fill alone is lost against a light sheet.
         .overlay(RoundedRectangle(cornerRadius: Spacing.small).stroke(Palette.secondaryText.opacity(0.25)))
