@@ -45,10 +45,14 @@ struct FoldersView: View {
         if scan.unreadableCount > 0 { footer(scan.unreadableCount) }
       }
     } else if store.isScanning {
-      ProgressView("Scanning… \(store.progress?.foldersScanned ?? 0) folders")
+      VStack(spacing: Spacing.large) {
+        BroomView(.sweeping, size: 96)
+        ProgressView("Scanning… \(store.progress?.foldersScanned ?? 0) folders")
+      }
     } else {
       ContentUnavailableView {
-        Label("No scan yet", systemImage: "folder")
+        // Before the first scan, limited mode is the moment the access is asked for.
+        BroomLabel(Text("No scan yet"), motion: store.isLimitedMode ? .permission : .idle)
       } description: {
         Text(store.scanFailed ? "The scan could not finish." : "See what takes up space in your home folder.")
       } actions: {
@@ -63,7 +67,7 @@ struct FoldersView: View {
       ProgressView("Looking for what can be swept…")
     } else if folders.rows.isEmpty, folders.isFiltering {
       ContentUnavailableView {
-        Label("Nothing matches", systemImage: "line.3.horizontal.decrease.circle")
+        BroomLabel(Text("Nothing matches"))
       } description: {
         Text(noMatch)
       } actions: {

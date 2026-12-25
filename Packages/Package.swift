@@ -28,6 +28,8 @@ let package = Package(
   dependencies: [
     .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.27.0"),
     .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.17.0"),
+    // The official binary build of lottie-ios, pinned: it plays the broom animations.
+    .package(url: "https://github.com/airbnb/lottie-spm", exact: "4.6.1"),
   ],
   targets: [
     // MARK: Features (SwiftUI + TCA)
@@ -73,7 +75,11 @@ let package = Package(
 
     // MARK: UI foundation
 
-    .target(name: "DesignSystem"),
+    .target(
+      name: "DesignSystem",
+      dependencies: [.product(name: "Lottie", package: "lottie-spm")],
+      resources: [.process("Resources")]
+    ),
     .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem"]),
 
     // MARK: Kits (no SwiftUI)

@@ -33,7 +33,11 @@ struct HistoryView: View {
 
   private var empty: some View {
     ContentUnavailableView {
-      Label(store.readFailed ? "The history can't be read" : "No history yet", systemImage: "clock.arrow.circlepath")
+      if store.readFailed {
+        Label("The history can't be read", systemImage: "clock.arrow.circlepath")
+      } else {
+        BroomLabel(Text("No history yet"))
+      }
     } description: {
       Text(
         store.readFailed

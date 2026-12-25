@@ -50,7 +50,7 @@ struct SweepView: View {
   private var suggestions: some View {
     if store.lastScan == nil {
       ContentUnavailableView {
-        Label("Nothing to sweep yet", systemImage: "sparkles")
+        BroomLabel(Text("Nothing to sweep yet"))
       } description: {
         Text(store.isScanning ? "Scanning…" : "Suggestions appear here after a scan.")
       } actions: {
@@ -60,7 +60,7 @@ struct SweepView: View {
       ProgressView("Looking for what can be swept…")
     } else if sweep.items.isEmpty {
       ContentUnavailableView {
-        Label("Nothing to sweep", systemImage: "sparkles")
+        BroomLabel(Text("Nothing to sweep"))
       } description: {
         Text("The last scan found nothing to suggest. Other folders are still in Folders.")
       } actions: {
