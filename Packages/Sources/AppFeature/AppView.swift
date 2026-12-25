@@ -38,6 +38,9 @@ public struct AppView: View {
           .help("Other disks connected to this Mac")
       }
     }
+    .sheet(item: $store.scope(state: \.folderAccess, action: \.folderAccess)) { access in
+      FolderAccessView(store: access)
+    }
     .tint(Palette.accent)
     .task { store.send(.onAppear) }
     .onChange(of: scenePhase) { _, phase in

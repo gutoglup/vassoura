@@ -1038,6 +1038,23 @@
         }
       }
     },
+    "Access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso"
+          }
+        }
+      }
+    },
     "After this, up to %lld requests per scan go to this address without asking, one for each unrecognized folder you select. If you change the provider or its address, Vassoura asks again. Every request is kept in What Was Sent." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1072,6 +1089,23 @@
         }
       }
     },
+    "Allow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        }
+      }
+    },
     "Allow Vassoura in System Settings, General, Login Items, so it can run at night." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1089,6 +1123,57 @@
         }
       }
     },
+    "Allowed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitido"
+          }
+        }
+      }
+    },
+    "Allow…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir…"
+          }
+        }
+      }
+    },
+    "Android virtual devices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android virtual devices"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos virtuais Android"
+          }
+        }
+      }
+    },
     "Another %@ is in the Trash." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1102,6 +1187,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outros %@ estão no Lixo."
+          }
+        }
+      }
+    },
+    "App and package caches" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App and package caches"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches de apps e pacotes"
           }
         }
       }
@@ -1327,6 +1429,23 @@
         }
       }
     },
+    "Build output, device symbols, archives and simulator data." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build output, device symbols, archives and simulator data."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saídas de build, símbolos de dispositivos, archives e dados de simuladores."
+          }
+        }
+      }
+    },
     "Build output. Xcode recreates it on the next build." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1510,6 +1629,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um disco para varrê-lo"
+          }
+        }
+      }
+    },
+    "Choose the folder shown, then allow access." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the folder shown, then allow access."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha a pasta indicada e permita o acesso."
+          }
+        }
+      }
+    },
+    "Choose what Vassoura may read" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose what Vassoura may read"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha o que o Vassoura pode ler"
           }
         }
       }
@@ -2109,6 +2262,23 @@
         }
       }
     },
+    "Downloaded dependencies and Gradle versions." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded dependencies and Gradle versions."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dependências e versões do Gradle baixadas."
+          }
+        }
+      }
+    },
     "Downloaded installers and bottles. Fetched again when needed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2207,6 +2377,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada pedido é cobrado na sua conta da Anthropic."
+          }
+        }
+      }
+    },
+    "Emulators and the data inside them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulators and the data inside them."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emuladores e os dados dentro deles."
           }
         }
       }
@@ -2411,6 +2598,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primeira análise"
+          }
+        }
+      }
+    },
+    "Folder by folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder by folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasta por pasta"
           }
         }
       }
@@ -2670,6 +2874,23 @@
         }
       }
     },
+    "Gradle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradle"
+          }
+        }
+      }
+    },
     "Grew" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2717,6 +2938,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guarda o Docker.raw: imagens, contêineres e volumes. Libere espaço pelo Docker, não apagando o arquivo."
+          }
+        }
+      }
+    },
+    "Home folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasta pessoal"
+          }
+        }
+      }
+    },
+    "Homebrew, CocoaPods and Yarn downloads, among others." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew, CocoaPods and Yarn downloads, among others."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads do Homebrew, CocoaPods e Yarn, entre outros."
           }
         }
       }
@@ -2789,6 +3044,23 @@
         }
       }
     },
+    "Installed iOS, watchOS and tvOS versions." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed iOS, watchOS and tvOS versions."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versões instaladas de iOS, watchOS e tvOS."
+          }
+        }
+      }
+    },
     "Installed simulator runtimes. Remove the ones you no longer test on; they can be downloaded again." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2836,6 +3108,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível remover: %@"
+          }
+        }
+      }
+    },
+    "It reads these folders to measure them. Nothing is removed without your review." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It reads these folders to measure them. Nothing is removed without your review."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ele lê estas pastas para medi-las. Nada é removido sem a sua revisão."
           }
         }
       }
@@ -3367,6 +3656,40 @@
         }
       }
     },
+    "Not Now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora Não"
+          }
+        }
+      }
+    },
+    "Not allowed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem permissão"
+          }
+        }
+      }
+    },
     "Not cleaned" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3380,6 +3703,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não limpo"
+          }
+        }
+      }
+    },
+    "Not on this Mac" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not on this Mac"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não existe neste Mac"
           }
         }
       }
@@ -4115,6 +4455,23 @@
         }
       }
     },
+    "Packages npm downloads again when needed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages npm downloads again when needed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes que o npm baixa de novo quando precisar."
+          }
+        }
+      }
+    },
     "Packages shared between projects. Prune removes the ones no project uses." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4128,6 +4485,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pacotes compartilhados entre projetos. O prune remove os que nenhum projeto usa."
+          }
+        }
+      }
+    },
+    "Packages shared between your projects." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages shared between your projects."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes compartilhados entre seus projetos."
           }
         }
       }
@@ -4332,6 +4706,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lembrar Mais Tarde"
+          }
+        }
+      }
+    },
+    "Remove Access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover Acesso"
           }
         }
       }
@@ -4948,6 +5339,23 @@
         }
       }
     },
+    "Shows everything that takes up space and covers all the items below." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows everything that takes up space and covers all the items below."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra tudo que ocupa espaço e cobre os itens abaixo."
+          }
+        }
+      }
+    },
     "Shrank" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5029,6 +5437,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Caches do Simulador. Recriados quando um simulador inicia."
+          }
+        }
+      }
+    },
+    "Simulator runtimes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulator runtimes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtimes de simulador"
           }
         }
       }
@@ -5339,6 +5764,23 @@
         }
       }
     },
+    "That is another folder. Choose the one shown, so nothing else is opened." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That is another folder. Choose the one shown, so nothing else is opened."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essa é outra pasta. Escolha a indicada, para que nada além dela seja aberto."
+          }
+        }
+      }
+    },
     "The %@ command failed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5403,6 +5845,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A pasta _diag dos runners do GitHub Actions"
+          }
+        }
+      }
+    },
+    "The access couldn't be saved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The access couldn't be saved."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível salvar o acesso."
           }
         }
       }
@@ -6665,6 +7124,23 @@
         }
       }
     },
+    "Xcode and simulators" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode and simulators"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode e simuladores"
+          }
+        }
+      }
+    },
     "Xcode build output" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6954,6 +7430,23 @@
         }
       }
     },
+    "macOS also asks about Documents, Desktop and Downloads. You can say no: Vassoura never removes them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS also asks about Documents, Desktop and Downloads. You can say no: Vassoura never removes them."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS também pergunta sobre Documentos, Mesa e Transferências. Você pode negar: o Vassoura nunca remove esses arquivos."
+          }
+        }
+      }
+    },
     "macOS didn't accept the scheduled cleanup, so it is off." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7039,6 +7532,23 @@
         }
       }
     },
+    "npm downloads" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "npm downloads"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads do npm"
+          }
+        }
+      }
+    },
     "package downloads" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7052,6 +7562,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "downloads de pacotes"
+          }
+        }
+      }
+    },
+    "pnpm store" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pnpm store"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Armazenamento do pnpm"
           }
         }
       }

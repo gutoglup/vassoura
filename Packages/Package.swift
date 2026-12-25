@@ -15,6 +15,7 @@ let package = Package(
     .library(name: "AutomationKit", targets: ["AutomationKit"]),
     .library(name: "DesignSystem", targets: ["DesignSystem"]),
     .library(name: "DiskAccessKit", targets: ["DiskAccessKit"]),
+    .library(name: "FolderAccessKit", targets: ["FolderAccessKit"]),
     .library(name: "ScanKit", targets: ["ScanKit"]),
     .library(name: "RulesKit", targets: ["RulesKit"]),
     .library(name: "ClassifierKit", targets: ["ClassifierKit"]),
@@ -40,6 +41,7 @@ let package = Package(
         "CleanKit",
         "DesignSystem",
         "DiskAccessKit",
+        "FolderAccessKit",
         "RulesKit",
         "RunnerKit",
         "ScanKit",
@@ -54,6 +56,7 @@ let package = Package(
         "AutomationKit",
         "ClassifierKit",
         "CleanKit",
+        "FolderAccessKit",
         "RunnerKit",
         "SecretsKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
@@ -83,6 +86,15 @@ let package = Package(
       ]
     ),
     .testTarget(name: "DiskAccessKitTests", dependencies: ["DiskAccessKit"]),
+
+    .target(
+      name: "FolderAccessKit",
+      dependencies: [
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
+    .testTarget(name: "FolderAccessKitTests", dependencies: ["FolderAccessKit"]),
 
     // Placeholders for phase 1 and 2. Each one owns one part of the Mac.
     .target(

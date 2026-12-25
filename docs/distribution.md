@@ -45,6 +45,21 @@ process name would always be refused. `sysctl` can list processes and their
 command lines inside the sandbox, and replaces `pgrep` (#61). Whether App Review
 accepts that is not known.
 
+## The home folder and a background agent
+
+Measured on 2026-12-25 with a small sandboxed app signed with Developer ID,
+after picking the home folder. It was not Vassoura, and nothing went through App
+Review.
+
+- The bookmark gives access to Xcode, simulator, npm, Homebrew and Gradle data,
+  also after a relaunch. Move to Trash works.
+- `getpwuid` returns the real home folder, not the container.
+- macOS still asks about Documents, Desktop and Downloads, and keeps Mail and
+  the Trash closed.
+- An `SMAppService` agent, registered and run at load, resolved the same
+  bookmark and had the same access. A run at a scheduled hour, and after a
+  restart, was not tried.
+
 ## Decided about official commands
 
 The app will not run `brew`, `npm` or `simctl`, not even through a script the
