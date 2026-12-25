@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "user.documents",
+      "owner": "You",
+      "kind": "userData",
+      "risk": "never",
+      "paths": [
+        "~/Documents",
+        "~/Desktop"
+      ],
+      "explanation": "Your own files. Vassoura never offers them.",
+      "examples": {
+        "matching": [
+          "~/Documents",
+          "~/Desktop",
+          "~/documents/taxes"
+        ],
+        "other": [
+          "~/Documents-old",
+          "/tmp/Documents"
+        ]
+      }
+    },
+    {
+      "id": "user.pictures",
+      "owner": "Photos",
+      "kind": "userData",
+      "risk": "never",
+      "paths": [
+        "~/Pictures"
+      ],
+      "explanation": "Your photos. Vassoura never offers them.",
+      "examples": {
+        "matching": [
+          "~/Pictures/Library.photoslibrary"
+        ],
+        "other": [
+          "~/Movies"
+        ]
+      }
+    },
+    {
+      "id": "user.mail",
+      "owner": "Mail",
+      "kind": "userData",
+      "risk": "never",
+      "paths": [
+        "~/Library/Mail"
+      ],
+      "explanation": "Your mail. Vassoura never offers it.",
+      "examples": {
+        "matching": [
+          "~/Library/Mail/V10"
+        ],
+        "other": [
+          "~/Library/Mail Downloads"
+        ]
+      }
+    },
+    {
+      "id": "user.keychains",
+      "owner": "macOS",
+      "kind": "userData",
+      "risk": "never",
+      "paths": [
+        "~/Library/Keychains"
+      ],
+      "explanation": "Your passwords and keys. Vassoura never offers them.",
+      "examples": {
+        "matching": [
+          "~/Library/Keychains"
+        ],
+        "other": [
+          "~/Library/Keys"
+        ]
+      }
+    },
+    {
+      "id": "user.icloud",
+      "owner": "iCloud Drive",
+      "kind": "userData",
+      "risk": "never",
+      "paths": [
+        "~/Library/Mobile Documents"
+      ],
+      "explanation": "Synced with iCloud: removing it here removes it everywhere.",
+      "examples": {
+        "matching": [
+          "~/Library/Mobile Documents/com~apple~CloudDocs"
+        ],
+        "other": [
+          "~/Library/Mobile"
+        ]
+      }
+    }
+  ]
+}

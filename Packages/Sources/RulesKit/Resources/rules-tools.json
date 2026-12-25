@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "gradle.cache",
+      "owner": "Gradle",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/.gradle/caches",
+        "~/.gradle/wrapper/dists"
+      ],
+      "explanation": "Dependencies and Gradle distributions. Downloaded again on the next build.",
+      "examples": {
+        "matching": [
+          "~/.gradle/caches/modules-2",
+          "~/.gradle/wrapper/dists"
+        ],
+        "other": [
+          "~/.gradle",
+          "~/app/.gradle/caches"
+        ]
+      }
+    },
+    {
+      "id": "kotlin.konan",
+      "owner": "Kotlin/Native",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/.konan"
+      ],
+      "explanation": "Compiler toolchains and caches. Downloaded again on the next build.",
+      "examples": {
+        "matching": [
+          "~/.konan/dependencies"
+        ],
+        "other": [
+          "~/app/.konan"
+        ]
+      }
+    },
+    {
+      "id": "android.avd",
+      "owner": "Android",
+      "kind": "userData",
+      "risk": "manual",
+      "paths": [
+        "~/.android/avd"
+      ],
+      "explanation": "Virtual devices and their data. Delete the ones you no longer use in Android Studio.",
+      "examples": {
+        "matching": [
+          "~/.android/avd/Pixel.avd"
+        ],
+        "other": [
+          "~/.android"
+        ]
+      }
+    },
+    {
+      "id": "docker.data",
+      "owner": "Docker",
+      "kind": "userData",
+      "risk": "manual",
+      "paths": [
+        "~/Library/Containers/com.docker.docker"
+      ],
+      "explanation": "Holds Docker.raw: images, containers and volumes. Free space from Docker, not by deleting the file.",
+      "command": "docker system prune",
+      "examples": {
+        "matching": [
+          "~/Library/Containers/com.docker.docker/Data/vms"
+        ],
+        "other": [
+          "~/Library/Containers/com.example.app"
+        ]
+      }
+    }
+  ]
+}

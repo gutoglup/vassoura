@@ -1,0 +1,54 @@
+name: Suggest a rule
+description: A folder Vassoura should recognize.
+title: "Rule: <tool> <what the folder is>"
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Write paths starting with `~/`, so your user name stays out. Don't paste
+        folder names that reveal a client or a private project.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or app that owns the folder
+    validations:
+      required: true
+  - type: textarea
+    id: paths
+    attributes:
+      label: Folder paths
+      description: One per line. `*` matches within a folder name, `**/` matches anywhere.
+      placeholder: ~/.example/cache
+    validations:
+      required: true
+  - type: textarea
+    id: comes-back
+    attributes:
+      label: What is inside, and how does it come back after removal?
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: How risky is removing it?
+      options:
+        - "safe: recreated automatically"
+        - "manual: has a cost or may be in use"
+        - "never: holds someone's own data"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Official cleanup command, if the tool has one
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example paths
+      description: Some the rule must match, and some that look alike and must not.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to documentation that confirms it

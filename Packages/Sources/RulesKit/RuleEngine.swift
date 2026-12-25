@@ -32,10 +32,17 @@ struct RuleEngine: Sendable {
   }
 
   static func builtInRules() throws -> [Rule] {
-    guard let file = Bundle.module.url(forResource: "rules", withExtension: "json") else {
-      throw CocoaError(.fileNoSuchFile)
-    }
-    return try JSONDecoder().decode([Rule].self, from: Data(contentsOf: file))
+    let files = Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []
+    let ruleFiles = files.filter { $0.lastPathComponent.hasPrefix("rules-") }
+      .sorted { $0.lastPathComponent < $1.lastPathComponent }
+    guard !ruleFiles.isEmpty else { throw CocoaError(.fileNoSuchFile) }
+    return try ruleFiles.flatMap { try rules(in: Data(contentsOf: $0)) }
+  }
+
+  static func rules(in data: Data) throws -> [Rule] {
+    let file = try JSONDecoder().decode(RuleFile.self, from: data)
+    guard file.version == RuleFile.version else { throw CocoaError(.fileReadUnknown) }
+    return file.rules
   }
 
   static func builtIn(home: URL) -> Self {

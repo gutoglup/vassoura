@@ -20,6 +20,10 @@ struct LocalizationTests {
     let strings: [String: Entry]
   }
 
+  private struct Rules: Decodable {
+    let rules: [Rule]
+  }
+
   private struct Rule: Decodable {
     let explanation: String
   }
@@ -50,8 +54,12 @@ struct LocalizationTests {
 
   @Test func everyRuleExplanationIsInTheCatalog() throws {
     let catalog = try Self.load(Catalog.self, "App/Localizable.xcstrings")
-    for rule in try Self.load([Rule].self, "Packages/Sources/RulesKit/Resources/rules.json") {
-      #expect(catalog.strings[rule.explanation] != nil, "\(rule.explanation)")
+    let resources = "Packages/Sources/RulesKit/Resources"
+    let files = try FileManager.default.contentsOfDirectory(atPath: Self.repository.appending(path: resources).path())
+    for file in files where file.hasPrefix("rules-") {
+      for rule in try Self.load(Rules.self, "\(resources)/\(file)").rules {
+        #expect(catalog.strings[rule.explanation] != nil, "\(rule.explanation)")
+      }
     }
   }
 }
