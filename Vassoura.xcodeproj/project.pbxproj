@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		19FDBC3E93FF4D88885C13C9 /* AppFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 18E46E7C7D9A6C16248CAD9F /* AppFeature */; };
+		A1B2C3D4E5F60718293A4B01 /* io.github.gutoglup.Vassoura.nightly.plist in Embed Launch Agents */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* io.github.gutoglup.Vassoura.nightly.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -15,7 +16,22 @@
 		9DC3221A2957A74C323C0A9E /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		35E10D6075D90A1EA53EDBD4 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		95449DB5EC7E480EBABD29F8 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B02 /* io.github.gutoglup.Vassoura.nightly.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = io.github.gutoglup.Vassoura.nightly.plist; path = LaunchAgents/io.github.gutoglup.Vassoura.nightly.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1B2C3D4E5F60718293A4B03 /* Embed Launch Agents */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchAgents;
+			dstSubfolderSpec = 1;
+			files = (
+				A1B2C3D4E5F60718293A4B01 /* io.github.gutoglup.Vassoura.nightly.plist in Embed Launch Agents */,
+			);
+			name = "Embed Launch Agents";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		8AE237A8A08A7F0BBD3B26D7 /* App */ = {
@@ -52,6 +68,7 @@
 				9DC3221A2957A74C323C0A9E /* App.xcconfig */,
 				35E10D6075D90A1EA53EDBD4 /* Debug.xcconfig */,
 				95449DB5EC7E480EBABD29F8 /* Release.xcconfig */,
+				A1B2C3D4E5F60718293A4B02 /* io.github.gutoglup.Vassoura.nightly.plist */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -74,6 +91,7 @@
 				E7FA638D481A1700B9294245 /* Sources */,
 				88FC96C859518F66D1C88C8B /* Frameworks */,
 				8409353F4B662D4506033060 /* Resources */,
+				A1B2C3D4E5F60718293A4B03 /* Embed Launch Agents */,
 			);
 			buildRules = (
 			);

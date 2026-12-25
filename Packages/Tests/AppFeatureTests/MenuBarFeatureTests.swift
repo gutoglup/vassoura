@@ -1,5 +1,6 @@
 @testable import AlertKit
 @testable import AppFeature
+import AutomationKit
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -18,6 +19,8 @@ struct MenuBarFeatureTests {
       $0.alerts.post = { _ in true }
       $0.alerts.responses = { AsyncStream { $0.finish() } }
       $0.date = .constant(.now)
+      $0.automation.policy = { AutomationPolicy() }
+      $0.calendar = .current
     }
 
     // The alert's mark is shared, so it can change before its action is received.

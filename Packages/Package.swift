@@ -12,6 +12,7 @@ let package = Package(
   products: [
     .library(name: "AlertKit", targets: ["AlertKit"]),
     .library(name: "AppFeature", targets: ["AppFeature"]),
+    .library(name: "AutomationKit", targets: ["AutomationKit"]),
     .library(name: "DesignSystem", targets: ["DesignSystem"]),
     .library(name: "DiskAccessKit", targets: ["DiskAccessKit"]),
     .library(name: "ScanKit", targets: ["ScanKit"]),
@@ -32,6 +33,7 @@ let package = Package(
       name: "AppFeature",
       dependencies: [
         "AlertKit",
+        "AutomationKit",
         "ClassifierKit",
         "CleanKit",
         "DesignSystem",
@@ -47,6 +49,7 @@ let package = Package(
       dependencies: [
         "AlertKit",
         "AppFeature",
+        "AutomationKit",
         "ClassifierKit",
         "CleanKit",
         "RunnerKit",
@@ -128,6 +131,16 @@ let package = Package(
     ),
     .testTarget(name: "CleanKitTests", dependencies: ["CleanKit", "RulesKit"]),
     .target(
+      name: "AutomationKit",
+      dependencies: [
+        "CleanKit",
+        "RulesKit",
+        "ScanKit",
+        .product(name: "Dependencies", package: "swift-dependencies"),
+        .product(name: "DependenciesMacros", package: "swift-dependencies"),
+      ]
+    ),
+    .target(
       name: "RunnerKit",
       dependencies: [
         "CleanKit",
@@ -136,6 +149,7 @@ let package = Package(
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
       ]
     ),
+    .testTarget(name: "AutomationKitTests", dependencies: ["AutomationKit", "CleanKit", "RulesKit", "ScanKit"]),
     .testTarget(name: "RunnerKitTests", dependencies: ["RunnerKit"]),
   ]
 )

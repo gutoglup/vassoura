@@ -58,6 +58,7 @@ public struct MenuBarRootView: View {
       scannedAt: app.lastScan?.updatedAt,
       isScanning: app.isScanning,
       sweepableBytes: app.sweepableBytes,
+      nextCleanup: menuBar.nextCleanup,
       open: {
         openWindow(id: mainWindowID)
         NSApp.activate()

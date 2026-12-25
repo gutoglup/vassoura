@@ -9,6 +9,10 @@ public struct SettingsRootView: View {
     AISettingsFeature()
   }
 
+  @State private var automation = Store(initialState: AutomationFeature.State()) {
+    AutomationFeature()
+  }
+
   public init() {}
 
   public var body: some View {
@@ -20,7 +24,7 @@ public struct SettingsRootView: View {
         AISettingsView(store: store)
       }
       Tab("Automation", systemImage: "clock") {
-        AlertSettingsView()
+        AutomationSettingsView(store: automation)
       }
     }
     .frame(width: 640, height: 680)
@@ -34,27 +38,24 @@ struct AlertSettingsView: View {
   @Shared(.appStorage("lowSpaceLimitGB")) private var limitGB = 20
 
   var body: some View {
-    Form {
-      Section("Alerts") {
-        Picker("Low disk space", selection: Binding($limitGB)) {
-          ForEach(MenuBarFeature.limits, id: \.self) { limit in
-            Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
-          }
-        }
-        Text("Below the limit, the menu bar shows a warning and a notification is sent.")
-          .detailStyle()
-        if Stores.menuBar.notificationsDenied {
-          Text("Notifications are off for Vassoura. Allow them in System Settings, Notifications.")
-            .detailStyle()
+    Section("Alerts") {
+      Picker("Low disk space", selection: Binding($limitGB)) {
+        ForEach(MenuBarFeature.limits, id: \.self) { limit in
+          Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
         }
       }
-      Section("Self-hosted runner") {
-        Text("For a Mac that runs GitHub Actions jobs: what the runner takes up, and a history of jobs.")
+      Text("Below the limit, the menu bar shows a warning and a notification is sent.")
+        .detailStyle()
+      if Stores.menuBar.notificationsDenied {
+        Text("Notifications are off for Vassoura. Allow them in System Settings, Notifications.")
           .detailStyle()
-        Button("GitHub Actions Runner…") { openWindow(id: RunnerRootView.windowID) }
       }
     }
-    .formStyle(.grouped)
+    Section("Self-hosted runner") {
+      Text("For a Mac that runs GitHub Actions jobs: what the runner takes up, and a history of jobs.")
+        .detailStyle()
+      Button("GitHub Actions Runner…") { openWindow(id: RunnerRootView.windowID) }
+    }
   }
 }
 

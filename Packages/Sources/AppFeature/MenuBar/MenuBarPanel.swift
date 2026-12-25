@@ -9,6 +9,7 @@ struct MenuBarPanel: View {
   var scannedAt: Date?
   var isScanning: Bool
   var sweepableBytes: Int64?
+  var nextCleanup: Date?
   var open: () -> Void = {}
   var settings: () -> Void = {}
   var quit: () -> Void = {}
@@ -35,8 +36,7 @@ struct MenuBarPanel: View {
         }
         .accessibilityElement(children: .combine)
       }
-      // There is no scheduled cleanup to announce yet.
-      Text("Automatic cleanup is off")
+      Text(cleanup)
         .detailStyle()
       Divider()
       item("Open Vassoura", action: open)
@@ -48,6 +48,11 @@ struct MenuBarPanel: View {
     }
     .padding(Spacing.large)
     .frame(width: 320)
+  }
+
+  private var cleanup: String {
+    guard let nextCleanup else { return "Automatic cleanup is off" }
+    return "Next cleanup: \(nextCleanup.formatted(.dateTime.weekday(.abbreviated).hour().minute()))"
   }
 
   private var scanned: String {

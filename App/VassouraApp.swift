@@ -8,7 +8,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   }
 }
 
+/// Starts the app, or only the nightly cleanup when the launch agent asks.
 @main
+enum Launcher {
+  static func main() {
+    guard CommandLine.arguments.contains(NightlyCleanup.argument) else {
+      VassouraApp.main()
+      return
+    }
+    Task.detached {
+      await NightlyCleanup.run()
+      exit(0)
+    }
+    dispatchMain()
+  }
+}
+
 struct VassouraApp: App {
   @NSApplicationDelegateAdaptor private var delegate: AppDelegate
 

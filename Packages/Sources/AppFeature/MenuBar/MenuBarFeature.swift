@@ -1,4 +1,5 @@
 import AlertKit
+import AutomationKit
 import ComposableArchitecture
 import Foundation
 import ScanKit
@@ -20,6 +21,7 @@ public struct MenuBarFeature {
   @ObservableState
   public struct State: Equatable {
     public var freeBytes: Int64?
+    public var nextCleanup: Date?
     @Shared(.appStorage("lowSpaceLimitGB")) public var limitGB = 20
     /// The limit already alerted about, or zero. Kept, so that opening the app
     /// again doesn't repeat the alert.
@@ -59,7 +61,9 @@ public struct MenuBarFeature {
   @Dependency(\.volume) var volume
   @Dependency(\.continuousClock) var clock
   @Dependency(\.alerts) var alerts
+  @Dependency(\.automation) var automation
   @Dependency(\.date) var date
+  @Dependency(\.calendar) var calendar
 
   public init() {}
 
@@ -84,6 +88,7 @@ public struct MenuBarFeature {
         )
 
       case .refresh:
+        state.nextCleanup = automation.policy().nextRun(after: date.now, calendar: calendar)
         return .run { [volume] send in
           await send(.freeSpaceLoaded(volume.freeBytes(.homeDirectory)))
         }
