@@ -103,7 +103,7 @@ struct WeeklyReportView: View {
 
   private var header: some View {
     VStack(alignment: .leading, spacing: Spacing.xSmall) {
-      Text("\(day(report.start)) to \(day(report.end))").detailStyle()
+      Text(String(localized: "\(day(report.start)) to \(day(report.end))")).detailStyle()
       Text("\(size(report.freedBytes)) freed automatically").font(.largeTitle.bold())
       Text(note).detailStyle()
     }
@@ -111,10 +111,13 @@ struct WeeklyReportView: View {
 
   private var note: String {
     var parts: [String] = []
-    if report.trashedBytes > 0 { parts.append("Another \(size(report.trashedBytes)) is in the Trash.") }
+    if report.trashedBytes > 0 { let trashed = size(report.trashedBytes)
+      parts.append(String(localized: "Another \(trashed) is in the Trash.")) }
     if report.skippedNights > 0 {
       parts.append(
-        report.skippedNights == 1 ? "One night was skipped." : "\(report.skippedNights) nights were skipped."
+        report.skippedNights == 1
+          ? String(localized: "One night was skipped.")
+          : String(localized: "\(report.skippedNights) nights were skipped.")
       )
     }
     return parts.joined(separator: " ")
@@ -132,7 +135,10 @@ struct WeeklyReportView: View {
           HStack {
             Text(removal.name)
             Spacer()
-            Label(removal.command ?? "Moved to Trash", systemImage: removal.command == nil ? "trash" : "terminal")
+            Label(
+              removal.command ?? String(localized: "Moved to Trash"),
+              systemImage: removal.command == nil ? "trash" : "terminal"
+            )
               .foregroundStyle(.secondary)
             Text(size(removal.freedBytes + removal.trashedBytes)).monospacedDigit()
           }

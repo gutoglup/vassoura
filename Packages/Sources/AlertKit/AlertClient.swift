@@ -112,7 +112,7 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
     center.delegate = self
     guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
     let content = UNMutableNotificationContent()
-    content.title = "Weekly report"
+    content.title = String(localized: "Weekly report")
     content.body = body
     let request = UNNotificationRequest(identifier: Self.report, content: content, trigger: nil)
     return (try? await center.add(request)) != nil

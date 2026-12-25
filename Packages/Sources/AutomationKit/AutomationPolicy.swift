@@ -9,9 +9,9 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
 
     public var title: String {
       switch self {
-      case .everyNight: "Every night"
-      case .weeknights: "Weeknights"
-      case .saturdayNight: "Saturday night"
+      case .everyNight: String(localized: "Every night")
+      case .weeknights: String(localized: "Weeknights")
+      case .saturdayNight: String(localized: "Saturday night")
       }
     }
 
@@ -36,17 +36,17 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
 
     public var title: String {
       switch self {
-      case .xcodeBuild: "Xcode build output"
-      case .packageDownloads: "Package downloads"
-      case .runnerLogs: "Runner logs"
+      case .xcodeBuild: String(localized: "Xcode build output")
+      case .packageDownloads: String(localized: "Package downloads")
+      case .runnerLogs: String(localized: "Runner logs")
       }
     }
 
     public var detail: String {
       switch self {
-      case .xcodeBuild: "DerivedData and iOS DeviceSupport"
-      case .packageDownloads: "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle"
-      case .runnerLogs: "The _diag folder of GitHub Actions runners"
+      case .xcodeBuild: String(localized: "DerivedData and iOS DeviceSupport")
+      case .packageDownloads: String(localized: "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle")
+      case .runnerLogs: String(localized: "The _diag folder of GitHub Actions runners")
       }
     }
 
@@ -104,22 +104,30 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
 
   /// The policy in plain words.
   public var summary: String {
-    guard isEnabled else { return "Nothing. Vassoura cleans only when you do it yourself in Sweep." }
-    let parts = Category.allCases.filter { self[$0].isOn }.map { category in
-      let name = category == .xcodeBuild ? category.title : category.title.lowercased()
-      return "\(name) over \(self[category].overGB) GB"
+    guard isEnabled else {
+      return String(localized: "Nothing. Vassoura cleans only when you do it yourself in Sweep.")
     }
-    guard let last = parts.last else { return "Nothing: no rule is selected." }
-    let list = parts.count == 1 ? last : "\(parts.dropLast().joined(separator: ", ")) and \(last)"
-    let when =
-      switch frequency {
-      case .everyNight: "Every night"
-      case .weeknights: "On weeknights"
-      case .saturdayNight: "Every Saturday night"
+    let parts = Category.allCases.filter { self[$0].isOn }.map { category in
+      let name = switch category {
+      case .xcodeBuild: String(localized: "Xcode build output")
+      case .packageDownloads: String(localized: "package downloads")
+      case .runnerLogs: String(localized: "runner logs")
       }
-    return "\(when) at \(hour):00 AM, Vassoura cleans \(list). It runs the official command when there is one "
-      + "and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner "
-      + "job is in progress, and skips any app that's open."
+      return String(localized: "\(name) over \(self[category].overGB) GB")
+    }
+    guard let last = parts.last else { return String(localized: "Nothing: no rule is selected.") }
+    let list = parts.count == 1
+      ? last : String(localized: "\(parts.dropLast().joined(separator: ", ")) and \(last)")
+    let when = switch frequency {
+    case .everyNight: String(localized: "Every night")
+    case .weeknights: String(localized: "On weeknights")
+    case .saturdayNight: String(localized: "Every Saturday night")
+    }
+    return String(localized: """
+      \(when) at \(hour):00 AM, Vassoura cleans \(list). It runs the official command when there is one and moves \
+      the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, \
+      and skips any app that's open.
+      """)
   }
 
   /// How late a run may start, for a Mac that was asleep at the chosen time.

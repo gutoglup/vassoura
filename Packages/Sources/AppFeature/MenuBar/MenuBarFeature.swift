@@ -141,7 +141,8 @@ public struct MenuBarFeature {
     let report = WeeklyReport(runs: runs, now: date.now, calendar: calendar)
     guard !report.nights.isEmpty else { return .none }
     state.$reportSentAt.withLock { $0 = date.now.timeIntervalSinceReferenceDate }
-    let body = "\(report.freedBytes.formatted(.byteCount(style: .file))) freed automatically this week."
+    let freed = report.freedBytes.formatted(.byteCount(style: .file))
+    let body = String(localized: "\(freed) freed automatically this week.")
     return .run { [alerts] _ in _ = await alerts.postReport(body) }
   }
 
