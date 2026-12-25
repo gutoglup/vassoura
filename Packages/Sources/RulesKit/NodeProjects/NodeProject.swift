@@ -52,24 +52,28 @@ public struct NodeProject: Equatable, Sendable {
     let reason: String
     switch changes {
     case .uncommitted:
-      (status, reason) = (.review, "The project has uncommitted changes, so it is never suggested.")
+      (status, reason) = (.review, String(localized: "The project has uncommitted changes, so it is never suggested."))
     case .notTracked:
-      (status, reason) = (.review, "Git doesn't track this project, so its changes can't be checked.")
+      (status, reason) = (.review, String(localized: """
+        Git doesn't track this project, so its changes can't be checked.
+        """))
     case .unknown:
-      (status, reason) = (.review, "Vassoura couldn't check this project for uncommitted changes.")
+      (status, reason) = (.review, String(localized: "Vassoura couldn't check this project for uncommitted changes."))
     case .none where lastActive == nil:
-      (status, reason) = (.review, "Vassoura couldn't read the whole project.")
+      (status, reason) = (.review, String(localized: "Vassoura couldn't read the whole project."))
     case .none where !isQuiet:
-      (status, reason) = (.review, "The project was active in the last 30 days.")
+      (status, reason) = (.review, String(localized: "The project was active in the last 30 days."))
     case .none where packageManager == nil:
-      (status, reason) = (.review, "There is no lockfile, so reinstalling may bring different versions.")
+      (status, reason) = (.review, String(localized: """
+        There is no lockfile, so reinstalling may bring different versions.
+        """))
     case .none:
-      (status, reason) = (.canSweep, "The project is quiet and has nothing uncommitted.")
+      (status, reason) = (.canSweep, String(localized: "The project is quiet and has nothing uncommitted."))
     }
     return FolderVerdict(
       status: status,
       owner: packageManager?.rawValue ?? "Node.js",
-      explanation: "Packages this project downloaded. Run \(install) to bring them back. \(reason)",
+      explanation: String(localized: "Packages this project downloaded. Run \(install) to bring them back. \(reason)"),
       ruleID: "node_modules"
     )
   }

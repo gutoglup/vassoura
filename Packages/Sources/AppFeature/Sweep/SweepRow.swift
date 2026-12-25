@@ -59,9 +59,9 @@ struct SweepRow: View {
 
   private func explanation(_ method: CleanMethod) -> String {
     if let lastActive = item.project?.lastActive {
-      return "Project last active \(lastActive.formatted(RelativeDate.style)), nothing uncommitted."
+      return String(localized: "Project last active \(lastActive.formatted(RelativeDate.style)), nothing uncommitted.")
     }
     guard method == .officialCommand, let command = item.command else { return item.verdict.explanation }
-    return "\(item.verdict.explanation) Runs \(command.line)."
+    return String(localized: "\(item.verdict.explanation) Runs \(command.line).")
   }
 }

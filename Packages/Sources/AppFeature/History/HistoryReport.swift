@@ -25,16 +25,16 @@ struct HistoryReport {
   var compared: ReportComparison?
 
   func markdown(_ options: Options) -> String {
-    var lines = ["# Vassoura report, \(date.formatted(.dateTime.month(.wide).day().year()))"]
+    var lines = ["# " + String(localized: "Vassoura report, \(date.formatted(.dateTime.month(.wide).day().year()))")]
     if options.cleanups {
-      section("Cleanups", items.sorted { $0.date > $1.date }.map(line), in: &lines)
+      section(String(localized: "Cleanups"), items.sorted { $0.date > $1.date }.map(line), in: &lines)
     }
     if options.scans {
-      section("Scans", scans.map(line), in: &lines)
+      section(String(localized: "Scans"), scans.map(line), in: &lines)
     }
     if options.comparison, let compared {
-      section("What grew", compared.comparison.grew.map { line($0, compared.root) }, in: &lines)
-      section("What shrank", compared.comparison.shrank.map { line($0, compared.root) }, in: &lines)
+      section(String(localized: "What grew"), compared.comparison.grew.map { line($0, compared.root) }, in: &lines)
+      section(String(localized: "What shrank"), compared.comparison.shrank.map { line($0, compared.root) }, in: &lines)
     }
     return lines.joined(separator: "\n") + "\n"
   }
@@ -43,7 +43,7 @@ struct HistoryReport {
   private func section(_ title: String, _ rows: [String], in lines: inout [String]) {
     lines += ["", "## \(title)", ""]
     guard !rows.isEmpty else {
-      lines.append("Nothing to list.")
+      lines.append(String(localized: "Nothing to list."))
       return
     }
     lines.append("```text")
@@ -54,15 +54,16 @@ struct HistoryReport {
   private func line(_ item: CleanedItem) -> String {
     let what =
       switch item.result {
-      case .movedToTrash: "Trash      "
-      case .officialCommand: "Command    "
-      case .deletedPermanently: "Deleted    "
-      case .notCleaned: "Not cleaned"
+      case .movedToTrash: String(localized: "Trash")
+      case .officialCommand: String(localized: "Command")
+      case .deletedPermanently: String(localized: "Deleted")
+      case .notCleaned: String(localized: "Not cleaned")
       }
     let detail = item.result == .notCleaned ? "\(item.name): \(item.detail)" : item.detail
     // A folder left alone was not measured.
     let measured = item.result == .notCleaned ? "-" : size(item.bytes)
-    return "\(column(measured))  \(when(item.date))  \(what)  \(detail)"
+    let kind = what.padding(toLength: 16, withPad: " ", startingAt: 0)
+    return "\(column(measured))  \(when(item.date))  \(kind)\(detail)"
   }
 
   private func line(_ scan: ScanSnapshot) -> String {

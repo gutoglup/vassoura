@@ -72,22 +72,36 @@ struct AISettingsView: View {
     Form {
       Section {
         Heading(
-          "Explain folders no rule recognizes",
-          subtitle: "Optional. AI only guesses who owns a folder and what it's for. "
-            + "It never selects or removes anything."
+          String(localized: "Explain folders no rule recognizes"),
+          subtitle: String(localized: """
+            Optional. AI only guesses who owns a folder and what it's for. It never selects or \
+            removes anything.
+            """)
         )
       }
       Section {
         Picker("Provider", selection: provider) {
-          option(.off, "Unrecognized folders stay marked Review.", "Nothing is sent", "nosign")
+          option(.off, String(localized: """
+            Unrecognized folders stay marked Review.
+            """), String(localized: """
+            Nothing is sent
+            """), "nosign")
           if store.isAppleAvailable || store.settings.provider == .apple {
-            option(.apple, "Built into macOS. Works offline, with no account.", "Stays on this Mac", "laptopcomputer")
+            option(.apple, String(localized: """
+              Built into macOS. Works offline, with no account.
+              """), String(localized: """
+              Stays on this Mac
+              """), "laptopcomputer")
           }
           option(
-            .openAICompatible, "Ollama or LM Studio on this Mac, OpenAI, or your own.",
-            "Depends on the server", "arrow.up.forward.square"
+            .openAICompatible, String(localized: "Ollama or LM Studio on this Mac, OpenAI, or your own."),
+            String(localized: "Depends on the server"), "arrow.up.forward.square"
           )
-          option(.anthropic, "Claude, with your own API key.", "Leaves this Mac", "arrow.up.forward.square")
+          option(.anthropic, String(localized: """
+            Claude, with your own API key.
+            """), String(localized: """
+            Leaves this Mac
+            """), "arrow.up.forward.square")
         }
         .pickerStyle(.radioGroup)
         .labelsHidden()
@@ -117,7 +131,7 @@ struct AISettingsView: View {
         .detailStyle()
       TextField("Model", text: Binding(get: { store.settings.model }, set: { store.send(.modelChanged($0)) }))
       keyRow(
-        "API key, optional", empty: "Most local servers don't need one",
+        String(localized: "API key, optional"), empty: String(localized: "Most local servers don't need one"),
         canTest: store.settings.server != nil
       )
       if store.hasKey, !store.settings.isKeyForThisAddress {
@@ -136,7 +150,7 @@ struct AISettingsView: View {
         text: Binding(get: { store.settings.claudeModel }, set: { store.send(.modelChanged($0)) })
       )
       keyRow(
-        "API key", empty: "Paste your key",
+        String(localized: "API key"), empty: String(localized: "Paste your key"),
         canTest: !store.settings.claudeModel.isEmpty && (store.hasKey || !store.keyText.isEmpty)
       )
       testResult
@@ -151,7 +165,7 @@ struct AISettingsView: View {
       SecureField(
         title,
         text: Binding(get: { store.keyText }, set: { store.send(.keyTextChanged($0)) }),
-        prompt: Text(store.hasKey ? "Saved in your Keychain" : empty)
+        prompt: Text(store.hasKey ? String(localized: "Saved in your Keychain") : empty)
       )
       Button("Test") { store.send(.testTapped) }
         .disabled(!canTest || store.test == .testing)
@@ -188,9 +202,9 @@ struct AISettingsView: View {
 
   private var addressNote: String {
     switch store.settings.server?.destination {
-    case .thisMac: "This address is on this Mac, so nothing leaves it."
-    case .otherComputer: "This address is not on this Mac, so requests leave it."
-    case nil: "Type the address up to the version, such as http://localhost:11434/v1, and a model."
+    case .thisMac: String(localized: "This address is on this Mac, so nothing leaves it.")
+    case .otherComputer: String(localized: "This address is not on this Mac, so requests leave it.")
+    case nil: String(localized: "Type the address up to the version, such as http://localhost:11434/v1, and a model.")
     }
   }
 

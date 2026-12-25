@@ -10,8 +10,10 @@ struct ExportReportView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       Heading(
-        "Export report",
-        subtitle: "Paths are written with ~, so your user name stays out. AI keys are never included."
+        String(localized: "Export report"),
+        subtitle: String(localized: """
+          Paths are written with ~, so your user name stays out. AI keys are never included.
+          """)
       )
       Text("Include").font(.headline)
       toggle("Cleanups, with every item", \.cleanups) { .cleanupsIncluded($0) }
@@ -53,7 +55,7 @@ struct ExportReportView: View {
   }
 
   private func toggle(
-    _ title: String, _ option: KeyPath<HistoryReport.Options, Bool>,
+    _ title: LocalizedStringKey, _ option: KeyPath<HistoryReport.Options, Bool>,
     action: @escaping (Bool) -> HistoryFeature.Action
   ) -> some View {
     Toggle(

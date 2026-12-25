@@ -1,33 +1,63 @@
 # Vassoura
 
+![The Sweep screen: two old node_modules folders marked "Can sweep" and a CI work folder marked "Review"](docs/images/sweep.png)
+
 A native macOS app that shows what is taking up space on your disk and
 suggests what is safe to remove: caches, build folders, simulators,
 `node_modules` you haven't touched in months, CI runner leftovers and more.
 
 *Vassoura* is Portuguese for **broom**: it sweeps up what's left over.
 
-> **Status:** early development (phase 0, foundation). There is no release
-> to download yet.
-> Vassoura will be distributed on the Mac App Store
-> ([what that changes](docs/distribution.md)).
+> **Status:** early development. The scan, the cleanup, the AI providers and
+> the menu bar item work; there is no release to download yet, so
+> [build it from source](#build-from-source). Vassoura will be distributed on
+> the Mac App Store ([what that changes](docs/distribution.md)).
 
-## What it will do
+## How the AI works
 
-- **One list, not a mosaic.** Every folder in a fast, plain list with its
-  size, owner app, real last use and a status: *Can sweep*, *Review* or
-  *Protected*.
+- **One interface, three kinds of provider:** Claude API, any OpenAI-compatible server (Ollama, LM Studio) and Apple's on-device model.
+- **Structured outputs:** answers must match a JSON schema. Refusals and cut-off answers are treated as "no answer", never guessed.
+- **Evals:** 24 labelled folders to work with, plus 20 held out to check prompt changes.
+- **Cost control:** cached answers and a request limit per scan.
+- **Privacy:** only folder metadata is sent, never file contents. Every request is logged and shown to you.
+
+AI is optional and only explains folders that no rule recognizes. It never
+selects or removes anything. Vassoura has no server and no key of its own, and
+your keys stay in your Keychain.
+
+### Results
+
+How often the answer matches the one a person gave. No answer counts as wrong.
+
+| Provider | Set | Owner | Kind |
+| --- | --- | --- | --- |
+| Apple on-device (macOS 26.6.1) | labelled (24) | 14–15/24 (58–63%) | 17–18/24 (71–75%) |
+| Apple on-device (macOS 26.6.1) | held out (20) | 12/20 (60%) | 10/20 (50%) |
+
+Measured twice, on 2026-12-24: the model does not always answer the same. The
+folders are made up and the sets are small, so read this as a rough guide. Claude and OpenAI-compatible servers have
+not been measured yet. To run Apple's model on your Mac:
+
+```sh
+VASSOURA_MODEL_TESTS=1 swift test --package-path Packages --filter RealAppleModel
+```
+
+## What it does
+
+- **One list, not a mosaic.** Every folder in a plain list with its size, owner
+  app, last use and a status: *Can sweep*, *Review* or *Protected*.
 - **Real last use.** A project's `node_modules` is judged by when you last
   worked on the project, not by the folder's own dates.
 - **Developer and CI folders recognized.** DerivedData, simulators, Gradle,
   Kotlin/Native, CocoaPods, Homebrew and self-hosted runner workspaces are
   covered by rules.
-- **Safe by default.** Everything goes to the Trash, protected folders are
-  never offered, and every cleanup is recorded.
-- **Your AI, not ours.** AI is optional and only explains folders no rule
-  recognizes. You choose the provider: Apple's on-device model, a local
-  server (Ollama, LM Studio) or your own API key. Vassoura has no server and
-  no key of its own. Only folder metadata is sent, never file contents, and
-  keys stay in your Keychain.
+- **Safe by default.** Nothing is removed without your review, protected
+  folders are never offered, and every cleanup is recorded.
+- **History.** What grew and what shrank between two scans, and a report to
+  export.
+- **Menu bar.** Free space at a glance, and a notification when it runs low.
+- **Self-hosted runner.** What a GitHub Actions runner takes up, and its jobs
+  per repository. Nothing is cleaned while a job runs.
 
 ## Requirements
 
@@ -43,7 +73,7 @@ cd vassoura
 open Vassoura.xcworkspace         # then Run the "Vassoura" scheme
 ```
 
-Run the package tests from the command line:
+The project has 213 tests. Run them from the command line:
 
 ```sh
 swift test --package-path Packages
@@ -66,11 +96,13 @@ Packages/             one Swift package, independent modules
     AppFeature/       root reducer and window (TCA)
     DesignSystem/     colors, typography, list rows, status badges
     DiskAccessKit/    Full Disk Access check and limited mode
-    ScanKit/          disk scan and index            (phase 1)
-    RulesKit/         rules for known folders        (phase 1)
-    CleanKit/         Trash, official commands, history (phase 1)
-    ClassifierKit/    your AI provider, folder cards (phase 2)
-    SecretsKit/       Keychain storage for your keys (phase 2)
+    ScanKit/          disk scan, index and scan history
+    RulesKit/         rules for known folders
+    CleanKit/         Trash, official commands, cleanup history
+    ClassifierKit/    your AI provider, folder cards
+    SecretsKit/       Keychain storage for your keys
+    AlertKit/         low free space notification
+    RunnerKit/        self-hosted GitHub Actions runner
   Tests/
 .github/workflows/    CI and secret scanning
 ```

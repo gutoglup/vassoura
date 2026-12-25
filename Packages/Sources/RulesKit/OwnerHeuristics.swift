@@ -17,8 +17,10 @@ struct OwnerHeuristics: Sendable {
     var hinted = verdict
     hinted.owner = names.lazy.compactMap(owner).first
     if let kind = names.lazy.compactMap({ Self.kinds[$0.lowercased()] }).first {
-      hinted.explanation = "No rule recognizes this folder, but its path suggests \(kind). "
-        + "Look inside before removing anything."
+      hinted.explanation = String(localized: """
+        No rule recognizes this folder, but its path suggests \(String(localized: String.LocalizationValue(kind))). \
+        Look inside before removing anything.
+        """)
     }
     return hinted
   }

@@ -19,7 +19,9 @@ struct SweepResultView: View {
         }
         ForEach(run.failed) { report in
           NoticeRow(
-            title: "\(report.planned.item.name) wasn't cleaned, \(size(report.planned.item.sizeInBytes))",
+            title: String(localized: """
+              \(report.planned.item.name) wasn't cleaned, \(size(report.planned.item.sizeInBytes))
+              """),
             message: report.outcome.refusal?.message ?? "",
             systemImage: "exclamationmark.triangle"
           ) {
@@ -28,9 +30,9 @@ struct SweepResultView: View {
           .padding(Spacing.medium)
           .background(Palette.rowBackground, in: RoundedRectangle(cornerRadius: Spacing.small))
         }
-        summary(.trash, "moved to the Trash", "trash")
-        summary(.officialCommand, "cleaned by official commands", "terminal")
-        summary(.deletePermanently, "deleted permanently", "xmark.bin")
+        summary(.trash, String(localized: "moved to the Trash"), "trash")
+        summary(.officialCommand, String(localized: "cleaned by official commands"), "terminal")
+        summary(.deletePermanently, String(localized: "deleted permanently"), "xmark.bin")
         HStack {
           if run.trashedBytes > 0 { Button("Open Trash") { store.send(.openTrashTapped) } }
           Button("Done") { store.send(.doneTapped) }
@@ -45,9 +47,9 @@ struct SweepResultView: View {
   }
 
   private var freed: String {
-    let now = "\(size(run.freedBytes)) freed."
+    let now = String(localized: "\(size(run.freedBytes)) freed.")
     guard run.trashedBytes > 0 else { return now }
-    return "\(now) Emptying the Trash frees another \(size(run.trashedBytes))."
+    return String(localized: "\(now) Emptying the Trash frees another \(size(run.trashedBytes)).")
   }
 
   @ViewBuilder

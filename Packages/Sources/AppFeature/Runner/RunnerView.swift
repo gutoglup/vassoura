@@ -43,7 +43,11 @@ struct RunnerView: View {
   @ViewBuilder private var status: some View {
     Section("Runner") {
       if let runner = store.runner {
-        LabeledContent(runner.name, value: store.isInJob ? "Running a job" : "Idle")
+        LabeledContent(runner.name, value: store.isInJob ? String(localized: """
+          Running a job
+          """) : String(localized: """
+          Idle
+          """))
         Text(runner.folder.path(percentEncoded: false)).detailStyle()
         if store.isInJob {
           Text("Nothing is cleaned while a job runs.").detailStyle()
@@ -71,7 +75,7 @@ struct RunnerView: View {
 
   private func size(_ title: LocalizedStringKey, _ bytes: Int64?) -> some View {
     LabeledContent(title) {
-      Text(bytes?.formatted(.byteCount(style: .file)) ?? "Measuring…").monospacedDigit()
+      Text(bytes?.formatted(.byteCount(style: .file)) ?? String(localized: "Measuring…")).monospacedDigit()
     }
   }
 

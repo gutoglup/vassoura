@@ -49,7 +49,7 @@ struct GuessSection: View {
       Grid(alignment: .leading, horizontalSpacing: Spacing.large) {
         GridRow {
           Text("Owner").detailStyle()
-          Text(answer.owner ?? "Unknown").font(Typography.rowDetail)
+          Text(answer.owner ?? String(localized: "Unknown")).font(Typography.rowDetail)
         }
         GridRow {
           Text("Confidence").detailStyle()
@@ -64,7 +64,13 @@ struct GuessSection: View {
 
 extension Classification {
   var confidenceWord: String {
-    confidence < 0.4 ? "low" : confidence < 0.75 ? "medium" : "high"
+    confidence < 0.4 ? String(localized: """
+      low
+      """) : confidence < 0.75 ? String(localized: """
+      medium
+      """) : String(localized: """
+      high
+      """)
   }
 }
 
@@ -81,16 +87,21 @@ struct SendConfirmationView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       Heading(
-        "Send this to \(recipient)?",
-        subtitle: "This is the first request that leaves your Mac. Below is the whole message, word for word. "
-          + "Nothing inside your files is included."
+        String(localized: "Send this to \(recipient)?"),
+        subtitle: String(localized: """
+          This is the first request that leaves your Mac. Below is the whole message, word for \
+          word. Nothing inside your files is included.
+          """)
       )
       MessageBox(confirmation.message)
         .frame(height: 260)
       Text(
-        "After this, up to \(confirmation.settings.requestsPerScan) requests per scan go to this address "
-          + "without asking, one for each unrecognized folder you select. If you change the provider or its "
-          + "address, Vassoura asks again. Every request is kept in What Was Sent."
+        String(localized: """
+        After this, up to \(confirmation.settings.requestsPerScan) requests per scan go to \
+        this address without asking, one for each unrecognized folder you select. If you \
+        change the provider or its address, Vassoura asks again. Every request is kept in What \
+        Was Sent.
+        """)
       )
       .detailStyle()
       .fixedSize(horizontal: false, vertical: true)

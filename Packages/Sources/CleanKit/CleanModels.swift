@@ -45,20 +45,20 @@ public enum CleanRefusal: Error, Equatable, Sendable {
 
   public var message: String {
     switch self {
-    case .runningAsRoot: "Vassoura never cleans as root. Nothing was removed."
-    case .missing: "The folder is no longer there."
-    case .symbolicLink: "This is a link to another place. Nothing was removed."
-    case .outsideHome: "Only folders inside your home folder can be removed."
-    case .protected: "This folder is protected. Nothing was removed."
-    case .userData: "This folder holds your data, so it is never removed as files."
-    case .repository: "This is part of a git repository. Nothing was removed."
-    case .changedSinceReview: "The folder changed since you reviewed it. Scan again."
-    case .appRunning(let app): "\(app) is open. Quit it, then try again."
-    case .noOfficialCommand: "There is no official command for this folder."
-    case .commandNotFound(let name): "The \(name) command wasn't found. Nothing was removed."
-    case .commandFailed(let name): "The \(name) command failed."
-    case .historyUnavailable: "The history can't be written, so nothing was removed."
-    case .failed(let reason): "It could not be removed: \(reason)"
+    case .runningAsRoot: String(localized: "Vassoura never cleans as root. Nothing was removed.")
+    case .missing: String(localized: "The folder is no longer there.")
+    case .symbolicLink: String(localized: "This is a link to another place. Nothing was removed.")
+    case .outsideHome: String(localized: "Only folders inside your home folder can be removed.")
+    case .protected: String(localized: "This folder is protected. Nothing was removed.")
+    case .userData: String(localized: "This folder holds your data, so it is never removed as files.")
+    case .repository: String(localized: "This is part of a git repository. Nothing was removed.")
+    case .changedSinceReview: String(localized: "The folder changed since you reviewed it. Scan again.")
+    case .appRunning(let app): String(localized: "\(app) is open. Quit it, then try again.")
+    case .noOfficialCommand: String(localized: "There is no official command for this folder.")
+    case .commandNotFound(let name): String(localized: "The \(name) command wasn't found. Nothing was removed.")
+    case .commandFailed(let name): String(localized: "The \(name) command failed.")
+    case .historyUnavailable: String(localized: "The history can't be written, so nothing was removed.")
+    case .failed(let reason): String(localized: "It could not be removed: \(reason)")
     }
   }
 }

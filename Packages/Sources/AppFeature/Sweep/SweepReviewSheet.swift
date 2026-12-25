@@ -12,23 +12,27 @@ struct SweepReviewSheet: View {
     let permanent = items.using(.deletePermanently)
     VStack(alignment: .leading, spacing: Spacing.large) {
       Heading(
-        "Clean \(itemCount(items.count))?",
-        subtitle: "\(size(items.total)) in total. Check the list before you go on."
+        String(localized: "Clean \(itemCount(items.count))?"),
+        subtitle: String(localized: "\(size(items.total)) in total. Check the list before you go on.")
       )
       ScrollView {
         VStack(alignment: .leading, spacing: Spacing.large) {
           MethodList(
-            title: "Deleted permanently", note: "Skips the Trash. This can't be undone.",
+            title: String(localized: """
+              Deleted permanently
+              """), note: String(localized: """
+              Skips the Trash. This can't be undone.
+              """),
             systemImage: "exclamationmark.triangle", method: .deletePermanently, items: permanent
           )
           MethodList(
-            title: "Goes to the Trash",
-            note: "You can put these back. The space is freed when you empty the Trash.",
+            title: String(localized: "Goes to the Trash"),
+            note: String(localized: "You can put these back. The space is freed when you empty the Trash."),
             systemImage: "trash", method: .trash, items: items.using(.trash)
           )
           MethodList(
-            title: "Official commands to run",
-            note: "They don't use the Trash, and may free less than the folder's size.",
+            title: String(localized: "Official commands to run"),
+            note: String(localized: "They don't use the Trash, and may free less than the folder's size."),
             systemImage: "terminal", method: .officialCommand, items: items.using(.officialCommand)
           )
         }

@@ -3,7 +3,10 @@ import SwiftUI
 /// "3 months ago". The app's text is English, so its dates are too, whatever
 /// the language of the Mac. Sizes still follow the person's region.
 public enum RelativeDate {
-  public static let style = Date.RelativeFormatStyle(presentation: .named, locale: Locale(identifier: "en_US"))
+  public static let style = Date.RelativeFormatStyle(
+    presentation: .named,
+    locale: Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+  )
 }
 
 /// One line of the folder list: name, owner, last use, size and status.
@@ -53,10 +56,10 @@ public struct FolderRow: View {
 
   private var details: String {
     if let summary { return summary }
-    let ownerText = owner ?? "Unknown owner"
+    let ownerText = owner ?? String(localized: "Unknown owner")
     guard let lastUsed else { return ownerText }
     let relative = lastUsed.formatted(RelativeDate.style)
-    return "\(ownerText) · used \(relative)"
+    return String(localized: "\(ownerText) · used \(relative)")
   }
 }
 

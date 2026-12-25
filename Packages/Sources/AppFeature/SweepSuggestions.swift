@@ -73,19 +73,19 @@ extension SweepFeature {
   static func groupName(_ item: Item) -> GroupName {
     let owner = item.verdict.owner ?? "Node.js"
     let ruleID = item.verdict.ruleID ?? ""
-    if item.project != nil { return GroupName(title: owner, subtitle: "Old node_modules") }
+    if item.project != nil { return GroupName(title: owner, subtitle: String(localized: "Old node_modules")) }
     if packageCaches.contains(ruleID) {
-      return GroupName(title: "Package managers", subtitle: "Downloaded packages")
+      return GroupName(title: String(localized: "Package managers"), subtitle: String(localized: "Downloaded packages"))
     }
     let subtitle =
       switch ruleID.split(separator: ".").first {
-      case "xcode": "Build output"
-      case "simulators": "Devices and caches"
-      case "runner": "Job files"
-      case "gradle": "Dependencies"
-      case "docker": "Images and containers"
-      case "android": "Virtual devices"
-      default: "Toolchains and caches"
+      case "xcode": String(localized: "Build output")
+      case "simulators": String(localized: "Devices and caches")
+      case "runner": String(localized: "Job files")
+      case "gradle": String(localized: "Dependencies")
+      case "docker": String(localized: "Images and containers")
+      case "android": String(localized: "Virtual devices")
+      default: String(localized: "Toolchains and caches")
       }
     return GroupName(title: owner, subtitle: subtitle)
   }
