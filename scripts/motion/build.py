@@ -205,15 +205,16 @@ def straw():
     strands = []
     for i in range(count):
         side = i / (count - 1) * 2 - 1  # -1 at the left edge, 1 at the right
-        top, low = side * 62, side * 128
+        top, low = side * 42, side * 128
+        hang = JOINT + 30  # hidden under the collar
         end = -8 - 26 * side * side
-        tip = path((top - 9, JOINT), ((top + 9, JOINT), (top + 9, JOINT), (top + 9, JOINT)),
-                   ((top + 9, JOINT), (low + 13, end - 24), (low + 13, end - 12)),
+        tip = path((top - 9, hang), ((top + 9, hang), (top + 9, hang), (top + 9, hang)),
+                   ((top + 9, hang), (low + 13, end - 24), (low + 13, end - 12)),
                    ((low + 13, end + 8), (low - 13, end + 8), (low - 13, end - 12)),
-                   ((low - 13, end - 24), (top - 9, JOINT), (top - 9, JOINT)))
+                   ((low - 13, end - 24), (top - 9, hang), (top - 9, hang)))
         strands.append(shape(f"straw-{i}", tip, STRAW if i % 2 else GOLD))
     cords = []
-    for index, (y, half) in enumerate([(-150, 92), (-120, 103)]):
+    for index, (y, half) in enumerate([(-150, 73), (-118, 88)]):
         cord = path((-half, y - 8), ((-half / 3, y + 12), (half / 3, y + 12), (half, y - 8)), closed=False)
         cords.append(group(f"cord-{index}", [{"ty": "sh", "ks": still(cord)}, stroke(RUST, 12)]))
     # Strands drawn over their left neighbour.
@@ -255,6 +256,10 @@ def flying(frames, p, r, scale, lag):
     pivot = layer_of(3, "pivot", frames, anchor=(-40, 0), p=p, r=r, s=(scale * 100, scale * 100), o=0)
     pivot["ind"] = 100
     bottom = layer_of(4, "straw", frames, parent=100, r=lagged(r, frames, lag), s=(80, 112))
+    for item in groups[2:]:
+        if any(part.get("w", {}).get("k") == 17 for part in item["it"]):
+            trim = {"ty": "tm", "s": still(6), "e": still(94), "o": still(0), "m": 1}
+            item["it"].insert(1, trim)
     bottom["shapes"] = groups[2:][::-1]
     top = layer_of(4, "handle", frames, parent=100, s=(70, 100))
     top["shapes"] = groups[:2][::-1]
@@ -307,9 +312,9 @@ def idle():
     hop = keys([(0, ground), (196, ground), (218, [256, 408, 0]), (240, ground), (360, ground)])
     squash = keys([(0, [100, 100, 100]), (196, [100, 100, 100]), (218, [88, 88, 100]),
                    (240, [100, 100, 100]), (360, [100, 100, 100])])
-    dust = [dot(f"dust-{i}", n, 242 + i * 8, (256 + side * 90, 448), (256 + side * 170, 410 - i * 12), 9 - i, STRAW)
+    dust = [dot(f"dust-{i}", n, 242 + i * 8, (256 + side * 128, 448), (256 + side * 196, 410 - i * 12), 9 - i, STRAW)
             for i, side in enumerate([-1, 1, -1, 1])]
-    return animation("broom-idle", n, [*dust, *broom(n, p=hop, r=turn, scale=0.84, lag=9),
+    return animation("broom-idle", n, [*broom(n, p=hop, r=turn, scale=0.84, lag=9), *dust,
                                        shadow(n, (256, 456), 250, squash)])
 
 
@@ -336,11 +341,13 @@ def permission():
     n = 300
     turn = keys([(0, 0), (30, -6), (48, 16), (64, 0), (78, -6), (96, 16), (112, 0),
                  (150, -10), (240, -10), (270, 0), (300, 0)])
-    nudge = [356, 400, 0]
-    shake = keys([(0, nudge), (46, nudge), (52, [366, 400, 0]), (60, nudge), (94, nudge),
-                  (100, [366, 400, 0]), (108, nudge), (300, nudge)])
+    home, near = [132, 462, 0], [156, 462, 0]
+    step = keys([(0, home), (30, home), (48, near), (64, home), (78, home), (96, near), (112, home), (300, home)])
+    nudge = [360, 400, 0]
+    shake = keys([(0, nudge), (46, nudge), (52, [370, 400, 0]), (60, nudge), (94, nudge),
+                  (100, [370, 400, 0]), (108, nudge), (300, nudge)])
     band = [group(f"tick-{i}", [rounded(x, -14, x + 14, 2, 2), fill(STRAW if i % 2 else ORANGE)])
-            for i, x in enumerate(range(-90, 80, 18))]
+            for i, x in enumerate([-88, -70, -52, 38, 56, 74])]
     lock = group("lock", [{"ty": "el", "p": still([0, 6]), "s": still([20, 20])}, fill(TEAL_DARK)])
     stem = group("stem", [rounded(-5, 8, 5, 30, 3), fill(TEAL_DARK)])
     body = group("body", [rounded(-30, -20, 30, 48, 14), fill(ORANGE)])
@@ -349,7 +356,7 @@ def permission():
     back = group("back", [rounded(-96, -82, 96, 60), fill(TEAL_DARK)])
     tab = group("tab", [rounded(-96, -104, -16, -50), fill(TEAL_DARK)])
     return animation("broom-permission", n, [
-        *broom(n, p=(150, 462), r=turn, scale=0.66, lag=7),
+        *broom(n, p=step, r=turn, scale=0.6, lag=7),
         shape_layer("folder", [lock, stem, body, *band, front, paper, back, tab], n, p=shake),
         shadow(n, (262, 482), 440)])
 
@@ -357,21 +364,26 @@ def permission():
 def done():
     """Flies in and settles. Played once."""
     n = 120
-    move = keys([(0, [130, 410, 0]), (52, [282, 232, 0]), (78, [250, 262, 0]), (120, [256, 256, 0])])
+    move = keys([(0, [188, 372, 0]), (52, [282, 232, 0]), (78, [250, 262, 0]), (120, [256, 256, 0])])
     turn = keys([(0, -20), (52, -44), (78, -34), (96, -39), (120, -38)])
 
-    def streak(name, start, end, at):
-        line = path((0, 0), ((start[0], start[1]), (end[0], end[1]), (end[0], end[1])), closed=False)
-        trail = {"ty": "tm", "s": keys([(at + 14, 0), (at + 48, 55)]), "e": keys([(at, 0), (at + 30, 100)]),
+    along = (math.cos(math.radians(-38)), math.sin(math.radians(-38)))
+    across = (-along[1], along[0])
+
+    def streak(name, side, tail, head, at):
+        """A line along the flight, `side` pixels off the broom's axis."""
+        ends = [[round(256 + along[k] * t + across[k] * side) for k in (0, 1)] for t in (tail, head)]
+        line = path((0, 0), ((0, 0), (ends[1][0] - ends[0][0], ends[1][1] - ends[0][1]),
+                             (ends[1][0] - ends[0][0], ends[1][1] - ends[0][1])), closed=False)
+        trail = {"ty": "tm", "s": keys([(at + 10, 0), (at + 34, 40)]), "e": keys([(at, 0), (at + 22, 100)]),
                  "o": still(0), "m": 1}
         return shape_layer(name, [group(name, [{"ty": "sh", "ks": still(line)}, trail, stroke(PALE, 14)])], n,
-                           p=start_of[name])
+                           p=ends[0], o=keys([(0, 0), (at, 0), (at + 2, 100)]))
 
-    start_of = {"low": (110, 470), "mid": (50, 300), "high": (100, 220)}
     return animation("broom-done", n, [
-        streak("low", (0, 0), (150, -118), 20), streak("mid", (0, 0), (130, -102), 26),
-        streak("high", (0, 0), (70, -55), 34),
-        *flying(n, p=move, r=turn, scale=0.46, lag=10)])
+        *flying(n, p=move, r=turn, scale=0.46, lag=10),
+        streak("outer", -156, -150, -70, 62), streak("upper", -126, -170, -20, 56),
+        streak("lower", 128, -150, 0, 66)])
 
 
 def animation(name, frames, layers):
