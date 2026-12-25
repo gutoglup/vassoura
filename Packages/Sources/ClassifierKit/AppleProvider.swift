@@ -71,18 +71,39 @@ public struct AppleProvider: AIProvider {
   @Sendable
   private static func askTheModel(_ prompt: String) async throws -> Answer {
     // A session of its own: no folder is judged by what came before it.
-    let session = LanguageModelSession(instructions: instructions)
+    try await answer(prompt, in: LanguageModelSession(instructions: instructions))
+  }
+
+  static func answer(_ prompt: String, in session: LanguageModelSession) async throws -> Answer {
     // Without a limit an answer can go on for minutes.
     let options = GenerationOptions(sampling: .greedy, maximumResponseTokens: 200)
     do {
       return try await session.respond(to: prompt, generating: Answer.self, options: options).content
-    } catch LanguageModelSession.GenerationError.guardrailViolation,
-      LanguageModelSession.GenerationError.refusal,
-      LanguageModelSession.GenerationError.unsupportedLanguageOrLocale,
-      LanguageModelSession.GenerationError.decodingFailure {
+    } catch where isNoAnswer(error) {
       // It happens with plain folder names: not a failure of the app.
       throw ClassifierError.noAnswer
     }
+  }
+
+  /// The model declined, or answered with something unreadable. macOS 27 says
+  /// so with errors of its own.
+  static func isNoAnswer(_ error: any Error) -> Bool {
+    if let error = error as? LanguageModelSession.GenerationError {
+      switch error {
+      case .guardrailViolation, .refusal, .unsupportedLanguageOrLocale, .decodingFailure: return true
+      default: return false
+      }
+    }
+    if #available(macOS 27.0, *) {
+      if let error = error as? LanguageModelError {
+        switch error {
+        case .guardrailViolation, .refusal, .unsupportedLanguageOrLocale: return true
+        default: return false
+        }
+      }
+      return error is GeneratedContent.ParsingError
+    }
+    return false
   }
 
   init(
