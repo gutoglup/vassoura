@@ -46,7 +46,7 @@ struct HistoryView: View {
       )
     } actions: {
       Button("Scan Home Folder") { store.send(.scanTapped) }
-        .buttonStyle(.borderedProminent)
+        .primaryButton()
     }
   }
 
@@ -57,7 +57,7 @@ struct HistoryView: View {
         Spacer()
         Button("Export Report…") { store.send(.exportTapped) }
         Button("Compare Scans") { store.send(.compareTapped) }
-          .buttonStyle(.borderedProminent)
+          .primaryButton()
           .disabled(!store.canCompare)
       }
       .padding(Spacing.large)

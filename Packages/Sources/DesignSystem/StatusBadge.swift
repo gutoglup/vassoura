@@ -14,7 +14,7 @@ public struct StatusBadge: View {
       .foregroundStyle(status.color)
       .padding(.horizontal, Spacing.small)
       .padding(.vertical, Spacing.xSmall / 2)
-      .background(status.color.opacity(0.14), in: Capsule())
+      .background(status.fill, in: Capsule())
       .accessibilityElement(children: .combine)
   }
 }

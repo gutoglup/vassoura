@@ -54,7 +54,7 @@ struct SweepView: View {
       } description: {
         Text(store.isScanning ? "Scanning…" : "Suggestions appear here after a scan.")
       } actions: {
-        if !store.isScanning { Button("Scan Home Folder") { store.send(.scanButtonTapped) } }
+        if !store.isScanning { Button("Scan Home Folder") { store.send(.scanButtonTapped) }.primaryButton() }
       }
     } else if sweep.items.isEmpty, sweep.commandOnly.isEmpty, sweep.isSearching {
       ProgressView("Looking for what can be swept…")
@@ -66,6 +66,7 @@ struct SweepView: View {
       } actions: {
         Button("Scan Again") { store.send(.scanButtonTapped) }
           .disabled(store.isScanning)
+          .primaryButton()
       }
     } else {
       SweepListView(store: sweep)

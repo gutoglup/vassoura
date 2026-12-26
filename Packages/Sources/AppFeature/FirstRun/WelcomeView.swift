@@ -65,7 +65,7 @@ struct WelcomeView: View {
           .padding(.bottom, Spacing.small)
       }
       Button("Scan Home Folder", action: scan)
-        .buttonStyle(.borderedProminent)
+        .primaryButton()
         .controlSize(.large)
         .padding(.bottom, metrics.footnote)
       Text("macOS may ask for access to some folders after you start.")

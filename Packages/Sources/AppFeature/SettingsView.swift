@@ -38,7 +38,6 @@ public struct SettingsRootView: View {
       }
     }
     .frame(width: 640, height: 680)
-    .tint(Palette.accent)
   }
 }
 

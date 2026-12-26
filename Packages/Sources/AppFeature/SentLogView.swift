@@ -78,7 +78,6 @@ struct SentLogView: View {
       }
     }
     .frame(minWidth: 640, minHeight: 440)
-    .tint(Palette.accent)
     .onChange(of: controlActiveState, initial: true) { store.send(.reload) }
   }
 

@@ -49,13 +49,14 @@ struct SweepReviewSheet: View {
             .keyboardShortcut(.cancelAction)
           Button("Clean \(itemCount(items.count))") { store.send(.confirmTapped) }
             .keyboardShortcut(.defaultAction)
+            .primaryButton()
         } else {
           Button("Cancel") { store.send(.reviewCancelled) }
             .keyboardShortcut(.defaultAction)
           Button(role: .destructive) {
             store.send(.confirmTapped)
           } label: {
-            Text("Clean and Delete Permanently").foregroundStyle(.red)
+            Text("Clean and Delete Permanently").foregroundStyle(Palette.destructive)
           }
         }
       }

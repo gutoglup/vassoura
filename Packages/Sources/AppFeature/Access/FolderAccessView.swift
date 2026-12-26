@@ -40,7 +40,7 @@ struct FolderAccessView: View {
         HStack {
           Spacer()
           if store.hasAccess {
-            Button("Done") { store.send(.closeTapped) }.buttonStyle(.borderedProminent)
+            Button("Done") { store.send(.closeTapped) }.primaryButton()
           } else {
             Button("Not Now") { store.send(.closeTapped) }
           }
@@ -49,7 +49,6 @@ struct FolderAccessView: View {
     }
     .padding(Spacing.xLarge)
     .frame(width: 560, height: isSheet ? 440 : nil)
-    .tint(Palette.accent)
     .onAppear { store.send(.appeared) }
   }
 

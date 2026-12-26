@@ -110,7 +110,6 @@ struct FoldersView: View {
             .foregroundStyle(Palette.secondaryText)
         } else {
           Button("Scan Again") { store.send(.scanButtonTapped) }
-            .tint(Palette.neutralButton)
         }
       }
       HStack(spacing: Spacing.large) {
@@ -173,7 +172,6 @@ struct FoldersView: View {
         .fixedSize(horizontal: false, vertical: true)
       Spacer(minLength: Spacing.large)
       Button("Try Again") { store.send(.scanButtonTapped) }
-        .tint(Palette.neutralButton)
     }
     .padding(Spacing.medium)
     .background(Palette.secondaryText.opacity(0.08), in: RoundedRectangle(cornerRadius: Spacing.small))
@@ -265,7 +263,7 @@ private struct FolderDetail: View {
           Text("Official command")
             .detailStyle()
           Text(command)
-            .font(Typography.rowDetail.monospaced())
+            .font(Typography.command)
             .textSelection(.enabled)
         }
       }

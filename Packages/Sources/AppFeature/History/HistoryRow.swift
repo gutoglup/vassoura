@@ -121,7 +121,9 @@ private struct CleanedItemRow: View {
       }
       Spacer()
       Label(label.0, systemImage: label.1)
-        .foregroundStyle(item.result == .deletedPermanently ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
+        .foregroundStyle(
+          item.result == .deletedPermanently ? AnyShapeStyle(Palette.destructive) : AnyShapeStyle(.secondary)
+        )
       // A folder left alone was not measured.
       Text(item.result == .notCleaned ? "" : item.bytes.formatted(.byteCount(style: .file)))
         .monospacedDigit()

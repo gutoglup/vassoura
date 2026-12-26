@@ -25,6 +25,14 @@ public enum SweepStatus: String, CaseIterable, Sendable {
     }
   }
 
+  public var fill: Color {
+    switch self {
+    case .canSweep: Palette.canSweepFill
+    case .review: Palette.reviewFill
+    case .protected: Palette.protectedFill
+    }
+  }
+
   public var color: Color {
     switch self {
     case .canSweep: Palette.canSweep

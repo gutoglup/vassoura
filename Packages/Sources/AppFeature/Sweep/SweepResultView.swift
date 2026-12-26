@@ -41,7 +41,7 @@ struct SweepResultView: View {
         HStack {
           if run.trashedBytes > 0 { Button("Open Trash") { store.send(.openTrashTapped) } }
           Button("Done") { store.send(.doneTapped) }
-            .buttonStyle(.borderedProminent)
+            .primaryButton()
         }
       }
       .frame(maxWidth: 520)
