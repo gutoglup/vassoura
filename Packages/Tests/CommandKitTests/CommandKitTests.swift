@@ -11,7 +11,7 @@ struct CommandKitTests {
   private let asked = LockIsolated<[CleanItem]>([])
   private let output = LockIsolated<[String]>([])
 
-  private func inSampleFolder(_ body: (URL) async throws -> Void) async throws {
+  private func inSampleFolder(isInstalled: Bool = true, _ body: (URL) async throws -> Void) async throws {
     let root = FileManager.default.temporaryDirectory.appending(path: "vassoura-cli-\(UUID().uuidString)")
     defer { try? FileManager.default.removeItem(at: root) }
     for name in ["cache", "secret", "other"] {
@@ -34,6 +34,7 @@ struct CommandKitTests {
       $0.scanClient = .liveValue
       $0.rules = rules
       $0.cleaner.blockingApp = { _ in nil }
+      $0.cleaner.canRun = { _ in isInstalled }
       $0.cleaner.clean = { items in
         asked.withValue { $0 += items }
         return AsyncStream { $0.finish() }
@@ -93,6 +94,15 @@ struct CommandKitTests {
     try await inSampleFolder { root in
       _ = await command(answer: "yes").run(["clean", path(root, "cache"), "--official"])
       #expect(asked.value.map(\.method) == [.officialCommand])
+    }
+  }
+
+  @Test func saysTheCommandIsMissingAndShowsTheTrashInstead() async throws {
+    try await inSampleFolder(isInstalled: false) { root in
+      _ = await command(answer: "yes").run(["clean", path(root, "cache"), "--official"])
+      #expect(output.value.contains("    The npm command wasn't found."))
+      #expect(output.value.contains("    Will be moved to the Trash."))
+      #expect(asked.value.map(\.method) == [.trash])
     }
   }
 

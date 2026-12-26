@@ -47,7 +47,8 @@ public struct NightlyRun: Sendable {
       let items = folders.map {
         CleanItem(
           folder: $0.url,
-          method: OfficialCommand.forRule($0.ruleID) == nil ? .trash : .officialCommand,
+          // Without the tool that has the command, the folder goes to the Trash.
+          method: OfficialCommand.forRule($0.ruleID).map(cleaner.canRun) == true ? .officialCommand : .trash,
           offeredAs: .canSweep
         )
       }

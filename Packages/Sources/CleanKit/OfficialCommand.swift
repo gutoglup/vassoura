@@ -33,10 +33,18 @@ struct CommandRunner: Sendable {
 
   static let searchPath = ["/usr/bin", "/opt/homebrew/bin", "/usr/local/bin", "/bin"]
 
+  /// Where the command is, if it is in one of the fixed folders.
+  ///
+  /// Version managers (nvm, Volta, asdf, mise) are left out on purpose: their
+  /// folders are chosen per project, and nothing outside this list may decide
+  /// which program runs. Without the command, the Trash is offered instead.
+  static func executable(for command: OfficialCommand, in folders: [String] = searchPath) -> String? {
+    folders.map { "\($0)/\(command.name)" }.first { FileManager.default.isExecutableFile(atPath: $0) }
+  }
+
   static func live(home: URL) -> Self {
     Self { command throws(CleanRefusal) in
-      let found = searchPath.map { "\($0)/\(command.name)" }
-        .first { FileManager.default.isExecutableFile(atPath: $0) }
+      let found = executable(for: command)
       guard let found else { throw .commandNotFound(command.name) }
 
       let process = Process()

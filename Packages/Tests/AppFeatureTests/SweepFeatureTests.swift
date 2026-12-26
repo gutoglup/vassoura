@@ -30,6 +30,7 @@ struct SweepFeatureTests {
     case "Archives": rule(.review, "xcode.archives")
     case "Homebrew": rule(.canSweep, "homebrew.cache")
     case "avd": rule(.review, "android.avd", userData: true)
+    case "Docker": rule(.review, "docker.data", userData: true)
     case "Documents": rule(.protected, "user.documents", userData: true)
     default: .unrecognized
     }
@@ -48,6 +49,7 @@ struct SweepFeatureTests {
       $0.rules.verdict = { Self.verdict($0) }
       $0.nodeProjects.inspect = { _ in nil }
       $0.cleaner.blockingApp = { _ in nil }
+      $0.cleaner.canRun = { _ in true }
       $0.scanIndex.find = { visit in
         folders.compactMap { folder in
           visit(folder.path) == .take
@@ -192,6 +194,31 @@ struct SweepFeatureTests {
     await store.send(.retryBlockedTapped(derived))
     await store.receive(\.blockedChecked)
     #expect(store.state.selected.map(\.id) == [derived, brew])
+  }
+
+  @Test func offersTheTrashWhenTheCommandIsNotInstalled() async throws {
+    let store = await store(usual) { $0.cleaner.canRun = { _ in false } }
+    let item = try #require(store.state.items.first { $0.path == brew })
+    #expect(item.command == nil)
+    #expect(item.methods == [.trash, .deletePermanently])
+    #expect(store.state.method(of: item) == .trash)
+  }
+
+  @Test func offersTheCommandWhenItIsInstalled() async throws {
+    let store = await store(usual)
+    let item = try #require(store.state.items.first { $0.path == brew })
+    #expect(item.command?.line == "brew cleanup")
+    #expect(store.state.method(of: item) == .officialCommand)
+  }
+
+  /// The Trash would take the person's data with it, so there is nothing to offer.
+  @Test func neverOffersToRemoveUserDataWhenItsCommandIsMissing() async {
+    let docker = (path: ["Docker"], bytes: Int64(40))
+    let installed = await store([docker])
+    #expect(installed.state.items.map(\.methods) == [[.officialCommand]])
+
+    let missing = await store([docker]) { $0.cleaner.canRun = { _ in false } }
+    #expect(missing.state.items.isEmpty)
   }
 
   @Test func theGroupCheckboxSelectsAndClearsItsItems() async throws {

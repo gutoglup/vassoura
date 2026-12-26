@@ -77,6 +77,7 @@ struct NightlyRunTests {
     runnerBusy: Bool = false,
     gigabytes: Int64 = 100,
     status: FolderVerdict.Status = .canSweep,
+    isInstalled: Bool = true,
     change: (inout AutomationPolicy) -> Void = { _ in }
   ) async throws -> NightlyRun.Result {
     var settings = AutomationSettings()
@@ -87,6 +88,7 @@ struct NightlyRunTests {
 
     var cleaner = CleanClient()
     cleaner.runnerJob = { runnerBusy }
+    cleaner.canRun = { _ in isInstalled }
     cleaner.clean = { items in
       asked.withValue { $0 += items }
       return AsyncStream { continuation in
@@ -131,6 +133,11 @@ struct NightlyRunTests {
     #expect(asked.value.map(\.folder.lastPathComponent) == ["DerivedData", "npm", "_diag"])
     #expect(asked.value.map(\.method) == [.trash, .officialCommand, .trash])
     #expect(!asked.value.contains { $0.method == .deletePermanently })
+  }
+
+  @Test func movesToTheTrashWhenTheCommandIsNotInstalled() async throws {
+    _ = try await run(isInstalled: false)
+    #expect(asked.value.map(\.method) == [.trash, .trash, .trash])
   }
 
   @Test func neverDeletesWhenItIsOffOrARunnerJobIsInProgress() async throws {
