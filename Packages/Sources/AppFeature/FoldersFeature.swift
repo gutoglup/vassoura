@@ -18,6 +18,7 @@ public struct FoldersFeature {
     public var project: NodeProject?
     public var isExpandable: Bool
     public var isExpanded: Bool
+    public var isUnreadable = false
 
     public var id: Path { path }
     public var name: String { path.last ?? "" }
@@ -305,7 +306,8 @@ public struct FoldersFeature {
         verdict: verdict,
         project: project,
         isExpandable: folder.childCount > 0,
-        isExpanded: isExpanded
+        isExpanded: isExpanded,
+        isUnreadable: folder.isUnreadable
       )
       let passes = (!state.onlySweepable || row.verdict.status == .canSweep)
         && (!state.onlyOld || isOld(row.lastUsed, now: now))
