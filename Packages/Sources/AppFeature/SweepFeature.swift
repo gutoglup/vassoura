@@ -19,7 +19,11 @@ public struct SweepFeature {
     public var project: NodeProject?
 
     public var id: Path { path }
-    public var command: OfficialCommand? { OfficialCommand.forRule(verdict.ruleID) }
+    /// Set when the tool that has the command isn't installed.
+    public var isCommandMissing = false
+
+    /// The official command, only when it can really be run.
+    public var command: OfficialCommand? { isCommandMissing ? nil : OfficialCommand.forRule(verdict.ruleID) }
 
     /// The person's data is only ever cleaned by the tool that owns it.
     public var methods: [CleanMethod] {

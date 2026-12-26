@@ -126,6 +126,17 @@ public struct Command: Sendable {
     return 0
   }
 
+  /// The official command to run, or none for the Trash. A missing command is
+  /// said out loud, and a folder only it can clean is left alone.
+  private func choose(official: Bool, _ verdict: FolderVerdict) -> (OfficialCommand?, isLeftAlone: Bool) {
+    @Dependency(\.cleaner) var cleaner
+    guard official, let command = OfficialCommand.forRule(verdict.ruleID) else { return (nil, false) }
+    guard !cleaner.canRun(command) else { return (command, false) }
+    write("    The \(command.name) command wasn't found.")
+    if verdict.isUserData { write("    Only that command can clean it: it will not be removed.") }
+    return (nil, verdict.isUserData)
+  }
+
   private func clean(_ folders: [URL], official: Bool, dryRun: Bool) async -> Int32 {
     @Dependency(\.rules) var rules
     @Dependency(\.cleaner) var cleaner
@@ -134,13 +145,14 @@ public struct Command: Sendable {
     for folder in folders {
       let verdict = rules.verdict(folder)
       let bytes = (try? await Inspector.scan(folder))?.totalBytes
-      let command = official ? OfficialCommand.forRule(verdict.ruleID) : nil
       write(Self.line(FolderReport(folder, bytes: bytes, verdict: verdict)))
       write("    \(verdict.explanation)")
       if verdict.status == .protected {
         write("    Protected: it will not be removed.")
         continue
       }
+      let (command, isLeftAlone) = choose(official: official, verdict)
+      if isLeftAlone { continue }
       write(command.map { "    Will run: \($0.line)" } ?? "    Will be moved to the Trash.")
       items.append(
         CleanItem(folder: folder, method: command == nil ? .trash : .officialCommand, offeredAs: verdict.status)

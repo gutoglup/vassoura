@@ -6,7 +6,7 @@ import RulesKit
 extension SweepFeature {
   /// What the rules know, then each project that owns a `node_modules`.
   func search(_ root: URL) -> Effect<Action> {
-    .run { [scanIndex, rules, nodeProjects, date] send in
+    .run { [scanIndex, rules, nodeProjects, cleaner, date] send in
       let found = try await scanIndex.find { path in
         let verdict = rules.verdict(Self.url(of: path, in: root))
         if verdict.status == .protected { return .skip }
@@ -17,7 +17,8 @@ extension SweepFeature {
       for folder in found where folder.totalBytes > 0 {
         let url = Self.url(of: folder.path, in: root)
         let verdict = rules.verdict(url)
-        let item = Item(path: folder.path, url: url, sizeInBytes: folder.totalBytes, verdict: verdict)
+        var item = Item(path: folder.path, url: url, sizeInBytes: folder.totalBytes, verdict: verdict)
+        item.isCommandMissing = item.command.map { !cleaner.canRun($0) } ?? false
         if verdict.ruleID == nil {
           packages.append(item)
         } else if !verdict.isUserData || item.command != nil {
