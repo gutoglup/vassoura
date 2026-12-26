@@ -17,6 +17,9 @@ public struct FolderAccessClient: Sendable {
   public var folders: @Sendable () -> [AccessFolder] = { [] }
   public var choose: @Sendable (_ kind: AccessFolder.Kind) async throws -> ChooseResult
   public var revoke: @Sendable (_ kind: AccessFolder.Kind) -> Void
+  /// Opens every granted folder, until the app quits, and returns them. The
+  /// sandbox denies reading them before this.
+  public var open: @Sendable () -> [URL] = { [] }
 }
 
 /// The parts that touch the system are passed in.
@@ -31,6 +34,8 @@ struct FolderAccessStore: Sendable {
   var exists: @Sendable (URL) -> Bool
   /// The open panel, starting at the folder that is asked for.
   var pick: @Sendable (URL) async -> URL?
+  /// Starts using the access a resolved bookmark carries.
+  var start: @Sendable (URL) -> Void = { _ in }
 
   private static func key(_ kind: AccessFolder.Kind) -> String { "folderAccess.\(kind.rawValue)" }
 
@@ -60,6 +65,14 @@ struct FolderAccessStore: Sendable {
     return true
   }
 
+  func open() -> [URL] {
+    folders().filter(\.isGranted).compactMap { folder in
+      guard let found = load(Self.key(folder.kind)).flatMap(resolve) else { return nil }
+      start(found.url)
+      return folder.url
+    }
+  }
+
   func choose(_ kind: AccessFolder.Kind) async throws -> ChooseResult {
     let wanted = kind.url(home: home)
     guard let picked = await pick(wanted) else { return .cancelled }
@@ -81,7 +94,8 @@ extension FolderAccessStore {
   }
 
   static var live: Self {
-    Self(
+    let started = LockIsolated<Set<String>>([])
+    return Self(
       home: realHome,
       load: { UserDefaults.standard.data(forKey: $0) },
       save: { UserDefaults.standard.set($0, forKey: $1) },
@@ -108,6 +122,12 @@ extension FolderAccessStore {
           panel.prompt = String(localized: "Allow")
           return panel.runModal() == .OK ? panel.url : nil
         }
+      },
+      start: { url in
+        started.withValue { open in
+          let path = url.path(percentEncoded: false)
+          if !open.contains(path), url.startAccessingSecurityScopedResource() { open.insert(path) }
+        }
       }
     )
   }
@@ -120,7 +140,8 @@ extension FolderAccessClient: DependencyKey {
       isSandboxed: { ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil },
       folders: { store.folders() },
       choose: { try await store.choose($0) },
-      revoke: { store.revoke($0) }
+      revoke: { store.revoke($0) },
+      open: { store.open() }
     )
   }
 

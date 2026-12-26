@@ -50,13 +50,21 @@ struct Git: Sendable {
     }
   }
 
+  /// Where git looks for the person's configuration. git stops if it finds it
+  /// and may not read it, so without access the sandbox's own home is used.
+  private static var configurationHome: URL {
+    let real = HomeFolder.real
+    return FileManager.default.isReadableFile(atPath: real.path(percentEncoded: false))
+      ? real : FileManager.default.homeDirectoryForCurrentUser
+  }
+
   private static func run(_ executable: URL, _ arguments: [String], timeout: TimeInterval) throws -> String {
     let process = Process()
     process.executableURL = executable
     process.arguments = arguments
     // A clean environment: no inherited GIT_DIR or similar.
     process.environment = [
-      "HOME": FileManager.default.homeDirectoryForCurrentUser.path(percentEncoded: false),
+      "HOME": Self.configurationHome.path(percentEncoded: false),
       "PATH": "/usr/bin:/bin",
       "GIT_OPTIONAL_LOCKS": "0",
       "GIT_NO_LAZY_FETCH": "1",

@@ -42,6 +42,7 @@ struct FolderAccessFeatureTests {
         AppFeature()
       } withDependencies: {
         $0.folderAccess.isSandboxed = { sandboxed }
+        $0.folderAccess.open = { [] }
         $0.diskAccess.status = { .granted }
         $0.scanIndex.load = { nil }
       }

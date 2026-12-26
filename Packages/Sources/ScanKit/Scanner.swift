@@ -27,6 +27,33 @@ struct Scanner: Sendable {
     let rootDevice: UInt32?
     let crossesVolumes: Bool
 
+    /// Replaces reading the root by reading `only`. A folder inside another of
+    /// them is read as part of it.
+    mutating func startAt(_ only: [URL]) {
+      let rootNames = folders[0].url.pathComponents
+      let paths = only.map(\.standardizedFileURL.pathComponents)
+        .filter { $0.count > rootNames.count && $0.starts(with: rootNames) }
+        .sorted { $0.count < $1.count }
+      pending = []
+      var read: [[String]] = []
+      for path in paths where !read.contains(where: path.starts(with:)) {
+        read.append(path)
+        var id = 0
+        for name in path.dropFirst(rootNames.count) {
+          if let child = folders[id].childIDs.first(where: { folders[$0].name == name }) {
+            id = child
+          } else {
+            let child = folders.count
+            let url = folders[id].url.appending(path: name, directoryHint: .isDirectory)
+            folders.append(FolderNode(id: child, parentID: id, url: url))
+            folders[id].childIDs.append(child)
+            id = child
+          }
+        }
+        pending.append(id)
+      }
+    }
+
     mutating func apply(_ read: FolderRead) {
       progress.foldersScanned += 1
       progress.currentFolder = read.url
@@ -106,11 +133,13 @@ struct Scanner: Sendable {
       root.fileID = UInt64(info.st_ino)
       root.lastModified = Self.modified(info)
     }
-    return State(
+    var state = State(
       folders: [root],
       rootDevice: Self.device(of: rootURL.path),
       crossesVolumes: request.crossesVolumes
     )
+    if let only = request.onlyFolders { state.startAt(only) }
+    return state
   }
 
   private func result(_ finished: State, root rootURL: URL, duration: Duration) -> ScanResult {

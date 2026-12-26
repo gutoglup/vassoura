@@ -66,14 +66,27 @@ The app will not run `brew`, `npm` or `simctl`, not even through a script the
 person installs (`NSUserUnixTask`): the review risk is not worth it. It offers
 Move to Trash where that is safe and a command to copy and run in Terminal (#62).
 
-**`git` reads less configuration.** With the container as its home it does not
-see the person's global ignore file or filters. Ignored files may then count as
-uncommitted changes, which only means fewer suggestions.
+**`git` and the home folder.** `git` is given the person's home folder when the
+app may read it, so their global ignore file and filters apply. Without access it
+gets the container's: ignored files may then count as uncommitted changes, which
+only means fewer suggestions.
 
 Not tried: picking the whole home folder, `docker` (its daemon was not running),
 a Homebrew `git`, and a build signed for the store. An Apple engineer
 [wrote](https://developer.apple.com/forums/thread/807142) that guiding people to
 grant Full Disk Access gets an app rejected.
+
+## The home folder in the sandbox
+
+Rules, protection, the scan, history and the AI folder cards use the person's
+home folder, not the container the system answers with (#82). With folders picked
+one by one, only those are scanned, every scan is a full one, and the simulator
+runtimes outside the home folder are not read yet.
+
+**Data of the direct download is not migrated.** The scan index and history in
+`~/Library/Application Support/Vassoura` can be rebuilt by scanning, and no
+version had been released when this was decided. The sandboxed edition starts
+its own in the container.
 
 ## Issues to revisit
 

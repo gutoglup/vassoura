@@ -1,6 +1,7 @@
 import AppKit
 import Dependencies
 import DependenciesMacros
+import RulesKit
 
 /// The harmless things a person can do with a folder. Nothing here removes it.
 @DependencyClient
@@ -24,7 +25,7 @@ extension FileActionsClient: DependencyKey {
     },
     openTrash: {
       await MainActor.run {
-        _ = NSWorkspace.shared.open(URL.homeDirectory.appending(path: ".Trash", directoryHint: .isDirectory))
+        _ = NSWorkspace.shared.open(HomeFolder.real.appending(path: ".Trash", directoryHint: .isDirectory))
       }
     },
     copyText: { text in

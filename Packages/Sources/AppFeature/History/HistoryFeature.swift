@@ -262,7 +262,7 @@ public struct HistoryFeature {
 }
 
 private enum HomeFolderKey: DependencyKey {
-  static var liveValue: @Sendable () -> URL { { FileManager.default.homeDirectoryForCurrentUser } }
+  static var liveValue: @Sendable () -> URL { { HomeFolder.real } }
   static var testValue: @Sendable () -> URL { { URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory) } }
 }
 

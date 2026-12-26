@@ -11,7 +11,7 @@ public struct ExplainableFoldersClient: Sendable {
 }
 
 extension ExplainableFoldersClient: DependencyKey {
-  public static var liveValue: Self { Self(home: FileManager.default.homeDirectoryForCurrentUser) }
+  public static var liveValue: Self { Self(home: HomeFolder.real) }
   public static let testValue = Self()
 
   init(home: URL) {
