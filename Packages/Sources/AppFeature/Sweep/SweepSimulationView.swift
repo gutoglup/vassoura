@@ -61,7 +61,7 @@ struct SweepSimulationView: View {
         Spacer()
         Button("Back to List") { store.send(.backToListTapped) }
         Button("Review \(itemCount(items.count))…") { store.send(.reviewTapped) }
-          .buttonStyle(.borderedProminent)
+          .primaryButton()
           .disabled(items.isEmpty)
       }
     }

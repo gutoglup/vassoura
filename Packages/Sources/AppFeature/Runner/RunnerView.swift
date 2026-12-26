@@ -16,7 +16,6 @@ public struct RunnerRootView: View {
   public var body: some View {
     RunnerView(store: store)
       .frame(minWidth: 620, minHeight: 560)
-      .tint(Palette.accent)
       .onAppear { store.send(.appeared) }
   }
 }
@@ -104,7 +103,7 @@ struct RunnerView: View {
     VStack(alignment: .leading, spacing: Spacing.xSmall) {
       Text(title).font(Typography.rowTitle)
       HStack(alignment: .top) {
-        Text(code).monospaced().textSelection(.enabled)
+        Text(code).font(Typography.command).textSelection(.enabled)
         Spacer()
         Button("Copy") { store.send(.copyTapped(code)) }
       }

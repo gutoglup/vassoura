@@ -73,10 +73,9 @@ struct AccessGuideView: View {
           .detailStyle()
         Spacer()
         Button("Not Now", action: notNow)
-          .tint(Palette.neutralButton)
           .keyboardShortcut(.cancelAction)
         Button("Open System Settings", action: openSettings)
-          .buttonStyle(.borderedProminent)
+          .primaryButton()
       }
     }
     .padding(Spacing.xLarge)

@@ -16,6 +16,11 @@ public struct OfficialCommand: Equatable, Sendable {
     ([name] + arguments).joined(separator: " ")
   }
 
+  /// As the person is asked to type it. Docker is left to ask before pruning.
+  public var lineToType: String {
+    name == "docker" ? ([name] + arguments.filter { $0 != "--force" }).joined(separator: " ") : line
+  }
+
   static let byRule: [String: Self] = [
     "simulators.devices": Self(name: "xcrun", arguments: ["simctl", "delete", "unavailable"]),
     "npm.cache": Self(name: "npm", arguments: ["cache", "clean", "--force"]),
@@ -42,9 +47,20 @@ struct CommandRunner: Sendable {
     folders.map { "\($0)/\(command.name)" }.first { FileManager.default.isExecutableFile(atPath: $0) }
   }
 
+  /// Whether the tool is there at all. In the App Sandbox macOS still shows the
+  /// file, but answers that it can't be run.
+  static func isInstalled(_ command: OfficialCommand, in folders: [String] = searchPath) -> Bool {
+    folders.contains { FileManager.default.fileExists(atPath: "\($0)/\(command.name)") }
+  }
+
+  /// The App Store edition runs no command.
+  static var isSandboxed: Bool {
+    ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil
+  }
+
   static func live(home: URL) -> Self {
     Self { command throws(CleanRefusal) in
-      let found = executable(for: command)
+      let found = isSandboxed ? nil : executable(for: command)
       guard let found else { throw .commandNotFound(command.name) }
 
       let process = Process()

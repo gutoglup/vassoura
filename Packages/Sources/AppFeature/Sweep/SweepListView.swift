@@ -25,6 +25,19 @@ struct SweepListView: View {
             SweepGroupHeader(store: store, group: group)
           }
         }
+        if !store.commandOnly.isEmpty {
+          Section {
+            ForEach(store.commandOnly) { item in
+              CommandOnlyRow(store: store, item: item)
+            }
+          } header: {
+            VStack(alignment: .leading, spacing: Spacing.xSmall) {
+              Text("Only their own command cleans these")
+              Text("Run it in Terminal. Vassoura can't, and the Trash would take your data with it.")
+                .detailStyle()
+            }
+          }
+        }
       }
       BottomBar {
         Text(
@@ -35,7 +48,7 @@ struct SweepListView: View {
         Spacer()
         Button("Simulate") { store.send(.simulateTapped) }
         Button("Review \(itemCount(selected.count))…") { store.send(.reviewTapped) }
-          .buttonStyle(.borderedProminent)
+          .primaryButton()
       }
       .disabled(selected.isEmpty)
     }

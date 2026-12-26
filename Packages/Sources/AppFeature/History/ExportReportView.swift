@@ -35,7 +35,7 @@ struct ExportReportView: View {
         Spacer()
         Button("Cancel", role: .cancel) { store.send(.exportCancelled) }
         Button("Export…") { store.send(.exportConfirmed) }
-          .buttonStyle(.borderedProminent)
+          .primaryButton()
           .disabled(store.export?.options.isEmpty != false)
       }
     }

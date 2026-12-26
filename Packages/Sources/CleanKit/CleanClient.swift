@@ -13,8 +13,11 @@ public struct CleanClient: Sendable {
   }
   /// The running app or job that keeps this folder from being cleaned, if any.
   public var blockingApp: @Sendable (_ folder: URL) async -> String? = { _ in nil }
-  /// Whether the tool behind an official command is installed where it is looked for.
+  /// Whether the app can run an official command: its tool is installed where it
+  /// is looked for, and the app is not sandboxed.
   public var canRun: @Sendable (_ command: OfficialCommand) -> Bool = { _ in false }
+  /// Whether the tool is installed, even if the app may not run it.
+  public var isInstalled: @Sendable (_ command: OfficialCommand) -> Bool = { _ in false }
   /// Whether a CI runner job is in progress. Counts as yes when in doubt.
   public var runnerJob: @Sendable () -> Bool = { true }
   /// Newest first.
@@ -42,7 +45,8 @@ extension CleanClient: DependencyKey {
     return Self(
       clean: { Self.stream($0, with: cleaner) },
       blockingApp: { [rules] in RunningApps.live.owner(rules.verdict($0).ruleID ?? "") },
-      canRun: { CommandRunner.executable(for: $0) != nil },
+      canRun: { !CommandRunner.isSandboxed && CommandRunner.executable(for: $0) != nil },
+      isInstalled: { CommandRunner.isInstalled($0) },
       runnerJob: { RunningApps.live.owner("runner.work") != nil },
       history: { try history.records() }
     )

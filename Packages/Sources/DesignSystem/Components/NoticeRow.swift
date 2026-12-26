@@ -53,7 +53,7 @@ public struct NoticeRow<Action: View>: View {
         Text(messageAndLink)
           .detailStyle()
           .fixedSize(horizontal: false, vertical: true)
-          .tint(Palette.review)
+          .tint(Palette.accentText)
           .environment(\.openURL, OpenURLAction { _ in
             link?.action()
             return .handled

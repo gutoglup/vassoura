@@ -52,9 +52,7 @@ public struct AppView: View {
         notNow: { store.send(.accessGuideDismissed) },
         openSettings: { store.send(.openDiskAccessSettingsTapped) }
       )
-      .tint(Palette.accent)
     }
-    .tint(Palette.accent)
     .task { store.send(.onAppear) }
     .onChange(of: scenePhase) { _, phase in
       if phase == .active { store.send(.becameActive) }
@@ -90,7 +88,6 @@ struct LimitedModeBanner: View {
       link: NoticeLink(title: String(localized: "How to turn on access"), action: showGuide)
     ) {
       Button("Open System Settings", action: openSettings)
-        .tint(Palette.neutralButton)
     }
     .padding(Spacing.large)
   }

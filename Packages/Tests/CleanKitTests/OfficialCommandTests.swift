@@ -19,4 +19,22 @@ struct OfficialCommandTests {
     try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: npm.path(percentEncoded: false))
     #expect(CommandRunner.executable(for: command, in: [path])?.hasSuffix("/npm") == true)
   }
+
+  @Test func seesAnInstalledToolEvenIfItCannotBeRun() throws {
+    let command = try #require(OfficialCommand.forRule("homebrew.cache"))
+    let folder = FileManager.default.temporaryDirectory.appending(path: "vassoura-bin-\(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.path(percentEncoded: false)
+    #expect(!CommandRunner.isInstalled(command, in: [path]))
+
+    try Data().write(to: folder.appending(path: "brew"))
+    #expect(CommandRunner.isInstalled(command, in: [path]))
+    #expect(CommandRunner.executable(for: command, in: [path]) == nil)
+  }
+
+  @Test func asksThePersonToTypeADockerPruneThatStillConfirms() {
+    #expect(OfficialCommand.forRule("docker.data")?.lineToType == "docker system prune")
+    #expect(OfficialCommand.forRule("npm.cache")?.lineToType == "npm cache clean --force")
+  }
 }

@@ -28,13 +28,11 @@ struct FirstScanView: View {
       ProgressView()
         .progressViewStyle(.linear)
         .frame(width: 280)
-        .tint(.blue)
         .padding(.bottom, Spacing.large + Spacing.xSmall)
       Text("This can take a few minutes. You can keep using your Mac.")
         .detailStyle()
         .padding(.bottom, Spacing.xLarge)
       Button("Cancel", action: cancel)
-        .tint(Palette.neutralButton)
     }
     .padding(Spacing.large)
   }
