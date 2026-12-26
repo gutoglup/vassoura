@@ -40,11 +40,8 @@ struct SweepListView: View {
         }
       }
       BottomBar {
-        Text(
-          store.isSearching
-            ? "Still looking at your projects…" : "Nothing is removed until you confirm the review."
-        )
-        .detailStyle()
+        Text("Nothing is removed until you confirm the review.")
+          .detailStyle()
         Spacer()
         Button("Simulate") { store.send(.simulateTapped) }
         Button("Review \(itemCount(selected.count))…") { store.send(.reviewTapped) }

@@ -46,18 +46,31 @@ struct SweepView: View {
     }
   }
 
+  private func message(_ activity: AppFeature.SweepActivity) -> String {
+    switch activity {
+    case .scanning: String(localized: "Scanning… macOS may ask for access to some folders.")
+    case .searching: String(localized: "Looking at your projects… macOS may ask for access to a folder.")
+    }
+  }
+
   @ViewBuilder
   private var suggestions: some View {
-    if store.lastScan == nil {
+    if store.lastScan == nil, store.isScanning {
+      FirstScanView(folders: store.progress?.foldersScanned ?? 0) {
+        store.send(.cancelScanTapped)
+      }
+    } else if store.lastScan == nil {
       ContentUnavailableView {
         BroomLabel(Text("Nothing to sweep yet"))
       } description: {
-        Text(store.isScanning ? "Scanning…" : "Suggestions appear here after a scan.")
+        Text("Suggestions appear here after a scan.")
       } actions: {
-        if !store.isScanning { Button("Scan Home Folder") { store.send(.scanButtonTapped) }.primaryButton() }
+        Button("Scan Home Folder") { store.send(.scanButtonTapped) }.primaryButton()
       }
-    } else if sweep.items.isEmpty, sweep.commandOnly.isEmpty, sweep.isSearching {
-      ProgressView("Looking for what can be swept…")
+    } else if sweep.items.isEmpty, sweep.commandOnly.isEmpty, let activity = store.sweepActivity {
+      ProgressView {
+        Text(message(activity))
+      }
     } else if sweep.items.isEmpty, sweep.commandOnly.isEmpty {
       ContentUnavailableView {
         BroomLabel(Text("Nothing to sweep"))
@@ -69,7 +82,20 @@ struct SweepView: View {
           .primaryButton()
       }
     } else {
-      SweepListView(store: sweep)
+      VStack(spacing: 0) {
+        if let activity = store.sweepActivity {
+          HStack(spacing: Spacing.small) {
+            ProgressView().controlSize(.small)
+            Text(message(activity)).detailStyle()
+            Spacer()
+          }
+          .padding(.horizontal, Spacing.large)
+          .padding(.vertical, Spacing.small)
+          .accessibilityElement(children: .combine)
+          Divider()
+        }
+        SweepListView(store: sweep)
+      }
     }
   }
 }

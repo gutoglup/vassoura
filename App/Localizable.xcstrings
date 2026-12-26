@@ -3486,6 +3486,23 @@
         }
       }
     },
+    "Looking at your projects… macOS may ask for access to a folder." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking at your projects… macOS may ask for access to a folder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando seus projetos… O macOS pode pedir acesso a uma pasta."
+          }
+        }
+      }
+    },
     "Looking for what can be swept…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5475,6 +5492,23 @@
         }
       }
     },
+    "Scanning… macOS may ask for access to some folders." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning… macOS may ask for access to some folders."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisando… O macOS pode pedir acesso a algumas pastas."
+          }
+        }
+      }
+    },
     "Scans" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5964,23 +5998,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fica neste Mac"
-          }
-        }
-      }
-    },
-    "Still looking at your projects…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Still looking at your projects…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ainda examinando os seus projetos…"
           }
         }
       }

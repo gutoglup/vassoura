@@ -45,8 +45,22 @@ public struct AppFeature {
       return sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes }
     }
 
+    /// What the Sweep screen is waiting for. macOS may ask for access to a
+    /// folder meanwhile, so the screen has to say that something is going on.
+    public var sweepActivity: SweepActivity? {
+      if isScanning { return .scanning }
+      // Between the end of a scan and the start of the search nothing is found yet.
+      let isDue = lastScan != nil && sweep.searchedScan != lastScan?.updatedAt
+      return sweep.isSearching || isDue ? .searching : nil
+    }
+
     /// True when the app should explain that some folders can't be read.
     public var isLimitedMode: Bool { diskAccess == .limited && !isSandboxed }
+  }
+
+  public enum SweepActivity: Equatable, Sendable {
+    case scanning
+    case searching
   }
 
   public enum Section: String, CaseIterable, Identifiable, Sendable {

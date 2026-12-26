@@ -53,6 +53,23 @@ struct AppFeatureTests {
     #expect(opened.value)
   }
 
+  @Test func theSweepScreenSaysWhatItIsWaitingFor() {
+    var state = AppFeature.State()
+    #expect(state.sweepActivity == nil)
+    state.sweep.isSearching = true
+    #expect(state.sweepActivity == .searching)
+    state.isScanning = true
+    #expect(state.sweepActivity == .scanning)
+
+    // The scan ended and the search didn't start yet.
+    var scanned = AppFeature.State()
+    scanned.lastScan = IndexedScan(
+      root: URL(filePath: "/tmp/fake-home"), finishedAt: Date(timeIntervalSinceReferenceDate: 0),
+      totalBytes: 0, unreadableCount: 0, folders: []
+    )
+    #expect(scanned.sweepActivity == .searching)
+  }
+
   @Test func selectingASectionChangesTheVisibleScreen() async {
     let store = TestStore(initialState: AppFeature.State()) {
       AppFeature()
