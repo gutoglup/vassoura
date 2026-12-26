@@ -2,6 +2,8 @@ import SwiftUI
 
 /// A size on disk. As a column, sizes line up on the right, row after row.
 public struct SizeText: View {
+  static let columnWidth: CGFloat = 80
+
   let bytes: Int64
   let isColumn: Bool
 
@@ -13,7 +15,7 @@ public struct SizeText: View {
   public var body: some View {
     Text(bytes, format: .byteCount(style: .file))
       .font(Typography.size)
-      .frame(width: isColumn ? 80 : nil, alignment: .trailing)
+      .frame(width: isColumn ? Self.columnWidth : nil, alignment: .trailing)
   }
 }
 

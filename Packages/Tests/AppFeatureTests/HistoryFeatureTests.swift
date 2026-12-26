@@ -2,6 +2,7 @@ import ComposableArchitecture
 import Foundation
 import RulesKit
 import ScanKit
+import SecretsKit
 import Testing
 
 @testable import AppFeature
@@ -109,6 +110,32 @@ struct HistoryFeatureTests {
 
     await store.send(.cleanupsIncluded(false))
     #expect(store.state.export?.text.contains("## Cleanups") == false)
+  }
+
+  /// A key is kept only in the Keychain, and a report is something people send around.
+  @Test func theExportedReportNeverReadsOrHoldsAKey() async {
+    let key = "sk-test-only-0123456789"
+    let reads = LockIsolated(0)
+    let store = TestStore(initialState: loaded) {
+      HistoryFeature()
+    } withDependencies: {
+      $0.scanHistory.folders = { id in ["grown": id == 1 ? gigabyte : 3 * gigabyte] }
+      $0.rules.verdict = { _ in .unrecognized }
+      $0.date = .constant(start)
+      $0.secrets.read = { _ in
+        reads.withValue { $0 += 1 }
+        return APIKey(key)
+      }
+    }
+    store.exhaustivity = .off
+
+    // Every section at once, so nothing the report can say is left out.
+    await store.send(.exportTapped)
+    await store.receive(\.exportCompared)
+    let text = store.state.export?.text ?? ""
+    #expect(["## Cleanups", "## Scans", "## What grew"].allSatisfy(text.contains))
+    #expect(!text.contains(key))
+    #expect(reads.value == 0)
   }
 
   @Test func aFailureNoteNeverNamesTheHomeFolder() {
