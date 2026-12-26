@@ -110,7 +110,7 @@ struct SendConfirmationView: View {
         Button("Don't Send", role: .cancel, action: dontSend)
           .keyboardShortcut(.cancelAction)
         Button("Send", action: send)
-          .buttonStyle(.borderedProminent)
+          .primaryButton()
       }
     }
     .padding(Spacing.xLarge)

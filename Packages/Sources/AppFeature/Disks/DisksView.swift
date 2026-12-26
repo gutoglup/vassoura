@@ -17,7 +17,6 @@ public struct DisksRootView: View {
   public var body: some View {
     DisksView(store: store)
       .frame(minWidth: 640, minHeight: 460)
-      .tint(Palette.accent)
       .onAppear { store.send(.refresh) }
       .onChange(of: scenePhase) { _, phase in
         if phase == .active { store.send(.refresh) }

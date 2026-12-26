@@ -32,7 +32,7 @@ struct SweepRow: View {
         if method == .deletePermanently {
           Label("Skips the Trash. This can't be undone.", systemImage: "exclamationmark.triangle")
             .font(Typography.rowDetail)
-            .foregroundStyle(.red)
+            .foregroundStyle(Palette.destructive)
         }
       }
       Spacer(minLength: Spacing.large)

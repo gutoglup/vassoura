@@ -35,7 +35,7 @@ struct SweepListView: View {
         Spacer()
         Button("Simulate") { store.send(.simulateTapped) }
         Button("Review \(itemCount(selected.count))…") { store.send(.reviewTapped) }
-          .buttonStyle(.borderedProminent)
+          .primaryButton()
       }
       .disabled(selected.isEmpty)
     }

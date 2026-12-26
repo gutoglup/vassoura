@@ -11,7 +11,9 @@ public enum Typography {
   /// Sizes, aligned in a column.
   public static let size = Font.system(.body, design: .rounded, weight: .semibold).monospacedDigit()
   /// Status badges.
-  public static let badge = Font.system(.caption, weight: .semibold)
+  public static let badge = Font.system(.subheadline, weight: .semibold)
+  /// Commands to type in Terminal.
+  public static let command = Font.system(.callout, design: .monospaced)
 }
 
 /// Spacing steps, on a 4-point grid.

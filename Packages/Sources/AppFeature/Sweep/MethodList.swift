@@ -27,7 +27,7 @@ struct MethodList: View {
           ForEach(items) { planned in
             HStack {
               if method == .officialCommand, let command = planned.item.command {
-                Text(command.line).monospaced()
+                Text(command.line).font(Typography.command)
               } else {
                 Text(planned.item.name)
                   .help(planned.item.url.path(percentEncoded: false))
@@ -39,7 +39,9 @@ struct MethodList: View {
           }
         }
       }
-      .foregroundStyle(method == .deletePermanently ? AnyShapeStyle(.red) : AnyShapeStyle(Palette.primaryText))
+      .foregroundStyle(
+        AnyShapeStyle(method == .deletePermanently ? Palette.destructive : Palette.primaryText)
+      )
     }
   }
 }

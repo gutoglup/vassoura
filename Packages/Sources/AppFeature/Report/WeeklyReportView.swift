@@ -69,7 +69,6 @@ public struct WeeklyReportRootView: View {
       }
     }
     .frame(minWidth: 640, minHeight: 520)
-    .tint(Palette.accent)
     .onAppear { store.send(.appeared) }
   }
 }
