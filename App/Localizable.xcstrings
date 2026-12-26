@@ -1157,6 +1157,23 @@
         }
       }
     },
+    "Access was lost. Allow this folder again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Access was lost. Allow this folder again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O acesso foi perdido. Permita esta pasta de novo."
+          }
+        }
+      }
+    },
     "After this, up to %lld requests per scan go to this address without asking, one for each unrecognized folder you select. If you change the provider or its address, Vassoura asks again. Every request is kept in What Was Sent." : {
       "extractionState" : "manual",
       "localizations" : {

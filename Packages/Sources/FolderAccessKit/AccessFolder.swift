@@ -57,6 +57,10 @@ public struct AccessFolder: Equatable, Identifiable, Sendable {
   public var isPresent: Bool
   public var isGranted: Bool
 
+  /// Access was given once and no longer leads to the folder: it was moved,
+  /// deleted or replaced, or the saved access can't be read.
+  public var isLost: Bool
+
   public var id: Kind { kind }
 
   /// The path as the person writes it. The sandbox's own `~` is the container,
@@ -70,10 +74,11 @@ public struct AccessFolder: Equatable, Identifiable, Sendable {
     return path.hasPrefix(home + "/") ? "~" + path.dropFirst(home.count) : path
   }
 
-  public init(kind: Kind, url: URL, isPresent: Bool = true, isGranted: Bool = false) {
+  public init(kind: Kind, url: URL, isPresent: Bool = true, isGranted: Bool = false, isLost: Bool = false) {
     self.kind = kind
     self.url = url
     self.isPresent = isPresent
     self.isGranted = isGranted
+    self.isLost = isLost
   }
 }

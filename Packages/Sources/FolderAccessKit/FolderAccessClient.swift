@@ -25,8 +25,9 @@ struct FolderAccessStore: Sendable {
   var load: @Sendable (_ key: String) -> Data?
   var save: @Sendable (_ data: Data?, _ key: String) -> Void
   var bookmark: @Sendable (URL) throws -> Data
-  /// `nil` when the bookmark no longer leads anywhere.
-  var resolve: @Sendable (Data) -> URL?
+  /// `nil` when the bookmark no longer leads anywhere. A stale one still works,
+  /// but has to be written again.
+  var resolve: @Sendable (Data) -> (url: URL, isStale: Bool)?
   var exists: @Sendable (URL) -> Bool
   /// The open panel, starting at the folder that is asked for.
   var pick: @Sendable (URL) async -> URL?
@@ -40,11 +41,23 @@ struct FolderAccessStore: Sendable {
   func folders() -> [AccessFolder] {
     AccessFolder.Kind.allCases.map { kind in
       let url = kind.url(home: home)
-      // A folder that moved is no longer the one that was asked for.
-      let granted = load(Self.key(kind)).flatMap(resolve).map { Self.path($0) == Self.path(url) } ?? false
+      let saved = load(Self.key(kind))
+      let granted = saved.map { leads($0, to: url, key: Self.key(kind)) } ?? false
       // Without access the sandbox can't tell whether it exists, so assume it does.
-      return AccessFolder(kind: kind, url: url, isPresent: granted || exists(url), isGranted: granted)
+      return AccessFolder(
+        kind: kind, url: url, isPresent: granted || exists(url), isGranted: granted,
+        isLost: saved != nil && !granted
+      )
     }
+  }
+
+  /// Whether the saved access still opens `folder`, renewing it if it is stale.
+  /// A folder that moved is no longer the one that was asked for.
+  private func leads(_ saved: Data, to folder: URL, key: String) -> Bool {
+    guard let found = resolve(saved), Self.path(found.url) == Self.path(folder) else { return false }
+    // If it can't be written again, the old one is kept and tried next time.
+    if found.isStale, let renewed = try? bookmark(found.url) { save(renewed, key) }
+    return true
   }
 
   func choose(_ kind: AccessFolder.Kind) async throws -> ChooseResult {
@@ -72,10 +85,16 @@ extension FolderAccessStore {
       home: realHome,
       load: { UserDefaults.standard.data(forKey: $0) },
       save: { UserDefaults.standard.set($0, forKey: $1) },
-      bookmark: { try $0.bookmarkData(options: .withSecurityScope) },
+      bookmark: { url in
+        // Writing a bookmark for a saved folder again needs the access open.
+        let isOpen = url.startAccessingSecurityScopedResource()
+        defer { if isOpen { url.stopAccessingSecurityScopedResource() } }
+        return try url.bookmarkData(options: .withSecurityScope)
+      },
       resolve: { data in
         var isStale = false
-        return try? URL(resolvingBookmarkData: data, options: .withSecurityScope, bookmarkDataIsStale: &isStale)
+        let url = try? URL(resolvingBookmarkData: data, options: .withSecurityScope, bookmarkDataIsStale: &isStale)
+        return url.map { ($0, isStale) }
       },
       exists: { FileManager.default.fileExists(atPath: $0.path(percentEncoded: false)) },
       pick: { folder in

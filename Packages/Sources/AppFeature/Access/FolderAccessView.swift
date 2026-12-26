@@ -62,6 +62,11 @@ struct FolderAccessView: View {
         Text(folder.kind.reason).detailStyle()
         Text(verbatim: folder.shortPath)
           .detailStyle()
+        if folder.isLost {
+          Label("Access was lost. Allow this folder again.", systemImage: "exclamationmark.triangle.fill")
+            .font(Typography.rowDetail)
+            .foregroundStyle(Palette.review)
+        }
       }
       Spacer()
       if folder.isGranted {
