@@ -121,10 +121,10 @@ extension AIClient: DependencyKey {
   private static func question(_ card: FolderCard, _ settings: AISettings) -> String {
     let model =
       switch settings.provider {
-      case .off: String(localized: "")
+      case .off: ""
       case .apple: AppleProvider.name
       case .openAICompatible: settings.server?.cacheName ?? ""
-      case .anthropic: String(localized: "anthropic/\(settings.claudeModel)")
+      case .anthropic: "anthropic/\(settings.claudeModel)"
       }
     return "\(model)\n\(card.signature)"
   }

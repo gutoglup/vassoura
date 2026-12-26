@@ -77,6 +77,9 @@ jobs:
           xcodebuild -version
           swift --version
 
+      - name: Test the localization check
+        run: python3 -m unittest discover -s scripts/localization
+
       - name: Build and test
         run: |
           xcodebuild test \
@@ -85,4 +88,9 @@ jobs:
             -destination 'platform=macOS' \
             -skipMacroValidation \
             -skipPackagePluginValidation \
+            -derivedDataPath "$RUNNER_TEMP/derived" \
+            SWIFT_EMIT_LOC_STRINGS=YES \
             CODE_SIGN_IDENTITY=-
+
+      - name: Look for text that isn't localized
+        run: scripts/localization/check.py "$RUNNER_TEMP/derived"

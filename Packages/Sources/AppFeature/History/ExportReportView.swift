@@ -48,7 +48,7 @@ struct ExportReportView: View {
       ),
       document: MarkdownDocument(text: store.export?.text ?? ""),
       contentType: MarkdownDocument.type,
-      defaultFilename: "Vassoura report.md"
+      defaultFilename: String(localized: "Vassoura report.md")
     ) { result in
       if case .success = result { store.send(.exportSaved) }
     }

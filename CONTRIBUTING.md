@@ -28,6 +28,11 @@ its Portuguese text in `App/Localizable.xcstrings`.
 - Run `./scripts/bootstrap.sh` once after cloning. It turns on the
   pre-commit hook that blocks secrets (requires `gitleaks`).
 - Code, comments, commit messages and pull requests are in English.
+- Text the app shows goes through `String(localized:)` or a SwiftUI view that
+  takes a literal, with its Portuguese in `App/Localizable.xcstrings`. CI checks
+  it; to run the check, build with
+  `SWIFT_EMIT_LOC_STRINGS=YES -derivedDataPath build` and then
+  `scripts/localization/check.py build`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org)
   (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`, `ci:`).
 - Every pull request must pass CI: SwiftLint (`--strict`), the package
