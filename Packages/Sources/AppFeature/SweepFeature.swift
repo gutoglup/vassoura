@@ -19,8 +19,10 @@ public struct SweepFeature {
     public var project: NodeProject?
 
     public var id: Path { path }
-    /// Set when the tool that has the command isn't installed.
+    /// Set when the app can't run the command: the tool is missing, or the app is sandboxed.
     public var isCommandMissing = false
+    /// The command for the person to run, when the app can't and the tool is installed.
+    public var commandToCopy: String?
 
     /// The official command, only when it can really be run.
     public var command: OfficialCommand? { isCommandMissing ? nil : OfficialCommand.forRule(verdict.ruleID) }
@@ -94,6 +96,9 @@ public struct SweepFeature {
   public struct State: Equatable {
     public var scan: IndexedScan?
     public var items: [Item] = []
+    /// The person's data that only its own command may clean, when the app can't
+    /// run it. Never selected and never cleaned: it is here to show the command.
+    public var commandOnly: [Item] = []
     public var isSearching = false
     /// Checkboxes the person changed. Without one, only "Can sweep" is selected.
     public var choices: [Path: Bool] = [:]
@@ -138,6 +143,8 @@ public struct SweepFeature {
     case appeared
     case freeSpaceLoaded(Int64?)
     case found([Item])
+    case commandOnlyFound([Item])
+    case copyCommandTapped(String)
     case projectFound(Item)
     case searchFinished
     case blockedChecked(checked: [Path], blocked: [Path: String])
@@ -202,6 +209,13 @@ public struct SweepFeature {
       case let .found(items):
         state.items = items
         return checkBlocked(items)
+
+      case let .commandOnlyFound(items):
+        state.commandOnly = items.sorted(by: SweepFeature.larger)
+        return .none
+
+      case let .copyCommandTapped(command):
+        return .run { [fileActions] _ in await fileActions.copyText(command) }
 
       case let .projectFound(item):
         state.items.removeAll { $0.path == item.path }

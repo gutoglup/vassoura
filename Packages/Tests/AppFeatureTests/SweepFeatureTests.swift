@@ -50,6 +50,7 @@ struct SweepFeatureTests {
       $0.nodeProjects.inspect = { _ in nil }
       $0.cleaner.blockingApp = { _ in nil }
       $0.cleaner.canRun = { _ in true }
+      $0.cleaner.isInstalled = { _ in false }
       $0.scanIndex.find = { visit in
         folders.compactMap { folder in
           visit(folder.path) == .take
@@ -219,6 +220,44 @@ struct SweepFeatureTests {
 
     let missing = await store([docker]) { $0.cleaner.canRun = { _ in false } }
     #expect(missing.state.items.isEmpty)
+  }
+
+  /// The App Store edition: the tool is there, but the app may not run it.
+  private func sandboxed(_ values: inout DependencyValues) {
+    values.cleaner.canRun = { _ in false }
+    values.cleaner.isInstalled = { _ in true }
+  }
+
+  @Test func offersTheTrashAndTheCommandToCopyWhenItCannotRunIt() async throws {
+    let copied = LockIsolated<[String]>([])
+    let store = await store(usual) {
+      sandboxed(&$0)
+      $0.fileActions.copyText = { text in copied.withValue { $0.append(text) } }
+    }
+    let item = try #require(store.state.items.first { $0.path == brew })
+    #expect(item.methods == [.trash, .deletePermanently])
+    #expect(item.commandToCopy == "brew cleanup")
+
+    await store.send(.copyCommandTapped("brew cleanup"))
+    await store.finish()
+    #expect(copied.value == ["brew cleanup"])
+  }
+
+  @Test func showsNoCommandWhenTheToolIsNotInstalled() async throws {
+    let store = await store(usual) { $0.cleaner.canRun = { _ in false } }
+    let item = try #require(store.state.items.first { $0.path == brew })
+    #expect(item.commandToCopy == nil)
+  }
+
+  @Test func neverCleansWhatOnlyItsOwnCommandMay() async {
+    // `clean` is left unimplemented: calling it would fail the test.
+    let store = await store([(path: ["Docker"], bytes: 40)]) { sandboxed(&$0) }
+    #expect(store.state.items.isEmpty)
+    #expect(store.state.commandOnly.map(\.commandToCopy) == ["docker system prune"])
+    #expect(store.state.selected.isEmpty)
+
+    await store.send(.reviewTapped)
+    #expect(store.state.review == nil)
   }
 
   @Test func theGroupCheckboxSelectsAndClearsItsItems() async throws {
