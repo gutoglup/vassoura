@@ -14,18 +14,25 @@ extension SweepFeature {
       }
       var known: [Item] = []
       var packages: [Item] = []
+      var commandOnly: [Item] = []
       for folder in found where folder.totalBytes > 0 {
         let url = Self.url(of: folder.path, in: root)
         let verdict = rules.verdict(url)
         var item = Item(path: folder.path, url: url, sizeInBytes: folder.totalBytes, verdict: verdict)
-        item.isCommandMissing = item.command.map { !cleaner.canRun($0) } ?? false
+        if let command = item.command, !cleaner.canRun(command) {
+          item.isCommandMissing = true
+          item.commandToCopy = cleaner.isInstalled(command) ? command.lineToType : nil
+        }
         if verdict.ruleID == nil {
           packages.append(item)
         } else if !verdict.isUserData || item.command != nil {
           known.append(item)
+        } else if item.commandToCopy != nil {
+          commandOnly.append(item)
         }
       }
       await send(.found(known))
+      await send(.commandOnlyFound(commandOnly))
       for var item in packages.sorted(by: Self.larger) {
         try Task.checkCancellation()
         guard let project = await nodeProjects.inspect(item.url) else { continue }

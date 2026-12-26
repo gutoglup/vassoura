@@ -1973,6 +1973,23 @@
         }
       }
     },
+    "Copy Command" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Command"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar Comando"
+          }
+        }
+      }
+    },
     "Copy Path" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4268,6 +4285,23 @@
         }
       }
     },
+    "Only their own command cleans these" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only their own command cleans these"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só o próprio comando limpa estes"
+          }
+        }
+      }
+    },
     "Open History" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4366,6 +4400,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opcional. A IA só dá um palpite sobre o dono da pasta e para que ela serve. Ela nunca seleciona nem remove nada."
+          }
+        }
+      }
+    },
+    "Or run %@ in Terminal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or run %@ in Terminal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou execute %@ no Terminal."
           }
         }
       }
@@ -4842,6 +4893,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Regras que pode usar, e quando"
+          }
+        }
+      }
+    },
+    "Run it in Terminal. Vassoura can't, and the Trash would take your data with it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run it in Terminal. Vassoura can't, and the Trash would take your data with it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Execute no Terminal. O Vassoura não pode, e o Lixo levaria seus dados junto."
           }
         }
       }

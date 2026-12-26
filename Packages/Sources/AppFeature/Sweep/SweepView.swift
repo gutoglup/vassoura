@@ -56,9 +56,9 @@ struct SweepView: View {
       } actions: {
         if !store.isScanning { Button("Scan Home Folder") { store.send(.scanButtonTapped) } }
       }
-    } else if sweep.items.isEmpty, sweep.isSearching {
+    } else if sweep.items.isEmpty, sweep.commandOnly.isEmpty, sweep.isSearching {
       ProgressView("Looking for what can be swept…")
-    } else if sweep.items.isEmpty {
+    } else if sweep.items.isEmpty, sweep.commandOnly.isEmpty {
       ContentUnavailableView {
         BroomLabel(Text("Nothing to sweep"))
       } description: {

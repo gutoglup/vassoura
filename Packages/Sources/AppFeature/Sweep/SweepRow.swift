@@ -29,6 +29,16 @@ struct SweepRow: View {
         }
         .detailStyle()
         .fixedSize(horizontal: false, vertical: true)
+        if app == nil, let command = item.commandToCopy {
+          HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
+            Text("Or run \(command) in Terminal.")
+              .detailStyle()
+              .textSelection(.enabled)
+            Button("Copy Command") { store.send(.copyCommandTapped(command)) }
+              .buttonStyle(.link)
+              .font(Typography.rowDetail)
+          }
+        }
         if method == .deletePermanently {
           Label("Skips the Trash. This can't be undone.", systemImage: "exclamationmark.triangle")
             .font(Typography.rowDetail)
