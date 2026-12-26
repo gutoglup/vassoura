@@ -8,13 +8,13 @@ struct FolderAccessStoreTests {
   private let home = URL(filePath: "/Users/someone", directoryHint: .isDirectory)
   private let saved = LockIsolated<[String: Data]>([:])
 
-  private func store(picking: String?) -> FolderAccessStore {
+  private func store(picking: String?, isStale: Bool = false) -> FolderAccessStore {
     FolderAccessStore(
       home: home,
       load: { [saved] key in saved.value[key] },
       save: { [saved] data, key in saved.withValue { $0[key] = data } },
       bookmark: { Data($0.path(percentEncoded: false).utf8) },
-      resolve: { String(bytes: $0, encoding: .utf8).map { URL(filePath: $0) } },
+      resolve: { String(bytes: $0, encoding: .utf8).map { (URL(filePath: $0), isStale) } },
       exists: { !$0.path().hasSuffix("/.android/") },
       pick: { _ in picking.map { URL(filePath: $0) } }
     )
@@ -47,6 +47,35 @@ struct FolderAccessStoreTests {
   @Test func aBookmarkThatMovedNoLongerCounts() {
     saved.withValue { $0["folderAccess.gradle"] = Data("/Users/someone/.Trash/.gradle".utf8) }
     #expect(granted(store(picking: nil)).isEmpty)
+  }
+
+  @Test func writesAStaleBookmarkAgain() {
+    saved.withValue { $0["folderAccess.npm"] = Data("/Users/someone/.npm/".utf8) }
+    var store = store(picking: nil, isStale: true)
+    store.bookmark = { _ in Data("/Users/someone/.npm".utf8) }
+    #expect(granted(store) == [.npm])
+    #expect(saved.value["folderAccess.npm"] == Data("/Users/someone/.npm".utf8))
+  }
+
+  @Test func keepsAStaleBookmarkThatCannotBeWrittenAgain() {
+    let old = Data("/Users/someone/.npm".utf8)
+    saved.withValue { $0["folderAccess.npm"] = old }
+    var store = store(picking: nil, isStale: true)
+    store.bookmark = { _ in throw CocoaError(.fileWriteNoPermission) }
+    #expect(granted(store) == [.npm])
+    #expect(saved.value["folderAccess.npm"] == old)
+  }
+
+  @Test func saysWhichAccessWasLost() {
+    saved.withValue {
+      $0["folderAccess.gradle"] = Data("/Users/someone/.Trash/.gradle".utf8)
+      $0["folderAccess.npm"] = Data([0xFF, 0xFE])
+    }
+    var store = store(picking: nil, isStale: true)
+    // A folder that moved is never renewed: that would follow it elsewhere.
+    store.bookmark = { _ in throw CocoaError(.featureUnsupported) }
+    #expect(store.folders().filter(\.isLost).map(\.kind) == [.npm, .gradle])
+    #expect(granted(store).isEmpty)
   }
 
   @Test func writesPathsAsThePersonDoes() {
