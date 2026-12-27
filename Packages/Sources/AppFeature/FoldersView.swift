@@ -16,6 +16,7 @@ struct FoldersView: View {
 
   var body: some View {
     content
+      .toolbar { tools }
       .onChange(of: reduceMotion, initial: true) {
         folders.send(.animationChanged(!reduceMotion))
       }
@@ -115,19 +116,32 @@ struct FoldersView: View {
   }
 
   private func header(_ scan: IndexedScan) -> some View {
-    VStack(alignment: .leading, spacing: Spacing.medium) {
-      HStack(alignment: .top, spacing: Spacing.medium) {
-        SummaryCard(String(localized: "Free"), value: folders.freeBytes.map(size))
-        SummaryCard(String(localized: "Can be swept"), value: folders.sweepableBytes.map(size))
-        SummaryCard(
-          String(localized: "Scanned"), value: size(scan.totalBytes),
-          detail: scan.updatedAt.formatted(RelativeDate.style)
-        )
-        if scan.unreadableCount > 0 { unreadCard(scan.unreadableCount) }
-      }
-      // All as tall as the tallest.
-      .fixedSize(horizontal: false, vertical: true)
-      HStack(spacing: Spacing.large) {
+    HStack(spacing: Spacing.small) {
+      SummaryCard(
+        String(localized: "Free"), value: folders.freeBytes.map(size),
+        systemImage: "internaldrive", tint: Palette.freeSpace
+      )
+      SummaryCard(
+        String(localized: "Can be swept"), value: folders.sweepableBytes.map(size),
+        systemImage: "sparkles", tint: Palette.canSweep
+      )
+      SummaryCard(
+        String(localized: "Scanned"), value: size(scan.totalBytes),
+        detail: scan.updatedAt.formatted(RelativeDate.style),
+        systemImage: "clock", tint: Palette.scannedSpace
+      )
+      if scan.unreadableCount > 0 { unreadCard(scan.unreadableCount) }
+    }
+    // All as tall as the tallest.
+    .fixedSize(horizontal: false, vertical: true)
+    .padding(Spacing.medium)
+  }
+
+  /// In the window's toolbar, so that the list keeps the room.
+  @ToolbarContentBuilder
+  private var tools: some ToolbarContent {
+    ToolbarItem(placement: .primaryAction) {
+      Menu {
         Toggle(
           "Only sweepable",
           isOn: Binding(get: { folders.onlySweepable }, set: { folders.send(.onlySweepableToggled($0)) })
@@ -136,19 +150,30 @@ struct FoldersView: View {
           "Older than 30 days",
           isOn: Binding(get: { folders.onlyOld }, set: { folders.send(.onlyOldToggled($0)) })
         )
-        Spacer()
-        if store.isScanning {
-          ProgressView()
-            .controlSize(.small)
-          Text("Refreshing…")
-            .foregroundStyle(Palette.secondaryText)
-        } else {
-          Button("Scan Again") { store.send(.scanButtonTapped) }
-        }
+      } label: {
+        // Filled while something is hidden by it.
+        Label(
+          "Filters",
+          systemImage: folders.isFiltering
+            ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle"
+        )
       }
-      .toggleStyle(.checkbox)
+      .help("Filters")
+      .accessibilityValue(folders.isFiltering ? Text("On") : Text("Off"))
+      .disabled(store.lastScan == nil)
     }
-    .padding(Spacing.large)
+    ToolbarItem(placement: .primaryAction) {
+      if store.isScanning {
+        ProgressView()
+          .controlSize(.small)
+          .help("Refreshing…")
+          .accessibilityLabel("Refreshing…")
+      } else {
+        Button("Scan Again", systemImage: "arrow.clockwise") { store.send(.scanButtonTapped) }
+          .help("Scan Again")
+          .disabled(store.lastScan == nil)
+      }
+    }
   }
 
   /// In limited mode it leads to the access guide.
@@ -160,12 +185,16 @@ struct FoldersView: View {
       } label: {
         SummaryCard(
           String(localized: "Skipped folders"), value: count.formatted(),
-          detail: String(localized: "Needs Full Disk Access")
+          systemImage: "lock.shield", tint: Palette.review
         )
       }
       .buttonStyle(.plain)
+      .help("Needs Full Disk Access")
     } else {
-      SummaryCard(String(localized: "Folders not readable"), value: count.formatted())
+      SummaryCard(
+        String(localized: "Folders not readable"), value: count.formatted(),
+        systemImage: "eye.slash", tint: Palette.review
+      )
     }
   }
 

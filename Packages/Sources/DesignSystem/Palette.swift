@@ -48,6 +48,10 @@ public enum Palette {
   public static let confidenceMedium = Color(nsColor: .systemOrange)
   public static let confidenceHigh = Color(nsColor: .systemGreen)
 
+  /// The figures of the folders summary, beside a symbol and a word.
+  public static let freeSpace = Color(nsColor: .systemBlue)
+  public static let scannedSpace = Color(nsColor: .systemPurple)
+
   public static let primaryText = Color(nsColor: .labelColor)
   public static let secondaryText = Color(nsColor: .secondaryLabelColor)
   public static let separator = Color(nsColor: .separatorColor)
