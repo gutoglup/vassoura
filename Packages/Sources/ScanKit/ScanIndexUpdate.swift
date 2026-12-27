@@ -79,8 +79,9 @@ private struct Update {
     for (depth, name) in path.enumerated() {
       guard let id = try child(name, of: ids[ids.count - 1]) else { break }
       ids.append(id)
-      // A library the scan left unread stays unread until the next full scan.
-      if isMediaLibrary(Array(path.prefix(depth + 1))), try isUnreadable(id) { return true }
+      // Only a full scan, which knows whether it may ask, reads a media library.
+      // What is stored for it stays until then, measured or not.
+      if isMediaLibrary(Array(path.prefix(depth + 1))) { return true }
     }
     // A folder not stored yet is found by reading the one above it.
     var readEverything = everything && ids.count == path.count + 1
@@ -146,10 +147,6 @@ private struct Update {
       current = row.1
     }
     return names.reversed()
-  }
-
-  private func isUnreadable(_ id: Int64) throws -> Bool {
-    try database.rows("SELECT unreadable FROM folder WHERE id = ?", [.integer(id)]) { $0.integer(0) }.first == 1
   }
 
   private func child(_ name: String, of parent: Int64) throws -> Int64? {
@@ -238,7 +235,13 @@ private struct Update {
     let stored = try database.rows(
       "SELECT id, name, file_id FROM folder WHERE parent_id = ?", [.integer(id)]
     ) { (id: $0.integer(0), name: $0.text(1), fileID: UInt64(bitPattern: $0.integer(2))) }
+    let relative = Array(url.pathComponents.dropFirst(root.pathComponents.count))
     for child in stored {
+      // Reading its parent again keeps what is stored for a media library.
+      if new[child.name] != nil, isMediaLibrary(relative + [child.name]) {
+        new[child.name] = nil
+        continue
+      }
       // The same name may belong to another folder now.
       if !everything, new[child.name] == child.fileID {
         new[child.name] = nil

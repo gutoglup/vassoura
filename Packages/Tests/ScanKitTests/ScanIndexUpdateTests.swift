@@ -60,6 +60,19 @@ struct ScanIndexUpdateTests {
     try? FileManager.default.removeItem(at: folder)
   }
 
+  /// A scan made with permission measured it, and the permission is gone.
+  @Test func aMeasuredLibraryIsNotReadByAnUpdateEither() async throws {
+    defer { cleanUp() }
+    let library = ["Pictures", "Photos Library.photoslibrary"]
+    try write("Pictures/Photos Library.photoslibrary/originals/a", 100_000)
+    try await save()
+    let measured = try await index.children(of: ["Pictures"]).first?.totalBytes
+
+    try write("Pictures/Photos Library.photoslibrary/originals/b", 500_000)
+    _ = try await update([library, library + ["originals"]], subtrees: [["Pictures"]])
+    #expect(try await index.children(of: ["Pictures"]).first?.totalBytes == measured)
+  }
+
   @Test func aLibraryTheScanLeftUnreadIsNotReadByAnUpdate() async throws {
     defer { cleanUp() }
     let library = ["Pictures", "Photos Library.photoslibrary"]
