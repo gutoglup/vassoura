@@ -64,7 +64,7 @@ struct ScanIndexUpdateTests {
     defer { cleanUp() }
     let library = ["Pictures", "Photos Library.photoslibrary"]
     try write("Pictures/Photos Library.photoslibrary/originals/a", 100_000)
-    let first = try await Scanner(request: ScanRequest(root: home, skipsPhotoLibraries: true)) { _ in }.run()
+    let first = try await Scanner(request: ScanRequest(root: home, skipsMediaLibraries: true)) { _ in }.run()
     try await index.save(first, finishedAt: scanned, cursor: cursor)
 
     try write("Pictures/Photos Library.photoslibrary/originals/b", 100_000)

@@ -26,7 +26,9 @@ struct Scanner: Sendable {
     var links: [LinkClaim] = []
     let rootDevice: UInt32?
     let crossesVolumes: Bool
-    let skipsPhotoLibraries: Bool
+    let skipsMediaLibraries: Bool
+    let rootPath: [String]
+    let rootDepth: Int
 
     /// Replaces reading the root by reading `only`. A folder inside another of
     /// them is read as part of it.
@@ -78,7 +80,7 @@ struct Scanner: Sendable {
         child.lastModified = entry.modified
         folders.append(child)
         folders[folderID].childIDs.append(id)
-        if skipsPhotoLibraries, isPhotoLibrary(entry.name) {
+        if skipsMediaLibraries, isMediaLibrary(rootPath + url.pathComponents.dropFirst(rootDepth)) {
           unreadable.append(UnreadableFolder(url: url, reason: .permissionDenied))
         } else {
           pending.append(id)
@@ -142,7 +144,9 @@ struct Scanner: Sendable {
       folders: [root],
       rootDevice: Self.device(of: rootURL.path),
       crossesVolumes: request.crossesVolumes,
-      skipsPhotoLibraries: request.skipsPhotoLibraries
+      skipsMediaLibraries: request.skipsMediaLibraries,
+      rootPath: request.rootPath,
+      rootDepth: request.root.pathComponents.count
     )
     if let only = request.onlyFolders { state.startAt(only) }
     return state

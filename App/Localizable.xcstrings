@@ -3707,6 +3707,23 @@
         }
       }
     },
+    "Measure Media Libraries" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measure Media Libraries"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medir bibliotecas de mídia"
+          }
+        }
+      }
+    },
     "Measured at the next scheduled cleanup." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4060,6 +4077,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum"
+          }
+        }
+      }
+    },
+    "Not measured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not measured"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não medido"
           }
         }
       }
@@ -7545,6 +7579,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Vassoura não conseguiu ler o projeto inteiro."
+          }
+        }
+      }
+    },
+    "Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Vassoura não abre bibliotecas de mídia se você não pedir. O macOS pode pedir sua permissão."
           }
         }
       }

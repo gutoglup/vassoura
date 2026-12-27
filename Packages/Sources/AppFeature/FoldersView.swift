@@ -231,6 +231,8 @@ private struct TreeRow: View {
 
   /// Its size isn't known: say why instead of showing zero.
   private var unreadableSummary: String {
+    // A library left unread on purpose, not for lack of access.
+    if isMediaLibrary(row.path) { return String(localized: "Not measured") }
     let owner = row.verdict.owner ?? String(localized: "Unknown origin")
     return isLimited
       ? String(localized: "\(owner) · skipped, needs Full Disk Access")
@@ -284,6 +286,11 @@ private struct FolderDetail: View {
           command, label: "Official command",
           note: command.contains("<") ? "Replace the part in angle brackets before running it." : nil
         ) { store.send(.copyCommandTapped(command)) }
+      }
+      if row.isUnreadable, isMediaLibrary(row.path) {
+        Text("Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission.")
+          .detailStyle()
+        Button("Measure Media Libraries") { store.send(.measureLibrariesTapped) }
       }
       GuessSection(
         status: guessStatus,
