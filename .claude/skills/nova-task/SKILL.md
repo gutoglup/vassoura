@@ -49,6 +49,4 @@ xcodebuild test -workspace Vassoura.xcworkspace -scheme Vassoura \
 - CI uses the `xcode-27` runner with the Xcode version set in `.github/workflows/ci.yml`.
 
 ## 7. After the merge
-- Check the issue (`gh issue view $ARGUMENTS --json state,stateReason,projectItems`) and bring it up to date.
-- If the whole issue is done, make sure it is closed as completed and, when it is on a project board, move it to Done.
-- If part of it is still missing, keep it open and say what is left.
+- Nothing to do here: don't check or wait for the merge. A separate agent follows merged pull requests and their issues.
