@@ -71,7 +71,10 @@ struct AutomationPolicyTests {
     policy.isEnabled = true
     policy[.runnerLogs].isOn = false
     #expect(policy.summary(runsCommands: true).hasPrefix(
-      "Every night at 3:00 AM, Vassoura cleans Xcode build output over 40 GB and package downloads over 10 GB."
+      """
+      Every night at \(AutomationPolicy.time(3)), Vassoura cleans Xcode build output over 40 GB and package \
+      downloads over 10 GB.
+      """
     ))
   }
 }

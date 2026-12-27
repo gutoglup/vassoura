@@ -31,6 +31,8 @@ public struct AppFeature {
     public var scanFailed = false
     /// The steps to turn on Full Disk Access.
     public var isShowingAccessGuide = false
+    /// The optional step of the first run.
+    @Presents public var aiSetup: AISettingsFeature.State?
     /// The App Store edition: Full Disk Access doesn't exist there.
     public var isSandboxed = false
 
@@ -87,6 +89,8 @@ public struct AppFeature {
     case diskAccessChecked(DiskAccessStatus)
     case openDiskAccessSettingsTapped
     case accessGuideTapped
+    case setUpAITapped
+    case aiSetup(PresentationAction<AISettingsFeature.Action>)
     /// "Not Now", or the sheet closed.
     case accessGuideDismissed
     case cancelScanTapped
@@ -165,6 +169,18 @@ public struct AppFeature {
           await diskAccess.openSettings()
         }
 
+      case .folders(.measureLibrariesTapped):
+        @Shared(.appStorage("measuresMediaLibraries")) var isAskedFor = false
+        $isAskedFor.withLock { $0 = true }
+        return startScan(&state)
+
+      case .setUpAITapped:
+        state.aiSetup = AISettingsFeature.State()
+        return .none
+
+      case .aiSetup:
+        return .none
+
       case .accessGuideTapped:
         state.isShowingAccessGuide = true
         return .none
@@ -239,6 +255,9 @@ public struct AppFeature {
     .ifLet(\.$folderAccess, action: \.folderAccess) {
       FolderAccessFeature()
     }
+    .ifLet(\.$aiSetup, action: \.aiSetup) {
+      AISettingsFeature()
+    }
   }
 
   private func refreshHistory(_ state: State) -> Effect<Action> {
@@ -285,9 +304,11 @@ public struct AppFeature {
   /// What a full scan reads, or `nil` if the sandbox allows none of it.
   private func scanRequest(_ state: State) -> ScanRequest? {
     // With Full Disk Access nothing is asked, so everything is measured.
-    let lacksAccess = state.diskAccess != .granted
+    // Asking to measure the libraries is accepting the question too.
+    @Shared(.appStorage("measuresMediaLibraries")) var isAskedFor = false
+    let lacksAccess = state.diskAccess != .granted && !isAskedFor
     guard state.isSandboxed else {
-      return ScanRequest(root: state.lastScan?.root ?? homeFolder(), skipsPhotoLibraries: lacksAccess)
+      return ScanRequest(root: state.lastScan?.root ?? homeFolder(), skipsMediaLibraries: lacksAccess)
     }
     let home = homeFolder()
     let names = home.standardizedFileURL.pathComponents
@@ -298,7 +319,7 @@ public struct AppFeature {
     let pictures = ScanRequest.picturesFolder(in: home).standardizedFileURL.pathComponents
     let choseSo = granted.contains { $0.standardizedFileURL.pathComponents == pictures }
     return ScanRequest(
-      root: home, onlyFolders: isWhole ? nil : granted, skipsPhotoLibraries: lacksAccess && !choseSo
+      root: home, onlyFolders: isWhole ? nil : granted, skipsMediaLibraries: lacksAccess && !choseSo
     )
   }
 

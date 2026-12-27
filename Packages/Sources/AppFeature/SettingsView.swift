@@ -25,11 +25,12 @@ public struct SettingsRootView: View {
     TabView {
       Tab("General", systemImage: "gearshape") {
         VStack(spacing: 0) {
+          // Only the sandboxed edition has folders to choose.
           if folderAccess.isSandboxed() {
             FolderAccessView(store: access, isSheet: false)
-          } else {
-            ContentUnavailableView("Nothing to set yet", systemImage: "gearshape")
+              .frame(height: 360)
           }
+          GeneralSettingsView()
           Text(Edition.current(isSandboxed: folderAccess.isSandboxed()).title)
             .detailStyle()
             .padding(Spacing.large)
@@ -46,14 +47,26 @@ public struct SettingsRootView: View {
   }
 }
 
-/// The alerts part of Automation: for now, the limit the menu bar warns below.
-struct AlertSettingsView: View {
+/// Notifications, and what few people need.
+struct GeneralSettingsView: View {
   @Environment(\.openWindow) private var openWindow
   @Shared(.appStorage("lowSpaceLimitGB")) private var limitGB = 20
   @Shared(.appStorage("weeklyReport")) private var isReportOn = true
 
   var body: some View {
-    Section("Alerts") {
+    Form {
+      notifications
+      Section("Advanced") {
+        Text("For a Mac that runs GitHub Actions jobs: what the runner takes up, and a history of jobs.")
+          .detailStyle()
+        Button("GitHub Actions Runner…") { openWindow(id: RunnerRootView.windowID) }
+      }
+    }
+    .formStyle(.grouped)
+  }
+
+  private var notifications: some View {
+    Section("Notifications") {
       Picker("Low disk space", selection: Binding($limitGB)) {
         ForEach(MenuBarFeature.limits, id: \.self) { limit in
           Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
@@ -65,15 +78,8 @@ struct AlertSettingsView: View {
         Text("Notifications are off for Vassoura. Allow them in System Settings, Notifications.")
           .detailStyle()
       }
-    }
-    Section("Weekly report") {
       Toggle("Notify me once a week of what was cleaned automatically", isOn: Binding($isReportOn))
       Button("Show Report…") { openWindow(id: WeeklyReportRootView.windowID) }
-    }
-    Section("Self-hosted runner") {
-      Text("For a Mac that runs GitHub Actions jobs: what the runner takes up, and a history of jobs.")
-        .detailStyle()
-      Button("GitHub Actions Runner…") { openWindow(id: RunnerRootView.windowID) }
     }
   }
 }

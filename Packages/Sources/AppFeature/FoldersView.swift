@@ -17,6 +17,9 @@ struct FoldersView: View {
   var body: some View {
     content
       .toolbar { tools }
+      .onChange(of: reduceMotion, initial: true) {
+        folders.send(.animationChanged(!reduceMotion))
+      }
       .onChange(of: store.lastScan?.updatedAt, initial: true) {
         folders.send(.scanChanged)
       }
@@ -52,9 +55,10 @@ struct FoldersView: View {
         store.send(.cancelScanTapped)
       }
     } else {
-      WelcomeView(scanFailed: store.scanFailed, isBroomHeld: store.isShowingAccessGuide) {
-        store.send(.scanButtonTapped)
-      }
+      WelcomeView(
+        scanFailed: store.scanFailed, isBroomHeld: store.isShowingAccessGuide,
+        scan: { store.send(.scanButtonTapped) }, setUpAI: { store.send(.setUpAITapped) }
+      )
     }
   }
 
@@ -78,17 +82,21 @@ struct FoldersView: View {
             motion: motion
           )
             .tag(row.path)
+            .rowReveal(row.motion, animation: motion)
         }
       }
-      // Opening a folder and its details. Still with Reduce Motion.
-      .animation(motion, value: folders.rows.map(\.id))
+      // Rows are only as tall as what they show, so one can shrink to nothing.
+      .environment(\.defaultMinListRowHeight, 1)
+      // Opening the details. Still with Reduce Motion.
       .animation(motion, value: folders.selection)
       .onKeyPress(.rightArrow) { setSelection(open: true) }
       .onKeyPress(.leftArrow) { setSelection(open: false) }
     }
   }
 
-  private var motion: Animation? { reduceMotion ? nil : .easeOut(duration: 0.18) }
+  private var motion: Animation? {
+    reduceMotion ? nil : .easeOut(duration: FoldersFeature.motionDuration / .seconds(1))
+  }
 
   /// Arrow keys open and close the selected folder, as in Finder.
   private func setSelection(open: Bool) -> KeyPress.Result {
@@ -260,6 +268,8 @@ private struct TreeRow: View {
 
   /// Its size isn't known: say why instead of showing zero.
   private var unreadableSummary: String {
+    // A library left unread on purpose, not for lack of access.
+    if isMediaLibrary(row.path) { return String(localized: "Not measured") }
     let owner = row.verdict.owner ?? String(localized: "Unknown origin")
     return isLimited
       ? String(localized: "\(owner) · skipped, needs Full Disk Access")
@@ -313,6 +323,11 @@ private struct FolderDetail: View {
           command, label: "Official command",
           note: command.contains("<") ? "Replace the part in angle brackets before running it." : nil
         ) { store.send(.copyCommandTapped(command)) }
+      }
+      if row.isUnreadable, isMediaLibrary(row.path) {
+        Text("Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission.")
+          .detailStyle()
+        Button("Measure Media Libraries") { store.send(.measureLibrariesTapped) }
       }
       GuessSection(
         status: guessStatus,
