@@ -24,7 +24,7 @@ Each build has its own icon, and Settings names the edition:
 | --- | --- | --- |
 | Mac App Store | `AppIcon`, teal | The Release default |
 | Direct download | `AppIconDirect`, violet | Build Release with `ASSETCATALOG_COMPILER_APPICON_NAME=AppIconDirect` |
-| Development | `AppIconDev`, blueprint with `DEV` | `Config/Debug.xcconfig` |
+| Development | `AppIconDev`, the broom on a blueprint | `Config/Debug.xcconfig` |
 
 Publishing either one needs the paid Apple Developer Program.
 
