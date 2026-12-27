@@ -2,22 +2,125 @@
   <img src="docs/images/icon.png" width="128" alt="Vassoura app icon">
 </p>
 
-# Vassoura
+<h1 align="center">Vassoura</h1>
+
+<p align="center">
+  <b>Get your Mac's disk space back, and know what you're removing before it goes.</b><br>
+  A native macOS cleaner made for developers and self-hosted CI machines.
+</p>
+
+<p align="center">
+  <a href="https://github.com/gutoglup/vassoura/actions/workflows/ci.yml"><img src="https://github.com/gutoglup/vassoura/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/macOS-26%2B-000000?logo=apple" alt="macOS 26 or later">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-PolyForm%20Strict-blue" alt="PolyForm Strict license"></a>
+</p>
+
+<p align="center">
+  <a href="#get-vassoura"><b>Get Vassoura</b></a> ·
+  <a href="#what-it-finds">What it finds</a> ·
+  <a href="#you-stay-in-control">Is it safe?</a> ·
+  <a href="#questions">Questions</a>
+</p>
 
 ![The Sweep screen: two old node_modules folders marked "Can sweep" and a CI work folder marked "Review"](docs/images/sweep.png)
 
-A native macOS app that shows what is taking up space on your disk and
-suggests what is safe to remove: caches, build folders, simulators,
-`node_modules` you haven't touched in months, CI runner leftovers and more.
+Xcode build output, simulators, package caches and forgotten `node_modules`
+pile up quietly. Vassoura (Portuguese for **broom**) shows where the space went,
+explains each folder in plain words and lets you sweep what you choose.
 
-*Vassoura* is Portuguese for **broom**: it sweeps up what's left over.
+- **See it all in one list.** Size, owner app, last use and a status for each
+  folder: *Can sweep*, *Review* or *Protected*.
+- **Judged by real use.** A project's `node_modules` is measured by when you
+  last worked on the project, not by the folder's own dates.
+- **Friendly to CI.** Shows what a GitHub Actions runner takes up, and cleans
+  nothing while a job runs.
+- **Native and private.** SwiftUI, a menu bar item, English and Brazilian
+  Portuguese, and no analytics or telemetry.
 
-> **Status:** early development. The scan, the cleanup, the AI providers and
-> the menu bar item work; there is no release to download yet, so
-> [build it from source](#build-from-source). Vassoura will be distributed on
-> the Mac App Store ([what that changes](docs/distribution.md)).
+## Get Vassoura
 
-## How the AI works
+> **There is no download yet.** Vassoura is in early development. To be told
+> about the first release, click **Watch → Custom → Releases** at the top of
+> this page. Today you can [build it from source](#for-developers).
+
+Two editions are planned: a notarized direct download and a sandboxed Mac App
+Store version ([how they differ](docs/distribution.md)).
+
+## What it finds
+
+| | Examples |
+| --- | --- |
+| **Xcode** | DerivedData, device support files, archives |
+| **Simulators** | Caches, devices, old runtimes |
+| **JavaScript** | Old `node_modules`; npm, pnpm and Yarn caches |
+| **Other tools** | Homebrew, CocoaPods, Gradle, Kotlin/Native, Android virtual devices, Docker data |
+| **CI** | Self-hosted runner workspaces and logs |
+
+Rules are plain JSON files. Missing one?
+[Suggest it](https://github.com/gutoglup/vassoura/issues/new?template=new_rule.yml).
+
+Also included: **history** (what grew between two scans, with a report to
+export), **low space alerts** and an optional **scheduled cleanup**.
+
+## You stay in control
+
+- **You review before anything goes.** The one exception is the scheduled
+  cleanup, which is off until you turn it on and is limited to Xcode build
+  output, package downloads and runner logs.
+- **Your files are off limits.** Documents, photos, mail, keychains and iCloud
+  are *Protected* and never offered.
+- **Simulate first.** See how much you'd get back without removing anything.
+- **You pick how.** Move to Trash, run the tool's own cleanup command, or delete
+  permanently with a clear warning.
+- **Everything is recorded,** and the code is here for you to read.
+
+## Questions
+
+**Is it free?** The source is free for noncommercial use under the
+[license](#license). It is source-available, not open source.
+
+**Does anything leave my Mac?** Not unless you set up an AI provider that is
+outside it. Then only folder metadata is sent, never file contents.
+
+**Why does it ask for Full Disk Access?** To measure the whole disk. Without it
+the app works in a limited mode and tells you which folders it skipped. The App
+Store edition asks you to pick folders instead.
+
+**Do I need AI?** No. It only explains folders that no rule recognizes, and it
+never selects or removes anything.
+
+## For developers
+
+<details>
+<summary><b>Build from source</b></summary>
+
+Requires macOS 26 Tahoe or later and Xcode 26 or later.
+
+```sh
+git clone https://github.com/gutoglup/vassoura.git
+cd vassoura
+./scripts/bootstrap.sh            # enables the secret-scanning git hook
+open Vassoura.xcworkspace         # then Run the "Vassoura" scheme
+```
+
+Run the tests from the command line:
+
+```sh
+swift test --package-path Packages
+```
+
+The app is signed to run locally by default. To sign with your own Apple
+Developer team, copy `Config/Secrets.example.xcconfig` to
+`Config/Secrets.xcconfig` (git-ignored) and fill in your team ID.
+
+Vassoura asks for **Full Disk Access** to measure the whole disk. Without
+it, the app runs in a limited mode and tells you which folders it skipped.
+
+</details>
+
+<details>
+<summary><b>How the optional AI works, with eval results</b></summary>
 
 - **One interface, three kinds of provider:** Claude API, any OpenAI-compatible server (Ollama, LM Studio) and Apple's on-device model.
 - **Structured outputs:** answers must match a JSON schema. Refusals and cut-off answers are treated as "no answer", never guessed.
@@ -46,51 +149,10 @@ not been measured yet. To run Apple's model on your Mac:
 VASSOURA_MODEL_TESTS=1 swift test --package-path Packages --filter RealAppleModel
 ```
 
-## What it does
+</details>
 
-- **One list, not a mosaic.** Every folder in a plain list with its size, owner
-  app, last use and a status: *Can sweep*, *Review* or *Protected*.
-- **Real last use.** A project's `node_modules` is judged by when you last
-  worked on the project, not by the folder's own dates.
-- **Developer and CI folders recognized.** DerivedData, simulators, Gradle,
-  Kotlin/Native, CocoaPods, Homebrew and self-hosted runner workspaces are
-  covered by rules.
-- **Safe by default.** Nothing is removed without your review, protected
-  folders are never offered, and every cleanup is recorded.
-- **History.** What grew and what shrank between two scans, and a report to
-  export.
-- **Menu bar.** Free space at a glance, and a notification when it runs low.
-- **Self-hosted runner.** What a GitHub Actions runner takes up, and its jobs
-  per repository. Nothing is cleaned while a job runs.
-
-## Requirements
-
-- macOS 26 Tahoe or later
-- Xcode 26 or later (to build)
-
-## Build from source
-
-```sh
-git clone https://github.com/gutoglup/vassoura.git
-cd vassoura
-./scripts/bootstrap.sh            # enables the secret-scanning git hook
-open Vassoura.xcworkspace         # then Run the "Vassoura" scheme
-```
-
-The project has 213 tests. Run them from the command line:
-
-```sh
-swift test --package-path Packages
-```
-
-The app is signed to run locally by default. To sign with your own Apple
-Developer team, copy `Config/Secrets.example.xcconfig` to
-`Config/Secrets.xcconfig` (git-ignored) and fill in your team ID.
-
-Vassoura asks for **Full Disk Access** to measure the whole disk. Without
-it, the app runs in a limited mode and tells you which folders it skipped.
-
-## Command line and MCP server
+<details>
+<summary><b>Command line and MCP server</b></summary>
 
 The same scan, rules and cleanup are available as `vassoura`. The app doesn't
 install it: build it from source.
@@ -115,7 +177,10 @@ client uses.** For Claude Code:
 claude mcp add vassoura -- /path/to/vassoura mcp --root ~/Library/Developer
 ```
 
-## Project layout
+</details>
+
+<details>
+<summary><b>Project layout</b></summary>
 
 ```
 App/                  macOS app: entry point only
@@ -140,6 +205,8 @@ Packages/             one Swift package, independent modules
 
 Features depend on kits; kits never depend on features or SwiftUI. State
 lives in [The Composable Architecture](https://github.com/pointfreeco/swift-composable-architecture).
+
+</details>
 
 ## Secrets
 
