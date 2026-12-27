@@ -7,6 +7,7 @@ import SwiftUI
 struct GuessSection: View {
   let status: GuessFeature.Status
   let ask: () -> Void
+  let showSent: () -> Void
 
   var body: some View {
     switch status {
@@ -15,9 +16,13 @@ struct GuessSection: View {
     case .available:
       Button("Ask AI…", action: ask)
     case .asking:
-      HStack(spacing: Spacing.small) {
-        ProgressView().controlSize(.small)
-        Text("Asking…").detailStyle()
+      // About the height of an answer, so the list moves once.
+      card(minHeight: Spacing.xLarge * 5) {
+        HStack(spacing: Spacing.small) {
+          badge
+          ProgressView().controlSize(.small)
+          Text("Asking…").detailStyle()
+        }
       }
     case let .failed(message):
       HStack(spacing: Spacing.small) {
@@ -32,45 +37,71 @@ struct GuessSection: View {
     }
   }
 
+  private var badge: some View {
+    Label("AI guess", systemImage: "sparkle")
+      .font(Typography.badge)
+      .padding(.horizontal, Spacing.small)
+      .padding(.vertical, Spacing.xSmall / 2)
+      .overlay(Capsule().strokeBorder(Palette.secondaryText, style: StrokeStyle(lineWidth: 1, dash: [3])))
+  }
+
+  private func card(minHeight: CGFloat? = nil, @ViewBuilder _ content: () -> some View) -> some View {
+    VStack(alignment: .leading, spacing: Spacing.medium, content: content)
+      .padding(Spacing.medium)
+      .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .topLeading)
+      .background(Palette.rowBackground, in: RoundedRectangle(cornerRadius: Spacing.small))
+      .overlay(RoundedRectangle(cornerRadius: Spacing.small).strokeBorder(Palette.separator))
+  }
+
   private func guess(_ answer: Classification, _ record: SentRecord) -> some View {
-    VStack(alignment: .leading, spacing: Spacing.xSmall) {
-      Divider()
+    card {
       HStack(spacing: Spacing.small) {
-        Label("AI guess", systemImage: "sparkle")
-          .font(Typography.badge)
-          .padding(.horizontal, Spacing.small)
-          .padding(.vertical, Spacing.xSmall / 2)
-          .overlay(Capsule().strokeBorder(Palette.secondaryText, style: StrokeStyle(lineWidth: 1, dash: [3])))
+        badge
         Text("From \(record.provider.title), \(record.date.formatted(RelativeDate.style)). It can be wrong.")
           .detailStyle()
       }
       Text(answer.explanation)
         .font(Typography.rowDetail)
-      Grid(alignment: .leading, horizontalSpacing: Spacing.large) {
+        .fixedSize(horizontal: false, vertical: true)
+      Grid(alignment: .leading, horizontalSpacing: Spacing.large, verticalSpacing: Spacing.small) {
         GridRow {
-          Text("Owner").detailStyle()
-          Text(answer.owner ?? String(localized: "Unknown")).font(Typography.rowDetail)
+          Text("Created by").detailStyle()
+          Text(answer.owner ?? String(localized: "Not identified")).font(Typography.rowDetail)
         }
         GridRow {
-          Text("Confidence").detailStyle()
-          Text(answer.confidenceWord.capitalized).font(Typography.rowDetail)
+          Text("Confidence of the guess").detailStyle()
+          ConfidenceBar(answer.confidenceLevel, word: answer.confidenceWord.capitalized)
         }
       }
-      Text("The folder stays marked Review and is never selected for you.")
-        .detailStyle()
+      HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
+        Text("The folder stays marked Review and is never selected for you.")
+          .detailStyle()
+        Spacer(minLength: Spacing.medium)
+        Button("What Was Sent…", action: showSent)
+          .buttonStyle(.link)
+          .font(Typography.rowDetail)
+      }
     }
   }
 }
 
 extension Classification {
+  var confidenceLevel: ConfidenceBar.Level {
+    confidence < 0.4 ? .low : confidence < 0.75 ? .medium : .high
+  }
+
   var confidenceWord: String {
-    confidence < 0.4 ? String(localized: """
+    switch confidenceLevel {
+    case .low: String(localized: """
       low
-      """) : confidence < 0.75 ? String(localized: """
+      """)
+    case .medium: String(localized: """
       medium
-      """) : String(localized: """
+      """)
+    case .high: String(localized: """
       high
       """)
+    }
   }
 }
 

@@ -226,7 +226,7 @@ private struct TreeRow: View {
 
   /// Its size isn't known: say why instead of showing zero.
   private var unreadableSummary: String {
-    let owner = row.verdict.owner ?? String(localized: "Unknown owner")
+    let owner = row.verdict.owner ?? String(localized: "Unknown origin")
     return isLimited
       ? String(localized: "\(owner) · skipped, needs Full Disk Access")
       : String(localized: "\(owner) · couldn't be read")
@@ -277,13 +277,14 @@ private struct FolderDetail: View {
             .textSelection(.enabled)
         }
       }
-      GuessSection(status: store.guess.status) { store.send(.guess(.askTapped)) }
+      GuessSection(
+        status: store.guess.status,
+        ask: { store.send(.guess(.askTapped)) },
+        showSent: { openWindow(id: SentLogRootView.windowID) }
+      )
       HStack {
         Button("Reveal in Finder") { store.send(.revealTapped(row.url)) }
         Button("Copy Path") { store.send(.copyPathTapped(row.url)) }
-        if case .answered = store.guess.status {
-          Button("What Was Sent…") { openWindow(id: SentLogRootView.windowID) }
-        }
       }
     }
     .padding(.leading, Spacing.xLarge)

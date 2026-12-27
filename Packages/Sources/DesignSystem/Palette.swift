@@ -42,6 +42,12 @@ public enum Palette {
   public static let reviewFill = Color.hex(light: 0xF3EAE1, dark: 0x392E25)
   public static let protectedFill = Color.hex(light: 0xECEDEE, dark: 0x393A3F)
 
+  /// Confidence of an AI guess: low, medium and high. Filled shapes only, always
+  /// beside the word, so color is never the only signal.
+  public static let confidenceLow = Color(nsColor: .systemRed)
+  public static let confidenceMedium = Color(nsColor: .systemOrange)
+  public static let confidenceHigh = Color(nsColor: .systemGreen)
+
   public static let primaryText = Color(nsColor: .labelColor)
   public static let secondaryText = Color(nsColor: .secondaryLabelColor)
   public static let separator = Color(nsColor: .separatorColor)

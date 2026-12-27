@@ -63,7 +63,7 @@ public struct FolderRow: View {
 
   private var details: String {
     if let summary { return summary }
-    let ownerText = owner ?? String(localized: "Unknown owner")
+    let ownerText = owner ?? String(localized: "Unknown origin")
     guard let lastUsed else { return ownerText }
     let relative = lastUsed.formatted(RelativeDate.style)
     return String(localized: "\(ownerText) · used \(relative)")
