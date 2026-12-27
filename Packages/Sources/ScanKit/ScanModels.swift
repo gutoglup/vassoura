@@ -12,22 +12,38 @@ public struct ScanRequest: Equatable, Sendable {
   /// When set, only these folders inside `root` are read, and the folders
   /// leading to them hold nothing else. For an app that may not list `root`.
   public var onlyFolders: [URL]?
+  /// Leaves photo libraries unread, and reports them as not readable. macOS
+  /// asks the person for Photos access when an app without Full Disk Access
+  /// reads one.
+  public var skipsPhotoLibraries: Bool
 
   public init(
     root: URL,
     maxConcurrentReads: Int = Self.defaultConcurrency,
     crossesVolumes: Bool = false,
-    onlyFolders: [URL]? = nil
+    onlyFolders: [URL]? = nil,
+    skipsPhotoLibraries: Bool = false
   ) {
     self.root = root
     self.maxConcurrentReads = max(1, maxConcurrentReads)
     self.crossesVolumes = crossesVolumes
     self.onlyFolders = onlyFolders
+    self.skipsPhotoLibraries = skipsPhotoLibraries
+  }
+
+  /// Where macOS keeps the photo library of the person whose home this is.
+  public static func picturesFolder(in home: URL) -> URL {
+    home.appending(path: "Pictures", directoryHint: .isDirectory)
   }
 
   public static var defaultConcurrency: Int {
     min(8, max(2, ProcessInfo.processInfo.activeProcessorCount))
   }
+}
+
+/// Whether a folder of this name is a photo library.
+func isPhotoLibrary(_ name: String) -> Bool {
+  name.lowercased().hasSuffix(".photoslibrary")
 }
 
 /// A folder with the files directly inside it.
