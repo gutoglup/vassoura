@@ -71,6 +71,52 @@ struct FoldersFeatureTests {
     #expect(store.state.rows.map(\.name) == ["Projects"])
   }
 
+  @Test func openedAndClosedRowsTakeTimeToComeAndGo() async {
+    let child = folder("app", bytes: 5, daysAgo: 1)
+    let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
+    store.dependencies.scanIndex.children = { _ in [child] }
+    let clock = TestClock()
+    store.dependencies.continuousClock = clock
+    await store.send(.scanChanged)
+    await store.send(.animationChanged(true))
+
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenLoaded)
+    #expect(store.state.rows.map(\.motion) == [nil, .entering])
+    await clock.advance(by: FoldersFeature.motionDuration)
+    await store.receive(\.opened)
+    #expect(store.state.rows.map(\.motion) == [nil, nil])
+
+    await store.send(.disclosureTapped(["Projects"]))
+    #expect(store.state.rows.map(\.motion) == [nil, .leaving])
+    #expect(store.state.rows.first?.isExpanded == false)
+    await clock.advance(by: FoldersFeature.motionDuration)
+    await store.receive(\.closed)
+    #expect(store.state.rows.map(\.name) == ["Projects"])
+  }
+
+  @Test func openingAgainWhileClosingKeepsTheRows() async {
+    let child = folder("app", bytes: 5, daysAgo: 1)
+    let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
+    store.dependencies.scanIndex.children = { _ in [child] }
+    let clock = TestClock()
+    store.dependencies.continuousClock = clock
+    await store.send(.scanChanged)
+    await store.send(.animationChanged(true))
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenLoaded)
+
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenLoaded)
+    await clock.advance(by: FoldersFeature.motionDuration)
+    await store.receive(\.opened)
+    await store.finish()
+    #expect(store.state.rows.map(\.name) == ["Projects", "app"])
+    #expect(store.state.rows.map(\.motion) == [nil, nil])
+    #expect(store.state.rows.first?.isExpanded == true)
+  }
+
   @Test func filtersCombineAndKeepTheWayToAMatch() async {
     let store = store([
       folder("Projects", bytes: 90, daysAgo: 1, children: 1),

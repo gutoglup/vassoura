@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import DesignSystem
 import Foundation
 import RulesKit
 import ScanKit
@@ -18,6 +19,8 @@ public struct FoldersFeature {
     public var project: NodeProject?
     public var isExpandable: Bool
     public var isExpanded: Bool
+    /// Set for the short time a row takes to come or go.
+    public var motion: RowMotion?
     public var isUnreadable = false
 
     public var id: Path { path }
@@ -28,11 +31,20 @@ public struct FoldersFeature {
   /// Age from which a folder counts as old.
   public static let oldAfter: TimeInterval = 30 * 24 * 60 * 60
 
+  /// How long a row takes to grow in or shrink out.
+  public static let motionDuration = Duration.milliseconds(180)
+
   @ObservableState
   public struct State: Equatable {
     public var scan: IndexedScan?
     public var children: [Path: [IndexedFolder]] = [:]
     public var expanded: Set<Path> = []
+    /// Whether rows take time to come and go. Off with Reduce Motion.
+    public var isAnimated = false
+    /// Folders just opened by hand, whose rows are still growing in.
+    public var opening: Set<Path> = []
+    /// Folders just closed by hand, whose rows stay until they have shrunk.
+    public var closing: Set<Path> = []
     public var selection: Path?
     public var onlySweepable = false
     public var onlyOld = false
@@ -81,6 +93,9 @@ public struct FoldersFeature {
     case projectsInspected
     case filtersTurnedOff
     case disclosureTapped(Path)
+    case animationChanged(Bool)
+    case opened(Path)
+    case closed(Path)
     case rowSelected(Path?)
     case onlySweepableToggled(Bool)
     case onlyOldToggled(Bool)
@@ -98,6 +113,7 @@ public struct FoldersFeature {
   @Dependency(\.volume) var volume
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
+  @Dependency(\.continuousClock) var clock
 
   private enum CancelID { case search }
 
@@ -133,7 +149,7 @@ public struct FoldersFeature {
       case let .childrenLoaded(path, folders):
         state.children[path] = folders
         rebuild(&state)
-        return .none
+        return state.opening.contains(path) ? settle(path, opening: true) : .none
 
       case let .sweepableFound(found):
         state.sweepable = found
@@ -158,15 +174,40 @@ public struct FoldersFeature {
         return .none
 
       case let .disclosureTapped(path):
-        if state.isOpen(path) {
-          state.expanded.remove(path)
-          state.revealed.remove(path)
+        // Tapped again while closing: it grows back from where it is.
+        let wasClosing = state.closing.remove(path) != nil
+        if !wasClosing, state.isOpen(path) {
+          state.opening.remove(path)
+          guard state.isAnimated else {
+            close(path, &state)
+            return .none
+          }
+          state.closing.insert(path)
           rebuild(&state)
-          return .none
+          return settle(path, opening: false)
         }
         state.expanded.insert(path)
+        if state.isAnimated { state.opening.insert(path) }
         rebuild(&state)
-        return load(path)
+        // Rows already read appear now. Others start their time when they arrive.
+        let growing: Effect<Action> = state.isAnimated && state.children[path] != nil
+          ? settle(path, opening: true)
+          : .cancel(id: Motion(path: path))
+        return .merge(growing, load(path))
+
+      case let .animationChanged(isAnimated):
+        state.isAnimated = isAnimated
+        return .none
+
+      case let .opened(path):
+        state.opening.remove(path)
+        rebuild(&state)
+        return .none
+
+      case let .closed(path):
+        state.closing.remove(path)
+        close(path, &state)
+        return .none
 
       case let .rowSelected(path):
         state.selection = path
@@ -297,8 +338,10 @@ public struct FoldersFeature {
     folders.flatMap { folder -> [Row] in
       let path = parent + [folder.name]
       let folderURL = url.appending(path: folder.name, directoryHint: .isDirectory)
-      let isExpanded = state.isOpen(path)
-      let inside = isExpanded
+      let isOpen = state.isOpen(path)
+      // A closing folder already shows as closed, with its rows still there.
+      let isExpanded = isOpen && !state.closing.contains(path)
+      let inside = isOpen
         ? rows(of: state.children[path] ?? [], under: path, at: folderURL, state: state, now: now)
         : []
       var verdict = rules.verdict(folderURL)
@@ -319,11 +362,40 @@ public struct FoldersFeature {
         project: project,
         isExpandable: folder.childCount > 0,
         isExpanded: isExpanded,
+        motion: motion(of: path, state),
         isUnreadable: folder.isUnreadable
       )
       let passes = (!state.onlySweepable || row.verdict.status == .canSweep)
         && (!state.onlyOld || isOld(row.lastUsed, now: now))
       return passes || !inside.isEmpty ? [row] + inside : []
     }
+  }
+}
+
+/// Rows that take time to come and go.
+extension FoldersFeature {
+  private struct Motion: Hashable {
+    let path: Path
+  }
+
+  private func close(_ path: Path, _ state: inout State) {
+    state.expanded.remove(path)
+    state.revealed.remove(path)
+    rebuild(&state)
+  }
+
+  /// A newer tap on the same folder replaces what was waiting.
+  private func settle(_ path: Path, opening: Bool) -> Effect<Action> {
+    .run { [clock] send in
+      try await clock.sleep(for: Self.motionDuration)
+      await send(opening ? .opened(path) : .closed(path))
+    }
+    .cancellable(id: Motion(path: path), cancelInFlight: true)
+  }
+
+  private func motion(of path: Path, _ state: State) -> RowMotion? {
+    let ancestors = (1..<path.count).map { Array(path.prefix($0)) }
+    if ancestors.contains(where: state.closing.contains) { return .leaving }
+    return ancestors.contains(where: state.opening.contains) ? .entering : nil
   }
 }
