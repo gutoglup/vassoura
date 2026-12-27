@@ -31,6 +31,8 @@ public struct AppFeature {
     public var scanFailed = false
     /// The steps to turn on Full Disk Access.
     public var isShowingAccessGuide = false
+    /// The optional step of the first run.
+    @Presents public var aiSetup: AISettingsFeature.State?
     /// The App Store edition: Full Disk Access doesn't exist there.
     public var isSandboxed = false
 
@@ -87,6 +89,8 @@ public struct AppFeature {
     case diskAccessChecked(DiskAccessStatus)
     case openDiskAccessSettingsTapped
     case accessGuideTapped
+    case setUpAITapped
+    case aiSetup(PresentationAction<AISettingsFeature.Action>)
     /// "Not Now", or the sheet closed.
     case accessGuideDismissed
     case cancelScanTapped
@@ -165,6 +169,13 @@ public struct AppFeature {
           await diskAccess.openSettings()
         }
 
+      case .setUpAITapped:
+        state.aiSetup = AISettingsFeature.State()
+        return .none
+
+      case .aiSetup:
+        return .none
+
       case .accessGuideTapped:
         state.isShowingAccessGuide = true
         return .none
@@ -238,6 +249,9 @@ public struct AppFeature {
     }
     .ifLet(\.$folderAccess, action: \.folderAccess) {
       FolderAccessFeature()
+    }
+    .ifLet(\.$aiSetup, action: \.aiSetup) {
+      AISettingsFeature()
     }
   }
 
