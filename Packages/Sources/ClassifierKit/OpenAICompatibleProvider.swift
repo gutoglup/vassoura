@@ -9,6 +9,7 @@ public struct OpenAICompatibleProvider: AIProvider {
   private let server: OpenAIServer
   private let key: APIKey?
   private let send: HTTP.Transport
+  private let language: String
 
   /// Local servers need no `key`.
   public init(server: OpenAIServer, key: APIKey? = nil) {
@@ -17,7 +18,11 @@ public struct OpenAICompatibleProvider: AIProvider {
     self.init(server: server, key: key, send: send)
   }
 
-  init(server: OpenAIServer, key: APIKey?, send: @escaping HTTP.Transport) {
+  init(
+    server: OpenAIServer, key: APIKey?, language: String = AnswerLanguage.current,
+    send: @escaping HTTP.Transport
+  ) {
+    self.language = language
     self.server = server
     self.key = key
     self.send = send
@@ -71,7 +76,7 @@ extension OpenAICompatibleProvider {
       "model": server.model,
       "stream": false,
       "messages": [
-        ["role": "system", "content": ModelPrompt.instructions],
+        ["role": "system", "content": ModelPrompt.instructions(in: language)],
         ["role": "user", "content": try ModelPrompt.message(for: card)],
       ],
       "response_format": [

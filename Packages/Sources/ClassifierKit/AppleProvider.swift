@@ -37,7 +37,8 @@ public struct AppleProvider: AIProvider {
     var explanation: String
   }
 
-  static let instructions = """
+  static func instructions(in language: String = AnswerLanguage.current) -> String {
+    """
     You identify folders found on a Mac from their metadata. You never see file contents.
     Say which app or tool created the folder and what it holds:
     cache: downloaded or computed copies that come back by themselves.
@@ -50,7 +51,9 @@ public struct AppleProvider: AIProvider {
     When in doubt, answer unknown and not safe to delete.
     The owner is the product name as people say it, such as "Docker", never a bundle identifier \
     or a folder name. Leave it empty if you are not sure.
+    \(AnswerLanguage.instruction(language))
     """
+  }
 
   /// Changes with macOS, because the model does: use it to key cached answers.
   public static var name: String {
@@ -71,7 +74,7 @@ public struct AppleProvider: AIProvider {
   @Sendable
   private static func askTheModel(_ prompt: String) async throws -> Answer {
     // A session of its own: no folder is judged by what came before it.
-    try await answer(prompt, in: LanguageModelSession(instructions: instructions))
+    try await answer(prompt, in: LanguageModelSession(instructions: instructions()))
   }
 
   static func answer(_ prompt: String, in session: LanguageModelSession) async throws -> Answer {

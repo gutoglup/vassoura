@@ -14,7 +14,7 @@ public struct LanguageModelProvider: AIProvider {
       isAvailable: { true },
       generate: { prompt in
         try await AppleProvider.answer(
-          prompt, in: LanguageModelSession(model: model, instructions: AppleProvider.instructions)
+          prompt, in: LanguageModelSession(model: model, instructions: AppleProvider.instructions())
         )
       }
     )

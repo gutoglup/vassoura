@@ -132,21 +132,25 @@ extension AIClient: DependencyKey {
   }
 
   /// Who is asked: another provider or model gives answers of its own.
-  private static func asker(_ settings: AISettings) -> String {
-    switch settings.provider {
+  static func asker(_ settings: AISettings, language: String = AnswerLanguage.current) -> String {
+    // An answer in another language is another answer. English adds nothing, so
+    // what was saved before the app asked for a language is still found.
+    let suffix = language.hasPrefix("en") ? "" : "|\(language)"
+    let model = switch settings.provider {
     case .off: ""
     case .apple: AppleProvider.name
     case .openAICompatible: settings.server?.cacheName ?? ""
     case .anthropic: "anthropic/\(settings.claudeModel)"
     }
+    return model + suffix
   }
 
   private static func message(_ card: FolderCard, _ settings: AISettings) throws -> String {
     switch settings.provider {
     case .off: throw ClassifierError.noProvider
-    case .apple: AppleProvider.instructions + "\n\n" + (try AppleProvider.prompt(for: card))
+    case .apple: AppleProvider.instructions() + "\n\n" + (try AppleProvider.prompt(for: card))
     case .openAICompatible, .anthropic:
-      ModelPrompt.instructions + "\n\n" + (try ModelPrompt.message(for: card))
+      ModelPrompt.instructions() + "\n\n" + (try ModelPrompt.message(for: card))
     }
   }
 
