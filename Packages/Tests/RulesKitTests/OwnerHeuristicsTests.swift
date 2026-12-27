@@ -42,6 +42,28 @@ struct OwnerHeuristicsTests {
     #expect(hint("/Users/someone/Projects") == .unrecognized)
   }
 
+  @Test(arguments: [
+    ("/Users/someone/Library/Developer", "Xcode"),
+    ("/Users/someone/Library/Developer/Xcode/UserData", "Xcode"),
+    ("/Users/someone/Library/Developer/CoreSimulator/Temp", "Simulator"),
+    ("/Users/someone/Library/Developer/Something", "Xcode"),
+    ("/Users/someone/.gradle/daemon", "Gradle"),
+    ("/Users/someone/Library/Caches/org.swift.swiftpm", "Swift Package Manager"),
+    ("/Users/someone/actions-runner-2/bin", "GitHub Actions runner"),
+  ])
+  func namesTheToolOfAKnownPlace(path: String, tool: String) {
+    let verdict = hint(path)
+    #expect(verdict.owner == tool)
+    #expect(verdict.status == .review)
+    #expect(verdict.ruleID == nil)
+    #expect(verdict.command == nil)
+  }
+
+  @Test(arguments: ["/Users/someone/Developer/app", "/Users/someone/Xcode", "/Users/someone/Developer/Xcode"])
+  func aPersonsOwnFoldersAreNotTheToolThatSharesTheirName(path: String) {
+    #expect(hint(path).owner == nil)
+  }
+
   /// A hint must never be what gets a folder deleted.
   @Test(arguments: ["tmp", "Caches", "logs", "DerivedData", "com.example.editor"])
   func neverOffersAFolderForSweeping(name: String) {

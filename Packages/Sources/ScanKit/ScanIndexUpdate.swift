@@ -35,7 +35,9 @@ extension ScanIndex {
     // A folder that couldn't be read may be readable now, and says nothing.
     var subtrees = changes.subtrees
     for id in try database.rows("SELECT id FROM folder WHERE unreadable = 1", [], { $0.integer(0) }) {
-      subtrees.insert(try update.path(of: id))
+      // Not a photo library: trying it would ask the person for Photos access.
+      let path = try update.path(of: id)
+      if !isPhotoLibrary(path.last ?? "") { subtrees.insert(path) }
     }
     guard !subtrees.contains([]) else { return .needsFullScan }
 
@@ -77,6 +79,8 @@ private struct Update {
     for name in path {
       guard let id = try child(name, of: ids[ids.count - 1]) else { break }
       ids.append(id)
+      // A library the scan left unread stays unread until the next full scan.
+      if isPhotoLibrary(name), try isUnreadable(id) { return true }
     }
     // A folder not stored yet is found by reading the one above it.
     var readEverything = everything && ids.count == path.count + 1
@@ -142,6 +146,10 @@ private struct Update {
       current = row.1
     }
     return names.reversed()
+  }
+
+  private func isUnreadable(_ id: Int64) throws -> Bool {
+    try database.rows("SELECT unreadable FROM folder WHERE id = ?", [.integer(id)]) { $0.integer(0) }.first == 1
   }
 
   private func child(_ name: String, of parent: Int64) throws -> Int64? {
@@ -282,7 +290,21 @@ private struct Update {
 
   /// Scans a folder that is not stored yet and stores it below `parent`.
   private mutating func add(_ url: URL, to parent: Int64) throws {
-    let tree = try Scanner(request: ScanRequest(root: url)) { _ in }.walk(counted: counted())
+    if isPhotoLibrary(url.lastPathComponent) {
+      try database.run(
+        ScanIndex.insertFolder,
+        ScanIndex.values(
+          of: FolderNode(id: 0, parentID: nil, url: url),
+          id: Int(try database.rows("SELECT MAX(id) FROM folder", [], { $0.integer(0) }).first ?? 0) + 1,
+          parent: Int(parent), name: url.lastPathComponent
+        )
+      )
+      try database.run("UPDATE folder SET unreadable = 1 WHERE id = (SELECT MAX(id) FROM folder)", [])
+      hasChanges = true
+      return
+    }
+    let tree = try Scanner(request: ScanRequest(root: url, skipsPhotoLibraries: true)) { _ in }
+      .walk(counted: counted())
     let first = Int(try database.rows("SELECT MAX(id) FROM folder") { $0.integer(0) }.first ?? 0) + 1
     let insert = try database.prepare(ScanIndex.insertFolder)
     for folder in tree.folders {

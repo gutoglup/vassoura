@@ -15,7 +15,7 @@ struct OwnerHeuristics: Sendable {
     // Nearest first: the folder itself says more than what contains it.
     let names = folder.standardizedFileURL.pathComponents.reversed().filter { $0 != "/" }
     var hinted = verdict
-    hinted.owner = names.lazy.compactMap(owner).first
+    hinted.owner = Self.nearestOwner(names, appName: owner)
     if let kind = names.lazy.compactMap({ Self.kinds[$0.lowercased()] }).first {
       hinted.explanation = String(localized: """
         No rule recognizes this folder, but its path suggests \(String(localized: String.LocalizationValue(kind))). \
@@ -24,6 +24,35 @@ struct OwnerHeuristics: Sendable {
     }
     return hinted
   }
+
+  /// Walks from the folder upwards: at each level, the installed app of a bundle
+  /// identifier, then what the place is known to belong to. `names` are the
+  /// folder's path, nearest first.
+  private static func nearestOwner(_ names: [String], appName: (String) -> String?) -> String? {
+    for (depth, name) in names.enumerated() {
+      if let app = appName(name) { return app }
+      if let tool = tools[name] { return tool }
+      if name.hasPrefix("actions-runner") { return "GitHub Actions runner" }
+      // The folders above this one, nearest first.
+      let parents = names.dropFirst(depth + 1)
+      if parents.starts(with: ["Developer", "Library"]), let tool = developer[name] { return tool }
+      if name == "Developer", parents.first == "Library" { return "Xcode" }
+    }
+    return nil
+  }
+
+  /// Folder names that only one tool uses.
+  private static let tools = [
+    ".android": "Android", ".cocoapods": "CocoaPods", ".docker": "Docker", ".gradle": "Gradle",
+    ".konan": "Kotlin/Native", ".npm": "npm", ".pnpm-store": "pnpm", ".yarn": "Yarn", "Homebrew": "Homebrew",
+    "com.apple.dt.Xcode": "Xcode", "com.docker.docker": "Docker", "org.swift.swiftpm": "Swift Package Manager",
+  ]
+
+  /// What lives in `Library/Developer`.
+  private static let developer = [
+    "CoreSimulator": "Simulator", "Toolchains": "Swift", "Xcode": "Xcode", "XCTestDevices": "Xcode",
+    "XCPGDevices": "Xcode",
+  ]
 
   private static let kinds = [
     "caches": "a cache", "cache": "a cache",
