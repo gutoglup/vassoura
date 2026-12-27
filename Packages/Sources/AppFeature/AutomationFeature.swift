@@ -25,6 +25,7 @@ public struct AutomationFeature {
     case limitChanged(AutomationPolicy.Category, AutomationPolicy.Limit)
     case agentChanged(AgentStatus)
     case agentFailed
+    case openLoginItemsTapped
   }
 
   private enum CancelID { case agent }
@@ -63,6 +64,9 @@ public struct AutomationFeature {
         state.policy[category] = limit
         _ = save(&state)
         return .none
+
+      case .openLoginItemsTapped:
+        return .run { [automation] _ in await automation.openLoginItems() }
 
       case let .agentChanged(status):
         state.needsApproval = status == .needsApproval

@@ -90,6 +90,12 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
 
   public static let hours = [1, 3, 5]
 
+  /// The hour as the person's Mac writes the time.
+  public static func time(_ hour: Int) -> String {
+    let date = Calendar.current.date(from: DateComponents(year: 2001, month: 1, day: 1, hour: hour)) ?? .now
+    return date.formatted(date: .omitted, time: .shortened)
+  }
+
   public var isEnabled = false
   public var frequency = Frequency.everyNight
   public var hour = 3
@@ -123,14 +129,15 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
     case .weeknights: String(localized: "On weeknights")
     case .saturdayNight: String(localized: "Every Saturday night")
     }
+    let time = Self.time(hour)
     guard runsCommands else {
       return String(localized: """
-        \(when) at \(hour):00 AM, Vassoura moves \(list) to the Trash, which frees space once you empty it. It \
+        \(when) at \(time), Vassoura moves \(list) to the Trash, which frees space once you empty it. It \
         skips the night if a runner job is in progress, and skips any app that's open.
         """)
     }
     return String(localized: """
-      \(when) at \(hour):00 AM, Vassoura cleans \(list). It runs the official command when there is one and moves \
+      \(when) at \(time), Vassoura cleans \(list). It runs the official command when there is one and moves \
       the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, \
       and skips any app that's open.
       """)
