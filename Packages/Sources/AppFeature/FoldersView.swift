@@ -73,7 +73,8 @@ struct FoldersView: View {
       List(selection: Binding(get: { folders.selection }, set: { folders.send(.rowSelected($0)) })) {
         ForEach(folders.rows) { row in
           TreeRow(
-            store: folders, row: row, isSelected: folders.selection == row.path, isLimited: store.isLimitedMode
+            store: folders, row: row, isSelected: folders.selection == row.path, isLimited: store.isLimitedMode,
+            motion: motion
           )
             .tag(row.path)
         }
@@ -191,14 +192,18 @@ private struct TreeRow: View {
   let row: FoldersFeature.Row
   let isSelected: Bool
   let isLimited: Bool
+  let motion: Animation?
 
   var body: some View {
-    VStack(alignment: .leading, spacing: Spacing.small) {
+    // No spacing: the detail brings its own, so a closed one takes no room.
+    VStack(alignment: .leading, spacing: 0) {
       HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
         Button {
           store.send(.disclosureTapped(row.path))
         } label: {
-          Image(systemName: row.isExpanded ? "chevron.down" : "chevron.right")
+          Image(systemName: "chevron.right")
+            .rotationEffect(.degrees(row.isExpanded ? 90 : 0))
+            .animation(motion, value: row.isExpanded)
             .frame(width: Spacing.large)
         }
         .buttonStyle(.plain)
@@ -216,9 +221,9 @@ private struct TreeRow: View {
           summary: row.isUnreadable ? unreadableSummary : projectSummary
         )
       }
-      if isSelected {
-        FolderDetail(store: store, row: row)
-          .transition(.opacity.combined(with: .move(edge: .top)))
+      Reveal(isOpen: isSelected, animation: motion) {
+        FolderDetail(store: store, row: row, isSelected: isSelected)
+          .padding(.top, Spacing.small)
       }
     }
     .treeIndent(row.depth)
@@ -263,7 +268,13 @@ private struct TreeRow: View {
 private struct FolderDetail: View {
   let store: StoreOf<FoldersFeature>
   let row: FoldersFeature.Row
+  let isSelected: Bool
   @Environment(\.openWindow) private var openWindow
+  /// The guess as it was while this row was selected. The store moves on to the
+  /// next folder while this one is still closing.
+  @State private var lastGuess = GuessFeature.Status.hidden
+
+  private var guessStatus: GuessFeature.Status { isSelected ? store.guess.status : lastGuess }
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.small) {
@@ -273,7 +284,7 @@ private struct FolderDetail: View {
         CommandLine(command: command) { store.send(.copyCommandTapped(command)) }
       }
       GuessSection(
-        status: store.guess.status,
+        status: guessStatus,
         ask: { store.send(.guess(.askTapped)) },
         showSent: { openWindow(id: SentLogRootView.windowID) }
       )
@@ -284,6 +295,9 @@ private struct FolderDetail: View {
     }
     .padding(.leading, Spacing.xLarge)
     .padding(.bottom, Spacing.small)
+    .onChange(of: store.guess.status, initial: true) {
+      if isSelected { lastGuess = store.guess.status }
+    }
   }
 
   /// What the person would type: Docker is left to ask before pruning.
