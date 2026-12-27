@@ -108,8 +108,26 @@ struct FoldersView: View {
 
   private func header(_ scan: IndexedScan) -> some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
-      HStack(spacing: Spacing.medium) {
-        Heading(summary(scan), subtitle: details(scan))
+      HStack(alignment: .top, spacing: Spacing.medium) {
+        SummaryCard(String(localized: "Free"), value: folders.freeBytes.map(size))
+        SummaryCard(String(localized: "Can be swept"), value: folders.sweepableBytes.map(size))
+        SummaryCard(
+          String(localized: "Scanned"), value: size(scan.totalBytes),
+          detail: scan.updatedAt.formatted(RelativeDate.style)
+        )
+        if scan.unreadableCount > 0 { unreadCard(scan.unreadableCount) }
+      }
+      // All as tall as the tallest.
+      .fixedSize(horizontal: false, vertical: true)
+      HStack(spacing: Spacing.large) {
+        Toggle(
+          "Only sweepable",
+          isOn: Binding(get: { folders.onlySweepable }, set: { folders.send(.onlySweepableToggled($0)) })
+        )
+        Toggle(
+          "Older than 30 days",
+          isOn: Binding(get: { folders.onlyOld }, set: { folders.send(.onlyOldToggled($0)) })
+        )
         Spacer()
         if store.isScanning {
           ProgressView()
@@ -120,50 +138,31 @@ struct FoldersView: View {
           Button("Scan Again") { store.send(.scanButtonTapped) }
         }
       }
-      HStack(spacing: Spacing.large) {
-        Toggle(
-          "Only sweepable",
-          isOn: Binding(get: { folders.onlySweepable }, set: { folders.send(.onlySweepableToggled($0)) })
-        )
-        Toggle(
-          "Older than 30 days",
-          isOn: Binding(get: { folders.onlyOld }, set: { folders.send(.onlyOldToggled($0)) })
-        )
-      }
       .toggleStyle(.checkbox)
     }
     .padding(Spacing.large)
   }
 
-  private func summary(_ scan: IndexedScan) -> String {
-    var parts: [String] = []
-    if let free = folders.freeBytes { parts.append(String(localized: """
-      \(free.formatted(.byteCount(style: .file))) free
-      """)) }
-    if let sweepable = folders.sweepableBytes {
-      parts.append(String(localized: "\(sweepable.formatted(.byteCount(style: .file))) can be swept"))
-    }
-    return parts.isEmpty ? String(localized: "Last scan") : parts.joined(separator: " · ")
-  }
-
-  private func details(_ scan: IndexedScan) -> String {
-    let size = scan.totalBytes.formatted(.byteCount(style: .file))
-    let when = scan.updatedAt.formatted(RelativeDate.style)
-    let scanned = String(localized: "\(size) scanned \(when)")
-    guard let skipped = skipped(scan.unreadableCount) else { return scanned }
-    return "\(scanned) · \(skipped)"
-  }
-
-  private func skipped(_ count: Int) -> String? {
-    guard count > 0 else { return nil }
+  /// In limited mode it leads to the access guide.
+  @ViewBuilder
+  private func unreadCard(_ count: Int) -> some View {
     if store.isLimitedMode {
-      return count == 1
-        ? String(localized: "1 folder skipped")
-        : String(localized: "\(count) folders skipped")
+      Button {
+        store.send(.accessGuideTapped)
+      } label: {
+        SummaryCard(
+          String(localized: "Skipped folders"), value: count.formatted(),
+          detail: String(localized: "Needs Full Disk Access")
+        )
+      }
+      .buttonStyle(.plain)
+    } else {
+      SummaryCard(String(localized: "Folders not readable"), value: count.formatted())
     }
-    return count == 1
-      ? String(localized: "1 folder not readable")
-      : String(localized: "\(count) folders not readable")
+  }
+
+  private func size(_ bytes: Int64) -> String {
+    bytes.formatted(.byteCount(style: .file))
   }
 
   /// The previous results stay on screen: this says how old they are.
