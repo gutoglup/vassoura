@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import FolderAccessKit
 import Foundation
 import RunnerKit
 
@@ -15,6 +16,10 @@ public struct RunnerFeature {
     public var usage: RunnerUsage?
     public var repositories: [RepositoryJobs] = []
     public var hooksAreCreated = false
+    /// The sandboxed app shows the command that creates the scripts.
+    public var isSandboxed = false
+    /// The sandbox hides the scripts and the notes without the home folder.
+    public var needsHomeFolder = false
     public var problem: Problem?
 
     public init() {}
@@ -39,6 +44,7 @@ public struct RunnerFeature {
 
   @Dependency(\.runner) var client
   @Dependency(\.fileActions) var fileActions
+  @Dependency(\.folderAccess) var folderAccess
 
   public init() {}
 
@@ -63,6 +69,7 @@ public struct RunnerFeature {
         return refresh(&state)
 
       case .createScriptsTapped:
+        guard !state.isSandboxed else { return .none }
         do {
           try client.createHooks()
           state.problem = nil
@@ -90,6 +97,9 @@ public struct RunnerFeature {
     state.isInJob = client.isInJob()
     state.repositories = RepositoryJobs.grouped(client.jobs())
     state.hooksAreCreated = client.hooksAreCreated()
+    state.isSandboxed = folderAccess.isSandboxed()
+    state.needsHomeFolder =
+      state.isSandboxed && !folderAccess.folders().contains { $0.kind == .home && $0.isGranted }
     guard let runner else { return .cancel(id: CancelID.measure) }
     return .run { [client] send in await send(.measured(await client.usage(runner))) }
       .cancellable(id: CancelID.measure, cancelInFlight: true)

@@ -73,6 +73,27 @@ struct RunnerKitTests {
     #expect(try run("job-started.sh") == 0)
   }
 
+  /// What is pasted into Terminal writes the same files the app would.
+  @Test(arguments: ["/bin/zsh", "/bin/bash"])
+  func theCommandToCopyCreatesTheSameScripts(shell: String) throws {
+    let folder = try temporaryFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let hooks = JobHooks(folder: folder.appending(path: "it's $HOME here", directoryHint: .isDirectory))
+
+    let process = Process()
+    process.executableURL = URL(filePath: shell)
+    process.arguments = ["-c", hooks.setupCommand]
+    try process.run()
+    process.waitUntilExit()
+
+    #expect(process.terminationStatus == 0)
+    #expect(hooks.areCreated)
+    for (name, event) in [("job-started.sh", "started"), ("job-completed.sh", "completed")] {
+      let written = try String(contentsOf: hooks.scripts.appending(path: name), encoding: .utf8)
+      #expect(written == hooks.script(event))
+    }
+  }
+
   @Test func theScriptsNeverDelete() {
     let hooks = JobHooks.standard
     for event in ["started", "completed"] {

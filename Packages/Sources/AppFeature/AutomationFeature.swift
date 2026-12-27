@@ -1,5 +1,6 @@
 import AutomationKit
 import ComposableArchitecture
+import FolderAccessKit
 import Foundation
 
 /// The settings of the scheduled cleanup. Saving them is all it does: the
@@ -10,6 +11,7 @@ public struct AutomationFeature {
   public struct State: Equatable {
     public var policy = AutomationPolicy()
     public var needsApproval = false
+    public var runsCommands = true
     public var problem: String?
 
     public init() {}
@@ -28,6 +30,7 @@ public struct AutomationFeature {
   private enum CancelID { case agent }
 
   @Dependency(\.automation) var automation
+  @Dependency(\.folderAccess) var folderAccess
 
   public init() {}
 
@@ -36,6 +39,7 @@ public struct AutomationFeature {
       switch action {
       case .onAppear:
         state.policy = automation.policy()
+        state.runsCommands = !folderAccess.isSandboxed()
         // The system may have dropped or blocked the agent since.
         return state.policy.isEnabled ? setAgent(true) : .none
 

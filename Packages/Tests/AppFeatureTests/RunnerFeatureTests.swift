@@ -1,5 +1,6 @@
 @testable import AppFeature
 import ComposableArchitecture
+import FolderAccessKit
 import Foundation
 import RunnerKit
 import Testing
@@ -23,6 +24,7 @@ struct RunnerFeatureTests {
       $0.runner.jobs = { [] }
       $0.runner.hooksAreCreated = { false }
       $0.runner.usage = { _ in usage }
+      $0.folderAccess.isSandboxed = { false }
     }
 
     await store.send(.appeared) {
@@ -40,6 +42,29 @@ struct RunnerFeatureTests {
     }
 
     await store.send(.folderPicked(folder)) { $0.problem = .notARunner }
+  }
+
+  @Test(arguments: [false, true])
+  func writesNoScriptsInTheSandbox(hasHomeFolder: Bool) async {
+    let store = TestStore(initialState: RunnerFeature.State()) {
+      RunnerFeature()
+    } withDependencies: {
+      $0.folderAccess.isSandboxed = { true }
+      $0.folderAccess.folders = { [folder] in
+        [AccessFolder(kind: .home, url: folder, isGranted: hasHomeFolder)]
+      }
+      $0.runner.running = { [] }
+      $0.runner.isInJob = { false }
+      $0.runner.jobs = { [] }
+      $0.runner.hooksAreCreated = { false }
+    }
+
+    await store.send(.appeared) {
+      $0.isSandboxed = true
+      $0.needsHomeFolder = !hasHomeFolder
+    }
+    // `createHooks` is unimplemented here: calling it would fail the test.
+    await store.send(.createScriptsTapped)
   }
 
   @Test func saysSoWhenTheScriptsCannotBeCreated() async {

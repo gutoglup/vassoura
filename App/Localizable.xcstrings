@@ -103,6 +103,23 @@
         }
       }
     },
+    "%@ at %lld:00 AM, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ at %lld:00 AM, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ às %lld:00, o Vassoura move %@ para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
+          }
+        }
+      }
+    },
     "%@ can be swept" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -970,6 +987,23 @@
         }
       }
     },
+    "1. Create the scripts: run this in Terminal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Create the scripts: run this in Terminal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Crie os scripts: execute isto no Terminal"
+          }
+        }
+      }
+    },
     "1. Open the setting" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1238,6 +1272,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permita o Vassoura em Ajustes do Sistema, Geral, Itens de Início, para que ele rode à noite."
+          }
+        }
+      }
+    },
+    "Allow your home folder in Settings so Vassoura can read the job notes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow your home folder in Settings so Vassoura can read the job notes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita a pasta pessoal nos Ajustes para que o Vassoura possa ler as anotações dos jobs."
           }
         }
       }

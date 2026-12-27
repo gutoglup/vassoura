@@ -22,7 +22,7 @@ struct AutomationPolicyTests {
     let policy = AutomationPolicy()
     #expect(!policy.isEnabled)
     #expect(!policy.isDue(at: time(3), lastRun: nil, calendar: calendar))
-    #expect(policy.summary.hasPrefix("Nothing."))
+    #expect(policy.summary(runsCommands: true).hasPrefix("Nothing."))
   }
 
   @Test func runsOnceAtTheChosenTime() {
@@ -57,11 +57,20 @@ struct AutomationPolicyTests {
     #expect(policy.nextRun(after: time(1), calendar: calendar) == time(3, day: 27))
   }
 
+  @Test func promisesNoCommandsWhenTheAppCannotRunThem() {
+    var policy = AutomationPolicy()
+    policy.isEnabled = true
+    #expect(policy.summary(runsCommands: true).contains("official command"))
+    let summary = policy.summary(runsCommands: false)
+    #expect(!summary.contains("official command"))
+    #expect(summary.contains("to the Trash"))
+  }
+
   @Test func saysWhatWillHappen() {
     var policy = AutomationPolicy()
     policy.isEnabled = true
     policy[.runnerLogs].isOn = false
-    #expect(policy.summary.hasPrefix(
+    #expect(policy.summary(runsCommands: true).hasPrefix(
       "Every night at 3:00 AM, Vassoura cleans Xcode build output over 40 GB and package downloads over 10 GB."
     ))
   }
@@ -75,6 +84,7 @@ struct NightlyRunTests {
   private func run(
     enabled: Bool = true,
     runnerBusy: Bool = false,
+    hasAccess: Bool = true,
     gigabytes: Int64 = 100,
     status: FolderVerdict.Status = .canSweep,
     isInstalled: Bool = true,
@@ -122,7 +132,7 @@ struct NightlyRunTests {
     }
     return try await NightlyRun(
       store: AutomationStore(load: { saved.value }, save: { saved.setValue($0) }),
-      cleaner: cleaner, rules: rules, scanIndex: index,
+      openFolders: { hasAccess }, cleaner: cleaner, rules: rules, scanIndex: index,
       record: { run in recorded.withValue { $0.append(run) } },
       size: { _ in gigabytes * 1_000_000_000 }, now: { time(3) }, calendar: calendar
     ).run()
@@ -144,6 +154,12 @@ struct NightlyRunTests {
     #expect(try await run(enabled: false) == .notDue)
     #expect(try await run(runnerBusy: true) == .runnerBusy)
     #expect(asked.value.isEmpty)
+  }
+
+  @Test func neverDeletesWithoutAccessToAnyFolder() async throws {
+    #expect(try await run(hasAccess: false) == .noAccess)
+    #expect(asked.value.isEmpty)
+    #expect(recorded.value.isEmpty)
   }
 
   @Test func neverDeletesBelowTheLimitOrWithTheRuleOff() async throws {
