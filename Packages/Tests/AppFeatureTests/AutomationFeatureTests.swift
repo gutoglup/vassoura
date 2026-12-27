@@ -35,4 +35,15 @@ struct AutomationFeatureTests {
       $0.problem = "macOS didn't accept the scheduled cleanup, so it is off."
     }
   }
+
+  @Test func theApprovalNoticeLeadsToLoginItems() async {
+    let opened = LockIsolated(0)
+    let store = TestStore(initialState: AutomationFeature.State()) {
+      AutomationFeature()
+    } withDependencies: {
+      $0.automation.openLoginItems = { opened.withValue { $0 += 1 } }
+    }
+    await store.send(.openLoginItemsTapped)
+    #expect(opened.value == 1)
+  }
 }
