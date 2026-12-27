@@ -28,11 +28,7 @@ its Portuguese text in `App/Localizable.xcstrings`.
 - Run `./scripts/bootstrap.sh` once after cloning. It turns on the
   pre-commit hook that blocks secrets (requires `gitleaks`).
 - Code, comments, commit messages and pull requests are in English.
-- Text the app shows goes through `String(localized:)` or a SwiftUI view that
-  takes a literal, with its Portuguese in `App/Localizable.xcstrings`. CI checks
-  it; to run the check, build with
-  `SWIFT_EMIT_LOC_STRINGS=YES -derivedDataPath build` and then
-  `scripts/localization/check.py build`.
+- Text the app shows is localized: see [Localization](#localization).
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org)
   (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`, `ci:`).
 - Every pull request must pass CI: SwiftLint (`--strict`), the package
@@ -40,3 +36,40 @@ its Portuguese text in `App/Localizable.xcstrings`.
 - Features depend on kits; kits never depend on features or SwiftUI.
 - Nothing may delete files without the person's explicit review. Changes to
   cleanup code need a "never deletes" test.
+
+## Localization
+
+Every string the app shows has an English and a Portuguese (`pt-BR`) value in a
+string catalog, under a **semantic key**:
+`<feature>.<screen or component>.<element>[.<state>]`.
+
+- Each segment is in lowerCamelCase, with letters and digits only:
+  `commandLine.copy.button`, `commandLine.copied`, `settings.ai.apiKey.save`,
+  `folders.header.free.title`.
+- The key names the meaning, not the English words, and stays when the text
+  changes. No filler such as `component`.
+- `common.…` (`common.cancel`) only when the meaning is the same everywhere.
+- Each entry has a comment for translators.
+- Arguments have names: `%(app)@ is open.` Counts use plural variations.
+
+Modules are moving one at a time from keys that are the English text
+([#131](https://github.com/gutoglup/vassoura/issues/131)):
+
+- **A module that moved** (`CleanKit`) has its own catalog in
+  `Packages/Sources/<module>/Resources/Localizable.xcstrings`, with keys added by
+  hand. Use the generated symbol, never the key:
+  `String(localized: .cleanRefusalAppRunning(app: name))`. A wrong or removed
+  key then fails the build. To move a module, give its target
+  `resources: [.process("Resources")]` in `Package.swift` and take its entries
+  out of the app's catalog.
+- **The other modules** still read `App/Localizable.xcstrings` through
+  `String(localized:)` or a SwiftUI view that takes a literal. Don't rename their
+  keys one by one.
+
+Symbols are internal to their module, so a `common.` key used by two modules
+needs a shared module with public accessors. None exists yet.
+
+CI checks the catalogs. To run the check, build with
+`SWIFT_EMIT_LOC_STRINGS=YES -derivedDataPath build` and then
+`scripts/localization/check.py build`. Why it works this way:
+[docs/localization.md](docs/localization.md).

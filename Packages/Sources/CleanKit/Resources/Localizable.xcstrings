@@ -1,0 +1,276 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "clean.blockingOwner.runnerJob" : {
+      "comment" : "Named in \"… is open\" when a GitHub Actions runner is busy. GitHub Actions is a product name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A GitHub Actions job"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um job do GitHub Actions"
+          }
+        }
+      }
+    },
+    "clean.refusal.appRunning" : {
+      "comment" : "Why a folder was not cleaned. The argument is the name of the app or job using it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(app)@ is open. Quit it, then try again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(app)@ está em uso. Encerre e tente novamente."
+          }
+        }
+      }
+    },
+    "clean.refusal.changedSinceReview" : {
+      "comment" : "Why a folder was not cleaned: its contents changed after the person looked at it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder changed since you reviewed it. Scan again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pasta mudou desde a sua revisão. Analise novamente."
+          }
+        }
+      }
+    },
+    "clean.refusal.commandFailed" : {
+      "comment" : "Why a folder was not cleaned. The argument is the name of a command line tool.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %(command)@ command failed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O comando %(command)@ falhou."
+          }
+        }
+      }
+    },
+    "clean.refusal.commandNotFound" : {
+      "comment" : "Why a folder was not cleaned. The argument is the name of a command line tool.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %(command)@ command wasn't found. Nothing was removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O comando %(command)@ não foi encontrado. Nada foi removido."
+          }
+        }
+      }
+    },
+    "clean.refusal.failed" : {
+      "comment" : "Why a folder was not cleaned. The argument is the system's error message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It could not be removed: %(reason)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível remover: %(reason)@"
+          }
+        }
+      }
+    },
+    "clean.refusal.historyUnavailable" : {
+      "comment" : "Why nothing was cleaned: the cleanup history could not be saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The history can't be written, so nothing was removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível gravar o histórico, então nada foi removido."
+          }
+        }
+      }
+    },
+    "clean.refusal.missing" : {
+      "comment" : "Why a folder was not cleaned: it was not found.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder is no longer there."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pasta não está mais lá."
+          }
+        }
+      }
+    },
+    "clean.refusal.noOfficialCommand" : {
+      "comment" : "Why a folder was not cleaned: no tool offers a command to clean it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no official command for this folder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há comando oficial para esta pasta."
+          }
+        }
+      }
+    },
+    "clean.refusal.outsideHome" : {
+      "comment" : "Why a folder was not cleaned: it is outside the home folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only folders inside your home folder can be removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só pastas dentro da sua pasta pessoal podem ser removidas."
+          }
+        }
+      }
+    },
+    "clean.refusal.protected" : {
+      "comment" : "Why a folder was not cleaned: it is on the protected list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is protected. Nothing was removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pasta é protegida. Nada foi removido."
+          }
+        }
+      }
+    },
+    "clean.refusal.repository" : {
+      "comment" : "Why a folder was not cleaned: it belongs to a git repository.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is part of a git repository. Nothing was removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isto faz parte de um repositório git. Nada foi removido."
+          }
+        }
+      }
+    },
+    "clean.refusal.runningAsRoot" : {
+      "comment" : "Why nothing was cleaned: the app or tool is running as the root user.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura never cleans as root. Nothing was removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Vassoura nunca limpa como root. Nada foi removido."
+          }
+        }
+      }
+    },
+    "clean.refusal.symbolicLink" : {
+      "comment" : "Why a folder was not cleaned: it is a symbolic link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a link to another place. Nothing was removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isto é um atalho para outro lugar. Nada foi removido."
+          }
+        }
+      }
+    },
+    "clean.refusal.userData" : {
+      "comment" : "Why a folder was not cleaned: it holds the person's own data.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder holds your data, so it is never removed as files."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pasta guarda os seus dados, então nunca é removida como arquivos."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

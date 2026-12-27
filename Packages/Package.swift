@@ -8,6 +8,7 @@ import PackageDescription
 // or on SwiftUI. Only DesignSystem and the *Feature modules import SwiftUI.
 let package = Package(
   name: "VassouraKit",
+  defaultLocalization: "en",
   platforms: [.macOS(.v26)],
   products: [
     .library(name: "AlertKit", targets: ["AlertKit"]),
@@ -147,7 +148,8 @@ let package = Package(
         "RulesKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
-      ]
+      ],
+      resources: [.process("Resources")]
     ),
     .testTarget(name: "CleanKitTests", dependencies: ["CleanKit", "RulesKit"]),
     .target(

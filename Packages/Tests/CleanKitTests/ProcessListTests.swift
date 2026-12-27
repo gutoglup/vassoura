@@ -62,7 +62,7 @@ struct RunnerJobHoldsBackCleaningTests {
     let processes = list([entry("Runner.Worker", "Runner.Worker spawnclient")])
     let apps = RunningApps.live(processes: processes)
     for ruleID in ["", "npm.cache", "node_modules", "runner.work"] {
-      #expect(apps.owner(ruleID) == "A GitHub Actions job")
+      #expect(apps.owner(ruleID) == String(localized: .cleanBlockingOwnerRunnerJob))
     }
     #expect(RunningApps.live(processes: list([entry("zsh", "zsh")])).owner("npm.cache") == nil)
   }

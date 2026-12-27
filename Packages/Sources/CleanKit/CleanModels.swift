@@ -45,20 +45,20 @@ public enum CleanRefusal: Error, Equatable, Sendable {
 
   public var message: String {
     switch self {
-    case .runningAsRoot: String(localized: "Vassoura never cleans as root. Nothing was removed.")
-    case .missing: String(localized: "The folder is no longer there.")
-    case .symbolicLink: String(localized: "This is a link to another place. Nothing was removed.")
-    case .outsideHome: String(localized: "Only folders inside your home folder can be removed.")
-    case .protected: String(localized: "This folder is protected. Nothing was removed.")
-    case .userData: String(localized: "This folder holds your data, so it is never removed as files.")
-    case .repository: String(localized: "This is part of a git repository. Nothing was removed.")
-    case .changedSinceReview: String(localized: "The folder changed since you reviewed it. Scan again.")
-    case .appRunning(let app): String(localized: "\(app) is open. Quit it, then try again.")
-    case .noOfficialCommand: String(localized: "There is no official command for this folder.")
-    case .commandNotFound(let name): String(localized: "The \(name) command wasn't found. Nothing was removed.")
-    case .commandFailed(let name): String(localized: "The \(name) command failed.")
-    case .historyUnavailable: String(localized: "The history can't be written, so nothing was removed.")
-    case .failed(let reason): String(localized: "It could not be removed: \(reason)")
+    case .runningAsRoot: String(localized: .cleanRefusalRunningAsRoot)
+    case .missing: String(localized: .cleanRefusalMissing)
+    case .symbolicLink: String(localized: .cleanRefusalSymbolicLink)
+    case .outsideHome: String(localized: .cleanRefusalOutsideHome)
+    case .protected: String(localized: .cleanRefusalProtected)
+    case .userData: String(localized: .cleanRefusalUserData)
+    case .repository: String(localized: .cleanRefusalRepository)
+    case .changedSinceReview: String(localized: .cleanRefusalChangedSinceReview)
+    case .appRunning(let app): String(localized: .cleanRefusalAppRunning(app: app))
+    case .noOfficialCommand: String(localized: .cleanRefusalNoOfficialCommand)
+    case .commandNotFound(let name): String(localized: .cleanRefusalCommandNotFound(command: name))
+    case .commandFailed(let name): String(localized: .cleanRefusalCommandFailed(command: name))
+    case .historyUnavailable: String(localized: .cleanRefusalHistoryUnavailable)
+    case .failed(let reason): String(localized: .cleanRefusalFailed(reason: reason))
     }
   }
 }

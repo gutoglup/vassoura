@@ -5,12 +5,22 @@ Run after a build with SWIFT_EMIT_LOC_STRINGS=YES:
 
     scripts/localization/check.py <derived data path>
 
-It checks three things:
+There are two kinds of catalog. App/Localizable.xcstrings is read from the main
+bundle; its keys are semantic (`feature.screen.element`) or, until every module
+has moved, the English text. A module that moved keeps its own catalog in
+Packages/Sources/<module>/Resources/, with semantic keys only, used through the
+symbols Xcode generates from them.
+
+It checks four things:
 - every key the compiler found, and every key built at run time, is in
   App/Localizable.xcstrings and translated;
+- every semantic key has an English and a Portuguese value that take the same
+  arguments, and a comment for translators;
 - no interface module keeps words in a literal the compiler did not take for
   localizable, as `return "Nothing yet"` from a function returning String;
 - and it reports, without failing, catalog entries that no code uses.
+
+A symbol that does not exist fails the build, so there is nothing to check here.
 """
 
 import json
@@ -19,6 +29,10 @@ import re
 import sys
 
 LANGUAGES = ["pt-BR"]
+# A semantic key has its English in the catalog too: without it, the key shows.
+SEMANTIC_LANGUAGES = ["en", *LANGUAGES]
+SEMANTIC = re.compile(r"[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+")
+ARGUMENT = re.compile(r"%(?:(\d+)\$)?(?:\((\w+)\))?(@|lld|d|lf|f)")
 
 # Modules that put words on screen. The others hold SQL, prompts and paths.
 INTERFACE = ["App", "Packages/Sources/AlertKit", "Packages/Sources/AppFeature", "Packages/Sources/DesignSystem"]
@@ -109,8 +123,10 @@ def extracted(derived_data, repository):
         for file in folder.rglob("*.stringsdata"):
             data = json.loads(file.read_text())
             source = pathlib.Path(data["source"]).resolve()
+            # The file of generated symbols names every key of a catalog, used or not.
             # A file deleted since an earlier build leaves its strings behind.
-            if not source.is_file() or not source.is_relative_to(repository):
+            generated = source.name.startswith("GeneratedStringSymbols")
+            if generated or not source.is_file() or not source.is_relative_to(repository):
                 continue
             for entry in (e for table in data.get("tables", {}).values() for e in table):
                 location = entry["location"]
@@ -147,26 +163,99 @@ def hidden(places, repository):
                     yield f"{file.relative_to(repository)}:{line}", text.replace("\x01", "\\(…)")
 
 
+def read_catalog(file):
+    return json.loads(file.read_text())["strings"]
+
+
+def package_catalogs(repository):
+    """{module folder: (catalog file, its strings)} of the modules that moved."""
+    files = sorted((repository / "Packages/Sources").glob("*/Resources/*.xcstrings"))
+    return {file.parents[1]: (file, read_catalog(file)) for file in files}
+
+
+def units(localization):
+    """The string units of one language, those of plural variations too."""
+    if isinstance(localization, dict):
+        for name, value in localization.items():
+            if name == "stringUnit":
+                yield value
+            else:
+                yield from units(value)
+
+
+def arguments(text):
+    """What a value takes: by name, or by position (`%2$@` is the second)."""
+    found = ARGUMENT.findall(text)
+    return {(name or position or str(index), kind) for index, (position, name, kind) in enumerate(found, 1)}
+
+
+def entry_problems(key, entry):
+    """What is wrong with the entry of a semantic key."""
+    if not entry.get("comment"):
+        yield f"no comment for translators: {key!r}"
+    taken = {}
+    for language in SEMANTIC_LANGUAGES:
+        found = list(units(entry.get("localizations", {}).get(language, {})))
+        if not found or any(unit.get("state") != "translated" or not unit.get("value") for unit in found):
+            yield f"not translated to {language}: {key!r}"
+        else:
+            # A plural form may leave the number out, so all the forms count together.
+            taken[language] = set().union(*(arguments(unit["value"]) for unit in found))
+    if len({frozenset(value) for value in taken.values()}) > 1:
+        yield f"the languages take different arguments: {key!r}"
+
+
+def symbol(key):
+    """The name Xcode gives the symbol of a key: `a.bC.d` is `aBCD`."""
+    first, *rest = re.split(r"[^A-Za-z0-9]+", key)
+    return first[:1].lower() + first[1:] + "".join(part[:1].upper() + part[1:] for part in rest)
+
+
 def check(derived_data, repository):
     """(problems, unused keys)."""
-    catalog = json.loads((repository / "App/Localizable.xcstrings").read_text())["strings"]
+    app_file = repository / "App/Localizable.xcstrings"
+    catalog = read_catalog(app_file)
     keys, places = extracted(derived_data, repository)
     if not keys:
         sys.exit("No extracted strings. Build with SWIFT_EMIT_LOC_STRINGS=YES first.")
     keys = {**keys, **runtime_keys(repository)}
+    modules = package_catalogs(repository)
 
-    problems = []
+    problems, unused = [], []
     for key, where in sorted(keys.items()):
-        if key not in catalog:
+        if key in catalog:
+            # A semantic key is checked with the rest of its catalog, below.
+            if SEMANTIC.fullmatch(key):
+                continue
+            for language in LANGUAGES:
+                unit = catalog[key].get("localizations", {}).get(language, {}).get("stringUnit", {})
+                if unit.get("state") != "translated":
+                    problems.append(f"{where}: not translated to {language}: {key!r}")
+        elif any(key in strings for _, strings in modules.values()):
+            # A literal is looked up in the app's catalog, so the key would show.
+            problems.append(f"{where}: use the generated symbol .{symbol(key)}, not the key {key!r}")
+        else:
             problems.append(f"{where}: not in the catalog: {key!r}")
-            continue
-        for language in LANGUAGES:
-            unit = catalog[key].get("localizations", {}).get(language, {}).get("stringUnit", {})
-            if unit.get("state") != "translated":
-                problems.append(f"{where}: not translated to {language}: {key!r}")
+
+    for key, entry in sorted(catalog.items()):
+        if SEMANTIC.fullmatch(key):
+            problems += [f"{app_file.relative_to(repository)}: {text}" for text in entry_problems(key, entry)]
+    unused += sorted(set(catalog) - set(keys))
+
+    for module, (file, strings) in modules.items():
+        code = "".join(source.read_text() for source in sorted(module.rglob("*.swift")))
+        where = file.relative_to(repository)
+        for key, entry in sorted(strings.items()):
+            if not SEMANTIC.fullmatch(key):
+                problems.append(f"{where}: not a semantic key: {key!r}")
+                continue
+            problems += [f"{where}: {text}" for text in entry_problems(key, entry)]
+            if not re.search(rf"\.{symbol(key)}\b", code):
+                unused.append(key)
+
     for where, text in hidden(places, repository):
         problems.append(f"{where}: shown as written, use String(localized:): {text!r}")
-    return problems, sorted(set(catalog) - set(keys))
+    return problems, sorted(unused)
 
 
 def main():
