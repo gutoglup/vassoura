@@ -24,10 +24,15 @@ public struct SettingsRootView: View {
   public var body: some View {
     TabView {
       Tab("General", systemImage: "gearshape") {
-        if folderAccess.isSandboxed() {
-          FolderAccessView(store: access, isSheet: false)
-        } else {
-          ContentUnavailableView("Nothing to set yet", systemImage: "gearshape")
+        VStack(spacing: 0) {
+          if folderAccess.isSandboxed() {
+            FolderAccessView(store: access, isSheet: false)
+          } else {
+            ContentUnavailableView("Nothing to set yet", systemImage: "gearshape")
+          }
+          Text(Edition.current(isSandboxed: folderAccess.isSandboxed()).title)
+            .detailStyle()
+            .padding(Spacing.large)
         }
       }
       Tab("AI", systemImage: "sparkle") {
