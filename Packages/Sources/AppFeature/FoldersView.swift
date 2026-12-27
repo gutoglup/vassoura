@@ -7,6 +7,7 @@ import SwiftUI
 /// The last scan as a tree sorted by size.
 struct FoldersView: View {
   let store: StoreOf<AppFeature>
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   private var folders: StoreOf<FoldersFeature> {
     store.scope(state: \.folders, action: \.folders)
@@ -76,10 +77,15 @@ struct FoldersView: View {
             .tag(row.path)
         }
       }
+      // Opening a folder and its details. Still with Reduce Motion.
+      .animation(motion, value: folders.rows.map(\.id))
+      .animation(motion, value: folders.selection)
       .onKeyPress(.rightArrow) { setSelection(open: true) }
       .onKeyPress(.leftArrow) { setSelection(open: false) }
     }
   }
+
+  private var motion: Animation? { reduceMotion ? nil : .easeOut(duration: 0.18) }
 
   /// Arrow keys open and close the selected folder, as in Finder.
   private func setSelection(open: Bool) -> KeyPress.Result {
@@ -209,9 +215,13 @@ private struct TreeRow: View {
           summary: row.isUnreadable ? unreadableSummary : projectSummary
         )
       }
-      if isSelected { FolderDetail(store: store, row: row) }
+      if isSelected {
+        FolderDetail(store: store, row: row)
+          .transition(.opacity.combined(with: .move(edge: .top)))
+      }
     }
-    .padding(.leading, CGFloat(row.depth) * Spacing.xLarge)
+    .treeIndent(row.depth)
+    .softSelection(isSelected)
   }
 
   /// Its size isn't known: say why instead of showing zero.
