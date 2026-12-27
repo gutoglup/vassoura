@@ -72,24 +72,38 @@ public struct AppView: View {
   }
 }
 
-/// Explains limited mode and opens the right pane in System Settings.
+/// Explains limited mode and opens the right pane in System Settings. One line,
+/// so that it takes little room from what is below.
 struct LimitedModeBanner: View {
   let openSettings: () -> Void
   let showGuide: () -> Void
 
+  private var explanation: String {
+    String(localized: """
+      Without Full Disk Access some folders are skipped and their sizes are missing. \
+      Nothing is ever removed without your review.
+      """)
+  }
+
   var body: some View {
-    NoticeRow(
-      title: String(localized: "Vassoura can't see the whole disk yet"),
-      message: String(localized: """
-        Without Full Disk Access some folders are skipped and their sizes are missing. \
-        Nothing is ever removed without your review.
-        """),
-      systemImage: "lock.shield",
-      link: NoticeLink(title: String(localized: "How to turn on access"), action: showGuide)
-    ) {
+    HStack(spacing: Spacing.small) {
+      Image(systemName: "lock.shield")
+        .foregroundStyle(Palette.review)
+        .accessibilityHidden(true)
+      Text("Vassoura can't see the whole disk yet")
+        .font(Typography.rowTitle)
+        .lineLimit(1)
+        .help(explanation)
+        .accessibilityHint(explanation)
+      Spacer(minLength: Spacing.medium)
+      Button("How to turn on access", action: showGuide)
+        .buttonStyle(.link)
       Button("Open System Settings", action: openSettings)
     }
-    .padding(Spacing.large)
+    .controlSize(.small)
+    .padding(.horizontal, Spacing.medium)
+    .padding(.vertical, Spacing.small)
+    .background(Palette.review.opacity(0.1))
   }
 }
 
