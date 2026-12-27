@@ -1,0 +1,60 @@
+import SwiftUI
+
+/// A command to run in Terminal, with a button that copies it. It only shows
+/// and copies: running it is up to the person.
+public struct CommandLine: View {
+  let command: String
+  let label: LocalizedStringKey?
+  let note: LocalizedStringKey?
+  let copy: () -> Void
+  @State private var copies = 0
+  @State private var isCopied = false
+
+  /// `label` comes before the command, and `note` below it.
+  public init(
+    _ command: String, label: LocalizedStringKey? = nil, note: LocalizedStringKey? = nil,
+    copy: @escaping () -> Void
+  ) {
+    self.command = command
+    self.label = label
+    self.note = note
+    self.copy = copy
+  }
+
+  public var body: some View {
+    VStack(alignment: .leading, spacing: Spacing.xSmall) {
+      HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
+        if let label {
+          Text(label)
+            .detailStyle()
+        }
+        Text(command)
+          .font(Typography.command)
+          .textSelection(.enabled)
+        Button {
+          copy()
+          copies += 1
+        } label: {
+          Image(systemName: isCopied ? "checkmark" : "doc.on.doc")
+            .frame(width: Spacing.large)
+        }
+        .buttonStyle(.borderless)
+        .help("Copy Command")
+        .accessibilityLabel("Copy Command")
+        if isCopied {
+          Text("Copied").detailStyle()
+        }
+      }
+      if let note {
+        Text(note)
+          .detailStyle()
+      }
+    }
+    .task(id: copies) {
+      guard copies > 0 else { return }
+      isCopied = true
+      try? await Task.sleep(for: .seconds(2))
+      if !Task.isCancelled { isCopied = false }
+    }
+  }
+}
