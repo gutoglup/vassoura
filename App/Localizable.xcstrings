@@ -2228,6 +2228,23 @@
         }
       }
     },
+    "Copied" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        }
+      }
+    },
     "Copy" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4132,23 +4149,6 @@
         }
       }
     },
-    "Not identified" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not identified"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não identificado"
-          }
-        }
-      }
-    },
     "Not Now" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4196,6 +4196,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não limpo"
+          }
+        }
+      }
+    },
+    "Not identified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not identified"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não identificado"
           }
         }
       }
@@ -5373,6 +5390,23 @@
         }
       }
     },
+    "Replace the part in angle brackets before running it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace the part in angle brackets before running it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troque o trecho entre < > antes de executar."
+          }
+        }
+      }
+    },
     "Requests per scan: %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5611,23 +5645,6 @@
         }
       }
     },
-    "Save an API key first." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save an API key first."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salve primeiro uma chave de API."
-          }
-        }
-      }
-    },
     "Save Key" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5641,6 +5658,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar chave"
+          }
+        }
+      }
+    },
+    "Save an API key first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save an API key first."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve primeiro uma chave de API."
           }
         }
       }

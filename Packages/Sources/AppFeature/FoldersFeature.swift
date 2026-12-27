@@ -86,6 +86,7 @@ public struct FoldersFeature {
     case onlyOldToggled(Bool)
     case revealTapped(URL)
     case copyPathTapped(URL)
+    case copyCommandTapped(String)
     case guess(GuessFeature.Action)
   }
 
@@ -185,6 +186,10 @@ public struct FoldersFeature {
 
       case let .copyPathTapped(url):
         return .run { [fileActions] _ in await fileActions.copyPath(url) }
+
+      // Only copies: nothing here runs a command.
+      case let .copyCommandTapped(command):
+        return .run { [fileActions] _ in await fileActions.copyText(command) }
       }
     }
   }
