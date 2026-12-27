@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="Vassoura app icon">
+</p>
+
 # Vassoura
 
 ![The Sweep screen: two old node_modules folders marked "Can sweep" and a CI work folder marked "Review"](docs/images/sweep.png)
