@@ -1,3 +1,4 @@
+import CleanKit
 import ComposableArchitecture
 import DesignSystem
 import RulesKit
@@ -268,14 +269,8 @@ private struct FolderDetail: View {
     VStack(alignment: .leading, spacing: Spacing.small) {
       Text(row.verdict.explanation)
         .font(Typography.rowDetail)
-      if let command = row.verdict.command {
-        HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
-          Text("Official command")
-            .detailStyle()
-          Text(command)
-            .font(Typography.command)
-            .textSelection(.enabled)
-        }
+      if let command = commandToType {
+        CommandLine(command: command) { store.send(.copyCommandTapped(command)) }
       }
       GuessSection(
         status: store.guess.status,
@@ -289,5 +284,53 @@ private struct FolderDetail: View {
     }
     .padding(.leading, Spacing.xLarge)
     .padding(.bottom, Spacing.small)
+  }
+
+  /// What the person would type: Docker is left to ask before pruning.
+  private var commandToType: String? {
+    OfficialCommand.forRule(row.verdict.ruleID)?.lineToType ?? row.verdict.command
+  }
+}
+
+/// A command to run in Terminal, with a button that copies it.
+struct CommandLine: View {
+  let command: String
+  let copy: () -> Void
+  @State private var copies = 0
+  @State private var isCopied = false
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: Spacing.xSmall) {
+      HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
+        Text("Official command")
+          .detailStyle()
+        Text(command)
+          .font(Typography.command)
+          .textSelection(.enabled)
+        Button {
+          copy()
+          copies += 1
+        } label: {
+          Image(systemName: isCopied ? "checkmark" : "doc.on.doc")
+            .frame(width: Spacing.large)
+        }
+        .buttonStyle(.borderless)
+        .help("Copy Command")
+        .accessibilityLabel("Copy Command")
+        if isCopied {
+          Text("Copied").detailStyle()
+        }
+      }
+      if command.contains("<") {
+        Text("Replace the part in angle brackets before running it.")
+          .detailStyle()
+      }
+    }
+    .task(id: copies) {
+      guard copies > 0 else { return }
+      isCopied = true
+      try? await Task.sleep(for: .seconds(2))
+      if !Task.isCancelled { isCopied = false }
+    }
   }
 }
