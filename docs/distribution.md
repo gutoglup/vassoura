@@ -18,6 +18,14 @@ The direct download keeps what the app does today. The sections below are about
 the App Store edition, which does not exist yet: the app must not get the sandbox
 before the changes below, or it can't scan.
 
+Each build has its own icon, and Settings names the edition:
+
+| Build | Icon | How it is chosen |
+| --- | --- | --- |
+| Mac App Store | `AppIcon`, teal | The Release default |
+| Direct download | `AppIconDirect`, violet | Build Release with `ASSETCATALOG_COMPILER_APPICON_NAME=AppIconDirect` |
+| Development | `AppIconDev`, blueprint with `DEV` | `Config/Debug.xcconfig` |
+
 Publishing either one needs the paid Apple Developer Program.
 
 ## What the sandbox changes

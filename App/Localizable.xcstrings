@@ -1361,6 +1361,23 @@
         }
       }
     },
+    "App Store edition" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store edition"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edição da App Store"
+          }
+        }
+      }
+    },
     "App and package caches" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2398,6 +2415,23 @@
         }
       }
     },
+    "Development build" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Development build"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão de desenvolvimento"
+          }
+        }
+      }
+    },
     "Devices and caches" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2411,6 +2445,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos e caches"
+          }
+        }
+      }
+    },
+    "Direct download edition" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direct download edition"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edição de download direto"
           }
         }
       }
