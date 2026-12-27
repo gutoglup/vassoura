@@ -120,23 +120,6 @@
         }
       }
     },
-    "%@ can be swept" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ can be swept"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ podem ser limpos"
-          }
-        }
-      }
-    },
     "%@ can be swept." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -511,23 +494,6 @@
         }
       }
     },
-    "%@ scanned %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ scanned %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ analisados %2$@"
-          }
-        }
-      }
-    },
     "%@ the folder's path with ~, its largest subfolder names, file count, common extensions, size and dates. Never what's inside your files. Protected folders are never included." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -715,23 +681,6 @@
         }
       }
     },
-    "%lld folders not readable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld folders not readable"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld pastas não puderam ser lidas"
-          }
-        }
-      }
-    },
     "%lld folders read" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -745,23 +694,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld pastas lidas"
-          }
-        }
-      }
-    },
-    "%lld folders skipped" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld folders skipped"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld pastas puladas"
           }
         }
       }
@@ -881,40 +813,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 limpeza"
-          }
-        }
-      }
-    },
-    "1 folder not readable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 folder not readable"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 pasta não pôde ser lida"
-          }
-        }
-      }
-    },
-    "1 folder skipped" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 folder skipped"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 pasta pulada"
           }
         }
       }
@@ -2228,19 +2126,19 @@
         }
       }
     },
-    "Copy" : {
+    "Copied" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy"
+            "value" : "Copied"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiar"
+            "value" : "Copiado"
           }
         }
       }
@@ -2993,6 +2891,23 @@
         }
       }
     },
+    "Folders not readable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folders not readable"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pastas ilegíveis"
+          }
+        }
+      }
+    },
     "Folders that changed by less than 0.1 GB aren't listed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3040,6 +2955,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esquecer Pasta"
+          }
+        }
+      }
+    },
+    "Free" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livre"
           }
         }
       }
@@ -3639,23 +3571,6 @@
         }
       }
     },
-    "Last scan" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Last scan"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Última análise"
-          }
-        }
-      }
-    },
     "Leaves the decision to you" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3907,6 +3822,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Movido para o Lixo"
+          }
+        }
+      }
+    },
+    "Needs Full Disk Access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs Full Disk Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisa de Acesso Total ao Disco"
           }
         }
       }
@@ -5407,6 +5339,23 @@
         }
       }
     },
+    "Replace the part in angle brackets before running it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace the part in angle brackets before running it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troque o trecho entre < > antes de executar."
+          }
+        }
+      }
+    },
     "Requests per scan: %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5743,6 +5692,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analisar Pasta Pessoal"
+          }
+        }
+      }
+    },
+    "Scanned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanned"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisado"
           }
         }
       }
@@ -6287,6 +6253,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pular por enquanto"
+          }
+        }
+      }
+    },
+    "Skipped folders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped folders"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pastas puladas"
           }
         }
       }

@@ -109,11 +109,7 @@ struct RunnerView: View {
   private func step(_ title: LocalizedStringKey, _ code: String) -> some View {
     VStack(alignment: .leading, spacing: Spacing.xSmall) {
       Text(title).font(Typography.rowTitle)
-      HStack(alignment: .top) {
-        Text(code).font(Typography.command).textSelection(.enabled)
-        Spacer()
-        Button("Copy") { store.send(.copyTapped(code)) }
-      }
+      CommandLine(code) { store.send(.copyTapped(code)) }
     }
   }
 
