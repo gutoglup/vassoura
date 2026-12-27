@@ -74,7 +74,11 @@ public struct AnthropicProvider: AIProvider {
   /// The "Test" button. It asks about the model, which checks the key and the
   /// name, sends nothing about any folder and costs nothing.
   public func test() async throws {
-    _ = try await HTTP.answer(to: request(Self.api.appending(path: "models").appending(component: model)), send: send)
+    do {
+      _ = try await HTTP.answer(to: request(Self.api.appending(path: "models").appending(component: model)), send: send)
+    } catch KeyTestFailure.unexpectedAnswer(status: 404) {
+      throw KeyTestFailure.unknownModel
+    }
   }
 
   private func request(_ url: URL) -> URLRequest {

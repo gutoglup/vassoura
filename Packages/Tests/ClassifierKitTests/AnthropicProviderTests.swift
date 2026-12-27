@@ -102,7 +102,6 @@ private func object(_ request: URLRequest) throws -> [String: Any] {
 
   @Test(arguments: [
     (401, KeyTestFailure.refusedKey),
-    (404, KeyTestFailure.unexpectedAnswer(status: 404)),
     (529, KeyTestFailure.unexpectedAnswer(status: 529)),
   ])
   func explainsAnErrorWithoutRepeatingTheAnswer(status: Int, failure: KeyTestFailure) async throws {
@@ -110,6 +109,11 @@ private func object(_ request: URLRequest) throws -> [String: Any] {
     await #expect(throws: failure) { try await provider.classify(card()) }
     await #expect(throws: failure) { try await provider.test() }
     #expect(!failure.localizedDescription.contains(secret))
+  }
+
+  @Test func testingAModelThatDoesNotExistSaysSo() async throws {
+    let provider = try provider(status: 404, body: Data())
+    await #expect(throws: KeyTestFailure.unknownModel) { try await provider.test() }
   }
 
   @Test func testingSendsNothingAboutAFolder() async throws {

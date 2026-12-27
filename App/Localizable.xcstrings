@@ -1106,6 +1106,23 @@
         }
       }
     },
+    "A paid service bills each request to your account." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A paid service bills each request to your account."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um serviço pago cobra cada pedido na sua conta."
+          }
+        }
+      }
+    },
     "AI" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1803,6 +1820,23 @@
         }
       }
     },
+    "Choose" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher"
+          }
+        }
+      }
+    },
     "Choose Runner Folder…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2177,6 +2211,23 @@
         }
       }
     },
+    "Connection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexão"
+          }
+        }
+      }
+    },
     "Copy" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2275,6 +2326,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Criado por"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outro"
           }
         }
       }
@@ -3214,6 +3282,23 @@
         }
       }
     },
+    "Hide the key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide the key"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar a chave"
+          }
+        }
+      }
+    },
     "History" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3448,6 +3533,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível remover: %@"
+          }
+        }
+      }
+    },
+    "It is deleted from your Keychain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It is deleted from your Keychain."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ela é apagada das suas Chaves."
           }
         }
       }
@@ -4128,6 +4230,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não existe neste Mac"
+          }
+        }
+      }
+    },
+    "Not saved yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not saved yet."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não salva."
           }
         }
       }
@@ -5067,6 +5186,23 @@
         }
       }
     },
+    "Privacy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        }
+      }
+    },
     "Project last active %@, nothing uncommitted." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5216,6 +5352,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remover Chave"
+          }
+        }
+      }
+    },
+    "Remove the saved key?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the saved key?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover a chave salva?"
           }
         }
       }
@@ -5471,6 +5624,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salve primeiro uma chave de API."
+          }
+        }
+      }
+    },
+    "Save Key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Key"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvar chave"
           }
         }
       }
@@ -5781,6 +5951,23 @@
         }
       }
     },
+    "Sends nothing about your folders and costs nothing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sends nothing about your folders and costs nothing."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não envia nada das suas pastas e não custa nada."
+          }
+        }
+      }
+    },
     "Sent to" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5794,6 +5981,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviado para"
+          }
+        }
+      }
+    },
+    "Service" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviço"
           }
         }
       }
@@ -5845,6 +6049,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar no Finder"
+          }
+        }
+      }
+    },
+    "Show the key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show the key"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar a chave"
           }
         }
       }
@@ -6240,19 +6461,19 @@
         }
       }
     },
-    "Test" : {
+    "Test Connection" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Test"
+            "value" : "Test Connection"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Testar"
+            "value" : "Testar conexão"
           }
         }
       }
@@ -6729,6 +6950,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O servidor não respondeu. Confira o endereço e se o servidor está rodando."
+          }
+        }
+      }
+    },
+    "The server doesn't have a model with this name. Choose one from the list." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server doesn't have a model with this name. Choose one from the list."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O servidor não tem um modelo com este nome. Escolha um da lista."
           }
         }
       }
@@ -7239,6 +7477,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pastas não reconhecidas continuam marcadas como Revisar."
+          }
+        }
+      }
+    },
+    "Usage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usage"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uso"
           }
         }
       }

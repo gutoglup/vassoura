@@ -5,6 +5,7 @@ import Foundation
 public enum KeyTestFailure: Error, Equatable, Sendable, LocalizedError {
   case refusedKey
   case unreachable
+  case unknownModel
   case unexpectedAnswer(status: Int)
 
   /// `nil` when the answer is a success.
@@ -20,6 +21,7 @@ public enum KeyTestFailure: Error, Equatable, Sendable, LocalizedError {
     switch self {
     case .refusedKey: String(localized: "The provider refused this key. Check that it is complete and still active.")
     case .unreachable: String(localized: "The server did not answer. Check the address and that the server is running.")
+    case .unknownModel: String(localized: "The server doesn't have a model with this name. Choose one from the list.")
     case let .unexpectedAnswer(status): String(localized: """
       The server answered with an error (\(status)). Try again later.
       """)
