@@ -28,6 +28,9 @@ public struct AIClient: Sendable {
   public var contents: @Sendable (_ folder: URL) async -> FolderContents = { _ in
     FolderContents(fileCount: 0, commonExtensions: [])
   }
+  /// The names of the models an OpenAI-compatible server offers. The model
+  /// chosen so far doesn't matter.
+  public var models: @Sendable (_ settings: AISettings) async throws -> [String] = { _ in [] }
   /// The whole message that `ask` would send.
   public var message: @Sendable (_ card: FolderCard, _ settings: AISettings) throws -> String
   /// An earlier answer to the same question, so it isn't sent twice.
@@ -116,6 +119,12 @@ extension AIClient: DependencyKey {
       let key = settings.isKeyForThisAddress ? try secrets.read(.openAICompatible) : nil
       try await OpenAICompatibleProvider(server: server, key: key).test()
     }
+    client.models = { settings in
+      // Listing needs an address, not a model yet.
+      guard let server = OpenAIServer(address: settings.address, model: "any") else { return [] }
+      let key = settings.isKeyForThisAddress ? try secrets.read(.openAICompatible) : nil
+      return try await OpenAICompatibleProvider(server: server, key: key).models()
+    }
     return client
   }
 
@@ -132,21 +141,25 @@ extension AIClient: DependencyKey {
   }
 
   /// Who is asked: another provider or model gives answers of its own.
-  private static func asker(_ settings: AISettings) -> String {
-    switch settings.provider {
+  static func asker(_ settings: AISettings, language: String = AnswerLanguage.current) -> String {
+    // An answer in another language is another answer. English adds nothing, so
+    // what was saved before the app asked for a language is still found.
+    let suffix = language.hasPrefix("en") ? "" : "|\(language)"
+    let model = switch settings.provider {
     case .off: ""
     case .apple: AppleProvider.name
     case .openAICompatible: settings.server?.cacheName ?? ""
     case .anthropic: "anthropic/\(settings.claudeModel)"
     }
+    return model + suffix
   }
 
   private static func message(_ card: FolderCard, _ settings: AISettings) throws -> String {
     switch settings.provider {
     case .off: throw ClassifierError.noProvider
-    case .apple: AppleProvider.instructions + "\n\n" + (try AppleProvider.prompt(for: card))
+    case .apple: AppleProvider.instructions() + "\n\n" + (try AppleProvider.prompt(for: card))
     case .openAICompatible, .anthropic:
-      ModelPrompt.instructions + "\n\n" + (try ModelPrompt.message(for: card))
+      ModelPrompt.instructions() + "\n\n" + (try ModelPrompt.message(for: card))
     }
   }
 

@@ -9,6 +9,7 @@ public struct OpenAICompatibleProvider: AIProvider {
   private let server: OpenAIServer
   private let key: APIKey?
   private let send: HTTP.Transport
+  private let language: String
 
   /// Local servers need no `key`.
   public init(server: OpenAIServer, key: APIKey? = nil) {
@@ -17,7 +18,11 @@ public struct OpenAICompatibleProvider: AIProvider {
     self.init(server: server, key: key, send: send)
   }
 
-  init(server: OpenAIServer, key: APIKey?, send: @escaping HTTP.Transport) {
+  init(
+    server: OpenAIServer, key: APIKey?, language: String = AnswerLanguage.current,
+    send: @escaping HTTP.Transport
+  ) {
+    self.language = language
     self.server = server
     self.key = key
     self.send = send
@@ -31,10 +36,25 @@ public struct OpenAICompatibleProvider: AIProvider {
     return try Self.classification(from: try await HTTP.answer(to: request, send: send))
   }
 
-  /// The "Test" button. It lists the models, which sends nothing about any
-  /// folder and costs nothing. It does not check the model's name.
+  /// The "Test" button. It sends nothing about any folder and costs nothing.
   public func test() async throws {
-    _ = try await HTTP.answer(to: request("models"), send: send)
+    // OpenRouter lists its models to anyone: only this address checks the key.
+    if server.baseURL.host()?.lowercased() == "openrouter.ai" {
+      guard key != nil else { throw ClassifierError.missingKey }
+      _ = try await HTTP.answer(to: request("key"), send: send)
+    }
+    let names = try await models()
+    // A list that can't be read proves nothing either way. Ollama adds `:latest`.
+    guard names.isEmpty || names.contains(server.model) || names.contains("\(server.model):latest") else {
+      throw KeyTestFailure.unknownModel
+    }
+  }
+
+  /// The models the server offers, by name.
+  public func models() async throws -> [String] {
+    let data = try await HTTP.answer(to: request("models"), send: send)
+    let list = try? JSONDecoder().decode(ModelList.self, from: data)
+    return (list?.data ?? []).map(\.id).sorted()
   }
 
   private func request(_ path: String) throws -> URLRequest {
@@ -51,6 +71,14 @@ public struct OpenAICompatibleProvider: AIProvider {
 }
 
 // MARK: - Messages
+
+private struct ModelList: Decodable {
+  struct Model: Decodable {
+    let id: String
+  }
+
+  let data: [Model]
+}
 
 /// The parts of a chat completion that are read.
 private struct Completion: Decodable {
@@ -71,7 +99,7 @@ extension OpenAICompatibleProvider {
       "model": server.model,
       "stream": false,
       "messages": [
-        ["role": "system", "content": ModelPrompt.instructions],
+        ["role": "system", "content": ModelPrompt.instructions(in: language)],
         ["role": "user", "content": try ModelPrompt.message(for: card)],
       ],
       "response_format": [

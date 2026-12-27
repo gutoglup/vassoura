@@ -118,7 +118,7 @@ private func run<T>(_ body: () async throws -> T) async rethrows -> T {
     #expect(!settings.needsApproval)
     #expect(settings.destination == "api.anthropic.com")
     let aiClient = client(SentLog(file: temporaryFile()), Stub { answer })
-    let expected = ModelPrompt.instructions + "\n\n" + (try ModelPrompt.message(for: card()))
+    let expected = ModelPrompt.instructions() + "\n\n" + (try ModelPrompt.message(for: card()))
     #expect(try aiClient.message(card(), settings) == expected)
   }
 

@@ -163,4 +163,16 @@ struct FoldersFeatureTests {
     await store.finish()
     #expect(done.value == ["reveal a", "copy b"])
   }
+
+  @Test func copyingACommandOnlyPutsItOnThePasteboard() async {
+    let copied = LockIsolated<[String]>([])
+    let store = TestStore(initialState: FoldersFeature.State()) {
+      FoldersFeature()
+    } withDependencies: {
+      $0.fileActions.copyText = { text in copied.withValue { $0.append(text) } }
+    }
+    await store.send(.copyCommandTapped("pnpm store prune"))
+    await store.finish()
+    #expect(copied.value == ["pnpm store prune"])
+  }
 }

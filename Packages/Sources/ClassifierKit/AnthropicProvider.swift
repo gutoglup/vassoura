@@ -16,19 +16,24 @@ public struct AnthropicProvider: AIProvider {
   private let key: APIKey
   private let timeout: TimeInterval
   private let send: HTTP.Transport
+  private let language: String
 
   /// `nil` without a model.
   public init?(key: APIKey, model: String = defaultModel, timeout: TimeInterval = 120) {
     self.init(key: key, model: model, timeout: timeout, send: HTTP.transport(timeout: timeout))
   }
 
-  init?(key: APIKey, model: String, timeout: TimeInterval = 120, send: @escaping HTTP.Transport) {
+  init?(
+    key: APIKey, model: String, timeout: TimeInterval = 120, language: String = AnswerLanguage.current,
+    send: @escaping HTTP.Transport
+  ) {
     let model = model.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !model.isEmpty else { return nil }
     self.model = model
     self.key = key
     self.timeout = timeout
     self.send = send
+    self.language = language
   }
 
   /// With the key saved in the Keychain. `nil` when none is saved.
@@ -49,7 +54,7 @@ public struct AnthropicProvider: AIProvider {
     var body: [String: Any] = [
       "model": model,
       "max_tokens": Self.maxTokens,
-      "system": ModelPrompt.instructions,
+      "system": ModelPrompt.instructions(in: language),
       "messages": [["role": "user", "content": try ModelPrompt.message(for: card)]],
     ]
     // Another model may not accept these, so only the default gets them.
@@ -69,7 +74,11 @@ public struct AnthropicProvider: AIProvider {
   /// The "Test" button. It asks about the model, which checks the key and the
   /// name, sends nothing about any folder and costs nothing.
   public func test() async throws {
-    _ = try await HTTP.answer(to: request(Self.api.appending(path: "models").appending(component: model)), send: send)
+    do {
+      _ = try await HTTP.answer(to: request(Self.api.appending(path: "models").appending(component: model)), send: send)
+    } catch KeyTestFailure.unexpectedAnswer(status: 404) {
+      throw KeyTestFailure.unknownModel
+    }
   }
 
   private func request(_ url: URL) -> URLRequest {

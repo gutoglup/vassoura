@@ -3,7 +3,8 @@ import Foundation
 /// What a remote model is asked and how its answer is read. Every such provider
 /// uses this, so they are told the same and held to the same rules.
 enum ModelPrompt {
-  static let instructions = """
+  static func instructions(in language: String = AnswerLanguage.current) -> String {
+    """
     You identify folders found on a Mac from their metadata. You never see file contents.
     Say which app or tool created the folder and what it holds:
     cache: downloaded or computed copies that come back by themselves.
@@ -18,8 +19,10 @@ enum ModelPrompt {
     or a folder name. Leave it empty if you are not sure.
     safeToDelete is true only if everything in the folder is recreated automatically.
     confidence goes from 0 to 1. The explanation is one short sentence for the owner of the Mac.
+    \(AnswerLanguage.instruction(language))
     Answer with JSON only.
     """
+  }
 
   static func message(for card: FolderCard) throws -> String {
     let encoder = JSONEncoder()
