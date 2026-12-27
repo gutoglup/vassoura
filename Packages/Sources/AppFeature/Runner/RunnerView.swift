@@ -85,13 +85,20 @@ struct RunnerView: View {
         of jobs. They don't clean anything or make jobs fail.
         """)
         .detailStyle()
-      step("1. Create the scripts", JobHooks.standard.scripts.path(percentEncoded: false))
-      HStack {
-        Button(store.hooksAreCreated ? "Create Scripts Again" : "Create Scripts") {
-          store.send(.createScriptsTapped)
+      if store.isSandboxed {
+        step("1. Create the scripts: run this in Terminal", JobHooks.standard.setupCommand)
+        if store.needsHomeFolder {
+          Text("Allow your home folder in Settings so Vassoura can read the job notes.").detailStyle()
         }
-        if store.problem == .scriptsNotCreated {
-          Text("The scripts couldn't be created.").detailStyle()
+      } else {
+        step("1. Create the scripts", JobHooks.standard.scripts.path(percentEncoded: false))
+        HStack {
+          Button(store.hooksAreCreated ? "Create Scripts Again" : "Create Scripts") {
+            store.send(.createScriptsTapped)
+          }
+          if store.problem == .scriptsNotCreated {
+            Text("The scripts couldn't be created.").detailStyle()
+          }
         }
       }
       step("2. Add these lines to the runner's .env file", JobHooks.standard.environment)

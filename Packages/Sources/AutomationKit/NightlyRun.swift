@@ -1,4 +1,5 @@
 import CleanKit
+import FolderAccessKit
 import Foundation
 import RulesKit
 import ScanKit
@@ -9,10 +10,15 @@ public struct NightlyRun: Sendable {
   public enum Result: Equatable, Sendable {
     case notDue
     case runnerBusy
+    /// The sandboxed app has no folder it may read.
+    case noAccess
     case finished([CleanOutcome])
   }
 
   var store: AutomationStore
+  /// Opens the folders the person granted: the sandbox gives this process none
+  /// until it does. `false` when there is nothing it may read.
+  var openFolders: @Sendable () -> Bool
   var cleaner: CleanClient
   var rules: RulesClient
   var scanIndex: ScanIndexClient
@@ -25,6 +31,8 @@ public struct NightlyRun: Sendable {
     var saved = store.load()
     let started = now()
     guard saved.policy.isDue(at: started, lastRun: saved.lastRun, calendar: calendar) else { return .notDue }
+    // Not marked as run, so a later start the same night can still do it.
+    guard openFolders() else { return .noAccess }
     // Saved first: a run that fails is not tried again the same night.
     saved.lastRun = started
     try store.save(saved)
@@ -120,6 +128,10 @@ extension NightlyRun {
   public static func live() -> Self {
     Self(
       store: .live,
+      openFolders: {
+        let access = FolderAccessClient.liveValue
+        return !access.isSandboxed() || !access.open().isEmpty
+      },
       cleaner: CleanClient.liveValue,
       rules: RulesClient.liveValue,
       scanIndex: ScanIndexClient.liveValue,

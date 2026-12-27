@@ -154,6 +154,7 @@ let package = Package(
       name: "AutomationKit",
       dependencies: [
         "CleanKit",
+        "FolderAccessKit",
         "RulesKit",
         "ScanKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
@@ -164,6 +165,7 @@ let package = Package(
       name: "RunnerKit",
       dependencies: [
         "CleanKit",
+        "RulesKit",
         "ScanKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),

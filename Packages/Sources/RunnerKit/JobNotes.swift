@@ -1,4 +1,5 @@
 import Foundation
+import RulesKit
 
 /// A job the hooks left a note about.
 public struct RunnerJob: Equatable, Identifiable, Sendable {
@@ -50,7 +51,7 @@ public struct JobHooks: Sendable {
 
   /// Outside the runner folder, as GitHub asks.
   public static let standard = Self(
-    folder: URL.homeDirectory.appending(path: ".vassoura", directoryHint: .isDirectory)
+    folder: HomeFolder.real.appending(path: ".vassoura", directoryHint: .isDirectory)
   )
 
   public var scripts: URL { folder.appending(path: "hooks", directoryHint: .isDirectory) }
@@ -64,6 +65,19 @@ public struct JobHooks: Sendable {
     ACTIONS_RUNNER_HOOK_JOB_STARTED=\(started.path(percentEncoded: false))
     ACTIONS_RUNNER_HOOK_JOB_COMPLETED=\(completed.path(percentEncoded: false))
     """
+  }
+
+  /// Creates the scripts when pasted into Terminal. The sandboxed app shows it
+  /// instead of writing files that another program runs.
+  public var setupCommand: String {
+    let quoted = { (url: URL) in
+      "'" + url.path(percentEncoded: false).replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
+    let files = [(started, "started"), (completed, "completed")].map { url, event in
+      "cat > \(quoted(url)) <<'VASSOURA'\n\(script(event))VASSOURA"
+    }
+    return (["mkdir -p \(quoted(scripts))"] + files + ["chmod +x \(quoted(started)) \(quoted(completed))"])
+      .joined(separator: "\n")
   }
 
   public var areCreated: Bool {

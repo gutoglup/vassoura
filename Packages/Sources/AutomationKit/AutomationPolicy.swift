@@ -102,8 +102,8 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
     set { limits[category.rawValue] = newValue }
   }
 
-  /// The policy in plain words.
-  public var summary: String {
+  /// The policy in plain words. The sandboxed app can't run official commands.
+  public func summary(runsCommands: Bool) -> String {
     guard isEnabled else {
       return String(localized: "Nothing. Vassoura cleans only when you do it yourself in Sweep.")
     }
@@ -122,6 +122,12 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
     case .everyNight: String(localized: "Every night")
     case .weeknights: String(localized: "On weeknights")
     case .saturdayNight: String(localized: "Every Saturday night")
+    }
+    guard runsCommands else {
+      return String(localized: """
+        \(when) at \(hour):00 AM, Vassoura moves \(list) to the Trash, which frees space once you empty it. It \
+        skips the night if a runner job is in progress, and skips any app that's open.
+        """)
     }
     return String(localized: """
       \(when) at \(hour):00 AM, Vassoura cleans \(list). It runs the official command when there is one and moves \

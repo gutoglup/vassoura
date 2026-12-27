@@ -23,7 +23,7 @@ struct AutomationSettingsView: View {
         }
       }
       Section("What will happen") {
-        Text(store.policy.summary)
+        Text(store.policy.summary(runsCommands: store.runsCommands))
       }
       Section("Schedule") {
         LabeledContent("When") {

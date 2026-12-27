@@ -10,7 +10,8 @@ One code base, two builds:
 | App Sandbox | Off | On |
 | Access | Full Disk Access | The folders the person picks (#81) |
 | Official commands | Run by the app | Move to Trash, or a command to copy (#62) |
-| Scheduled cleanup and runner hooks | As today | To be tested (#83) |
+| Scheduled cleanup | As today | The same agent; moves to the Trash |
+| Runner hooks | Created by the app | A command to copy and run in Terminal |
 | Updates | By hand, for now | The App Store |
 
 The direct download keeps what the app does today. The sections below are about
@@ -88,12 +89,31 @@ runtimes outside the home folder are not read yet.
 version had been released when this was decided. The sandboxed edition starts
 its own in the container.
 
+## Scheduled cleanup and runner hooks
+
+Decided for [#83](https://github.com/gutoglup/vassoura/issues/83).
+
+- **Scheduled cleanup stays.** The agent is off until the person turns it on
+  (guideline 2.4.5(iii)). It opens the saved folder access before reading
+  anything, and does nothing when there is none. It can't run official commands,
+  so everything it takes goes to the Trash.
+- **The app writes no hook scripts.** Another program runs them (2.4.5(ii)), so
+  the app shows a command that creates them, to copy and run in Terminal, as for
+  official commands. Reading the job notes in `~/.vassoura` needs the home
+  folder.
+- **Runner detection works.** Measured on 2026-12-26 with a small ad-hoc signed,
+  sandboxed app built from `CleanKit/ProcessList.swift`: `sysctl` returned the
+  command lines of stand-in `Runner.Listener` and `Runner.Worker` processes of the
+  same user. A runner installed as another user was not tried.
+
+Not tried: an agent run at its scheduled hour or after a restart, and a runner
+folder picked outside the granted folders, whose access is not kept after the app
+quits.
+
 ## Issues to revisit
 
 - #26, automatic updates: the App Store does them there; the direct download has none yet.
 - #45, first run: an onboarding with the folder choices replaces the Full Disk Access guide (#81).
-- #28 and #30, scheduled cleanup and runner hooks: a `launchd` agent and shell
-  hooks have to be rethought.
 - #32, command line tool and MCP server: can't be installed by the app.
 - #55, finding official commands: no longer applies once commands are gone.
 
