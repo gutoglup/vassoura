@@ -284,13 +284,22 @@ public struct AppFeature {
 
   /// What a full scan reads, or `nil` if the sandbox allows none of it.
   private func scanRequest(_ state: State) -> ScanRequest? {
-    guard state.isSandboxed else { return ScanRequest(root: state.lastScan?.root ?? homeFolder()) }
+    // With Full Disk Access nothing is asked, so everything is measured.
+    let lacksAccess = state.diskAccess != .granted
+    guard state.isSandboxed else {
+      return ScanRequest(root: state.lastScan?.root ?? homeFolder(), skipsPhotoLibraries: lacksAccess)
+    }
     let home = homeFolder()
     let names = home.standardizedFileURL.pathComponents
     let granted = folderAccess.open().filter { $0.standardizedFileURL.pathComponents.starts(with: names) }
     guard !granted.isEmpty else { return nil }
     let isWhole = granted.contains { $0.standardizedFileURL.pathComponents == names }
-    return ScanRequest(root: home, onlyFolders: isWhole ? nil : granted)
+    // Choosing Pictures itself is asking for it to be measured.
+    let pictures = ScanRequest.picturesFolder(in: home).standardizedFileURL.pathComponents
+    let choseSo = granted.contains { $0.standardizedFileURL.pathComponents == pictures }
+    return ScanRequest(
+      root: home, onlyFolders: isWhole ? nil : granted, skipsPhotoLibraries: lacksAccess && !choseSo
+    )
   }
 
   private func startScan(_ state: inout State) -> Effect<Action> {

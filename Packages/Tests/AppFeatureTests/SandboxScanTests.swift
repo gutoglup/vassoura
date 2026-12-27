@@ -51,4 +51,10 @@ struct SandboxScanTests {
     #expect(requests.map(\.root) == [home])
     #expect(requests.first?.onlyFolders == [npm])
   }
+
+  @Test func leavesPhotoLibrariesUnreadUnlessPicturesIsChosen() async {
+    #expect(await requests(granted: [home]).first?.skipsPhotoLibraries == true)
+    let pictures = home.appending(path: "Pictures", directoryHint: .isDirectory)
+    #expect(await requests(granted: [home, pictures]).first?.skipsPhotoLibraries == false)
+  }
 }

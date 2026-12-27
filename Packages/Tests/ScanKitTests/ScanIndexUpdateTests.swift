@@ -60,6 +60,19 @@ struct ScanIndexUpdateTests {
     try? FileManager.default.removeItem(at: folder)
   }
 
+  @Test func aLibraryTheScanLeftUnreadIsNotReadByAnUpdate() async throws {
+    defer { cleanUp() }
+    let library = ["Pictures", "Photos Library.photoslibrary"]
+    try write("Pictures/Photos Library.photoslibrary/originals/a", 100_000)
+    let first = try await Scanner(request: ScanRequest(root: home, skipsPhotoLibraries: true)) { _ in }.run()
+    try await index.save(first, finishedAt: scanned, cursor: cursor)
+
+    try write("Pictures/Photos Library.photoslibrary/originals/b", 100_000)
+    _ = try await update([library + ["originals"]], subtrees: [library])
+    #expect(try await index.children(of: library).isEmpty)
+    #expect(try await index.load()?.unreadableCount == 1)
+  }
+
   @Test func readsAgainOnlyTheFoldersThatChanged() async throws {
     defer { cleanUp() }
     try write("a/b/file", 10_000)
