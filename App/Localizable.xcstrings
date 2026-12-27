@@ -6002,6 +6002,23 @@
         }
       }
     },
+    "Set Up AI (Optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Up AI (Optional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar IA (opcional)"
+          }
+        }
+      }
+    },
     "Settings…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6253,6 +6270,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamanho desconhecido"
+          }
+        }
+      }
+    },
+    "Skip for Now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip for Now"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pular por enquanto"
           }
         }
       }
@@ -8072,6 +8106,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você"
+          }
+        }
+      }
+    },
+    "You can change this later in Settings, AI." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this later in Settings, AI."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode mudar isso depois em Ajustes, IA."
           }
         }
       }

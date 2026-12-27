@@ -50,9 +50,10 @@ struct FoldersView: View {
         store.send(.cancelScanTapped)
       }
     } else {
-      WelcomeView(scanFailed: store.scanFailed, isBroomHeld: store.isShowingAccessGuide) {
-        store.send(.scanButtonTapped)
-      }
+      WelcomeView(
+        scanFailed: store.scanFailed, isBroomHeld: store.isShowingAccessGuide,
+        scan: { store.send(.scanButtonTapped) }, setUpAI: { store.send(.setUpAITapped) }
+      )
     }
   }
 

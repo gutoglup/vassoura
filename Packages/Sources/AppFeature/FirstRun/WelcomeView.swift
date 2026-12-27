@@ -6,6 +6,7 @@ struct WelcomeView: View {
   let scanFailed: Bool
   let isBroomHeld: Bool
   let scan: () -> Void
+  let setUpAI: () -> Void
 
   var body: some View {
     // The board's sizes and spacing where they fit; a tighter layout in a small window.
@@ -67,6 +68,9 @@ struct WelcomeView: View {
       Button("Scan Home Folder", action: scan)
         .primaryButton()
         .controlSize(.large)
+        .padding(.bottom, Spacing.small)
+      Button("Set Up AI (Optional)", action: setUpAI)
+        .buttonStyle(.link)
         .padding(.bottom, metrics.footnote)
       Text("macOS may ask for access to some folders after you start.")
         .detailStyle()

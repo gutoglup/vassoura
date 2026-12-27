@@ -42,6 +42,9 @@ public struct AppView: View {
     .sheet(item: $store.scope(state: \.folderAccess, action: \.folderAccess)) { access in
       FolderAccessView(store: access)
     }
+    .sheet(item: $store.scope(state: \.aiSetup, action: \.aiSetup)) { setup in
+      AISetupView(store: setup) { store.send(.aiSetup(.dismiss)) }
+    }
     .sheet(
       isPresented: Binding(
         get: { store.isShowingAccessGuide },
