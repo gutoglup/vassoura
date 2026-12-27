@@ -30,7 +30,8 @@ private func record(_ path: String = "~/tool") -> SentRecord {
 
 @MainActor
 private func store(
-  _ saved: LockIsolated<AISettings>, asked: LockIsolated<Int> = LockIsolated(0), allows: Bool = true
+  _ saved: LockIsolated<AISettings>, asked: LockIsolated<Int> = LockIsolated(0), allows: Bool = true,
+  earlier: SentRecord? = nil
 ) -> TestStoreOf<GuessFeature> {
   let store = TestStore(initialState: GuessFeature.State()) {
     GuessFeature()
@@ -42,6 +43,7 @@ private func store(
     $0.aiClient.saveSettings = { saved.setValue($0) }
     $0.aiClient.contents = { _ in FolderContents(fileCount: 1, commonExtensions: []) }
     $0.aiClient.answered = { _, _ in nil }
+    $0.aiClient.lastAnswer = { _, _ in earlier }
     $0.aiClient.message = { _, _ in "message" }
     $0.aiClient.ask = { _, _ in
       asked.withValue { $0 += 1 }
@@ -112,6 +114,33 @@ private func store(
     await store.send(.scanChanged(Date(timeIntervalSince1970: 2)))
     #expect(store.state.requests == 0)
     #expect(asked.value == 1)
+  }
+
+  @Test func aSavedAnswerShowsAtOnceAndAnUnchangedFolderSendsNothing() async {
+    let asked = LockIsolated(0)
+    let clock = TestClock()
+    let store = store(LockIsolated(settings()), asked: asked, earlier: record())
+    store.dependencies.continuousClock = clock
+    store.dependencies.aiClient.answered = { _, _ in record() }
+    await store.send(.selected(target))
+    // Before the pause is over.
+    await store.receive(\.answerFound)
+    #expect(store.state.status == .answered(record()))
+    await clock.advance(by: .seconds(1))
+    await store.receive(\.answerFound)
+    #expect(store.state.confirmation == nil)
+    #expect(asked.value == 0)
+  }
+
+  @Test func aChangedFolderKeepsTheSavedAnswerUntilThePersonDecides() async {
+    let asked = LockIsolated(0)
+    let store = store(LockIsolated(settings()), asked: asked, earlier: record())
+    await store.send(.selected(target))
+    await store.receive(\.answerFound)
+    await store.receive(\.prepared)
+    #expect(store.state.status == .answered(record()))
+    #expect(store.state.confirmation != nil)
+    #expect(asked.value == 0)
   }
 
   @Test(arguments: [true, false])

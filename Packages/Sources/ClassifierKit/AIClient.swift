@@ -32,6 +32,9 @@ public struct AIClient: Sendable {
   public var message: @Sendable (_ card: FolderCard, _ settings: AISettings) throws -> String
   /// An earlier answer to the same question, so it isn't sent twice.
   public var answered: @Sendable (_ card: FolderCard, _ settings: AISettings) async -> SentRecord?
+  /// The latest answer this provider and model gave about a folder, named as on
+  /// the card. It needs nothing read from disk, so it can be shown at once.
+  public var lastAnswer: @Sendable (_ folder: String, _ settings: AISettings) async -> SentRecord? = { _, _ in nil }
   /// Logs the request, sends it and logs what came back.
   public var ask: @Sendable (_ card: FolderCard, _ settings: AISettings) async throws -> SentRecord
   /// Newest first.
@@ -62,6 +65,12 @@ extension AIClient: DependencyKey {
     client.answered = { card, settings in
       let asked = question(card, settings)
       return await log.records().last { $0.question == asked && $0.answer != nil }
+    }
+    client.lastAnswer = { folder, settings in
+      let asked = asker(settings) + "\n"
+      return await log.records().last {
+        $0.folder == folder && $0.question.hasPrefix(asked) && $0.answer != nil
+      }
     }
     client.ask = { card, settings in
       @Dependency(\.date) var date
@@ -119,14 +128,17 @@ extension AIClient: DependencyKey {
 
   /// Tells whether a later question would be the same one.
   private static func question(_ card: FolderCard, _ settings: AISettings) -> String {
-    let model =
-      switch settings.provider {
-      case .off: ""
-      case .apple: AppleProvider.name
-      case .openAICompatible: settings.server?.cacheName ?? ""
-      case .anthropic: "anthropic/\(settings.claudeModel)"
-      }
-    return "\(model)\n\(card.signature)"
+    "\(asker(settings))\n\(card.signature)"
+  }
+
+  /// Who is asked: another provider or model gives answers of its own.
+  private static func asker(_ settings: AISettings) -> String {
+    switch settings.provider {
+    case .off: ""
+    case .apple: AppleProvider.name
+    case .openAICompatible: settings.server?.cacheName ?? ""
+    case .anthropic: "anthropic/\(settings.claudeModel)"
+    }
   }
 
   private static func message(_ card: FolderCard, _ settings: AISettings) throws -> String {

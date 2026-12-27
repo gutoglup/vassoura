@@ -69,6 +69,9 @@ private func run<T>(_ body: () async throws -> T) async rethrows -> T {
       var other = remote()
       other.model = "another"
       #expect(await aiClient.answered(card(), other) == nil)
+      #expect(await aiClient.lastAnswer(card().path, remote()) == record)
+      #expect(await aiClient.lastAnswer(card().path, other) == nil)
+      #expect(await aiClient.lastAnswer("~/elsewhere", remote()) == nil)
     }
     let attributes = try FileManager.default.attributesOfItem(atPath: file.path(percentEncoded: false))
     #expect(attributes[.posixPermissions] as? Int == 0o600)
