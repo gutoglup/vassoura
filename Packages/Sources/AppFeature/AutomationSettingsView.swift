@@ -8,36 +8,31 @@ struct AutomationSettingsView: View {
 
   var body: some View {
     Form {
-      Section {
+      Section("Automatic cleanup") {
         Toggle(isOn: Binding(get: { store.policy.isEnabled }, set: { store.send(.enabledToggled($0)) })) {
           Text("Clean automatically")
           Text("Low-risk rules only. Off until you turn it on.")
         }
+        LabeledContent("Status") { Text(status) }
         if store.needsApproval {
           Text("Allow Vassoura in System Settings, General, Login Items, so it can run at night.")
             .detailStyle()
+          Button("Open Login Items") { store.send(.openLoginItemsTapped) }
         }
         if let problem = store.problem {
           Label(problem, systemImage: "exclamationmark.triangle.fill")
             .foregroundStyle(Palette.review)
         }
       }
-      Section("What will happen") {
-        Text(store.policy.summary(runsCommands: store.runsCommands))
-      }
       Section("Schedule") {
-        LabeledContent("When") {
-          Picker(
-            "Days",
-            selection: Binding(get: { store.policy.frequency }, set: { store.send(.frequencySelected($0)) })
-          ) {
-            ForEach(AutomationPolicy.Frequency.allCases, id: \.self) { Text($0.title).tag($0) }
-          }
-          .labelsHidden()
-          Picker("Time", selection: Binding(get: { store.policy.hour }, set: { store.send(.hourSelected($0)) })) {
-            ForEach(AutomationPolicy.hours, id: \.self) { Text("\($0):00 AM").tag($0) }
-          }
-          .labelsHidden()
+        Picker(
+          "Days",
+          selection: Binding(get: { store.policy.frequency }, set: { store.send(.frequencySelected($0)) })
+        ) {
+          ForEach(AutomationPolicy.Frequency.allCases, id: \.self) { Text($0.title).tag($0) }
+        }
+        Picker("Time", selection: Binding(get: { store.policy.hour }, set: { store.send(.hourSelected($0)) })) {
+          ForEach(AutomationPolicy.hours, id: \.self) { Text(AutomationPolicy.time($0)).tag($0) }
         }
       }
       .disabled(!store.policy.isEnabled)
@@ -45,22 +40,33 @@ struct AutomationSettingsView: View {
         ForEach(AutomationPolicy.Category.allCases) { category in
           row(category)
         }
+        .disabled(!store.policy.isEnabled)
+        Text(store.policy.summary(runsCommands: store.runsCommands))
       } header: {
-        Text("Rules it may use, and when")
+        Text("What it may clean")
       } footer: {
         Text("Simulators, archives, node_modules and anything marked Review can't be automated.")
           .detailStyle()
       }
-      .disabled(!store.policy.isEnabled)
-      AlertSettingsView()
     }
     .formStyle(.grouped)
     .onAppear { store.send(.onAppear) }
+    // The approval is given outside the app.
+    .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+      store.send(.onAppear)
+    }
+  }
+
+  private var status: String {
+    guard store.policy.isEnabled else { return String(localized: "Off") }
+    return store.needsApproval ? String(localized: "Waiting for your approval") : String(localized: "On")
   }
 
   private func row(_ category: AutomationPolicy.Category) -> some View {
     let limit = store.policy[category]
-    return HStack {
+    return HStack(spacing: Spacing.medium) {
+      // Its own column, so that the boxes and the names line up. VoiceOver still
+      // reads the name with the box.
       Toggle(
         isOn: Binding(
           get: { limit.isOn },
@@ -68,9 +74,14 @@ struct AutomationSettingsView: View {
         )
       ) {
         Text(category.title)
-        Text(category.detail)
       }
       .toggleStyle(.checkbox)
+      .labelsHidden()
+      VStack(alignment: .leading) {
+        Text(category.title)
+        Text(category.detail)
+          .detailStyle()
+      }
       Spacer()
       Picker(
         "Size",

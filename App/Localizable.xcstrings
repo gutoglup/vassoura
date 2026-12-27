@@ -18,6 +18,40 @@
         }
       }
     },
+    "%@ at %@, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ at %@, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ às %@, o Vassoura limpa %@. Usa o comando oficial quando existe e move o restante para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
+          }
+        }
+      }
+    },
+    "%@ at %@, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ at %@, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ às %@, o Vassoura move %@ para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
+          }
+        }
+      }
+    },
     "%@ Emptying the Trash frees another %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -82,40 +116,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ e %2$@ desde %3$@"
-          }
-        }
-      }
-    },
-    "%@ at %lld:00 AM, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ at %lld:00 AM, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ às %lld:00, o Vassoura limpa %@. Usa o comando oficial quando existe e move o restante para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
-          }
-        }
-      }
-    },
-    "%@ at %lld:00 AM, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ at %lld:00 AM, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ às %lld:00, o Vassoura move %@ para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
           }
         }
       }
@@ -868,23 +868,6 @@
         }
       }
     },
-    "%lld:00 AM" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld:00 AM"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld:00"
-          }
-        }
-      }
-    },
     "1 cleanup" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1123,6 +1106,23 @@
         }
       }
     },
+    "Advanced" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avançado"
+          }
+        }
+      }
+    },
     "AI" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1238,23 +1238,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Depois disso, até %lld pedidos por análise vão para este endereço sem perguntar, um para cada pasta não reconhecida que você selecionar. Se você mudar o provedor ou o endereço, o Vassoura pergunta de novo. Todo pedido fica guardado em O Que Foi Enviado."
-          }
-        }
-      }
-    },
-    "Alerts" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alerts"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alertas"
           }
         }
       }
@@ -1459,6 +1442,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Perguntando…"
+          }
+        }
+      }
+    },
+    "Automatic cleanup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic cleanup"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpeza automática"
           }
         }
       }
@@ -4438,23 +4438,6 @@
         }
       }
     },
-    "Nothing to set yet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing to set yet"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ainda não há o que ajustar"
-          }
-        }
-      }
-    },
     "Nothing to sweep" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4553,6 +4536,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada: nenhuma regra está selecionada."
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações"
           }
         }
       }
@@ -4727,6 +4727,23 @@
         }
       }
     },
+    "On" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativado"
+          }
+        }
+      }
+    },
     "On this Mac" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4842,6 +4859,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Histórico"
+          }
+        }
+      }
+    },
+    "Open Login Items" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Login Items"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Itens de Início"
           }
         }
       }
@@ -5458,23 +5492,6 @@
         }
       }
     },
-    "Rules it may use, and when" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rules it may use, and when"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Regras que pode usar, e quando"
-          }
-        }
-      }
-    },
     "Run it in Terminal. Vassoura can't, and the Trash would take your data with it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5900,23 +5917,6 @@
         }
       }
     },
-    "Self-hosted runner" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Self-hosted runner"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runner próprio"
-          }
-        }
-      }
-    },
     "Send" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6321,6 +6321,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espaço usado, em relação aos seus limites"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
           }
         }
       }
@@ -7702,6 +7719,23 @@
         }
       }
     },
+    "Waiting for your approval" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for your approval"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aguardando sua aprovação"
+          }
+        }
+      }
+    },
     "Weekly Report" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7749,6 +7783,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noites de semana"
+          }
+        }
+      }
+    },
+    "What it may clean" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What it may clean"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que pode ser limpo"
           }
         }
       }
@@ -7868,23 +7919,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O que foi removido"
-          }
-        }
-      }
-    },
-    "What will happen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What will happen"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O que vai acontecer"
           }
         }
       }

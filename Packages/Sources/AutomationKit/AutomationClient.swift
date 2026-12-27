@@ -51,6 +51,8 @@ public struct AutomationClient: Sendable {
   public var save: @Sendable (_ policy: AutomationPolicy) throws -> Void
   /// Registers or removes the launch agent.
   public var setAgent: @Sendable (_ isOn: Bool) async throws -> AgentStatus
+  /// Where the person allows the agent.
+  public var openLoginItems: @Sendable () async -> Void
 }
 
 extension AutomationClient: DependencyKey {
@@ -78,7 +80,8 @@ extension AutomationClient: DependencyKey {
         case .requiresApproval: return .needsApproval
         default: return .disabled
         }
-      }
+      },
+      openLoginItems: { SMAppService.openSystemSettingsLoginItems() }
     )
   }
 
