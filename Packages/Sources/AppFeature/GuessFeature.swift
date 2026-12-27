@@ -32,6 +32,10 @@ public struct GuessFeature {
     case answered(SentRecord)
     case failed(String)
     case limitReached
+
+    var isAnswered: Bool {
+      if case .answered = self { true } else { false }
+    }
   }
 
   /// A first request to another computer, waiting for the person.
@@ -102,11 +106,12 @@ public struct GuessFeature {
 
       case let .prepared(card, settings):
         if state.requests >= settings.requestsPerScan {
-          state.status = .limitReached
+          if !state.status.isAnswered { state.status = .limitReached }
           return .none
         }
         guard settings.needsApproval else { return ask(&state, card, settings) }
-        state.status = .available
+        // An answer already on screen stays there while the person decides.
+        if !state.status.isAnswered { state.status = .available }
         if !state.declined, let message = try? aiClient.message(card, settings) {
           state.confirmation = Confirmation(card: card, settings: settings, message: message)
         }
@@ -139,9 +144,15 @@ public struct GuessFeature {
     }
   }
 
-  /// Builds the card, after a pause so that arrowing down the list asks nothing.
+  /// Shows a saved answer at once. Then builds the card, after a pause so that
+  /// arrowing down the list asks nothing, in case the folder has changed since.
   private func prepare(_ target: Target, after pause: Duration) -> Effect<Action> {
     .run { [aiClient, explainableFolders, scanIndex, clock, homeFolder] send in
+      let current = aiClient.settings()
+      if current.provider != .off, explainableFolders.allows(target.url) {
+        let path = FolderCard(folder: target.url, home: homeFolder(), fileCount: 0, sizeInBytes: 0).path
+        if let saved = await aiClient.lastAnswer(path, current) { await send(.answerFound(saved)) }
+      }
       try await clock.sleep(for: pause)
       let settings = aiClient.settings()
       guard settings.provider != .off, explainableFolders.allows(target.url) else { return }
