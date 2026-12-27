@@ -16,6 +16,9 @@ struct FoldersView: View {
 
   var body: some View {
     content
+      .onChange(of: reduceMotion, initial: true) {
+        folders.send(.animationChanged(!reduceMotion))
+      }
       .onChange(of: store.lastScan?.updatedAt, initial: true) {
         folders.send(.scanChanged)
       }
@@ -78,17 +81,21 @@ struct FoldersView: View {
             motion: motion
           )
             .tag(row.path)
+            .rowReveal(row.motion, animation: motion)
         }
       }
-      // Opening a folder and its details. Still with Reduce Motion.
-      .animation(motion, value: folders.rows.map(\.id))
+      // Rows are only as tall as what they show, so one can shrink to nothing.
+      .environment(\.defaultMinListRowHeight, 1)
+      // Opening the details. Still with Reduce Motion.
       .animation(motion, value: folders.selection)
       .onKeyPress(.rightArrow) { setSelection(open: true) }
       .onKeyPress(.leftArrow) { setSelection(open: false) }
     }
   }
 
-  private var motion: Animation? { reduceMotion ? nil : .easeOut(duration: 0.18) }
+  private var motion: Animation? {
+    reduceMotion ? nil : .easeOut(duration: FoldersFeature.motionDuration / .seconds(1))
+  }
 
   /// Arrow keys open and close the selected folder, as in Finder.
   private func setSelection(open: Bool) -> KeyPress.Result {
