@@ -2160,19 +2160,19 @@
         }
       }
     },
-    "Confidence" : {
+    "Confidence of the guess" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confidence"
+            "value" : "Confidence of the guess"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confiança"
+            "value" : "Confiança do palpite"
           }
         }
       }
@@ -2258,6 +2258,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Criar Scripts Novamente"
+          }
+        }
+      }
+    },
+    "Created by" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created by"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criado por"
           }
         }
       }
@@ -4013,6 +4030,23 @@
         }
       }
     },
+    "Not identified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not identified"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não identificado"
+          }
+        }
+      }
+    },
     "Not Now" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4825,23 +4859,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acima de %lld GB"
-          }
-        }
-      }
-    },
-    "Owner" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Owner"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dono"
           }
         }
       }
@@ -7192,19 +7209,19 @@
         }
       }
     },
-    "Unknown owner" : {
+    "Unknown origin" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unknown owner"
+            "value" : "Unknown origin"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dono desconhecido"
+            "value" : "Origem não identificada"
           }
         }
       }
