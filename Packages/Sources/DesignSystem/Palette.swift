@@ -46,6 +46,7 @@ public enum Palette {
   public static let secondaryText = Color(nsColor: .secondaryLabelColor)
   public static let separator = Color(nsColor: .separatorColor)
   public static let rowBackground = Color(nsColor: .controlBackgroundColor)
+  public static let softSelection = Color.accentColor.opacity(0.16)
   public static let selectedRowBackground = Color(nsColor: .selectedContentBackgroundColor)
 }
 
