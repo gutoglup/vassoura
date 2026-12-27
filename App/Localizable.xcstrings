@@ -18,40 +18,6 @@
         }
       }
     },
-    "%@ at %@, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ at %@, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ às %@, o Vassoura limpa %@. Usa o comando oficial quando existe e move o restante para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
-          }
-        }
-      }
-    },
-    "%@ at %@, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ at %@, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ às %@, o Vassoura move %@ para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
-          }
-        }
-      }
-    },
     "%@ Emptying the Trash frees another %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -116,6 +82,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ e %2$@ desde %3$@"
+          }
+        }
+      }
+    },
+    "%@ at %@, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ at %@, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ às %@, o Vassoura limpa %@. Usa o comando oficial quando existe e move o restante para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
+          }
+        }
+      }
+    },
+    "%@ at %@, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ at %@, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ às %@, o Vassoura move %@ para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
           }
         }
       }
@@ -1004,23 +1004,6 @@
         }
       }
     },
-    "Advanced" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Advanced"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avançado"
-          }
-        }
-      }
-    },
     "AI" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1119,6 +1102,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O acesso foi perdido. Permita esta pasta de novo."
+          }
+        }
+      }
+    },
+    "Advanced" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avançado"
           }
         }
       }
@@ -3707,6 +3707,23 @@
         }
       }
     },
+    "Measure Media Libraries" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measure Media Libraries"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medir bibliotecas de mídia"
+          }
+        }
+      }
+    },
     "Measured at the next scheduled cleanup." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4064,23 +4081,6 @@
         }
       }
     },
-    "Not identified" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not identified"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não identificado"
-          }
-        }
-      }
-    },
     "Not Now" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4132,6 +4132,23 @@
         }
       }
     },
+    "Not identified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not identified"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não identificado"
+          }
+        }
+      }
+    },
     "Not in the list?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4145,6 +4162,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não está na lista?"
+          }
+        }
+      }
+    },
+    "Not measured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not measured"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não medido"
           }
         }
       }
@@ -5577,23 +5611,6 @@
         }
       }
     },
-    "Save an API key first." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save an API key first."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salve primeiro uma chave de API."
-          }
-        }
-      }
-    },
     "Save Key" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5607,6 +5624,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar chave"
+          }
+        }
+      }
+    },
+    "Save an API key first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save an API key first."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve primeiro uma chave de API."
           }
         }
       }
@@ -7600,6 +7634,23 @@
         }
       }
     },
+    "Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Vassoura não abre bibliotecas de mídia se você não pedir. O macOS pode pedir sua permissão."
+          }
+        }
+      }
+    },
     "Vassoura never cleans as root. Nothing was removed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7804,23 +7855,6 @@
         }
       }
     },
-    "What it may clean" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What it may clean"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O que pode ser limpo"
-          }
-        }
-      }
-    },
     "What Was Sent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7902,6 +7936,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O que cresceu"
+          }
+        }
+      }
+    },
+    "What it may clean" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What it may clean"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que pode ser limpo"
           }
         }
       }

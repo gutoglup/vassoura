@@ -86,6 +86,8 @@ public struct FoldersFeature {
     case onlyOldToggled(Bool)
     case revealTapped(URL)
     case copyPathTapped(URL)
+    /// Handled by the app, which scans again.
+    case measureLibrariesTapped
     case copyCommandTapped(String)
     case guess(GuessFeature.Action)
   }
@@ -184,6 +186,9 @@ public struct FoldersFeature {
       case let .revealTapped(url):
         return .run { [fileActions] _ in await fileActions.reveal(url) }
 
+      case .measureLibrariesTapped:
+        return .none
+
       case let .copyPathTapped(url):
         return .run { [fileActions] _ in await fileActions.copyPath(url) }
 
@@ -197,7 +202,9 @@ public struct FoldersFeature {
   /// Only a folder that no rule knows is worth a guess.
   private func target(_ path: Path?, _ state: State) -> GuessFeature.Target? {
     guard let row = state.rows.first(where: { $0.path == path }),
-      row.verdict.ruleID == nil, row.verdict.status == .review, row.project == nil
+      row.verdict.ruleID == nil, row.verdict.status == .review, row.project == nil,
+      // What wasn't read isn't read for a guess either.
+      !row.isUnreadable
     else { return nil }
     return GuessFeature.Target(path: row.path, url: row.url, sizeInBytes: row.sizeInBytes, lastUsed: row.lastUsed)
   }

@@ -12,23 +12,25 @@ public struct ScanRequest: Equatable, Sendable {
   /// When set, only these folders inside `root` are read, and the folders
   /// leading to them hold nothing else. For an app that may not list `root`.
   public var onlyFolders: [URL]?
-  /// Leaves photo libraries unread, and reports them as not readable. macOS
-  /// asks the person for Photos access when an app without Full Disk Access
-  /// reads one.
-  public var skipsPhotoLibraries: Bool
+  /// Leaves the Photos, Music and TV libraries unread, and reports them as not
+  /// readable. macOS asks the person for access when an app without Full Disk
+  /// Access reads one.
+  public var skipsMediaLibraries: Bool
+  /// Where `root` is below the folder an update started from.
+  var rootPath: [String] = []
 
   public init(
     root: URL,
     maxConcurrentReads: Int = Self.defaultConcurrency,
     crossesVolumes: Bool = false,
     onlyFolders: [URL]? = nil,
-    skipsPhotoLibraries: Bool = false
+    skipsMediaLibraries: Bool = false
   ) {
     self.root = root
     self.maxConcurrentReads = max(1, maxConcurrentReads)
     self.crossesVolumes = crossesVolumes
     self.onlyFolders = onlyFolders
-    self.skipsPhotoLibraries = skipsPhotoLibraries
+    self.skipsMediaLibraries = skipsMediaLibraries
   }
 
   /// Where macOS keeps the photo library of the person whose home this is.
@@ -41,9 +43,13 @@ public struct ScanRequest: Equatable, Sendable {
   }
 }
 
-/// Whether a folder of this name is a photo library.
-func isPhotoLibrary(_ name: String) -> Bool {
-  name.lowercased().hasSuffix(".photoslibrary")
+/// Whether the folder at this path, from the home folder, is one macOS guards
+/// as a photo or media library.
+public func isMediaLibrary(_ path: [String]) -> Bool {
+  guard let name = path.last?.lowercased() else { return false }
+  let packages = [".photoslibrary", ".photolibrary", ".migratedphotolibrary", ".musiclibrary", ".tvlibrary"]
+  return packages.contains { name.hasSuffix($0) }
+    || [["Music", "Music"], ["Music", "iTunes"], ["Movies", "TV"]].contains(path)
 }
 
 /// A folder with the files directly inside it.

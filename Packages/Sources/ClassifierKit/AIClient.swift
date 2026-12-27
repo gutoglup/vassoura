@@ -206,11 +206,24 @@ extension FolderContents {
   /// Stops counting here, so a huge folder doesn't take minutes.
   static let limit = 100_000
 
+  private static func isMediaLibrary(_ url: URL) -> Bool {
+    let name = url.lastPathComponent
+    let parent = url.deletingLastPathComponent().lastPathComponent
+    return ["photoslibrary", "photolibrary", "migratedphotolibrary", "musiclibrary", "tvlibrary"]
+      .contains(url.pathExtension.lowercased())
+      || (parent == "Music" && (name == "Music" || name == "iTunes")) || (parent == "Movies" && name == "TV")
+  }
+
   init(of folder: URL) {
     var count = 0
     var extensions: [String: Int] = [:]
     let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey])
     while count < Self.limit, let file = files?.nextObject() as? URL {
+      // Opening a media library would ask the person for access to it.
+      if Self.isMediaLibrary(file) {
+        files?.skipDescendants()
+        continue
+      }
       guard (try? file.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
       count += 1
       let pathExtension = file.pathExtension.lowercased()

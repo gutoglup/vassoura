@@ -35,9 +35,9 @@ extension ScanIndex {
     // A folder that couldn't be read may be readable now, and says nothing.
     var subtrees = changes.subtrees
     for id in try database.rows("SELECT id FROM folder WHERE unreadable = 1", [], { $0.integer(0) }) {
-      // Not a photo library: trying it would ask the person for Photos access.
+      // Not a media library: trying it would ask the person for access.
       let path = try update.path(of: id)
-      if !isPhotoLibrary(path.last ?? "") { subtrees.insert(path) }
+      if !isMediaLibrary(path) { subtrees.insert(path) }
     }
     guard !subtrees.contains([]) else { return .needsFullScan }
 
@@ -76,11 +76,12 @@ private struct Update {
   /// still there. False if not even the root can be read.
   mutating func read(_ path: [String], everything: Bool) throws -> Bool {
     var ids: [Int64] = [0]
-    for name in path {
+    for (depth, name) in path.enumerated() {
       guard let id = try child(name, of: ids[ids.count - 1]) else { break }
       ids.append(id)
-      // A library the scan left unread stays unread until the next full scan.
-      if isPhotoLibrary(name), try isUnreadable(id) { return true }
+      // Only a full scan, which knows whether it may ask, reads a media library.
+      // What is stored for it stays until then, measured or not.
+      if isMediaLibrary(Array(path.prefix(depth + 1))) { return true }
     }
     // A folder not stored yet is found by reading the one above it.
     var readEverything = everything && ids.count == path.count + 1
@@ -146,10 +147,6 @@ private struct Update {
       current = row.1
     }
     return names.reversed()
-  }
-
-  private func isUnreadable(_ id: Int64) throws -> Bool {
-    try database.rows("SELECT unreadable FROM folder WHERE id = ?", [.integer(id)]) { $0.integer(0) }.first == 1
   }
 
   private func child(_ name: String, of parent: Int64) throws -> Int64? {
@@ -238,7 +235,13 @@ private struct Update {
     let stored = try database.rows(
       "SELECT id, name, file_id FROM folder WHERE parent_id = ?", [.integer(id)]
     ) { (id: $0.integer(0), name: $0.text(1), fileID: UInt64(bitPattern: $0.integer(2))) }
+    let relative = Array(url.pathComponents.dropFirst(root.pathComponents.count))
     for child in stored {
+      // Reading its parent again keeps what is stored for a media library.
+      if new[child.name] != nil, isMediaLibrary(relative + [child.name]) {
+        new[child.name] = nil
+        continue
+      }
       // The same name may belong to another folder now.
       if !everything, new[child.name] == child.fileID {
         new[child.name] = nil
@@ -290,7 +293,8 @@ private struct Update {
 
   /// Scans a folder that is not stored yet and stores it below `parent`.
   private mutating func add(_ url: URL, to parent: Int64) throws {
-    if isPhotoLibrary(url.lastPathComponent) {
+    let relative = Array(url.pathComponents.dropFirst(root.pathComponents.count))
+    if isMediaLibrary(relative) {
       try database.run(
         ScanIndex.insertFolder,
         ScanIndex.values(
@@ -303,8 +307,9 @@ private struct Update {
       hasChanges = true
       return
     }
-    let tree = try Scanner(request: ScanRequest(root: url, skipsPhotoLibraries: true)) { _ in }
-      .walk(counted: counted())
+    var request = ScanRequest(root: url, skipsMediaLibraries: true)
+    request.rootPath = relative
+    let tree = try Scanner(request: request) { _ in }.walk(counted: counted())
     let first = Int(try database.rows("SELECT MAX(id) FROM folder") { $0.integer(0) }.first ?? 0) + 1
     let insert = try database.prepare(ScanIndex.insertFolder)
     for folder in tree.folders {

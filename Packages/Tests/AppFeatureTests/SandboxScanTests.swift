@@ -53,8 +53,14 @@ struct SandboxScanTests {
   }
 
   @Test func leavesPhotoLibrariesUnreadUnlessPicturesIsChosen() async {
-    #expect(await requests(granted: [home]).first?.skipsPhotoLibraries == true)
+    #expect(await requests(granted: [home]).first?.skipsMediaLibraries == true)
     let pictures = home.appending(path: "Pictures", directoryHint: .isDirectory)
-    #expect(await requests(granted: [home, pictures]).first?.skipsPhotoLibraries == false)
+    #expect(await requests(granted: [home, pictures]).first?.skipsMediaLibraries == false)
+  }
+
+  @Test func askingForTheLibrariesScansThemFromThenOn() async {
+    @Shared(.appStorage("measuresMediaLibraries")) var isAskedFor = false
+    $isAskedFor.withLock { $0 = true }
+    #expect(await requests(granted: [home]).first?.skipsMediaLibraries == false)
   }
 }

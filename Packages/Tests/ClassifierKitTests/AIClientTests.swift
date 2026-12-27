@@ -151,3 +151,17 @@ private func run<T>(_ body: () async throws -> T) async rethrows -> T {
     #expect(contents == FolderContents(fileCount: 4, commonExtensions: ["jpg", "db"]))
   }
 }
+
+@Suite struct FolderContentsTests {
+  @Test func doesNotLookInsideMediaLibraries() async throws {
+    let root = URL.temporaryDirectory.appending(path: "vassoura-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: root) }
+    for path in ["Music/Music/a.m4a", "Music/Old.musiclibrary/b.db", "Music/stem.wav"] {
+      let file = root.appending(path: path)
+      try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+      try Data([1]).write(to: file)
+    }
+    let contents = await AIClient.liveValue.contents(root.appending(path: "Music", directoryHint: .isDirectory))
+    #expect(contents == FolderContents(fileCount: 1, commonExtensions: ["wav"]))
+  }
+}
