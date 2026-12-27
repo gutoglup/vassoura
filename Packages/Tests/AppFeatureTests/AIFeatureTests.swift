@@ -214,6 +214,7 @@ private func store(
       $0.aiClient.saveKey = { key, _ in keys.withValue { $0.append(key) } }
       $0.aiClient.saveSettings = { _ in }
       $0.aiClient.test = { _ in }
+      $0.aiClient.models = { _ in ["a-model"] }
     }
     await store.send(.testTapped) {
       $0.keyText = ""
@@ -222,6 +223,24 @@ private func store(
       $0.test = .testing
     }
     await store.receive(\.tested) { $0.test = .works }
+    await store.receive(\.modelsLoaded) { $0.models = ["a-model"] }
     #expect(keys.value == [APIKey("sk-test-not-a-real-key")])
+  }
+
+  @Test func choosingAServiceFillsItsAddressAndAsksAgain() async {
+    var initial = AISettingsFeature.State()
+    initial.settings = settings()
+    initial.settings.approvedAddress = "https://api.example.com/v1"
+    let store = TestStore(initialState: initial) {
+      AISettingsFeature()
+    } withDependencies: {
+      $0.aiClient.saveSettings = { _ in }
+    }
+    await store.send(.serviceSelected(.openRouter)) { $0.settings.model = "" }
+    await store.receive(\.addressChanged) {
+      $0.settings.address = "https://openrouter.ai/api/v1"
+      $0.settings.approvedAddress = nil
+    }
+    #expect(store.state.service == .openRouter)
   }
 }

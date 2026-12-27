@@ -81,6 +81,8 @@ struct AlertSettingsView: View {
 struct AISettingsView: View {
   let store: StoreOf<AISettingsFeature>
   @Environment(\.openWindow) private var openWindow
+  @State private var isKeyShown = false
+  @State private var isRemovingKey = false
 
   var body: some View {
     Form {
@@ -93,7 +95,7 @@ struct AISettingsView: View {
             """)
         )
       }
-      Section {
+      Section("Provider") {
         Picker("Provider", selection: provider) {
           option(.off, String(localized: """
             Unrecognized folders stay marked Review.
@@ -122,7 +124,8 @@ struct AISettingsView: View {
       }
       if store.settings.provider == .openAICompatible { server }
       if store.settings.provider == .anthropic { anthropic }
-      Section {
+      if store.settings.provider == .openAICompatible || store.settings.provider == .anthropic { usage }
+      Section("Privacy") {
         Text(
           """
           \(Text("What a request holds:").bold()) the folder's path with ~, its largest subfolder names, file \
@@ -136,68 +139,118 @@ struct AISettingsView: View {
     }
     .formStyle(.grouped)
     .onAppear { store.send(.onAppear) }
+    .confirmationDialog("Remove the saved key?", isPresented: $isRemovingKey) {
+      Button("Remove Key", role: .destructive) { store.send(.removeKeyTapped) }
+    } message: {
+      Text("It is deleted from your Keychain.")
+    }
   }
 
   private var server: some View {
-    Section {
+    Section("Connection") {
+      Picker("Service", selection: Binding(get: { store.service }, set: { store.send(.serviceSelected($0)) })) {
+        ForEach(ServicePreset.allCases, id: \.self) { Text($0.title).tag($0) }
+      }
       TextField("Base URL", text: Binding(get: { store.settings.address }, set: { store.send(.addressChanged($0)) }))
       Text(addressNote)
         .detailStyle()
-      TextField("Model", text: Binding(get: { store.settings.model }, set: { store.send(.modelChanged($0)) }))
-      keyRow(
-        String(localized: "API key, optional"), empty: String(localized: "Most local servers don't need one"),
-        canTest: store.settings.server != nil
+      HStack {
+        TextField("Model", text: model(store.settings.model))
+        if !store.models.isEmpty {
+          Menu("Choose") {
+            ForEach(store.models, id: \.self) { name in
+              Button(name) { store.send(.modelChanged(name)) }
+            }
+          }
+          .fixedSize()
+        }
+      }
+      keyRows(
+        String(localized: "API key, optional"), empty: String(localized: "Most local servers don't need one")
       )
       if store.hasKey, !store.settings.isKeyForThisAddress {
         Text("The saved key was typed for another address, so it isn't sent. Type a key for this one.")
           .detailStyle()
       }
-      testResult
-      requestLimit
+      testRows(canTest: store.settings.server != nil)
     }
   }
 
   private var anthropic: some View {
-    Section {
-      TextField(
-        "Model",
-        text: Binding(get: { store.settings.claudeModel }, set: { store.send(.modelChanged($0)) })
-      )
-      keyRow(
-        String(localized: "API key"), empty: String(localized: "Paste your key"),
-        canTest: !store.settings.claudeModel.isEmpty && (store.hasKey || !store.keyText.isEmpty)
-      )
-      testResult
-      requestLimit
-      Text("Each request is billed to your Anthropic account.")
-        .detailStyle()
+    Section("Connection") {
+      TextField("Model", text: model(store.settings.claudeModel))
+      keyRows(String(localized: "API key"), empty: String(localized: "Paste your key"))
+      testRows(canTest: !store.settings.claudeModel.isEmpty && (store.hasKey || !store.keyText.isEmpty))
     }
   }
 
-  private func keyRow(_ title: String, empty: String, canTest: Bool) -> some View {
-    HStack {
-      SecureField(
-        title,
-        text: Binding(get: { store.keyText }, set: { store.send(.keyTextChanged($0)) }),
-        prompt: Text(store.hasKey ? String(localized: "Saved in your Keychain") : empty)
+  private var usage: some View {
+    Section("Usage") {
+      Stepper(
+        "Requests per scan: \(store.settings.requestsPerScan)",
+        value: Binding(get: { store.settings.requestsPerScan }, set: { store.send(.limitChanged($0)) }),
+        in: 1...200
       )
-      Button("Test") { store.send(.testTapped) }
-        .disabled(!canTest || store.test == .testing)
+      Text("Vassoura stops asking after this many folders in one scan.")
+        .detailStyle()
+      if store.settings.provider == .anthropic {
+        Text("Each request is billed to your Anthropic account.")
+          .detailStyle()
+      } else {
+        Text("A paid service bills each request to your account.")
+          .detailStyle()
+      }
+    }
+  }
+
+  private func model(_ name: String) -> Binding<String> {
+    Binding(get: { name }, set: { store.send(.modelChanged($0)) })
+  }
+
+  @ViewBuilder
+  private func keyRows(_ title: String, empty: String) -> some View {
+    let text = Binding(get: { store.keyText }, set: { store.send(.keyTextChanged($0)) })
+    let prompt = Text(store.hasKey ? String(localized: "Saved in your Keychain") : empty)
+    HStack {
+      Group {
+        if isKeyShown {
+          TextField(title, text: text, prompt: prompt)
+        } else {
+          SecureField(title, text: text, prompt: prompt)
+        }
+      }
+      .onSubmit { store.send(.saveKeyTapped) }
+      // Only what is being typed: a saved key is never read back to show it.
+      Button {
+        isKeyShown.toggle()
+      } label: {
+        Image(systemName: isKeyShown ? "eye.slash" : "eye")
+      }
+      .buttonStyle(.borderless)
+      .accessibilityLabel(isKeyShown ? "Hide the key" : "Show the key")
+    }
+    HStack {
+      Button("Save Key") { store.send(.saveKeyTapped) }
+        .disabled(store.keyText.isEmpty)
       if store.hasKey {
-        Button("Remove Key") { store.send(.removeKeyTapped) }
+        Button("Remove Key") { isRemovingKey = true }
+      }
+      if !store.keyText.isEmpty {
+        Text("Not saved yet.")
+          .detailStyle()
       }
     }
   }
 
   @ViewBuilder
-  private var requestLimit: some View {
-    Stepper(
-      "Requests per scan: \(store.settings.requestsPerScan)",
-      value: Binding(get: { store.settings.requestsPerScan }, set: { store.send(.limitChanged($0)) }),
-      in: 1...200
-    )
-    Text("Vassoura stops asking after this many folders in one scan.")
-      .detailStyle()
+  private func testRows(canTest: Bool) -> some View {
+    HStack {
+      Button("Test Connection") { store.send(.testTapped) }
+        .disabled(!canTest || store.test == .testing)
+      Text("Sends nothing about your folders and costs nothing.")
+        .detailStyle()
+    }
+    testResult
   }
 
   @ViewBuilder
@@ -242,5 +295,17 @@ struct AISettingsView: View {
     }
     .frame(width: 540)
     .tag(value)
+  }
+}
+
+extension ServicePreset {
+  var title: String {
+    switch self {
+    case .ollama: "Ollama"
+    case .lmStudio: "LM Studio"
+    case .openAI: "OpenAI"
+    case .openRouter: "OpenRouter"
+    case .custom: String(localized: "Custom")
+    }
   }
 }

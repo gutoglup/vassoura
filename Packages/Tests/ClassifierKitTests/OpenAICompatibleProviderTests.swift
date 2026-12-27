@@ -126,6 +126,21 @@ private func provider(
     #expect(sent.all.first?.httpBody == nil)
   }
 
+  @Test func testingRefusesAModelTheServerDoesNotHave() async throws {
+    let list = Data(#"{"data":[{"id":"other"},{"id":"a-model:latest"}]}"#.utf8)
+    try await provider(try server(), body: list).test()
+    let missing = Data(#"{"data":[{"id":"other"}]}"#.utf8)
+    await #expect(throws: KeyTestFailure.unknownModel) { try await provider(try server(), body: missing).test() }
+  }
+
+  @Test func testingOpenRouterChecksTheKey() async throws {
+    let sent = Sent()
+    let server = try server("https://openrouter.ai/api/v1")
+    try await provider(server, key: secret, body: Data(), sent: sent).test()
+    #expect(sent.all.map { $0.url?.path() } == ["/api/v1/key", "/api/v1/models"])
+    await #expect(throws: ClassifierError.missingKey) { try await provider(server, body: Data()).test() }
+  }
+
   @Test(arguments: [
     "http://localhost:11434/v1", "http://127.0.0.1:1234/v1", "http://127.8.8.8/v1", "http://[::1]:1234/v1",
     "http://LOCALHOST/v1",

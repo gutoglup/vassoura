@@ -27,6 +27,8 @@ INTERFACE = ["App", "Packages/Sources/AlertKit", "Packages/Sources/AppFeature", 
 EXCEPTIONS = {
     "./svc.sh stop\\n./svc.sh start",  # commands to type
     "Anthropic",  # a company
+    "LM Studio",  # an app
+    "Ollama",  # an app
     "Vassoura",  # the app
 }
 

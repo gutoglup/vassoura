@@ -28,6 +28,9 @@ public struct AIClient: Sendable {
   public var contents: @Sendable (_ folder: URL) async -> FolderContents = { _ in
     FolderContents(fileCount: 0, commonExtensions: [])
   }
+  /// The names of the models an OpenAI-compatible server offers. The model
+  /// chosen so far doesn't matter.
+  public var models: @Sendable (_ settings: AISettings) async throws -> [String] = { _ in [] }
   /// The whole message that `ask` would send.
   public var message: @Sendable (_ card: FolderCard, _ settings: AISettings) throws -> String
   /// An earlier answer to the same question, so it isn't sent twice.
@@ -115,6 +118,12 @@ extension AIClient: DependencyKey {
       guard let server = settings.server else { throw ClassifierError.providerUnavailable }
       let key = settings.isKeyForThisAddress ? try secrets.read(.openAICompatible) : nil
       try await OpenAICompatibleProvider(server: server, key: key).test()
+    }
+    client.models = { settings in
+      // Listing needs an address, not a model yet.
+      guard let server = OpenAIServer(address: settings.address, model: "any") else { return [] }
+      let key = settings.isKeyForThisAddress ? try secrets.read(.openAICompatible) : nil
+      return try await OpenAICompatibleProvider(server: server, key: key).models()
     }
     return client
   }
