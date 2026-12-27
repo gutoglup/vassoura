@@ -112,6 +112,21 @@ struct CleanerTests {
     #expect(sandbox.exists("\(path)/keep"))
   }
 
+  /// In the sandbox the process's home is a container. Protection has to be
+  /// built on the person's, or their folders would not match it.
+  @Test(arguments: ["Documents", "Documents/work", "Pictures", "Library/Mail"])
+  func neverDeletesThePersonsDataFromTheSandbox(path: String) async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file("\(path)/kept")
+    let container = sandbox.folder("Library/Containers/io.example.app/Data")
+    let home = HomeFolder.resolve(isSandboxed: true, account: sandbox.home, process: container)
+    let protection = Protection(home: home, userDataFolders: UserData.folders(home: home))
+
+    #expect(throws: (any Error).self) { try protection.check(sandbox.folder(path)) }
+    #expect(sandbox.exists("\(path)/kept"))
+  }
+
   @Test func neverDeletesThroughALink() async throws {
     let sandbox = try Sandbox()
     defer { sandbox.cleanUp() }

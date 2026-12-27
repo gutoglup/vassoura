@@ -72,6 +72,7 @@ public struct GuessFeature {
   @Dependency(\.aiClient) var aiClient
   @Dependency(\.explainableFolders) var explainableFolders
   @Dependency(\.scanIndex) var scanIndex
+  @Dependency(\.homeFolder) var homeFolder
   @Dependency(\.continuousClock) var clock
 
   public var body: some ReducerOf<Self> {
@@ -140,14 +141,14 @@ public struct GuessFeature {
 
   /// Builds the card, after a pause so that arrowing down the list asks nothing.
   private func prepare(_ target: Target, after pause: Duration) -> Effect<Action> {
-    .run { [aiClient, explainableFolders, scanIndex, clock] send in
+    .run { [aiClient, explainableFolders, scanIndex, clock, homeFolder] send in
       try await clock.sleep(for: pause)
       let settings = aiClient.settings()
       guard settings.provider != .off, explainableFolders.allows(target.url) else { return }
       let subfolders = try await scanIndex.children(target.path)
       let contents = await aiClient.contents(target.url)
       let card = FolderCard(
-        folder: target.url, home: .homeDirectory, largestSubfolders: subfolders.map(\.name),
+        folder: target.url, home: homeFolder(), largestSubfolders: subfolders.map(\.name),
         commonExtensions: contents.commonExtensions, fileCount: contents.fileCount,
         sizeInBytes: target.sizeInBytes, lastModified: target.lastUsed
       )

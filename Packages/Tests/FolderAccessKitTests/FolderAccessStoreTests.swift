@@ -66,6 +66,18 @@ struct FolderAccessStoreTests {
     #expect(saved.value["folderAccess.npm"] == old)
   }
 
+  @Test func opensOnlyWhatStillLeadsToItsFolder() {
+    saved.withValue {
+      $0["folderAccess.npm"] = Data("/Users/someone/.npm".utf8)
+      $0["folderAccess.gradle"] = Data("/Users/someone/.Trash/.gradle".utf8)
+    }
+    let started = LockIsolated<[String]>([])
+    var store = store(picking: nil)
+    store.start = { url in started.withValue { $0.append(url.lastPathComponent) } }
+    #expect(store.open().map(\.lastPathComponent) == [".npm"])
+    #expect(started.value == [".npm"])
+  }
+
   @Test func saysWhichAccessWasLost() {
     saved.withValue {
       $0["folderAccess.gradle"] = Data("/Users/someone/.Trash/.gradle".utf8)

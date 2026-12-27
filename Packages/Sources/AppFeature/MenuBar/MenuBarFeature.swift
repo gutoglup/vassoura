@@ -2,6 +2,7 @@ import AlertKit
 import AutomationKit
 import ComposableArchitecture
 import Foundation
+import RulesKit
 import ScanKit
 
 /// The free space shown in the menu bar, the limit it is compared with and the
@@ -98,7 +99,7 @@ public struct MenuBarFeature {
         state.nextCleanup = policy.nextRun(after: date.now, calendar: calendar)
         return .merge(
           .run { [volume] send in
-            await send(.freeSpaceLoaded(volume.freeBytes(.homeDirectory)))
+            await send(.freeSpaceLoaded(volume.freeBytes(HomeFolder.real)))
           },
           policy.isEnabled ? announceReport(&state) : .none
         )

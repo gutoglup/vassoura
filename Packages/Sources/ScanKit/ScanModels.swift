@@ -9,15 +9,20 @@ public struct ScanRequest: Equatable, Sendable {
   /// Off by default, which also keeps the APFS Data volume from being counted
   /// twice when it is reachable through firmlinks.
   public var crossesVolumes: Bool
+  /// When set, only these folders inside `root` are read, and the folders
+  /// leading to them hold nothing else. For an app that may not list `root`.
+  public var onlyFolders: [URL]?
 
   public init(
     root: URL,
     maxConcurrentReads: Int = Self.defaultConcurrency,
-    crossesVolumes: Bool = false
+    crossesVolumes: Bool = false,
+    onlyFolders: [URL]? = nil
   ) {
     self.root = root
     self.maxConcurrentReads = max(1, maxConcurrentReads)
     self.crossesVolumes = crossesVolumes
+    self.onlyFolders = onlyFolders
   }
 
   public static var defaultConcurrency: Int {

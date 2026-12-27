@@ -28,7 +28,7 @@ extension CleanClient: DependencyKey {
   public static var liveValue: Self {
     @Dependency(\.rules) var rules
     @Dependency(\.nodeProjects) var nodeProjects
-    let home = FileManager.default.homeDirectoryForCurrentUser
+    let home = HomeFolder.real
     let history = CleanHistory(file: CleanHistory.defaultFile)
     let cleaner = Cleaner(
       protection: Protection(home: home, userDataFolders: UserData.folders(home: home)),

@@ -99,6 +99,7 @@ public struct AppFeature {
   @Dependency(\.date) var date
   @Dependency(\.scanHistory) var scanHistory
   @Dependency(\.folderAccess) var folderAccess
+  @Dependency(\.homeFolder) var homeFolder
 
   public init() {}
 
@@ -123,6 +124,8 @@ public struct AppFeature {
         if state.isSandboxed, !isSetUp {
           state.folderAccess = FolderAccessFeature.State()
         }
+        // Before anything reads the folders.
+        if state.isSandboxed { _ = folderAccess.open() }
         return .run { [diskAccess, scanIndex] send in
           await send(.diskAccessChecked(diskAccess.status()))
           // An index that can't be read is the same as no index: scan again.
@@ -265,14 +268,30 @@ public struct AppFeature {
     .cancellable(id: CancelID.scan, cancelInFlight: true)
   }
 
+  /// What a full scan reads, or `nil` if the sandbox allows none of it.
+  private func scanRequest(_ state: State) -> ScanRequest? {
+    guard state.isSandboxed else { return ScanRequest(root: state.lastScan?.root ?? homeFolder()) }
+    let home = homeFolder()
+    let names = home.standardizedFileURL.pathComponents
+    let granted = folderAccess.open().filter { $0.standardizedFileURL.pathComponents.starts(with: names) }
+    guard !granted.isEmpty else { return nil }
+    let isWhole = granted.contains { $0.standardizedFileURL.pathComponents == names }
+    return ScanRequest(root: home, onlyFolders: isWhole ? nil : granted)
+  }
+
   private func startScan(_ state: inout State) -> Effect<Action> {
     guard !state.isScanning else { return .none }
+    guard let request = scanRequest(state) else {
+      // Nothing may be read yet: ask, instead of failing.
+      state.folderAccess = FolderAccessFeature.State()
+      return .none
+    }
     state.isScanning = true
     state.scanFailed = false
-    let request = ScanRequest(root: state.lastScan?.root ?? .homeDirectory)
     return .run { [scanClient, scanIndex, scanHistory, fileEvents, date] send in
       // Taken before reading, so that what changes during the scan is read again.
-      let cursor = await fileEvents.cursor(request.root)
+      // With part of the home folder, the history can't say what an update needs.
+      let cursor = request.onlyFolders == nil ? await fileEvents.cursor(request.root) : nil
       for try await event in scanClient.scan(request) {
         switch event {
         case .progress(let progress):
