@@ -48,8 +48,8 @@ struct SweepView: View {
 
   private func message(_ activity: AppFeature.SweepActivity) -> String {
     switch activity {
-    case .scanning: String(localized: "Scanning… macOS may ask for access to some folders.")
-    case .searching: String(localized: "Looking at your projects… macOS may ask for access to a folder.")
+    case .scanning: String(localized: .sweepScanScanning)
+    case .searching: String(localized: .sweepScanProjects)
     }
   }
 
@@ -61,11 +61,11 @@ struct SweepView: View {
       }
     } else if store.lastScan == nil {
       ContentUnavailableView {
-        BroomLabel(Text("Nothing to sweep yet"))
+        BroomLabel(Text(.sweepEmptyNotScannedTitle))
       } description: {
-        Text("Suggestions appear here after a scan.")
+        Text(.sweepEmptyNotScannedDetail)
       } actions: {
-        Button("Scan Home Folder") { store.send(.scanButtonTapped) }.primaryButton()
+        Button(.sweepEmptyNotScannedScanButton) { store.send(.scanButtonTapped) }.primaryButton()
       }
     } else if sweep.items.isEmpty, sweep.commandOnly.isEmpty, let activity = store.sweepActivity {
       ProgressView {
@@ -73,11 +73,11 @@ struct SweepView: View {
       }
     } else if sweep.items.isEmpty, sweep.commandOnly.isEmpty {
       ContentUnavailableView {
-        BroomLabel(Text("Nothing to sweep"))
+        BroomLabel(Text(.sweepEmptyNothingTitle))
       } description: {
-        Text("The last scan found nothing to suggest. Other folders are still in Folders.")
+        Text(.sweepEmptyNothingDetail)
       } actions: {
-        Button("Scan Again") { store.send(.scanButtonTapped) }
+        Button(.sweepEmptyNothingScanButton) { store.send(.scanButtonTapped) }
           .disabled(store.isScanning)
           .primaryButton()
       }

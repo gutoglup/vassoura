@@ -3276,6 +3276,1284 @@
           }
         }
       }
+    },
+    "sweep.cleaning.item" : {
+      "comment" : "Arguments: the item's name, then its size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@, %(size)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@, %(size)@"
+          }
+        }
+      }
+    },
+    "sweep.cleaning.progress" : {
+      "comment" : "Which item is being cleaned, out of how many.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cleaning %(current)lld of %(total)lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpando %(current)lld de %(total)lld"
+          }
+        }
+      }
+    },
+    "sweep.cleaning.running" : {
+      "comment" : "The argument is a command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running %(command)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Executando %(command)@"
+          }
+        }
+      }
+    },
+    "sweep.cleaning.stop.button" : {
+      "comment" : "Stops the cleanup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar"
+          }
+        }
+      }
+    },
+    "sweep.cleaning.stop.detail" : {
+      "comment" : "About what Stop does.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopping lets the current item finish first."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao parar, o item atual termina antes."
+          }
+        }
+      }
+    },
+    "sweep.cleaning.stopping" : {
+      "comment" : "Shown after Stop.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopping…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parando…"
+          }
+        }
+      }
+    },
+    "sweep.cleaning.totals" : {
+      "comment" : "Arguments: space freed, then space in the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ freed · %(trashed)@ in the Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ liberados · %(trashed)@ no Lixo"
+          }
+        }
+      }
+    },
+    "sweep.empty.notScanned.detail" : {
+      "comment" : "Explains the screen before the first scan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggestions appear here after a scan."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As sugestões aparecem aqui depois de uma análise."
+          }
+        }
+      }
+    },
+    "sweep.empty.notScanned.scan.button" : {
+      "comment" : "Scans the home folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Home Folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisar Pasta Pessoal"
+          }
+        }
+      }
+    },
+    "sweep.empty.notScanned.title" : {
+      "comment" : "Shown before the first scan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to sweep yet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada para limpar ainda"
+          }
+        }
+      }
+    },
+    "sweep.empty.nothing.detail" : {
+      "comment" : "Folders is the name of a screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last scan found nothing to suggest. Other folders are still in Folders."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A última análise não encontrou o que sugerir. As outras pastas continuam em Pastas."
+          }
+        }
+      }
+    },
+    "sweep.empty.nothing.scan.button" : {
+      "comment" : "Scans again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Again"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisar Novamente"
+          }
+        }
+      }
+    },
+    "sweep.empty.nothing.title" : {
+      "comment" : "The scan found nothing to clean.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to sweep"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada para limpar"
+          }
+        }
+      }
+    },
+    "sweep.group.selectAll.toggle" : {
+      "comment" : "The argument is the group's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select all in %(group)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecionar tudo em %(group)@"
+          }
+        }
+      }
+    },
+    "sweep.group.selection" : {
+      "comment" : "Arguments: the group's size, the number selected, the number of items.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ · %(selected)lld of %(total)lld selected"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ · seleção: %(selected)lld de %(total)lld"
+          }
+        }
+      }
+    },
+    "sweep.items.count" : {
+      "comment" : "A number of items in a cleanup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld items"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld items"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld itens"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld itens"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sweep.list.commandOnly.detail" : {
+      "comment" : "Why the person has to run the command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run it in Terminal. Vassoura can't, and the Trash would take your data with it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Execute no Terminal. O Vassoura não pode, e o Lixo levaria seus dados junto."
+          }
+        }
+      }
+    },
+    "sweep.list.commandOnly.title" : {
+      "comment" : "Title of the group only a command can clean.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only their own command cleans these"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só o próprio comando limpa estes"
+          }
+        }
+      }
+    },
+    "sweep.list.confirmNotice" : {
+      "comment" : "Says nothing happens before the review.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is removed until you confirm the review."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada é removido até você confirmar a revisão."
+          }
+        }
+      }
+    },
+    "sweep.list.safeSelected" : {
+      "comment" : "Explains which items start selected. Review is the name of a status.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Safe items start selected. Anything marked Review waits for you."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itens seguros começam selecionados. O que está marcado como Revisar espera por você."
+          }
+        }
+      }
+    },
+    "sweep.list.selected" : {
+      "comment" : "Arguments: a number of items, then their size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected: %(items)@ · %(size)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleção: %(items)@ · %(size)@"
+          }
+        }
+      }
+    },
+    "sweep.list.simulate.button" : {
+      "comment" : "Shows what a cleanup would do.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulate"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simular"
+          }
+        }
+      }
+    },
+    "sweep.method.deletePermanently" : {
+      "comment" : "How an item is removed: for good.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Permanently"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar Definitivamente"
+          }
+        }
+      }
+    },
+    "sweep.method.officialCommand" : {
+      "comment" : "How an item is removed: with the tool's own command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Official Command"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comando Oficial"
+          }
+        }
+      }
+    },
+    "sweep.method.trash" : {
+      "comment" : "How an item is removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover para o Lixo"
+          }
+        }
+      }
+    },
+    "sweep.result.commands" : {
+      "comment" : "Follows a number of items: '3 items cleaned by official commands'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cleaned by official commands"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "por comandos oficiais"
+          }
+        }
+      }
+    },
+    "sweep.result.deleted" : {
+      "comment" : "Follows a number of items: '3 items deleted permanently'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deleted permanently"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "com exclusão definitiva"
+          }
+        }
+      }
+    },
+    "sweep.result.done.button" : {
+      "comment" : "Closes the result.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluir"
+          }
+        }
+      }
+    },
+    "sweep.result.failed" : {
+      "comment" : "One item was not cleaned. Arguments: the item's name, then its size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ wasn't cleaned, %(size)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ não foi limpa, %(size)@"
+          }
+        }
+      }
+    },
+    "sweep.result.freed" : {
+      "comment" : "Space freed. The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ freed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ liberados."
+          }
+        }
+      }
+    },
+    "sweep.result.freedAndTrash" : {
+      "comment" : "Arguments: the sentence about space freed, then a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ Emptying the Trash frees another %(size)@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ Esvaziar o Lixo libera mais %(size)@."
+          }
+        }
+      }
+    },
+    "sweep.result.openTrash.button" : {
+      "comment" : "Opens the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o Lixo"
+          }
+        }
+      }
+    },
+    "sweep.result.retry.button" : {
+      "comment" : "Tries to clean the item again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentar Novamente"
+          }
+        }
+      }
+    },
+    "sweep.result.stopped" : {
+      "comment" : "The person stopped the cleanup. The argument is a number of items.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped. %(items)@ left untouched."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompido. Sem alteração: %(items)@."
+          }
+        }
+      }
+    },
+    "sweep.result.title" : {
+      "comment" : "How many items were cleaned. Arguments: the number cleaned, then a number of items.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(cleaned)lld of %(items)@ cleaned"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpeza: %(cleaned)lld de %(items)@"
+          }
+        }
+      }
+    },
+    "sweep.result.trashed" : {
+      "comment" : "Follows a number of items: '3 items moved to the Trash'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "moved to the Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "para o Lixo"
+          }
+        }
+      }
+    },
+    "sweep.review.cancel.button" : {
+      "comment" : "Closes the review without cleaning.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "sweep.review.commands.detail" : {
+      "comment" : "About items cleaned by a command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They don't use the Trash, and may free less than the folder's size."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não usam o Lixo e podem liberar menos que o tamanho da pasta."
+          }
+        }
+      }
+    },
+    "sweep.review.commands.title" : {
+      "comment" : "Commands that will run.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Official commands to run"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comandos oficiais a executar"
+          }
+        }
+      }
+    },
+    "sweep.review.confirm.button" : {
+      "comment" : "Starts the cleanup. The argument is a number of items, such as '3 items'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clean %(items)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar %(items)@"
+          }
+        }
+      }
+    },
+    "sweep.review.confirm.permanently.button" : {
+      "comment" : "Starts a cleanup that deletes some items for good.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clean and Delete Permanently"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar e Apagar Definitivamente"
+          }
+        }
+      }
+    },
+    "sweep.review.delete.detail" : {
+      "comment" : "Warns about permanent deletion.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skips the Trash. This can't be undone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não passa pelo Lixo. Não dá para desfazer."
+          }
+        }
+      }
+    },
+    "sweep.review.delete.title" : {
+      "comment" : "Items that will be deleted for good.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted permanently"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagados definitivamente"
+          }
+        }
+      }
+    },
+    "sweep.review.returnCancels" : {
+      "comment" : "Says the Return key cancels.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return cancels."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return cancela."
+          }
+        }
+      }
+    },
+    "sweep.review.subtitle" : {
+      "comment" : "The argument is a size, such as '2 GB'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ in total. Check the list before you go on."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ no total. Confira a lista antes de continuar."
+          }
+        }
+      }
+    },
+    "sweep.review.title" : {
+      "comment" : "Asks to confirm the cleanup. The argument is a number of items, such as '3 items'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clean %(items)@?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar %(items)@?"
+          }
+        }
+      }
+    },
+    "sweep.review.trash.detail" : {
+      "comment" : "About items that will go to the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can put these back. The space is freed when you empty the Trash."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode recuperá-los. O espaço é liberado quando você esvaziar o Lixo."
+          }
+        }
+      }
+    },
+    "sweep.review.trash.title" : {
+      "comment" : "Items that will go to the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goes to the Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai para o Lixo"
+          }
+        }
+      }
+    },
+    "sweep.row.command.alternative" : {
+      "comment" : "The argument is a command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or run %(command)@ in Terminal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou execute %(command)@ no Terminal."
+          }
+        }
+      }
+    },
+    "sweep.row.command.copy.button" : {
+      "comment" : "Copies the command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Command"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar Comando"
+          }
+        }
+      }
+    },
+    "sweep.row.command.runs" : {
+      "comment" : "Arguments: a sentence about the item, then the command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(detail)@ Runs %(command)@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(detail)@ Executa %(command)@."
+          }
+        }
+      }
+    },
+    "sweep.row.method.label" : {
+      "comment" : "Accessibility label of the picker of how to remove. The argument is the item's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Method for %(name)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Método para %(name)@"
+          }
+        }
+      }
+    },
+    "sweep.row.project.quiet" : {
+      "comment" : "The argument is a relative date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project last active %(date)@, nothing uncommitted."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projeto ativo pela última vez %(date)@, sem alterações pendentes."
+          }
+        }
+      }
+    },
+    "sweep.scan.projects" : {
+      "comment" : "Progress text while looking for projects.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking at your projects… macOS may ask for access to a folder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando seus projetos… O macOS pode pedir acesso a uma pasta."
+          }
+        }
+      }
+    },
+    "sweep.scan.scanning" : {
+      "comment" : "Progress text while scanning.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning… macOS may ask for access to some folders."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisando… O macOS pode pedir acesso a algumas pastas."
+          }
+        }
+      }
+    },
+    "sweep.simulation.back.button" : {
+      "comment" : "Returns to the list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to List"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar à Lista"
+          }
+        }
+      }
+    },
+    "sweep.simulation.commands.detail" : {
+      "comment" : "About items cleaned by a command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without the Trash. They may free less than the folder's size."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem passar pelo Lixo. Podem liberar menos que o tamanho da pasta."
+          }
+        }
+      }
+    },
+    "sweep.simulation.commands.title" : {
+      "comment" : "Items cleaned by the tool's own command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Would run official commands"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comandos oficiais que seriam executados"
+          }
+        }
+      }
+    },
+    "sweep.simulation.delete.detail" : {
+      "comment" : "About items that would be deleted for good.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These couldn't be put back."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não seria possível recuperá-los."
+          }
+        }
+      }
+    },
+    "sweep.simulation.delete.title" : {
+      "comment" : "Items the cleanup would delete for good.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Would delete permanently"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seriam apagados definitivamente"
+          }
+        }
+      }
+    },
+    "sweep.simulation.detail" : {
+      "comment" : "Says the simulation changed nothing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing on your Mac was changed. This is what a real cleanup would do."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada mudou no seu Mac. Isto é o que uma limpeza de verdade faria."
+          }
+        }
+      }
+    },
+    "sweep.simulation.free.after" : {
+      "comment" : "Free disk space right after the cleanup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free right after"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livre logo depois"
+          }
+        }
+      }
+    },
+    "sweep.simulation.free.afterEmptying" : {
+      "comment" : "Free disk space after the Trash is emptied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free once the Trash is emptied"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livre depois de esvaziar o Lixo"
+          }
+        }
+      }
+    },
+    "sweep.simulation.free.now" : {
+      "comment" : "Free disk space today.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free now"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livre agora"
+          }
+        }
+      }
+    },
+    "sweep.simulation.free.unknown" : {
+      "comment" : "The free space could not be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconhecido"
+          }
+        }
+      }
+    },
+    "sweep.simulation.review.button" : {
+      "comment" : "Opens the review. The argument is a number of items, such as '3 items'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review %(items)@…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar %(items)@…"
+          }
+        }
+      }
+    },
+    "sweep.simulation.title" : {
+      "comment" : "Title of the simulated cleanup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulation"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulação"
+          }
+        }
+      }
+    },
+    "sweep.simulation.trash.detail" : {
+      "comment" : "About items that would go to the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You could put these back."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você poderia recuperá-los."
+          }
+        }
+      }
+    },
+    "sweep.simulation.trash.title" : {
+      "comment" : "Items the cleanup would move to the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Would move to the Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iriam para o Lixo"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

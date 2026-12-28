@@ -18,40 +18,6 @@
         }
       }
     },
-    "%@ Emptying the Trash frees another %@." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ Emptying the Trash frees another %@."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ Esvaziar o Lixo libera mais %@."
-          }
-        }
-      }
-    },
-    "%@ Runs %@." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ Runs %@."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ Executa %@."
-          }
-        }
-      }
-    },
     "%@ and %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -188,40 +154,6 @@
         }
       }
     },
-    "%@ freed · %@ in the Trash" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ freed · %@ in the Trash"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ liberados · %@ no Lixo"
-          }
-        }
-      }
-    },
-    "%@ freed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ freed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ liberados."
-          }
-        }
-      }
-    },
     "%@ grew the most." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -235,23 +167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ foi o que mais cresceu."
-          }
-        }
-      }
-    },
-    "%@ in total. Check the list before you go on." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ in total. Check the list before you go on."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ no total. Confira a lista antes de continuar."
           }
         }
       }
@@ -426,57 +341,6 @@
         }
       }
     },
-    "%@ wasn't cleaned, %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ wasn't cleaned, %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ não foi limpa, %2$@"
-          }
-        }
-      }
-    },
-    "%@ · %lld of %lld selected" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %lld of %lld selected"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · seleção: %2$lld de %3$lld"
-          }
-        }
-      }
-    },
-    "%@, %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@, %@"
-          }
-        }
-      }
-    },
     "%lld cleanups" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -545,23 +409,6 @@
         }
       }
     },
-    "%lld items" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld items"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld itens"
-          }
-        }
-      }
-    },
     "%lld nights were skipped." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -575,23 +422,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld noites foram puladas."
-          }
-        }
-      }
-    },
-    "%lld of %@ cleaned" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld of %@ cleaned"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limpeza: %1$lld de %2$@"
           }
         }
       }
@@ -643,23 +473,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 limpeza"
-          }
-        }
-      }
-    },
-    "1 item" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 item"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 item"
           }
         }
       }
@@ -868,23 +681,6 @@
         }
       }
     },
-    "Back to List" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back to List"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voltar à Lista"
-          }
-        }
-      }
-    },
     "Below your %lld GB limit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1017,74 +813,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um disco para varrê-lo"
-          }
-        }
-      }
-    },
-    "Clean %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clean %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limpar %@"
-          }
-        }
-      }
-    },
-    "Clean %@?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clean %@?"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limpar %@?"
-          }
-        }
-      }
-    },
-    "Clean and Delete Permanently" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clean and Delete Permanently"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limpar e Apagar Definitivamente"
-          }
-        }
-      }
-    },
-    "Cleaning %lld of %lld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cleaning %lld of %lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limpando %lld de %lld"
           }
         }
       }
@@ -1242,23 +970,6 @@
         }
       }
     },
-    "Copy Command" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy Command"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar Comando"
-          }
-        }
-      }
-    },
     "Create Scripts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1289,23 +1000,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Criar Scripts Novamente"
-          }
-        }
-      }
-    },
-    "Delete Permanently" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Permanently"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apagar Definitivamente"
           }
         }
       }
@@ -1514,57 +1208,6 @@
         }
       }
     },
-    "Free now" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free now"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Livre agora"
-          }
-        }
-      }
-    },
-    "Free once the Trash is emptied" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free once the Trash is emptied"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Livre depois de esvaziar o Lixo"
-          }
-        }
-      }
-    },
-    "Free right after" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free right after"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Livre logo depois"
-          }
-        }
-      }
-    },
     "Free space unknown" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1629,23 +1272,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runner do GitHub Actions"
-          }
-        }
-      }
-    },
-    "Goes to the Trash" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Goes to the Trash"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vai para o Lixo"
           }
         }
       }
@@ -1837,23 +1463,6 @@
         }
       }
     },
-    "Looking at your projects… macOS may ask for access to a folder." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Looking at your projects… macOS may ask for access to a folder."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verificando seus projetos… O macOS pode pedir acesso a uma pasta."
-          }
-        }
-      }
-    },
     "Looking…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1901,40 +1510,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medindo…"
-          }
-        }
-      }
-    },
-    "Method for %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Method for %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Método para %@"
-          }
-        }
-      }
-    },
-    "Move to Trash" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Move to Trash"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mover para o Lixo"
           }
         }
       }
@@ -2143,23 +1718,6 @@
         }
       }
     },
-    "Nothing is removed until you confirm the review." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing is removed until you confirm the review."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada é removido até você confirmar a revisão."
-          }
-        }
-      }
-    },
     "Nothing is removed without your review." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2177,23 +1735,6 @@
         }
       }
     },
-    "Nothing on your Mac was changed. This is what a real cleanup would do." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing on your Mac was changed. This is what a real cleanup would do."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada mudou no seu Mac. Isto é o que uma limpeza de verdade faria."
-          }
-        }
-      }
-    },
     "Nothing to list." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2207,40 +1748,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada a listar."
-          }
-        }
-      }
-    },
-    "Nothing to sweep" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing to sweep"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada para limpar"
-          }
-        }
-      }
-    },
-    "Nothing to sweep yet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing to sweep yet"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada para limpar ainda"
           }
         }
       }
@@ -2279,23 +1786,6 @@
         }
       }
     },
-    "Official Command" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Official Command"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comando Oficial"
-          }
-        }
-      }
-    },
     "Official command" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2313,23 +1803,6 @@
         }
       }
     },
-    "Official commands to run" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Official commands to run"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comandos oficiais a executar"
-          }
-        }
-      }
-    },
     "One night was skipped." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2343,23 +1816,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma noite foi pulada."
-          }
-        }
-      }
-    },
-    "Only their own command cleans these" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only their own command cleans these"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só o próprio comando limpa estes"
           }
         }
       }
@@ -2398,23 +1854,6 @@
         }
       }
     },
-    "Open Trash" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Trash"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir o Lixo"
-          }
-        }
-      }
-    },
     "Open Vassoura" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2428,23 +1867,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir o Vassoura"
-          }
-        }
-      }
-    },
-    "Or run %@ in Terminal." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Or run %@ in Terminal."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ou execute %@ no Terminal."
           }
         }
       }
@@ -2517,23 +1939,6 @@
         }
       }
     },
-    "Project last active %@, nothing uncommitted." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Project last active %@, nothing uncommitted."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Projeto ativo pela última vez %@, sem alterações pendentes."
-          }
-        }
-      }
-    },
     "Quit Vassoura" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2568,57 +1973,6 @@
         }
       }
     },
-    "Return cancels." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Return cancels."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Return cancela."
-          }
-        }
-      }
-    },
-    "Review %@…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Review %@…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revisar %@…"
-          }
-        }
-      }
-    },
-    "Run it in Terminal. Vassoura can't, and the Trash would take your data with it." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Run it in Terminal. Vassoura can't, and the Trash would take your data with it."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Execute no Terminal. O Vassoura não pode, e o Lixo levaria seus dados junto."
-          }
-        }
-      }
-    },
     "Runner" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2636,23 +1990,6 @@
         }
       }
     },
-    "Running %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Running %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Executando %@"
-          }
-        }
-      }
-    },
     "Running a job" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2666,23 +2003,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Executando um job"
-          }
-        }
-      }
-    },
-    "Safe items start selected. Anything marked Review waits for you." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Safe items start selected. Anything marked Review waits for you."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Itens seguros começam selecionados. O que está marcado como Revisar espera por você."
           }
         }
       }
@@ -2717,23 +2037,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Análise"
-          }
-        }
-      }
-    },
-    "Scan Again" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scan Again"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Analisar Novamente"
           }
         }
       }
@@ -2806,23 +2109,6 @@
         }
       }
     },
-    "Scanning… macOS may ask for access to some folders." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scanning… macOS may ask for access to some folders."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Analisando… O macOS pode pedir acesso a algumas pastas."
-          }
-        }
-      }
-    },
     "Scans" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2853,40 +2139,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veja o que ocupa espaço no seu Mac"
-          }
-        }
-      }
-    },
-    "Select all in %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select all in %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecionar tudo em %@"
-          }
-        }
-      }
-    },
-    "Selected: %@ · %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selected: %@ · %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seleção: %@ · %@"
           }
         }
       }
@@ -2959,40 +2211,6 @@
         }
       }
     },
-    "Simulate" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simulate"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simular"
-          }
-        }
-      }
-    },
-    "Simulation" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simulation"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simulação"
-          }
-        }
-      }
-    },
     "Simulators, never automated" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3044,23 +2262,6 @@
         }
       }
     },
-    "Skips the Trash. This can't be undone." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skips the Trash. This can't be undone."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não passa pelo Lixo. Não dá para desfazer."
-          }
-        }
-      }
-    },
     "Some folders couldn't be read, so a change may be missing access rather than real growth." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3091,91 +2292,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espaço usado, em relação aos seus limites"
-          }
-        }
-      }
-    },
-    "Stop" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stop"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parar"
-          }
-        }
-      }
-    },
-    "Stopped. %@ left untouched." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stopped. %@ left untouched."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Interrompido. Sem alteração: %@."
-          }
-        }
-      }
-    },
-    "Stopping lets the current item finish first." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stopping lets the current item finish first."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ao parar, o item atual termina antes."
-          }
-        }
-      }
-    },
-    "Stopping…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stopping…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parando…"
-          }
-        }
-      }
-    },
-    "Suggestions appear here after a scan." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggestions appear here after a scan."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As sugestões aparecem aqui depois de uma análise."
           }
         }
       }
@@ -3248,23 +2364,6 @@
         }
       }
     },
-    "The last scan found nothing to suggest. Other folders are still in Folders." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The last scan found nothing to suggest. Other folders are still in Folders."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A última análise não encontrou o que sugerir. As outras pastas continuam em Pastas."
-          }
-        }
-      }
-    },
     "The scan could not finish." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3329,40 +2428,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não há análise anterior para comparar."
-          }
-        }
-      }
-    },
-    "These couldn't be put back." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "These couldn't be put back."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não seria possível recuperá-los."
-          }
-        }
-      }
-    },
-    "They don't use the Trash, and may free less than the folder's size." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "They don't use the Trash, and may free less than the folder's size."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não usam o Lixo e podem liberar menos que o tamanho da pasta."
           }
         }
       }
@@ -3435,23 +2500,6 @@
         }
       }
     },
-    "Try Again" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try Again"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tentar Novamente"
-          }
-        }
-      }
-    },
     "Turn on Full Disk Access" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3465,23 +2513,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ative o Acesso Total ao Disco"
-          }
-        }
-      }
-    },
-    "Unknown" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unknown"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desconhecido"
           }
         }
       }
@@ -3656,74 +2687,6 @@
         }
       }
     },
-    "Without the Trash. They may free less than the folder's size." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Without the Trash. They may free less than the folder's size."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sem passar pelo Lixo. Podem liberar menos que o tamanho da pasta."
-          }
-        }
-      }
-    },
-    "Would delete permanently" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Would delete permanently"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seriam apagados definitivamente"
-          }
-        }
-      }
-    },
-    "Would move to the Trash" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Would move to the Trash"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iriam para o Lixo"
-          }
-        }
-      }
-    },
-    "Would run official commands" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Would run official commands"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comandos oficiais que seriam executados"
-          }
-        }
-      }
-    },
     "You" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3758,40 +2721,6 @@
         }
       }
     },
-    "You can put these back. The space is freed when you empty the Trash." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can put these back. The space is freed when you empty the Trash."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você pode recuperá-los. O espaço é liberado quando você esvaziar o Lixo."
-          }
-        }
-      }
-    },
-    "You could put these back." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You could put these back."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Você poderia recuperá-los."
-          }
-        }
-      }
-    },
     "Your runner calls two scripts before and after each job. They only leave a note, for a history of jobs. They don't clean anything or make jobs fail." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3822,40 +2751,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "abaixo do seu limite"
-          }
-        }
-      }
-    },
-    "cleaned by official commands" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "cleaned by official commands"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "por comandos oficiais"
-          }
-        }
-      }
-    },
-    "deleted permanently" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "deleted permanently"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "com exclusão definitiva"
           }
         }
       }
@@ -3924,23 +2819,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O macOS pode pedir para encerrar e reabrir o Vassoura."
-          }
-        }
-      }
-    },
-    "moved to the Trash" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "moved to the Trash"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "para o Lixo"
           }
         }
       }
