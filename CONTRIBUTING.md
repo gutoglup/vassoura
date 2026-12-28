@@ -56,7 +56,7 @@ string catalog, under a **semantic key**:
 Modules are moving one at a time from keys that are the English text
 ([#131](https://github.com/gutoglup/vassoura/issues/131)):
 
-- **A module that moved** (every one but `AppFeature`) has its own catalog in
+- **A module that moved** (all of them; `AppFeature` is moving screen by screen) has its own catalog in
   `Packages/Sources/<module>/Resources/Localizable.xcstrings`, with keys added by
   hand. Use the generated symbol, never the key:
   `String(localized: .cleanRefusalAppRunning(app: name))`. A wrong or removed

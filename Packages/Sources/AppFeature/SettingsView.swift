@@ -23,7 +23,7 @@ public struct SettingsRootView: View {
 
   public var body: some View {
     TabView {
-      Tab("General", systemImage: "gearshape") {
+      Tab(.settingsGeneralTab, systemImage: "gearshape") {
         VStack(spacing: 0) {
           // Only the sandboxed edition has folders to choose.
           if folderAccess.isSandboxed() {
@@ -36,10 +36,10 @@ public struct SettingsRootView: View {
             .padding(Spacing.large)
         }
       }
-      Tab("AI", systemImage: "sparkle") {
+      Tab(.settingsAiTab, systemImage: "sparkle") {
         AISettingsView(store: store)
       }
-      Tab("Automation", systemImage: "clock") {
+      Tab(.settingsAutomationTab, systemImage: "clock") {
         AutomationSettingsView(store: automation)
       }
     }
@@ -56,30 +56,34 @@ struct GeneralSettingsView: View {
   var body: some View {
     Form {
       notifications
-      Section("Advanced") {
-        Text("For a Mac that runs GitHub Actions jobs: what the runner takes up, and a history of jobs.")
+      Section(.settingsGeneralAdvancedTitle) {
+        Text(.settingsGeneralAdvancedRunnerDetail)
           .detailStyle()
-        Button("GitHub Actions Runner…") { openWindow(id: RunnerRootView.windowID) }
+        Button(.settingsGeneralAdvancedRunnerButton) { openWindow(id: RunnerRootView.windowID) }
       }
     }
     .formStyle(.grouped)
   }
 
   private var notifications: some View {
-    Section("Notifications") {
-      Picker("Low disk space", selection: Binding($limitGB)) {
+    Section(.settingsGeneralNotificationsTitle) {
+      Picker(.settingsGeneralNotificationsLowSpaceLabel, selection: Binding($limitGB)) {
         ForEach(MenuBarFeature.limits, id: \.self) { limit in
-          Text(limit == 0 ? "Off" : "Below \(limit) GB").tag(limit)
+          Text(
+            limit == 0
+              ? .settingsGeneralNotificationsLowSpaceOff : .settingsGeneralNotificationsLowSpaceBelow(limit: limit)
+          )
+          .tag(limit)
         }
       }
-      Text("Below the limit, the menu bar shows a warning and a notification is sent.")
+      Text(.settingsGeneralNotificationsLowSpaceDetail)
         .detailStyle()
       if Stores.menuBar.notificationsDenied {
-        Text("Notifications are off for Vassoura. Allow them in System Settings, Notifications.")
+        Text(.settingsGeneralNotificationsDenied)
           .detailStyle()
       }
-      Toggle("Notify me once a week of what was cleaned automatically", isOn: Binding($isReportOn))
-      Button("Show Report…") { openWindow(id: WeeklyReportRootView.windowID) }
+      Toggle(.settingsGeneralNotificationsWeeklyReportToggle, isOn: Binding($isReportOn))
+      Button(.settingsGeneralNotificationsWeeklyReportButton) { openWindow(id: WeeklyReportRootView.windowID) }
     }
   }
 }
@@ -94,36 +98,30 @@ struct AISettingsView: View {
     Form {
       Section {
         Heading(
-          String(localized: "Explain folders no rule recognizes"),
-          subtitle: String(localized: """
-            Optional. AI only guesses who owns a folder and what it's for. It never selects or \
-            removes anything.
-            """)
+          String(localized: .settingsAiHeaderTitle),
+          subtitle: String(localized: .settingsAiHeaderSubtitle)
         )
       }
-      Section("Provider") {
-        Picker("Provider", selection: provider) {
-          option(.off, String(localized: """
-            Unrecognized folders stay marked Review.
-            """), String(localized: """
-            Nothing is sent
-            """), "nosign")
+      Section(.settingsAiProviderTitle) {
+        Picker(.settingsAiProviderTitle, selection: provider) {
+          option(
+            .off, String(localized: .settingsAiProviderOffAbout), String(localized: .settingsAiProviderOffLocation),
+            "nosign"
+          )
           if store.isAppleAvailable || store.settings.provider == .apple {
-            option(.apple, String(localized: """
-              Built into macOS. Works offline, with no account.
-              """), String(localized: """
-              Stays on this Mac
-              """), "laptopcomputer")
+            option(
+              .apple, String(localized: .settingsAiProviderAppleAbout),
+              String(localized: .settingsAiProviderAppleLocation), "laptopcomputer"
+            )
           }
           option(
-            .openAICompatible, String(localized: "Ollama or LM Studio on this Mac, OpenAI, or your own."),
-            String(localized: "Depends on the server"), "arrow.up.forward.square"
+            .openAICompatible, String(localized: .settingsAiProviderOpenAICompatibleAbout),
+            String(localized: .settingsAiProviderOpenAICompatibleLocation), "arrow.up.forward.square"
           )
-          option(.anthropic, String(localized: """
-            Claude, with your own API key.
-            """), String(localized: """
-            Leaves this Mac
-            """), "arrow.up.forward.square")
+          option(
+            .anthropic, String(localized: .settingsAiProviderAnthropicAbout),
+            String(localized: .settingsAiProviderAnthropicLocation), "arrow.up.forward.square"
+          )
         }
         .pickerStyle(.radioGroup)
         .labelsHidden()
@@ -131,39 +129,39 @@ struct AISettingsView: View {
       if store.settings.provider == .openAICompatible { server }
       if store.settings.provider == .anthropic { anthropic }
       if store.settings.provider == .openAICompatible || store.settings.provider == .anthropic { usage }
-      Section("Privacy") {
-        Text(
-          """
-          \(Text("What a request holds:").bold()) the folder's path with ~, its largest subfolder names, file \
-          count, common extensions, size and dates. Never what's inside your files. Protected folders are never \
-          included.
-          """
-        )
+      Section(.settingsAiPrivacyTitle) {
+        Text("\(Text(.settingsAiPrivacyRequestLabel).bold()) \(Text(.settingsAiPrivacyRequestDetail))")
         .detailStyle()
-        Button("What Was Sent…") { openWindow(id: SentLogRootView.windowID) }
+        Button(.settingsAiPrivacySentLogButton) { openWindow(id: SentLogRootView.windowID) }
       }
     }
     .formStyle(.grouped)
     .onAppear { store.send(.onAppear) }
-    .confirmationDialog("Remove the saved key?", isPresented: $isRemovingKey) {
-      Button("Remove Key", role: .destructive) { store.send(.removeKeyTapped) }
+    .confirmationDialog(.settingsAiApiKeyRemoveConfirmationTitle, isPresented: $isRemovingKey) {
+      Button(.settingsAiApiKeyRemoveButton, role: .destructive) { store.send(.removeKeyTapped) }
     } message: {
-      Text("It is deleted from your Keychain.")
+      Text(.settingsAiApiKeyRemoveConfirmationMessage)
     }
   }
 
   private var server: some View {
-    Section("Connection") {
-      Picker("Service", selection: Binding(get: { store.service }, set: { store.send(.serviceSelected($0)) })) {
+    Section(.settingsAiConnectionTitle) {
+      Picker(
+        .settingsAiConnectionServiceLabel,
+        selection: Binding(get: { store.service }, set: { store.send(.serviceSelected($0)) })
+      ) {
         ForEach(ServicePreset.allCases, id: \.self) { Text($0.title).tag($0) }
       }
-      TextField("Base URL", text: Binding(get: { store.settings.address }, set: { store.send(.addressChanged($0)) }))
+      TextField(
+        .settingsAiConnectionBaseURLLabel,
+        text: Binding(get: { store.settings.address }, set: { store.send(.addressChanged($0)) })
+      )
       Text(addressNote)
         .detailStyle()
       HStack {
-        TextField("Model", text: model(store.settings.model))
+        TextField(.settingsAiConnectionModelLabel, text: model(store.settings.model))
         if !store.models.isEmpty {
-          Menu("Choose") {
+          Menu(.settingsAiConnectionModelChooseButton) {
             ForEach(store.models, id: \.self) { name in
               Button(name) { store.send(.modelChanged(name)) }
             }
@@ -172,10 +170,11 @@ struct AISettingsView: View {
         }
       }
       keyRows(
-        String(localized: "API key, optional"), empty: String(localized: "Most local servers don't need one")
+        String(localized: .settingsAiApiKeyOptionalLabel),
+        empty: String(localized: .settingsAiApiKeyOptionalPlaceholder)
       )
       if store.hasKey, !store.settings.isKeyForThisAddress {
-        Text("The saved key was typed for another address, so it isn't sent. Type a key for this one.")
+        Text(.settingsAiApiKeyOtherAddress)
           .detailStyle()
       }
       testRows(canTest: store.settings.server != nil)
@@ -183,27 +182,27 @@ struct AISettingsView: View {
   }
 
   private var anthropic: some View {
-    Section("Connection") {
-      TextField("Model", text: model(store.settings.claudeModel))
-      keyRows(String(localized: "API key"), empty: String(localized: "Paste your key"))
+    Section(.settingsAiConnectionTitle) {
+      TextField(.settingsAiConnectionModelLabel, text: model(store.settings.claudeModel))
+      keyRows(String(localized: .settingsAiApiKeyLabel), empty: String(localized: .settingsAiApiKeyPlaceholder))
       testRows(canTest: !store.settings.claudeModel.isEmpty && (store.hasKey || !store.keyText.isEmpty))
     }
   }
 
   private var usage: some View {
-    Section("Usage") {
+    Section(.settingsAiUsageTitle) {
       Stepper(
-        "Requests per scan: \(store.settings.requestsPerScan)",
+        .settingsAiUsageRequestsPerScan(count: store.settings.requestsPerScan),
         value: Binding(get: { store.settings.requestsPerScan }, set: { store.send(.limitChanged($0)) }),
         in: 1...200
       )
-      Text("Vassoura stops asking after this many folders in one scan.")
+      Text(.settingsAiUsageDetail)
         .detailStyle()
       if store.settings.provider == .anthropic {
-        Text("Each request is billed to your Anthropic account.")
+        Text(.settingsAiUsageBillingAnthropic)
           .detailStyle()
       } else {
-        Text("A paid service bills each request to your account.")
+        Text(.settingsAiUsageBillingOther)
           .detailStyle()
       }
     }
@@ -216,7 +215,7 @@ struct AISettingsView: View {
   @ViewBuilder
   private func keyRows(_ title: String, empty: String) -> some View {
     let text = Binding(get: { store.keyText }, set: { store.send(.keyTextChanged($0)) })
-    let prompt = Text(store.hasKey ? String(localized: "Saved in your Keychain") : empty)
+    let prompt = Text(store.hasKey ? String(localized: .settingsAiApiKeySaved) : empty)
     HStack {
       Group {
         if isKeyShown {
@@ -233,16 +232,16 @@ struct AISettingsView: View {
         Image(systemName: isKeyShown ? "eye.slash" : "eye")
       }
       .buttonStyle(.borderless)
-      .accessibilityLabel(isKeyShown ? "Hide the key" : "Show the key")
+      .accessibilityLabel(isKeyShown ? .settingsAiApiKeyHide : .settingsAiApiKeyShow)
     }
     HStack {
-      Button("Save Key") { store.send(.saveKeyTapped) }
+      Button(.settingsAiApiKeySaveButton) { store.send(.saveKeyTapped) }
         .disabled(store.keyText.isEmpty)
       if store.hasKey {
-        Button("Remove Key") { isRemovingKey = true }
+        Button(.settingsAiApiKeyRemoveButton) { isRemovingKey = true }
       }
       if !store.keyText.isEmpty {
-        Text("Not saved yet.")
+        Text(.settingsAiApiKeyUnsaved)
           .detailStyle()
       }
     }
@@ -251,9 +250,9 @@ struct AISettingsView: View {
   @ViewBuilder
   private func testRows(canTest: Bool) -> some View {
     HStack {
-      Button("Test Connection") { store.send(.testTapped) }
+      Button(.settingsAiConnectionTestButton) { store.send(.testTapped) }
         .disabled(!canTest || store.test == .testing)
-      Text("Sends nothing about your folders and costs nothing.")
+      Text(.settingsAiConnectionTestDetail)
         .detailStyle()
     }
     testResult
@@ -265,7 +264,7 @@ struct AISettingsView: View {
     case nil: EmptyView()
     case .testing: ProgressView().controlSize(.small)
     case .works:
-      Label("It works. The server answered.", systemImage: "checkmark.circle.fill")
+      Label(.settingsAiConnectionTestWorks, systemImage: "checkmark.circle.fill")
         .foregroundStyle(Palette.canSweep)
     case let .failed(message):
       Label(message, systemImage: "exclamationmark.triangle.fill")
@@ -275,9 +274,9 @@ struct AISettingsView: View {
 
   private var addressNote: String {
     switch store.settings.server?.destination {
-    case .thisMac: String(localized: "This address is on this Mac, so nothing leaves it.")
-    case .otherComputer: String(localized: "This address is not on this Mac, so requests leave it.")
-    case nil: String(localized: "Type the address up to the version, such as http://localhost:11434/v1, and a model.")
+    case .thisMac: String(localized: .settingsAiConnectionAddressThisMac)
+    case .otherComputer: String(localized: .settingsAiConnectionAddressOtherComputer)
+    case nil: String(localized: .settingsAiConnectionAddressIncomplete)
     }
   }
 
@@ -311,7 +310,7 @@ extension ServicePreset {
     case .lmStudio: "LM Studio"
     case .openAI: "OpenAI"
     case .openRouter: "OpenRouter"
-    case .custom: String(localized: "Custom")
+    case .custom: String(localized: .settingsAiConnectionServiceCustom)
     }
   }
 }

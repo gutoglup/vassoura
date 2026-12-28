@@ -49,7 +49,8 @@ let package = Package(
         "RunnerKit",
         "ScanKit",
         .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
-      ]
+      ],
+      resources: [.process("Resources")]
     ),
     .testTarget(
       name: "AppFeatureTests",

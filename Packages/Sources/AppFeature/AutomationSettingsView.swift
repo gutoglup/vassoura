@@ -8,30 +8,33 @@ struct AutomationSettingsView: View {
 
   var body: some View {
     Form {
-      Section("Automatic cleanup") {
+      Section(.settingsAutomationCleanupTitle) {
         Toggle(isOn: Binding(get: { store.policy.isEnabled }, set: { store.send(.enabledToggled($0)) })) {
-          Text("Clean automatically")
-          Text("Low-risk rules only. Off until you turn it on.")
+          Text(.settingsAutomationCleanupToggle)
+          Text(.settingsAutomationCleanupToggleDetail)
         }
-        LabeledContent("Status") { Text(status) }
+        LabeledContent(.settingsAutomationStatusLabel) { Text(status) }
         if store.needsApproval {
-          Text("Allow Vassoura in System Settings, General, Login Items, so it can run at night.")
+          Text(.settingsAutomationApprovalDetail)
             .detailStyle()
-          Button("Open Login Items") { store.send(.openLoginItemsTapped) }
+          Button(.settingsAutomationApprovalButton) { store.send(.openLoginItemsTapped) }
         }
         if let problem = store.problem {
           Label(problem, systemImage: "exclamationmark.triangle.fill")
             .foregroundStyle(Palette.review)
         }
       }
-      Section("Schedule") {
+      Section(.settingsAutomationScheduleTitle) {
         Picker(
-          "Days",
+          .settingsAutomationScheduleDaysLabel,
           selection: Binding(get: { store.policy.frequency }, set: { store.send(.frequencySelected($0)) })
         ) {
           ForEach(AutomationPolicy.Frequency.allCases, id: \.self) { Text($0.title).tag($0) }
         }
-        Picker("Time", selection: Binding(get: { store.policy.hour }, set: { store.send(.hourSelected($0)) })) {
+        Picker(
+          .settingsAutomationScheduleTimeLabel,
+          selection: Binding(get: { store.policy.hour }, set: { store.send(.hourSelected($0)) })
+        ) {
           ForEach(AutomationPolicy.hours, id: \.self) { Text(AutomationPolicy.time($0)).tag($0) }
         }
       }
@@ -43,9 +46,9 @@ struct AutomationSettingsView: View {
         .disabled(!store.policy.isEnabled)
         Text(store.policy.summary(runsCommands: store.runsCommands))
       } header: {
-        Text("What it may clean")
+        Text(.settingsAutomationCategoriesTitle)
       } footer: {
-        Text("Simulators, archives, node_modules and anything marked Review can't be automated.")
+        Text(.settingsAutomationCategoriesFooter)
           .detailStyle()
       }
     }
@@ -58,8 +61,10 @@ struct AutomationSettingsView: View {
   }
 
   private var status: String {
-    guard store.policy.isEnabled else { return String(localized: "Off") }
-    return store.needsApproval ? String(localized: "Waiting for your approval") : String(localized: "On")
+    guard store.policy.isEnabled else { return String(localized: .settingsAutomationStatusOff) }
+    return store.needsApproval
+      ? String(localized: .settingsAutomationStatusWaitingForApproval)
+      : String(localized: .settingsAutomationStatusOn)
   }
 
   private func row(_ category: AutomationPolicy.Category) -> some View {
@@ -84,13 +89,13 @@ struct AutomationSettingsView: View {
       }
       Spacer()
       Picker(
-        "Size",
+        .settingsAutomationCategoriesSizeLabel,
         selection: Binding(
           get: { limit.overGB },
           set: { store.send(.limitChanged(category, .init(isOn: limit.isOn, overGB: $0))) }
         )
       ) {
-        ForEach(category.thresholds, id: \.self) { Text("Over \($0) GB").tag($0) }
+        ForEach(category.thresholds, id: \.self) { Text(.settingsAutomationCategoriesSizeOver(limit: $0)).tag($0) }
       }
       .labelsHidden()
       .fixedSize()
