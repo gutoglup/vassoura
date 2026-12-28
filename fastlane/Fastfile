@@ -1,0 +1,179 @@
+# Releases of both editions (docs/distribution.md). Run from the repository root:
+#
+#   fastlane direct                    notarized app in a draft GitHub release
+#   fastlane direct build_only:true    build and sign it only
+#   fastlane appstore                  sandboxed build uploaded to TestFlight
+#
+# Settings are read from fastlane/.env: see fastlane/.env.example. Nothing here
+# publishes: a person publishes the draft, or submits the build for review.
+
+fastlane_version "2.243.0"
+skip_docs
+default_platform(:mac)
+
+ROOT = File.expand_path("..", __dir__)
+PACKAGE_FLAGS = "-skipMacroValidation -skipPackagePluginValidation"
+
+def setting(name)
+  value = ENV[name].to_s
+  UI.user_error!("#{name} is not set: see fastlane/.env.example") if value.empty?
+  value
+end
+
+def marketing_version
+  config = File.read(File.join(ROOT, "Config/App.xcconfig"))
+  config[/^MARKETING_VERSION *= *(\S+)/, 1] || UI.user_error!("MARKETING_VERSION not found")
+end
+
+def git(*arguments)
+  sh("git", "-C", ROOT, *arguments, log: false).strip
+end
+
+def api_key
+  app_store_connect_api_key(
+    key_id: setting("ASC_KEY_ID"),
+    issuer_id: setting("ASC_ISSUER_ID"),
+    key_filepath: File.expand_path(setting("ASC_KEY_PATH"))
+  )
+end
+
+# A release must be exactly what is on main.
+def ensure_releasing_main
+  UI.user_error!("there are uncommitted changes") unless git("status", "--porcelain").empty?
+  git("fetch", "--quiet", "--tags", "origin", "main")
+  return if git("rev-parse", "HEAD") == git("rev-parse", "origin/main")
+
+  UI.user_error!("HEAD is not origin/main")
+end
+
+def ensure_tag_is_free(tag)
+  sh("gh", "auth", "status", log: false)
+  # A draft has no tag yet, so releases are looked for by name.
+  releases = sh("gh", "release", "list", "--limit", "100", "--json", "tagName",
+                "--jq", ".[].tagName", log: false).split
+  return unless releases.include?(tag) || !git("tag", "--list", tag).empty?
+
+  UI.user_error!("#{tag} exists (it may be a draft): raise MARKETING_VERSION")
+end
+
+def verify_direct_app(app)
+  sh("codesign", "--verify", "--deep", "--strict", app)
+  signature = sh("codesign", "-dvv", app, log: false)
+  entitlements = sh("codesign -d --entitlements - #{app.shellescape} 2>/dev/null", log: false)
+  info = File.join(app, "Contents/Info.plist")
+  icon = sh("plutil", "-extract", "CFBundleIconName", "raw", info, log: false).strip
+
+  UI.user_error!("not signed with Developer ID") unless signature.include?("Authority=Developer ID Application")
+  UI.user_error!("the hardened runtime is off") unless signature.match?(/flags=.*runtime/)
+  UI.user_error!("the direct download must not be sandboxed") if entitlements.include?("app-sandbox")
+  UI.user_error!("get-task-allow would fail notarization") if entitlements.include?("get-task-allow")
+  UI.user_error!("wrong icon: #{icon}") unless icon == "AppIconDirect"
+end
+
+platform :mac do
+  desc "Direct download: notarized app in a draft GitHub release"
+  lane :direct do |options|
+    build_only = options[:build_only]
+    version = marketing_version
+    tag = "v#{version}"
+    team = setting("TEAM_ID")
+
+    unless build_only
+      ensure_releasing_main
+      ensure_tag_is_free(tag)
+      key = api_key
+    end
+    commit = git("rev-parse", "HEAD")
+
+    output = File.join(ROOT, "build/direct")
+    app = build_app(
+      workspace: File.join(ROOT, "Vassoura.xcworkspace"),
+      scheme: "Vassoura",
+      configuration: "Release",
+      destination: "generic/platform=macOS",
+      clean: true,
+      output_directory: output,
+      derived_data_path: File.join(output, "derived"),
+      export_method: "developer-id",
+      export_team_id: team,
+      export_options: { signingStyle: "manual", signingCertificate: "Developer ID Application" },
+      xcargs: "#{PACKAGE_FLAGS} DEVELOPMENT_TEAM=#{team} CODE_SIGN_STYLE=Manual " \
+              "CODE_SIGN_IDENTITY='Developer ID Application' " \
+              "ASSETCATALOG_COMPILER_APPICON_NAME=AppIconDirect"
+    )
+    app = File.join(output, "Vassoura.app")
+    verify_direct_app(app)
+
+    if build_only
+      UI.success("Built and signed, not notarized: #{app}")
+      next
+    end
+
+    # Also staples the ticket, and fails if Apple rejects the app.
+    notarize(package: app, api_key: key, bundle_id: CredentialsManager::AppfileConfig.try_fetch_value(:app_identifier), print_log: true)
+    sh("xcrun", "stapler", "validate", app)
+    sh("spctl", "--assess", "--type", "execute", "--verbose", app)
+
+    zip = File.join(output, "Vassoura-#{version}.zip")
+    sh("ditto", "-c", "-k", "--keepParent", app, zip)
+    checksum = "#{zip}.sha256"
+    File.write(checksum, sh("cd #{output.shellescape} && shasum -a 256 #{File.basename(zip).shellescape}", log: false))
+
+    notes = <<~NOTES
+      Direct download edition of Vassoura #{version}. Requires macOS 26 or later.
+
+      Unzip it and move Vassoura to the Applications folder. There is no automatic
+      update yet: to update, download the new release and replace the app.
+    NOTES
+    sh("gh", "release", "create", tag, zip, checksum, "--draft", "--target", commit,
+       "--title", "Vassoura #{version}", "--notes", notes, "--generate-notes")
+
+    UI.important("Nothing is public yet. Download the zip from the draft in a browser, " \
+                 "test the app and the scheduled cleanup, then: gh release edit #{tag} --draft=false")
+  end
+
+  desc "Mac App Store: sandboxed build uploaded to TestFlight"
+  lane :appstore do
+    team = setting("TEAM_ID")
+    ensure_releasing_main
+    key = api_key
+    key_path = File.expand_path(setting("ASC_KEY_PATH"))
+    version = marketing_version
+
+    # Each upload needs a higher build number.
+    build = latest_testflight_build_number(
+      api_key: key, platform: "osx", version: version, initial_build_number: 0
+    ).to_i + 1
+
+    # Lets Xcode create the certificates and profile it needs.
+    signing = "-allowProvisioningUpdates -authenticationKeyPath #{key_path.shellescape} " \
+              "-authenticationKeyID #{setting('ASC_KEY_ID')} " \
+              "-authenticationKeyIssuerID #{setting('ASC_ISSUER_ID')}"
+
+    output = File.join(ROOT, "build/appstore")
+    build_app(
+      workspace: File.join(ROOT, "Vassoura.xcworkspace"),
+      scheme: "Vassoura",
+      configuration: "Release",
+      destination: "generic/platform=macOS",
+      clean: true,
+      output_directory: output,
+      derived_data_path: File.join(output, "derived"),
+      export_method: "app-store",
+      export_team_id: team,
+      export_options: { signingStyle: "automatic" },
+      export_xcargs: signing,
+      xcargs: "#{PACKAGE_FLAGS} #{signing} DEVELOPMENT_TEAM=#{team} CODE_SIGN_STYLE=Automatic " \
+              "CODE_SIGN_IDENTITY='Apple Development' CURRENT_PROJECT_VERSION=#{build} " \
+              "VASSOURA_SANDBOX=YES VASSOURA_ENTITLEMENTS=Config/AppStore.entitlements"
+    )
+
+    upload_to_testflight(
+      api_key: key,
+      app_platform: "osx",
+      pkg: lane_context[SharedValues::PKG_OUTPUT_PATH],
+      skip_waiting_for_build_processing: true
+    )
+    UI.success("Build #{version} (#{build}) uploaded. Submitting for review is done in App Store Connect.")
+  end
+end

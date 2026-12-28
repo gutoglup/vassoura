@@ -28,6 +28,23 @@ Each build has its own icon, and Settings names the edition:
 
 Publishing either one needs the paid Apple Developer Program.
 
+## Releasing
+
+Both editions are released with [fastlane](https://fastlane.tools)
+(`brew install fastlane`). Copy `fastlane/.env.example` to `fastlane/.env` and
+fill it in. The version is `MARKETING_VERSION` in `Config/App.xcconfig`, and a
+release is only made from a clean checkout of `origin/main`.
+
+| Command | What it does | Needs |
+| --- | --- | --- |
+| `fastlane direct` | Signs, notarizes and attaches the app to a **draft** GitHub release | Developer ID certificate, API key, `gh` signed in |
+| `fastlane direct build_only:true` | Builds and signs the direct download only | Developer ID certificate, `TEAM_ID` |
+| `fastlane appstore` | Uploads a sandboxed build to TestFlight | API key, App Store Connect app record |
+
+Publishing the draft and submitting for review are done by hand. The App Store
+edition is not ready to be released ([#84](https://github.com/gutoglup/vassoura/issues/84)):
+`fastlane appstore` has never been run.
+
 ## What the sandbox changes
 
 Measured on 2026-12-23 with a small ad-hoc signed app, sandboxed with
