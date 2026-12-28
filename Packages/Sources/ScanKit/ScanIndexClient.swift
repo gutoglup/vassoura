@@ -16,6 +16,8 @@ public struct ScanIndexClient: Sendable {
   public var cursor: @Sendable () async throws -> EventCursor?
   /// Reads again only the folders that changed.
   public var update: @Sendable (_ changes: FileChanges, _ date: Date) async throws -> IndexUpdate
+  /// Reads again only the cleaned folders, and the Trash if it got something.
+  public var refresh: @Sendable (_ cleaned: [[String]], _ trash: [String]?, _ date: Date) async throws -> IndexUpdate
 }
 
 extension ScanIndexClient: DependencyKey {
@@ -27,13 +29,14 @@ extension ScanIndexClient: DependencyKey {
       find: { try await index.find($0) },
       save: { try await index.save($0, finishedAt: $1, cursor: $2) },
       cursor: { try await index.cursor() },
-      update: { try await index.update($0, at: $1) }
+      update: { try await index.update($0, at: $1) },
+      refresh: { try await index.refresh(cleaned: $0, trash: $1, at: $2) }
     )
   }
 
   public static let previewValue = Self(
     load: { nil }, children: { _ in [] }, find: { _ in [] }, save: { _, _, _ in },
-    cursor: { nil }, update: { _, _ in .unchanged }
+    cursor: { nil }, update: { _, _ in .unchanged }, refresh: { _, _, _ in .unchanged }
   )
 
   public static let testValue = Self()

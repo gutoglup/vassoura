@@ -7,7 +7,7 @@ import ScanKit
 /// The root of the app: one window with Folders, Sweep and History, and the
 /// Full Disk Access check that decides between full and limited mode.
 @Reducer
-public struct AppFeature {
+public struct AppFeature: Sendable {
   @ObservableState
   public struct State: Equatable {
     public var section: Section
@@ -28,6 +28,8 @@ public struct AppFeature {
     public var hasLoadedIndex = false
     public var isScanning = false
     public var progress: ScanProgress?
+    /// What is being read again after a cleanup, until it is up to date.
+    public var refresh: Refresh?
     public var scanFailed = false
     /// The steps to turn on Full Disk Access.
     public var isShowingAccessGuide = false
@@ -51,6 +53,7 @@ public struct AppFeature {
     /// folder meanwhile, so the screen has to say that something is going on.
     public var sweepActivity: SweepActivity? {
       if isScanning { return .scanning }
+      if refresh != nil { return .updating }
       // Between the end of a scan and the start of the search nothing is found yet.
       let isDue = lastScan != nil && sweep.searchedScan != lastScan?.updatedAt
       return sweep.isSearching || isDue ? .searching : nil
@@ -60,8 +63,17 @@ public struct AppFeature {
     public var isLimitedMode: Bool { diskAccess == .limited && !isSandboxed }
   }
 
+  public struct Refresh: Equatable, Sendable {
+    /// Cleaned folders, as names from the scan root.
+    public var folders: Set<[String]> = []
+    public var movedToTrash = false
+    /// A full scan was cut short by the cleanup, and still has to run.
+    public var needsFullScan = false
+  }
+
   public enum SweepActivity: Equatable, Sendable {
     case scanning
+    case updating
     case searching
   }
 
@@ -102,13 +114,14 @@ public struct AppFeature {
     case scanFailed
     case indexUpdated(IndexedScan?)
     case fullScanNeeded
+    case refreshFinished
     case folders(FoldersFeature.Action)
     case sweep(SweepFeature.Action)
     case history(HistoryFeature.Action)
     case folderAccess(PresentationAction<FolderAccessFeature.Action>)
   }
 
-  private enum CancelID { case scan }
+  enum CancelID { case scan, refresh }
 
   @Dependency(\.diskAccess) var diskAccess
   @Dependency(\.scanClient) var scanClient
@@ -230,10 +243,12 @@ public struct AppFeature {
         state.progress = nil
         return .none
 
-      case .sweep(.delegate(.cleaned)):
-        // A scan already running may have read what is gone now: start over.
-        state.isScanning = false
-        return startScan(&state)
+      case let .sweep(.delegate(.cleaned(folders, movedToTrash))):
+        return refreshCleaned(&state, folders: folders, movedToTrash: movedToTrash)
+
+      case .refreshFinished:
+        state.refresh = nil
+        return .none
 
       case .sweep(.searchFinished):
         return recordSweepable(state)
@@ -280,20 +295,16 @@ public struct AppFeature {
     guard let root = state.lastScan?.root, !state.isScanning else { return .none }
     // What is being cleaned is scanned again when it ends.
     if case .cleaning = state.sweep.phase { return .none }
-    return .run { [fileEvents, scanIndex, date] send in
-      guard let cursor = try await scanIndex.cursor(),
-        let changes = await fileEvents.changes(root, cursor)
-      else {
+    // The refresh after a cleanup reads the changes itself.
+    guard state.refresh == nil else { return .none }
+    return .run { [self] send in
+      guard let cursor = try await scanIndex.cursor() else {
         // Without a complete list of changes, only a full scan is right.
         try Task.checkCancellation()
         await send(.fullScanNeeded)
         return
       }
-      switch try await scanIndex.update(changes, date.now) {
-      case .unchanged: break
-      case .changed: await send(.indexUpdated(try await scanIndex.load()))
-      case .needsFullScan: await send(.fullScanNeeded)
-      }
+      try await readChanges(below: root, since: cursor, send)
     } catch: { error, send in
       guard !(error is CancellationError) else { return }
       await send(.fullScanNeeded)

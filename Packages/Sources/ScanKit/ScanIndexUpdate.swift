@@ -58,6 +58,39 @@ extension ScanIndex {
     try database.execute("COMMIT")
     return update.hasChanges ? .changed : .unchanged
   }
+
+  /// Reads again only what a cleanup changed, without the history of changes:
+  /// it also works where there is none, as with only some folders granted.
+  ///
+  /// Nothing above a cleaned folder is listed, so the app is never led to a
+  /// folder it may not read. The place to read changes from is left as it is.
+  func refresh(cleaned: [[String]], trash: [String]?, at date: Date) throws -> IndexUpdate {
+    guard let scan = try load() else { return .needsFullScan }
+    let database = try open()
+    // An index from before updates has nowhere to say that it changed.
+    guard try database.integer("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sync'") > 0
+    else { return .needsFullScan }
+    try database.execute("BEGIN IMMEDIATE")
+    var update = Update(database: database, root: scan.root)
+
+    for path in cleaned.sorted(by: { $0.count < $1.count }) where !path.isEmpty {
+      try Task.checkCancellation()
+      try update.reread(path, everything: true)
+    }
+    if let trash, !trash.isEmpty { try update.reread(trash, everything: false) }
+    try update.addUp()
+
+    if update.hasChanges {
+      if try database.integer("SELECT COUNT(*) FROM sync") == 0 {
+        // No volume: only the date, never a place to read changes from.
+        try database.run("INSERT INTO sync VALUES (0, '', ?)", [.date(date)])
+      } else {
+        try database.run("UPDATE sync SET updated_at = ?", [.date(date)])
+      }
+    }
+    try database.execute("COMMIT")
+    return update.hasChanges ? .changed : .unchanged
+  }
 }
 
 private struct Update {
@@ -104,6 +137,39 @@ private struct Update {
       return true
     }
     return false
+  }
+
+  /// Reads the folder at `path` and nothing above it. A folder that is gone is
+  /// forgotten. One that isn't stored is added if the one above it is stored and
+  /// it can be listed, as the first item in the Trash may need.
+  mutating func reread(_ path: [String], everything: Bool) throws {
+    var ids: [Int64] = [0]
+    for (depth, name) in path.enumerated() {
+      // What is in a media library is only read by a full scan.
+      if isMediaLibrary(Array(path.prefix(depth + 1))) { return }
+      guard let id = try child(name, of: ids[ids.count - 1]) else { break }
+      ids.append(id)
+    }
+    let url = path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
+    let listing = DirectoryReader.read(url.path(percentEncoded: false))
+
+    if ids.count == path.count {
+      guard case .success = listing else { return }
+      try add(url, to: ids[ids.count - 1])
+    } else if ids.count == path.count + 1, let id = ids.last {
+      switch listing {
+      case .success(let entries):
+        try store(entries, in: id, at: url, everything: everything)
+      case .failure(let failure) where failure.code == ENOENT || failure.code == ENOTDIR:
+        try remove(id)
+        ids.removeLast()
+      case .failure:
+        try storeUnreadable(id)
+      }
+    } else {
+      return
+    }
+    for (depth, id) in ids.enumerated() { dirty[id] = depth }
   }
 
   /// Totals of every folder touched, deepest first.

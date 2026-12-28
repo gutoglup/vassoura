@@ -42,13 +42,18 @@ struct SweepView: View {
     case let .cleaning(run):
       SweepCleaningView(store: sweep, run: run)
     case let .result(run):
-      SweepResultView(store: sweep, run: run)
+      VStack(spacing: 0) {
+        // What was just cleaned is still being read.
+        if let activity = store.sweepActivity { ActivityBanner(message(activity)) }
+        SweepResultView(store: sweep, run: run)
+      }
     }
   }
 
   private func message(_ activity: AppFeature.SweepActivity) -> String {
     switch activity {
     case .scanning: String(localized: .sweepScanScanning)
+    case .updating: String(localized: .sweepScanUpdating)
     case .searching: String(localized: .sweepScanProjects)
     }
   }
@@ -83,17 +88,7 @@ struct SweepView: View {
       }
     } else {
       VStack(spacing: 0) {
-        if let activity = store.sweepActivity {
-          HStack(spacing: Spacing.small) {
-            ProgressView().controlSize(.small)
-            Text(message(activity)).detailStyle()
-            Spacer()
-          }
-          .padding(.horizontal, Spacing.large)
-          .padding(.vertical, Spacing.small)
-          .accessibilityElement(children: .combine)
-          Divider()
-        }
+        if let activity = store.sweepActivity { ActivityBanner(message(activity)) }
         SweepListView(store: sweep)
       }
     }
