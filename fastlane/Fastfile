@@ -110,7 +110,7 @@ platform :mac do
     end
 
     # Also staples the ticket, and fails if Apple rejects the app.
-    notarize(package: app, api_key: key, bundle_id: CredentialsManager::AppfileConfig.try_fetch_value(:app_identifier), print_log: true)
+    notarize(package: app, api_key: key, print_log: true)
     sh("xcrun", "stapler", "validate", app)
     sh("spctl", "--assess", "--type", "execute", "--verbose", app)
 
