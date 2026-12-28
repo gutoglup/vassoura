@@ -41,9 +41,7 @@ release is only made from a clean checkout of `origin/main`.
 | `fastlane direct build_only:true` | Builds and signs the direct download only | Developer ID certificate, `TEAM_ID` |
 | `fastlane appstore` | Uploads a sandboxed build to TestFlight | API key, App Store Connect app record |
 
-Publishing the draft and submitting for review are done by hand. The App Store
-edition is not ready to be released ([#84](https://github.com/gutoglup/vassoura/issues/84)):
-the lane has only been used to upload test builds.
+Publishing the draft and submitting for review are done by hand.
 
 ## What the sandbox changes
 
