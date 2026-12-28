@@ -165,7 +165,8 @@ let package = Package(
         "ScanKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
-      ]
+      ],
+      resources: [.process("Resources")]
     ),
     .target(
       name: "RunnerKit",

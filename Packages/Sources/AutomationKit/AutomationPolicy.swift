@@ -9,9 +9,9 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
 
     public var title: String {
       switch self {
-      case .everyNight: String(localized: "Every night")
-      case .weeknights: String(localized: "Weeknights")
-      case .saturdayNight: String(localized: "Saturday night")
+      case .everyNight: String(localized: .automationFrequencyEveryNight)
+      case .weeknights: String(localized: .automationFrequencyWeeknights)
+      case .saturdayNight: String(localized: .automationFrequencySaturdayNight)
       }
     }
 
@@ -36,17 +36,17 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
 
     public var title: String {
       switch self {
-      case .xcodeBuild: String(localized: "Xcode build output")
-      case .packageDownloads: String(localized: "Package downloads")
-      case .runnerLogs: String(localized: "Runner logs")
+      case .xcodeBuild: String(localized: .automationCategoryXcodeBuildTitle)
+      case .packageDownloads: String(localized: .automationCategoryPackageDownloadsTitle)
+      case .runnerLogs: String(localized: .automationCategoryRunnerLogsTitle)
       }
     }
 
     public var detail: String {
       switch self {
-      case .xcodeBuild: String(localized: "DerivedData and iOS DeviceSupport")
-      case .packageDownloads: String(localized: "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle")
-      case .runnerLogs: String(localized: "The _diag folder of GitHub Actions runners")
+      case .xcodeBuild: String(localized: .automationCategoryXcodeBuildDetail)
+      case .packageDownloads: String(localized: .automationCategoryPackageDownloadsDetail)
+      case .runnerLogs: String(localized: .automationCategoryRunnerLogsDetail)
       }
     }
 
@@ -111,36 +111,29 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
   /// The policy in plain words. The sandboxed app can't run official commands.
   public func summary(runsCommands: Bool) -> String {
     guard isEnabled else {
-      return String(localized: "Nothing. Vassoura cleans only when you do it yourself in Sweep.")
+      return String(localized: .automationSummaryOff)
     }
     let parts = Category.allCases.filter { self[$0].isOn }.map { category in
       let name = switch category {
-      case .xcodeBuild: String(localized: "Xcode build output")
-      case .packageDownloads: String(localized: "package downloads")
-      case .runnerLogs: String(localized: "runner logs")
+      case .xcodeBuild: String(localized: .automationCategoryXcodeBuildTitle)
+      case .packageDownloads: String(localized: .automationSummaryPackageDownloads)
+      case .runnerLogs: String(localized: .automationSummaryRunnerLogs)
       }
-      return String(localized: "\(name) over \(self[category].overGB) GB")
+      return String(localized: .automationSummaryOverLimit(name: name, limit: self[category].overGB))
     }
-    guard let last = parts.last else { return String(localized: "Nothing: no rule is selected.") }
+    guard let last = parts.last else { return String(localized: .automationSummaryNoRule) }
     let list = parts.count == 1
-      ? last : String(localized: "\(parts.dropLast().joined(separator: ", ")) and \(last)")
+      ? last : String(localized: .automationSummaryList(list: parts.dropLast().joined(separator: ", "), last: last))
     let when = switch frequency {
-    case .everyNight: String(localized: "Every night")
-    case .weeknights: String(localized: "On weeknights")
-    case .saturdayNight: String(localized: "Every Saturday night")
+    case .everyNight: String(localized: .automationFrequencyEveryNight)
+    case .weeknights: String(localized: .automationSummaryWeeknights)
+    case .saturdayNight: String(localized: .automationSummarySaturdayNight)
     }
     let time = Self.time(hour)
     guard runsCommands else {
-      return String(localized: """
-        \(when) at \(time), Vassoura moves \(list) to the Trash, which frees space once you empty it. It \
-        skips the night if a runner job is in progress, and skips any app that's open.
-        """)
+      return String(localized: .automationSummaryMovesToTrash(when: when, time: time, list: list))
     }
-    return String(localized: """
-      \(when) at \(time), Vassoura cleans \(list). It runs the official command when there is one and moves \
-      the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, \
-      and skips any app that's open.
-      """)
+    return String(localized: .automationSummaryCleans(when: when, time: time, list: list))
   }
 
   /// How late a run may start, for a Mac that was asleep at the chosen time.
