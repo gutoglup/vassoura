@@ -22,14 +22,14 @@ public struct LowSpaceAlert: Equatable, Sendable {
     self.sweepableBytes = sweepableBytes
   }
 
-  public static let title = String(localized: "Disk space is low")
+  public static let title = String(localized: .alertLowSpaceTitle)
 
   public var body: String {
     let free = freeBytes.formatted(.byteCount(style: .file))
-    var text = String(localized: "\(free) free, below your \(limitGB) GB limit.")
+    var text = String(localized: .alertLowSpaceBody(free: free, limit: limitGB))
     if let sweepableBytes, sweepableBytes > 0 {
       let sweepable = sweepableBytes.formatted(.byteCount(style: .file))
-      text += " " + String(localized: "\(sweepable) can be swept.")
+      text += " " + String(localized: .alertLowSpaceSweepable(size: sweepable))
     }
     return text
   }
@@ -90,10 +90,10 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
       UNNotificationCategory(
         identifier: Self.category,
         actions: [
-          UNNotificationAction(identifier: Self.openAction, title: String(localized: """
-            Open Vassoura
-            """), options: [.foreground]),
-          UNNotificationAction(identifier: Self.laterAction, title: String(localized: "Remind Me Later")),
+          UNNotificationAction(
+            identifier: Self.openAction, title: String(localized: .alertLowSpaceOpenButton), options: [.foreground]
+          ),
+          UNNotificationAction(identifier: Self.laterAction, title: String(localized: .alertLowSpaceRemindLaterButton)),
         ],
         intentIdentifiers: []
       ),
@@ -112,7 +112,7 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
     center.delegate = self
     guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
     let content = UNMutableNotificationContent()
-    content.title = String(localized: "Weekly report")
+    content.title = String(localized: .alertWeeklyReportTitle)
     content.body = body
     let request = UNNotificationRequest(identifier: Self.report, content: content, trigger: nil)
     return (try? await center.add(request)) != nil

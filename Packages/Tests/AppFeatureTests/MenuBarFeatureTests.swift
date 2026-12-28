@@ -102,7 +102,12 @@ struct MenuBarFeatureTests {
     #expect(NotificationCenterDelegate.response(to: "open") == .open)
     #expect(NotificationCenterDelegate.response(to: "remind-later") == .remindLater)
     #expect(NotificationCenterDelegate.response(to: "com.apple.UNNotificationDismissActionIdentifier") == nil)
-    #expect(LowSpaceAlert(freeBytes: 0, limitGB: 10).body.hasSuffix("below your 10 GB limit."))
+    let free = Int64(0).formatted(.byteCount(style: .file))
+    let body = LowSpaceAlert(freeBytes: 0, limitGB: 10).body
+    #expect(body == String(localized: .alertLowSpaceBody(free: free, limit: 10)))
+    // A lookup that fails shows the key, or only the arguments.
+    #expect(body.contains("GB") && !body.hasPrefix("alert."))
+    #expect(!LowSpaceAlert.title.hasPrefix("alert."))
   }
 
   @Test func warnsOnlyBelowTheChosenLimit() {

@@ -1,0 +1,114 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "alert.lowSpace.body" : {
+      "comment" : "Body of the low space notification. The first argument is the free space, with its unit; the second is the limit in gigabytes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(free)@ free, below your %(limit)lld GB limit."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(free)@ livres, abaixo do seu limite de %(limit)lld GB."
+          }
+        }
+      }
+    },
+    "alert.lowSpace.open.button" : {
+      "comment" : "Button of the low space notification that opens the app. Vassoura is the app's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Vassoura"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o Vassoura"
+          }
+        }
+      }
+    },
+    "alert.lowSpace.remindLater.button" : {
+      "comment" : "Button of the low space notification that brings it back later.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind Me Later"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembrar Mais Tarde"
+          }
+        }
+      }
+    },
+    "alert.lowSpace.sweepable" : {
+      "comment" : "Added after the body of the low space notification. The argument is the space that can be cleaned, with its unit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ can be swept."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ podem ser limpos."
+          }
+        }
+      }
+    },
+    "alert.lowSpace.title" : {
+      "comment" : "Title of the notification shown when free disk space drops below the limit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk space is low"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouco espaço em disco"
+          }
+        }
+      }
+    },
+    "alert.weeklyReport.title" : {
+      "comment" : "Title of the notification saying the weekly report is ready.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly report"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatório semanal"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
