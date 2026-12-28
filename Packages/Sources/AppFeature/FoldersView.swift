@@ -65,14 +65,14 @@ struct FoldersView: View {
   @ViewBuilder
   private var list: some View {
     if folders.rows.isEmpty, folders.isSearching {
-      ProgressView("Looking for what can be swept…")
+      ProgressView(.foldersSweepableSearching)
     } else if folders.rows.isEmpty, folders.isFiltering {
       ContentUnavailableView {
-        BroomLabel(Text("Nothing matches"))
+        BroomLabel(Text(.foldersFilterNoMatchTitle))
       } description: {
         Text(noMatch)
       } actions: {
-        Button("Turn Off Filters") { folders.send(.filtersTurnedOff) }
+        Button(.foldersFilterNoMatchTurnOffButton) { folders.send(.filtersTurnedOff) }
       }
     } else {
       List(selection: Binding(get: { folders.selection }, set: { folders.send(.rowSelected($0)) })) {
@@ -109,24 +109,24 @@ struct FoldersView: View {
 
   private var noMatch: String {
     switch (folders.onlySweepable, folders.onlyOld) {
-    case (true, true): String(localized: "Nothing that can be swept is older than 30 days.")
-    case (true, false): String(localized: "Nothing in this scan can be swept.")
-    default: String(localized: "No folder here is older than 30 days.")
+    case (true, true): String(localized: .foldersFilterNoMatchSweepableAndOld)
+    case (true, false): String(localized: .foldersFilterNoMatchSweepable)
+    default: String(localized: .foldersFilterNoMatchOld)
     }
   }
 
   private func header(_ scan: IndexedScan) -> some View {
     HStack(spacing: Spacing.small) {
       SummaryCard(
-        String(localized: "Free"), value: folders.freeBytes.map(size),
+        String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
         systemImage: "internaldrive", tint: Palette.freeSpace
       )
       SummaryCard(
-        String(localized: "Can be swept"), value: folders.sweepableBytes.map(size),
+        String(localized: .foldersHeaderSweepableTitle), value: folders.sweepableBytes.map(size),
         systemImage: "sparkles", tint: Palette.canSweep
       )
       SummaryCard(
-        String(localized: "Scanned"), value: size(scan.totalBytes),
+        String(localized: .foldersHeaderScannedTitle), value: size(scan.totalBytes),
         detail: scan.updatedAt.formatted(RelativeDate.style),
         systemImage: "clock", tint: Palette.scannedSpace
       )
@@ -143,34 +143,34 @@ struct FoldersView: View {
     ToolbarItem(placement: .primaryAction) {
       Menu {
         Toggle(
-          "Only sweepable",
+          .foldersFilterSweepableToggle,
           isOn: Binding(get: { folders.onlySweepable }, set: { folders.send(.onlySweepableToggled($0)) })
         )
         Toggle(
-          "Older than 30 days",
+          .foldersFilterOldToggle,
           isOn: Binding(get: { folders.onlyOld }, set: { folders.send(.onlyOldToggled($0)) })
         )
       } label: {
         // Filled while something is hidden by it.
         Label(
-          "Filters",
+          .foldersFilterMenu,
           systemImage: folders.isFiltering
             ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle"
         )
       }
-      .help("Filters")
-      .accessibilityValue(folders.isFiltering ? Text("On") : Text("Off"))
+      .help(.foldersFilterMenu)
+      .accessibilityValue(folders.isFiltering ? Text(.foldersFilterStateOn) : Text(.foldersFilterStateOff))
       .disabled(store.lastScan == nil)
     }
     ToolbarItem(placement: .primaryAction) {
       if store.isScanning {
         ProgressView()
           .controlSize(.small)
-          .help("Refreshing…")
-          .accessibilityLabel("Refreshing…")
+          .help(.foldersScanRefreshing)
+          .accessibilityLabel(.foldersScanRefreshing)
       } else {
-        Button("Scan Again", systemImage: "arrow.clockwise") { store.send(.scanButtonTapped) }
-          .help("Scan Again")
+        Button(.foldersScanAgainButton, systemImage: "arrow.clockwise") { store.send(.scanButtonTapped) }
+          .help(.foldersScanAgainButton)
           .disabled(store.lastScan == nil)
       }
     }
@@ -184,15 +184,15 @@ struct FoldersView: View {
         store.send(.accessGuideTapped)
       } label: {
         SummaryCard(
-          String(localized: "Skipped folders"), value: count.formatted(),
+          String(localized: .foldersSkippedTitle), value: count.formatted(),
           systemImage: "lock.shield", tint: Palette.review
         )
       }
       .buttonStyle(.plain)
-      .help("Needs Full Disk Access")
+      .help(.foldersSkippedNeedsAccess)
     } else {
       SummaryCard(
-        String(localized: "Folders not readable"), value: count.formatted(),
+        String(localized: .foldersSkippedNotReadable), value: count.formatted(),
         systemImage: "eye.slash", tint: Palette.review
       )
     }
@@ -205,9 +205,9 @@ struct FoldersView: View {
   /// The previous results stay on screen: this says how old they are.
   private func failedRefresh(_ scan: IndexedScan) -> some View {
     let when = scan.updatedAt.formatted(date: .abbreviated, time: .shortened)
-    var text = AttributedString(String(localized: "The last refresh didn't finish."))
+    var text = AttributedString(String(localized: .foldersScanFailedTitle))
     text.inlinePresentationIntent = .stronglyEmphasized
-    text += AttributedString(" " + String(localized: "These are the results from \(when)."))
+    text += AttributedString(" " + String(localized: .foldersScanFailedDetail(date: when)))
     return HStack(spacing: Spacing.medium) {
       Image(systemName: "info.circle")
         .foregroundStyle(Palette.secondaryText)
@@ -215,7 +215,7 @@ struct FoldersView: View {
       Text(text)
         .fixedSize(horizontal: false, vertical: true)
       Spacer(minLength: Spacing.large)
-      Button("Try Again") { store.send(.scanButtonTapped) }
+      Button(.foldersScanRetryButton) { store.send(.scanButtonTapped) }
     }
     .padding(Spacing.medium)
     .background(Palette.secondaryText.opacity(0.08), in: RoundedRectangle(cornerRadius: Spacing.small))
@@ -243,7 +243,7 @@ private struct TreeRow: View {
             .frame(width: Spacing.large)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(row.isExpanded ? "Collapse \(row.name)" : "Expand \(row.name)")
+        .accessibilityLabel(row.isExpanded ? .foldersRowCollapse(name: row.name) : .foldersRowExpand(name: row.name))
         .opacity(row.isExpandable ? 1 : 0)
         .accessibilityHidden(!row.isExpandable)
         .disabled(!row.isExpandable)
@@ -269,11 +269,11 @@ private struct TreeRow: View {
   /// Its size isn't known: say why instead of showing zero.
   private var unreadableSummary: String {
     // A library left unread on purpose, not for lack of access.
-    if isMediaLibrary(row.path) { return String(localized: "Not measured") }
-    let owner = row.verdict.owner ?? String(localized: "Unknown origin")
+    if isMediaLibrary(row.path) { return String(localized: .foldersRowSizeNotMeasured) }
+    let owner = row.verdict.owner ?? String(localized: .foldersRowOwnerUnknown)
     return isLimited
-      ? String(localized: "\(owner) · skipped, needs Full Disk Access")
-      : String(localized: "\(owner) · couldn't be read")
+      ? String(localized: .foldersRowSkippedNeedsAccess(owner: owner))
+      : String(localized: .foldersRowSkippedUnreadable(owner: owner))
   }
 
   /// "npm · project active 4 months ago · no uncommitted changes"
@@ -281,13 +281,13 @@ private struct TreeRow: View {
     guard let project = row.project else { return nil }
     var parts = [row.verdict.owner ?? "Node.js"]
     if let lastActive = project.lastActive {
-      parts.append(String(localized: "project active \(lastActive.formatted(RelativeDate.style))"))
+      parts.append(String(localized: .foldersRowProjectActive(date: lastActive.formatted(RelativeDate.style))))
     }
     switch project.changes {
-    case .none: parts.append(String(localized: "no uncommitted changes"))
-    case .uncommitted: parts.append(String(localized: "uncommitted changes"))
-    case .notTracked: parts.append(String(localized: "not in git"))
-    case .unknown: parts.append(String(localized: "changes not checked"))
+    case .none: parts.append(String(localized: .foldersRowProjectClean))
+    case .uncommitted: parts.append(String(localized: .foldersRowProjectDirty))
+    case .notTracked: parts.append(String(localized: .foldersRowProjectNoGit))
+    case .unknown: parts.append(String(localized: .foldersRowProjectUnchecked))
     }
     return parts.joined(separator: " · ")
   }
@@ -320,14 +320,14 @@ private struct FolderDetail: View {
         .font(Typography.rowDetail)
       if let command = commandToType {
         CommandLine(
-          command, label: "Official command",
-          note: command.contains("<") ? "Replace the part in angle brackets before running it." : nil
+          command, label: .foldersDetailCommandLabel,
+          note: command.contains("<") ? .foldersDetailCommandNote : nil
         ) { store.send(.copyCommandTapped(command)) }
       }
       if row.isUnreadable, isMediaLibrary(row.path) {
-        Text("Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission.")
+        Text(.foldersDetailMediaLibraryDetail)
           .detailStyle()
-        Button("Measure Media Libraries") { store.send(.measureLibrariesTapped) }
+        Button(.foldersDetailMediaLibraryMeasureButton) { store.send(.measureLibrariesTapped) }
       }
       GuessSection(
         status: guessStatus,
@@ -335,8 +335,8 @@ private struct FolderDetail: View {
         showSent: { openWindow(id: SentLogRootView.windowID) }
       )
       HStack {
-        Button("Reveal in Finder") { store.send(.revealTapped(row.url)) }
-        Button("Copy Path") { store.send(.copyPathTapped(row.url)) }
+        Button(.foldersDetailRevealButton) { store.send(.revealTapped(row.url)) }
+        Button(.foldersDetailCopyPathButton) { store.send(.copyPathTapped(row.url)) }
       }
     }
     .padding(.leading, Spacing.xLarge)

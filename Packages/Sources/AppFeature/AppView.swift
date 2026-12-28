@@ -26,7 +26,7 @@ public struct AppView: View {
     .frame(minWidth: 720, minHeight: 480)
     .toolbar {
       ToolbarItem(placement: .principal) {
-        Picker("Section", selection: $store.section.sending(\.sectionSelected)) {
+        Picker(.appSectionPickerLabel, selection: $store.section.sending(\.sectionSelected)) {
           ForEach(AppFeature.Section.allCases) { section in
             Text(section.title).tag(section)
           }
@@ -35,8 +35,8 @@ public struct AppView: View {
         .labelsHidden()
       }
       ToolbarItem(placement: .primaryAction) {
-        Button("Disks", systemImage: "externaldrive") { openWindow(id: DisksRootView.windowID) }
-          .help("Other disks connected to this Mac")
+        Button(.appDisksButton, systemImage: "externaldrive") { openWindow(id: DisksRootView.windowID) }
+          .help(.appDisksDetail)
       }
     }
     .sheet(item: $store.scope(state: \.folderAccess, action: \.folderAccess)) { access in
@@ -82,10 +82,7 @@ struct LimitedModeBanner: View {
   let showGuide: () -> Void
 
   private var explanation: String {
-    String(localized: """
-      Without Full Disk Access some folders are skipped and their sizes are missing. \
-      Nothing is ever removed without your review.
-      """)
+    String(localized: .appAccessLimitedMessage)
   }
 
   var body: some View {
@@ -93,15 +90,15 @@ struct LimitedModeBanner: View {
       Image(systemName: "lock.shield")
         .foregroundStyle(Palette.review)
         .accessibilityHidden(true)
-      Text("Vassoura can't see the whole disk yet")
+      Text(.appAccessLimitedTitle)
         .font(Typography.rowTitle)
         .lineLimit(1)
         .help(explanation)
         .accessibilityHint(explanation)
       Spacer(minLength: Spacing.medium)
-      Button("How to turn on access", action: showGuide)
+      Button(.appAccessLimitedHowToButton, action: showGuide)
         .buttonStyle(.link)
-      Button("Open System Settings", action: openSettings)
+      Button(.appAccessLimitedOpenSettingsButton, action: openSettings)
     }
     .controlSize(.small)
     .padding(.horizontal, Spacing.medium)

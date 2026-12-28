@@ -66,9 +66,9 @@ struct SentLogView: View {
     Group {
       if store.records.isEmpty {
         ContentUnavailableView(
-          "Nothing has been sent",
+          .sentLogEmptyTitle,
           systemImage: "paperplane",
-          description: Text("Every request to an AI provider is listed here, word for word.")
+          description: Text(.sentLogEmptyMessage)
         )
       } else {
         HSplitView {
@@ -87,7 +87,8 @@ struct SentLogView: View {
         VStack(alignment: .leading) {
           Text(URL(filePath: record.folder).lastPathComponent)
             .font(Typography.rowTitle)
-          Text("\(record.destination), \(record.date.formatted(date: .abbreviated, time: .shortened))")
+          let sent = record.date.formatted(date: .abbreviated, time: .shortened)
+          Text(.sentLogRowDestinationValue(first: record.destination, second: sent))
             .detailStyle()
         }
         .tag(record.id)
@@ -99,12 +100,17 @@ struct SentLogView: View {
   private var detail: some View {
     if let record = store.selected {
       VStack(alignment: .leading, spacing: Spacing.medium) {
-        LabeledContent("Sent to", value: "\(record.provider.title), \(record.destination)")
-        LabeledContent("When", value: record.date.formatted(date: .long, time: .shortened))
-        Text("Everything that was sent")
+        LabeledContent(
+          .sentLogDetailDestinationLabel,
+          value: String(
+            localized: .sentLogRowDestinationValue(first: record.provider.title, second: record.destination)
+          )
+        )
+        LabeledContent(.sentLogDetailDateLabel, value: record.date.formatted(date: .long, time: .shortened))
+        Text(.sentLogDetailRequestTitle)
           .font(Typography.rowTitle)
         MessageBox(record.message)
-        Text("What came back")
+        Text(.sentLogDetailAnswerTitle)
           .font(Typography.rowTitle)
         MessageBox(reply(record))
           .frame(height: 110)
@@ -114,7 +120,7 @@ struct SentLogView: View {
   }
 
   private func reply(_ record: SentRecord) -> String {
-    guard let answer = record.answer else { return record.failure ?? String(localized: "No answer yet.") }
+    guard let answer = record.answer else { return record.failure ?? String(localized: .sentLogDetailAnswerNone) }
     return """
       owner: \(answer.owner ?? "unknown")
       confidence: \(answer.confidenceWord)

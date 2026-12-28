@@ -73,7 +73,7 @@ public struct AutomationFeature {
         return .none
 
       case .agentFailed:
-        state.problem = String(localized: "macOS didn't accept the scheduled cleanup, so it is off.")
+        state.problem = String(localized: .automationScheduleErrorRejected)
         state.policy.isEnabled = false
         _ = save(&state)
         return .none
@@ -86,7 +86,7 @@ public struct AutomationFeature {
       try automation.save(state.policy)
       return true
     } catch {
-      state.problem = String(localized: "The settings couldn't be saved.")
+      state.problem = String(localized: .automationSettingsErrorNotSaved)
       state.policy = automation.policy()
       return false
     }

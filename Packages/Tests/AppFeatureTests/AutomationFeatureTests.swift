@@ -1,4 +1,4 @@
-import AppFeature
+@testable import AppFeature
 import AutomationKit
 import ComposableArchitecture
 import Testing
@@ -32,7 +32,7 @@ struct AutomationFeatureTests {
     await store.send(.enabledToggled(true)) { $0.policy.isEnabled = true }
     await store.receive(.agentFailed) {
       $0.policy.isEnabled = false
-      $0.problem = "macOS didn't accept the scheduled cleanup, so it is off."
+      $0.problem = String(localized: .automationScheduleErrorRejected)
     }
   }
 
