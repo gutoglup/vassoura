@@ -142,7 +142,8 @@ let package = Package(
       dependencies: [
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
-      ]
+      ],
+      resources: [.process("Resources")]
     ),
     .testTarget(name: "SecretsKitTests", dependencies: ["SecretsKit"]),
     .target(
