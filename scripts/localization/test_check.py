@@ -29,8 +29,7 @@ class CheckTests(unittest.TestCase):
             "derived/Build/Intermediates.noindex/VassouraKit.build/View.stringsdata",
             json.dumps({"source": str(source), "tables": {"Localizable": entries}}),
         )
-        unit = {"pt-BR": {"stringUnit": {"state": "translated", "value": "x"}}}
-        strings = {key: {"localizations": unit} for key in catalog}
+        strings = {key: self.entry() for key in catalog}
         self.write("App/Localizable.xcstrings", json.dumps({"strings": strings}))
         return check.check(self.derived, self.repository)
 
@@ -45,42 +44,42 @@ class CheckTests(unittest.TestCase):
 
     def run_semantic(self, app=None, module=None, swift="", extracted=()):
         """The catalogs as given, beside one string that is always fine."""
-        source = self.write("Packages/Sources/AppFeature/View.swift", 'Text("Kept")\n')
+        source = self.write("Packages/Sources/AppFeature/View.swift", 'Text("app.kept")\n')
         self.write("Packages/Sources/CleanKit/Clean.swift", swift)
-        entries = [{"key": key, "location": {"startingLine": 1, "startingColumn": 6}} for key in ["Kept", *extracted]]
+        entries = [{"key": key, "location": {"startingLine": 1, "startingColumn": 6}} for key in ["app.kept", *extracted]]
         self.write(
             "derived/Build/Intermediates.noindex/VassouraKit.build/View.stringsdata",
             json.dumps({"source": str(source), "tables": {"Localizable": entries}}),
         )
-        strings = {"Kept": self.entry(), **(app or {})}
+        strings = {"app.kept": self.entry(), **(app or {})}
         self.write("App/Localizable.xcstrings", json.dumps({"strings": strings}))
         if module is not None:
             self.write("Packages/Sources/CleanKit/Resources/Localizable.xcstrings", json.dumps({"strings": module}))
         return check.check(self.derived, self.repository)
 
-    def test_accepts_a_semantic_key_beside_an_old_one(self):
+    def test_accepts_a_semantic_key_of_the_app(self):
         result = self.run_semantic(app={"common.cancel": self.entry()}, extracted=["common.cancel"])
-        self.assertEqual(result, ([], []))
+        self.assertEqual(result, [])
 
     def test_requires_english_and_portuguese_for_a_semantic_key(self):
         for entry, language in [(self.entry(english=None), "en"), (self.entry(portuguese=None), "pt-BR")]:
             with self.subTest(language):
-                problems, _ = self.run_semantic(app={"common.cancel": entry}, extracted=["common.cancel"])
+                problems = self.run_semantic(app={"common.cancel": entry}, extracted=["common.cancel"])
                 self.assertEqual(
                     problems, [f"App/Localizable.xcstrings: not translated to {language}: 'common.cancel'"]
                 )
 
     def test_requires_both_languages_of_a_key_no_code_uses(self):
         module = {"clean.refusal.missing": self.entry(english=None)}
-        problems, unused = self.run_semantic(module=module)
-        self.assertEqual(len(problems), 1)
+        problems = self.run_semantic(module=module)
+        self.assertEqual(len(problems), 2)
         self.assertIn("not translated to en", problems[0])
-        self.assertEqual(unused, ["clean.refusal.missing"])
+        self.assertIn("no code uses", problems[1])
 
     def test_finds_the_use_of_a_symbol_in_its_module(self):
         module = {"clean.refusal.appRunning": self.entry("%(app)@ is open", "%(app)@ está aberto")}
         swift = "String(localized: .cleanRefusalAppRunning(app: app))\n"
-        self.assertEqual(self.run_semantic(module=module, swift=swift), ([], []))
+        self.assertEqual(self.run_semantic(module=module, swift=swift), [])
 
     def test_ignores_the_file_of_generated_symbols(self):
         generated = self.write("derived/GeneratedStringSymbols_Localizable.swift", "")
@@ -89,25 +88,26 @@ class CheckTests(unittest.TestCase):
             "derived/Build/Intermediates.noindex/VassouraKit.build/Symbols.stringsdata",
             json.dumps({"source": str(generated), "tables": {"Localizable": entries}}),
         )
-        problems, unused = self.run_semantic(module={"clean.old": self.entry()})
-        self.assertEqual((problems, unused), ([], ["clean.old"]))
+        problems = self.run_semantic(module={"clean.old": self.entry()})
+        where = "Packages/Sources/CleanKit/Resources/Localizable.xcstrings"
+        self.assertEqual(problems, [f"{where}: no code uses the entry 'clean.old'"])
 
     def test_refuses_a_literal_key_of_a_module_catalog(self):
         module = {"clean.refusal.missing": self.entry()}
-        problems, _ = self.run_semantic(
+        problems = self.run_semantic(
             module=module, swift=".cleanRefusalMissing", extracted=["clean.refusal.missing"]
         )
         self.assertEqual(len(problems), 1)
         self.assertIn("use the generated symbol .cleanRefusalMissing", problems[0])
 
     def test_refuses_an_old_key_in_a_module_catalog(self):
-        problems, _ = self.run_semantic(module={"The folder is gone.": self.entry()})
+        problems = self.run_semantic(module={"The folder is gone.": self.entry()})
         self.assertEqual(len(problems), 1)
         self.assertIn("not a semantic key", problems[0])
 
     def test_requires_the_same_arguments_and_a_comment(self):
         entry = self.entry("%(app)@ is open", "Está aberto", comment="")
-        problems, _ = self.run_semantic(module={"clean.open": entry}, swift=".cleanOpen(app: app)")
+        problems = self.run_semantic(module={"clean.open": entry}, swift=".cleanOpen(app: app)")
         self.assertEqual(len(problems), 2)
         self.assertIn("no comment", problems[0])
         self.assertIn("different arguments", problems[1])
@@ -122,38 +122,40 @@ class CheckTests(unittest.TestCase):
             "localizations": {"en": forms("One folder", "%lld folders"), "pt-BR": forms("Uma pasta", "%lld pastas")},
         }
         result = self.run_semantic(module={"clean.folders": entry}, swift=".cleanFolders(3)")
-        self.assertEqual(result, ([], []))
+        self.assertEqual(result, [])
 
     def test_looks_for_keys_built_at_run_time_in_the_catalog_of_rules(self):
         rules = {"rules": [{"explanation": "rules.a.explanation"}, {"explanation": "rules.b.explanation"}]}
         self.write("Packages/Sources/RulesKit/Resources/rules-a.json", json.dumps(rules))
         catalog = {"rules.a.explanation": self.entry()}
         self.write("Packages/Sources/RulesKit/Resources/Localizable.xcstrings", json.dumps({"strings": catalog}))
-        problems, unused = self.run_semantic()
+        problems = self.run_semantic()
         self.assertEqual(
             problems,
             ["Packages/Sources/RulesKit/Resources/rules-a.json: not in the catalog of RulesKit: 'rules.b.explanation'"],
         )
-        self.assertEqual(unused, [])
 
     def test_passes_when_every_string_is_in_the_catalog(self):
-        problems, unused = self.run_check('Text("Scan again")\n', [("Scan again", 1, 6)], ["Scan again"])
-        self.assertEqual((problems, unused), ([], []))
+        self.assertEqual(self.run_check('Text("scan.again.button")\n', [("scan.again.button", 1, 6)], ["scan.again.button"]), [])
 
     def test_lists_a_key_that_is_missing(self):
-        problems, _ = self.run_check('Text("Scan again")\n', [("Scan again", 1, 6)], [])
+        problems = self.run_check('Text("Scan again")\n', [("Scan again", 1, 6)], [])
         self.assertEqual(len(problems), 1)
         self.assertIn("not in the catalog: 'Scan again'", problems[0])
 
+    def test_refuses_an_english_sentence_as_a_key_of_the_app(self):
+        problems = self.run_check('Text("Scan again")\n', [("Scan again", 1, 6)], ["Scan again"])
+        self.assertEqual(problems, ["App/Localizable.xcstrings: not a semantic key: 'Scan again'"])
+
     def test_finds_words_the_compiler_did_not_take(self):
-        swift = 'Text("Scan again")\nreturn "Nothing yet"\n'
-        problems, _ = self.run_check(swift, [("Scan again", 1, 6)], ["Scan again"])
+        swift = 'Text("app.kept")\nreturn "Nothing yet"\n'
+        problems = self.run_check(swift, [("app.kept", 1, 6)], ["app.kept"])
         self.assertEqual(len(problems), 1)
         self.assertIn("View.swift:2: shown as written", problems[0])
 
     def test_finds_words_inside_an_interpolation_and_after_accents(self):
         swift = 'Text("é \\(name ?? "Some folder")")\n'
-        problems, _ = self.run_check(swift, [("é %@", 1, 6)], ["é %@"])
+        problems = self.run_check(swift, [("app.kept", 1, 6)], ["app.kept"])
         self.assertEqual(len(problems), 1)
         self.assertIn("'Some folder'", problems[0])
 
@@ -162,17 +164,16 @@ class CheckTests(unittest.TestCase):
             '// "Not a string"\n'
             'Image(systemName: "lock.fill")\n'
             'let company = "Anthropic"\n'
-            'Text("Kept")\n'
+            'Text("app.kept")\n'
             '#Preview("Limited mode") {\n'
             '  Row(name: "Sample folder")\n'
             "}\n"
         )
-        problems, _ = self.run_check(swift, [("Kept", 4, 6)], ["Kept"])
-        self.assertEqual(problems, [])
+        self.assertEqual(self.run_check(swift, [("app.kept", 4, 6)], ["app.kept"]), [])
 
     def test_reports_an_entry_no_code_uses(self):
-        problems, unused = self.run_check('Text("Kept")\n', [("Kept", 1, 6)], ["Kept", "Old"])
-        self.assertEqual((problems, unused), ([], ["Old"]))
+        problems = self.run_check('Text("app.kept")\n', [("app.kept", 1, 6)], ["app.kept", "app.old"])
+        self.assertEqual(problems, ["App/Localizable.xcstrings: no code uses the entry 'app.old'"])
 
 
 if __name__ == "__main__":

@@ -62,7 +62,7 @@ struct SweepResultView: View {
     let reports = run.cleaned.filter { $0.planned.method == method }
     if !reports.isEmpty {
       HStack {
-        Label("\(itemCount(reports.count)) \(text)", systemImage: systemImage)
+        Label(.sweepResultSummaryLine(items: itemCount(reports.count), action: text), systemImage: systemImage)
         Spacer()
         SizeText(reports.reduce(0) { $0 + $1.outcome.freedBytes + $1.outcome.trashedBytes })
       }

@@ -21,8 +21,8 @@ private struct Unit: Decodable {
   let value: String
 }
 
-/// The app's catalog is read from the main bundle. A module that moved to
-/// semantic keys has its own, beside its code.
+/// The app's catalog is read from the main bundle. Each module has its own,
+/// beside its code.
 struct LocalizationTests {
   private struct Catalog: Decodable {
     let strings: [String: Entry]
@@ -42,7 +42,7 @@ struct LocalizationTests {
     try JSONDecoder().decode(type, from: Data(contentsOf: repository.appending(path: path)))
   }
 
-  /// `feature.screen.element`. Any other key is still the English text.
+  /// `feature.screen.element`.
   private static func isSemantic(_ key: String) -> Bool {
     key.wholeMatch(of: /[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+/) != nil
   }
@@ -57,7 +57,7 @@ struct LocalizationTests {
     return result
   }
 
-  /// The catalogs of the modules that moved, by their path in the repository.
+  /// The catalogs of the modules, by their path in the repository.
   private static func moduleCatalogs() throws -> [String] {
     let sources = "Packages/Sources"
     let files = FileManager.default
@@ -66,25 +66,12 @@ struct LocalizationTests {
       .filter { files.fileExists(atPath: repository.appending(path: $0).path()) }
   }
 
-  @Test func everyOldKeyIsTranslatedWithTheSameArguments() throws {
-    let catalog = try Self.load(Catalog.self, "App/Localizable.xcstrings")
-    for (key, entry) in catalog.strings where !Self.isSemantic(key) {
-      let portuguese = entry.localizations["pt-BR"]?.stringUnit
-      #expect(portuguese?.state == "translated", "\(key)")
-      #expect(Self.arguments(portuguese?.value ?? "") == Self.arguments(key), "\(key)")
-    }
-  }
-
-  @Test func everySemanticKeyHasEnglishAndPortuguese() throws {
+  @Test func everyKeyIsSemanticWithEnglishAndPortuguese() throws {
     let modules = try Self.moduleCatalogs()
     #expect(!modules.isEmpty)
     for path in ["App/Localizable.xcstrings"] + modules {
       for (key, entry) in try Self.load(Catalog.self, path).strings {
-        // Only the app's catalog may still hold old keys.
-        guard Self.isSemantic(key) else {
-          #expect(path.hasPrefix("App/"), "\(path): \(key)")
-          continue
-        }
+        #expect(Self.isSemantic(key), "\(path): \(key)")
         #expect(entry.comment?.isEmpty == false, "\(key)")
         var taken: [[String: String]] = []
         for language in ["en", "pt-BR"] {

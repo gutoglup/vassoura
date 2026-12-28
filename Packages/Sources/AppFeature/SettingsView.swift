@@ -130,7 +130,7 @@ struct AISettingsView: View {
       if store.settings.provider == .anthropic { anthropic }
       if store.settings.provider == .openAICompatible || store.settings.provider == .anthropic { usage }
       Section(.settingsAiPrivacyTitle) {
-        Text("\(Text(.settingsAiPrivacyRequestLabel).bold()) \(Text(.settingsAiPrivacyRequestDetail))")
+        Text(privacyRequest)
         .detailStyle()
         Button(.settingsAiPrivacySentLogButton) { openWindow(id: SentLogRootView.windowID) }
       }
@@ -187,6 +187,12 @@ struct AISettingsView: View {
       keyRows(String(localized: .settingsAiApiKeyLabel), empty: String(localized: .settingsAiApiKeyPlaceholder))
       testRows(canTest: !store.settings.claudeModel.isEmpty && (store.hasKey || !store.keyText.isEmpty))
     }
+  }
+
+  private var privacyRequest: AttributedString {
+    var line = AttributedString(localized: .settingsAiPrivacyRequestLabel)
+    line.inlinePresentationIntent = .stronglyEmphasized
+    return line + AttributedString(" ") + AttributedString(localized: .settingsAiPrivacyRequestDetail)
   }
 
   private var usage: some View {

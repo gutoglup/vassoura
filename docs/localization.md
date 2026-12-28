@@ -30,6 +30,9 @@ Not tried:
 
 ## What follows
 
+Every module has since moved, and `check.py` refuses a key that is not semantic
+or that no code uses.
+
 - **Symbols are `internal` to their module**, as reported. Each module has its own
   catalog. A `common.` key shared by modules will need a module with public
   accessors.
