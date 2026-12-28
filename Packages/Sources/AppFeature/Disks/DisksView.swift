@@ -33,14 +33,14 @@ struct DisksView: View {
         ForEach(store.volumes) { volume in
           VStack(alignment: .leading, spacing: Spacing.xSmall) {
             Label(volume.name, systemImage: "externaldrive")
-            Text("\(size(volume.freeBytes)) free of \(size(volume.totalBytes))").detailStyle()
+            Text(.disksRowFree(free: size(volume.freeBytes), total: size(volume.totalBytes))).detailStyle()
           }
           .tag(volume.url)
         }
       }
       .navigationSplitViewColumnWidth(min: 200, ideal: 220)
       .toolbar {
-        Button("Check Again", systemImage: "arrow.clockwise") { store.send(.refresh) }
+        Button(.disksRefreshButton, systemImage: "arrow.clockwise") { store.send(.refresh) }
       }
     } detail: {
       detail
@@ -50,33 +50,34 @@ struct DisksView: View {
   @ViewBuilder private var detail: some View {
     if store.volumes.isEmpty {
       ContentUnavailableView(
-        "No other disk connected", systemImage: "externaldrive",
-        description: Text("The startup disk is in the main window.")
+        .disksEmptyTitle, systemImage: "externaldrive",
+        description: Text(.disksEmptyDetail)
       )
     } else if store.isScanning {
       VStack(spacing: Spacing.large) {
         ProgressView()
-        Text("\(store.progress?.foldersScanned ?? 0) folders, \(size(store.progress?.bytesFound ?? 0))")
+        let progress = store.progress
+        Text(.disksScanProgress(count: progress?.foldersScanned ?? 0, size: size(progress?.bytesFound ?? 0)))
           .monospacedDigit()
-        Button("Cancel") { store.send(.cancelTapped) }
+        Button(.disksScanCancelButton) { store.send(.cancelTapped) }
       }
     } else if store.failed {
-      ContentUnavailableView("The disk couldn't be read", systemImage: "exclamationmark.triangle")
+      ContentUnavailableView(.disksScanFailedTitle, systemImage: "exclamationmark.triangle")
     } else if let listing = store.listing {
       list(listing)
     } else {
-      ContentUnavailableView("Choose a disk to scan it", systemImage: "externaldrive")
+      ContentUnavailableView(.disksChooseTitle, systemImage: "externaldrive")
     }
   }
 
   private func list(_ listing: DisksFeature.Listing) -> some View {
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: Spacing.xSmall) {
-        Text("\(size(listing.totalBytes)) in use").font(.title2.bold())
+        Text(.disksUsedTitle(size: size(listing.totalBytes))).font(.title2.bold())
         if listing.unreadableCount > 0 {
-          Text("\(listing.unreadableCount) folders couldn't be read, so sizes are incomplete.").detailStyle()
+          Text(.disksUnreadableDetail(count: listing.unreadableCount)).detailStyle()
         }
-        Text("Vassoura only reads other disks. Remove files in the Finder.").detailStyle()
+        Text(.disksReadOnlyDetail).detailStyle()
       }
       .padding(Spacing.large)
       List(listing.folders, children: \.children) { folder in
@@ -86,7 +87,7 @@ struct DisksView: View {
           Text(size(folder.bytes)).monospacedDigit()
         }
         .contextMenu {
-          Button("Show in Finder") { store.send(.showInFinderTapped(folder.url)) }
+          Button(.disksRowRevealButton) { store.send(.showInFinderTapped(folder.url)) }
         }
       }
     }

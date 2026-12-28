@@ -505,6 +505,1068 @@
         }
       }
     },
+    "compare.back.button" : {
+      "comment" : "Returns to the History screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to History"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar ao Histórico"
+          }
+        }
+      }
+    },
+    "compare.headline.grew" : {
+      "comment" : "The argument is the folder's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ grew the most."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ foi o que mais cresceu."
+          }
+        }
+      }
+    },
+    "compare.headline.unchanged" : {
+      "comment" : "No folder changed much.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No folder changed by 0.1 GB or more"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma pasta mudou 0,1 GB ou mais"
+          }
+        }
+      }
+    },
+    "compare.hidden.detail" : {
+      "comment" : "Small changes are not listed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folders that changed by less than 0.1 GB aren't listed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pastas que mudaram menos de 0,1 GB não aparecem."
+          }
+        }
+      }
+    },
+    "compare.picker.from.label" : {
+      "comment" : "Label of the older scan to compare.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De"
+          }
+        }
+      }
+    },
+    "compare.picker.to.label" : {
+      "comment" : "Label of the newer scan to compare.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para"
+          }
+        }
+      }
+    },
+    "compare.row.sizes" : {
+      "comment" : "Arguments: the size before, then after.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(before)@ to %(after)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de %(before)@ para %(after)@"
+          }
+        }
+      }
+    },
+    "compare.section.grew" : {
+      "comment" : "Title of the folders that got bigger.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grew"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cresceu"
+          }
+        }
+      }
+    },
+    "compare.section.shrank" : {
+      "comment" : "Title of the folders that got smaller.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shrank"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diminuiu"
+          }
+        }
+      }
+    },
+    "compare.total.detail" : {
+      "comment" : "Arguments: the size then, the size later, then the later date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(before)@ then, %(after)@ on %(date)@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(before)@ antes, %(after)@ em %(date)@."
+          }
+        }
+      }
+    },
+    "compare.total.less" : {
+      "comment" : "Arguments: a size, then a date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ less than on %(date)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ a menos que em %(date)@"
+          }
+        }
+      }
+    },
+    "compare.total.more" : {
+      "comment" : "Arguments: a size, then a date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ more than on %(date)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ a mais que em %(date)@"
+          }
+        }
+      }
+    },
+    "compare.unreadable.detail" : {
+      "comment" : "Warns that a change may come from missing access.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some folders couldn't be read, so a change may be missing access rather than real growth."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algumas pastas não puderam ser lidas, então uma mudança pode ser falta de acesso e não crescimento real."
+          }
+        }
+      }
+    },
+    "disks.choose.title" : {
+      "comment" : "Asks to pick a disk.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a disk to scan it"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha um disco para varrê-lo"
+          }
+        }
+      }
+    },
+    "disks.empty.detail" : {
+      "comment" : "Where the startup disk is shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The startup disk is in the main window."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O disco de inicialização está na janela principal."
+          }
+        }
+      }
+    },
+    "disks.empty.title" : {
+      "comment" : "No other disk is connected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No other disk connected"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum outro disco conectado"
+          }
+        }
+      }
+    },
+    "disks.readOnly.detail" : {
+      "comment" : "The app removes nothing from other disks.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura only reads other disks. Remove files in the Finder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Vassoura apenas lê outros discos. Remova arquivos no Finder."
+          }
+        }
+      }
+    },
+    "disks.refresh.button" : {
+      "comment" : "Looks for disks again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Again"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar Novamente"
+          }
+        }
+      }
+    },
+    "disks.row.free" : {
+      "comment" : "Arguments: free space, then the size of the disk.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(free)@ free of %(total)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(free)@ livres de %(total)@"
+          }
+        }
+      }
+    },
+    "disks.row.reveal.button" : {
+      "comment" : "Shows the folder in Finder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar no Finder"
+          }
+        }
+      }
+    },
+    "disks.scan.cancel.button" : {
+      "comment" : "Stops the scan of the disk.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "disks.scan.failed.title" : {
+      "comment" : "The disk could not be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The disk couldn't be read"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler o disco"
+          }
+        }
+      }
+    },
+    "disks.scan.progress" : {
+      "comment" : "Arguments: folders read so far, then their size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folder, %(size)@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folders, %(size)@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folders, %(size)@"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld pasta, %(size)@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld pastas, %(size)@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld pastas, %(size)@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "disks.unreadable.detail" : {
+      "comment" : "The argument is a number of folders.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folder couldn't be read, so sizes are incomplete."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folders couldn't be read, so sizes are incomplete."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folders couldn't be read, so sizes are incomplete."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Não foi possível ler %(count)lld pasta, então os tamanhos estão incompletos."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Não foi possível ler %(count)lld pastas, então os tamanhos estão incompletos."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Não foi possível ler %(count)lld pastas, então os tamanhos estão incompletos."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "disks.used.title" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ in use"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ em uso"
+          }
+        }
+      }
+    },
+    "firstRun.access.detail" : {
+      "comment" : "Why to turn on Full Disk Access.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This lets Vassoura measure every folder. It still removes nothing without your review, and you can turn it off at any time."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assim o Vassoura consegue medir todas as pastas. Ele continua sem remover nada sem a sua revisão, e você pode desativar quando quiser."
+          }
+        }
+      }
+    },
+    "firstRun.access.later.button" : {
+      "comment" : "Closes the guide without turning on access.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora Não"
+          }
+        }
+      }
+    },
+    "firstRun.access.openSettings.button" : {
+      "comment" : "Opens System Settings. Use the name macOS uses.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Settings"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes do Sistema"
+          }
+        }
+      }
+    },
+    "firstRun.access.step.enable.detail" : {
+      "comment" : "What macOS asks next.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS asks for your password or Touch ID."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pede sua senha ou o Touch ID."
+          }
+        }
+      }
+    },
+    "firstRun.access.step.enable.title" : {
+      "comment" : "Second step of the guide.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Turn on Vassoura"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Ative o Vassoura"
+          }
+        }
+      }
+    },
+    "firstRun.access.step.missing.detail" : {
+      "comment" : "How to add the app to the list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click +, choose Vassoura in Applications, then turn it on."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em +, escolha o Vassoura em Aplicativos e ative-o."
+          }
+        }
+      }
+    },
+    "firstRun.access.step.missing.title" : {
+      "comment" : "When the app is not listed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not in the list?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não está na lista?"
+          }
+        }
+      }
+    },
+    "firstRun.access.step.open.button" : {
+      "comment" : "Opens the Full Disk Access pane. Use the name macOS uses.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full Disk Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso Total ao Disco"
+          }
+        }
+      }
+    },
+    "firstRun.access.step.open.detail" : {
+      "comment" : "Use the names macOS uses.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Privacy & Security, choose Full Disk Access."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em Privacidade e Segurança, escolha Acesso Total ao Disco."
+          }
+        }
+      }
+    },
+    "firstRun.access.step.open.title" : {
+      "comment" : "First step of the guide.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Open the setting"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Abra o ajuste"
+          }
+        }
+      }
+    },
+    "firstRun.access.step.reopen.detail" : {
+      "comment" : "macOS may restart the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS may ask to quit and reopen Vassoura."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pode pedir para encerrar e reabrir o Vassoura."
+          }
+        }
+      }
+    },
+    "firstRun.access.title" : {
+      "comment" : "Title of the Full Disk Access guide.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Full Disk Access"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ative o Acesso Total ao Disco"
+          }
+        }
+      }
+    },
+    "firstRun.ai.done.button" : {
+      "comment" : "Finishes the AI setup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluir"
+          }
+        }
+      }
+    },
+    "firstRun.ai.later.detail" : {
+      "comment" : "Says AI can be set up later.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this later in Settings, AI."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você pode mudar isso depois em Ajustes, IA."
+          }
+        }
+      }
+    },
+    "firstRun.ai.skip.button" : {
+      "comment" : "Skips the AI setup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip for Now"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pular por enquanto"
+          }
+        }
+      }
+    },
+    "firstRun.scan.detail" : {
+      "comment" : "Says the scan takes a while.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can take a few minutes. You can keep using your Mac."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isso pode levar alguns minutos. Você pode continuar usando o Mac."
+          }
+        }
+      }
+    },
+    "firstRun.scan.folders" : {
+      "comment" : "The argument is a number of folders.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folder read"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folders read"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld folders read"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld pasta lida"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld pastas lidas"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld pastas lidas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "firstRun.scan.title" : {
+      "comment" : "Title while the first scan runs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning your home folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisando sua pasta pessoal"
+          }
+        }
+      }
+    },
+    "firstRun.welcome.access.detail" : {
+      "comment" : "macOS may ask for permission.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS may ask for access to some folders after you start."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pode pedir acesso a algumas pastas depois que você começar."
+          }
+        }
+      }
+    },
+    "firstRun.welcome.ai.button" : {
+      "comment" : "Opens the AI setup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Up AI (Optional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar IA (opcional)"
+          }
+        }
+      }
+    },
+    "firstRun.welcome.decide.detail" : {
+      "comment" : "Nothing is removed without the person.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is removed without your review."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada é removido sem a sua revisão."
+          }
+        }
+      }
+    },
+    "firstRun.welcome.decide.title" : {
+      "comment" : "A thing the app does.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leaves the decision to you"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deixa a decisão com você"
+          }
+        }
+      }
+    },
+    "firstRun.welcome.find.detail" : {
+      "comment" : "Explains finding big folders.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reads your home folder and sorts it by size."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lê sua pasta pessoal e a ordena por tamanho."
+          }
+        }
+      }
+    },
+    "firstRun.welcome.find.title" : {
+      "comment" : "A thing the app does.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finds the biggest folders"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontra as maiores pastas"
+          }
+        }
+      }
+    },
+    "firstRun.welcome.scan.failed" : {
+      "comment" : "The first scan failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The scan could not finish."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível concluir a análise."
+          }
+        }
+      }
+    },
+    "firstRun.welcome.sweep.detail" : {
+      "comment" : "What can be removed. node_modules is a folder name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches, build folders, old node_modules."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches, pastas de compilação, node_modules antigos."
+          }
+        }
+      }
+    },
+    "firstRun.welcome.sweep.title" : {
+      "comment" : "A thing the app does.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Points out what can be swept"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aponta o que pode ser limpo"
+          }
+        }
+      }
+    },
+    "firstRun.welcome.title" : {
+      "comment" : "Title of the welcome screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what takes up space on your Mac"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja o que ocupa espaço no seu Mac"
+          }
+        }
+      }
+    },
     "folders.detail.command.label" : {
       "comment" : "Label before a Terminal command that cleans the folder.",
       "extractionState" : "manual",
@@ -1545,6 +2607,1734 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviar isto para %(destination)@?"
+          }
+        }
+      }
+    },
+    "history.compare.button" : {
+      "comment" : "Opens the comparison of scans.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare Scans"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparar Análises"
+          }
+        }
+      }
+    },
+    "history.empty.detail" : {
+      "comment" : "Explains what the history holds.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every scan and cleanup is recorded here, so you can see what grew and what was removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toda análise e limpeza fica registrada aqui, para você ver o que cresceu e o que foi removido."
+          }
+        }
+      }
+    },
+    "history.empty.scan.button" : {
+      "comment" : "Scans the home folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Home Folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisar Pasta Pessoal"
+          }
+        }
+      }
+    },
+    "history.empty.title" : {
+      "comment" : "Nothing was recorded yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No history yet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há histórico"
+          }
+        }
+      }
+    },
+    "history.error.detail" : {
+      "comment" : "The history files were not changed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The files were left as they are."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os arquivos ficaram como estavam."
+          }
+        }
+      }
+    },
+    "history.error.title" : {
+      "comment" : "The history file cannot be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The history can't be read"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler o histórico"
+          }
+        }
+      }
+    },
+    "history.export.button" : {
+      "comment" : "Opens the export screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export Report…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar Relatório…"
+          }
+        }
+      }
+    },
+    "history.export.fileName" : {
+      "comment" : "Name of the saved file. Keep the .md extension.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura report.md"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatório do Vassoura.md"
+          }
+        }
+      }
+    },
+    "history.export.format.detail" : {
+      "comment" : "The report is a Markdown file.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved as a Markdown file."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvo como arquivo Markdown."
+          }
+        }
+      }
+    },
+    "history.export.include.cleanups" : {
+      "comment" : "Part of the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cleanups, with every item"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpezas, com todos os itens"
+          }
+        }
+      }
+    },
+    "history.export.include.comparison" : {
+      "comment" : "Part of the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparison of the last two scans"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparação das duas últimas análises"
+          }
+        }
+      }
+    },
+    "history.export.include.scans" : {
+      "comment" : "Part of the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scans"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análises"
+          }
+        }
+      }
+    },
+    "history.export.include.title" : {
+      "comment" : "Title of what goes in the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluir"
+          }
+        }
+      }
+    },
+    "history.export.preview.title" : {
+      "comment" : "Title above the preview of the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévia"
+          }
+        }
+      }
+    },
+    "history.export.privacy.detail" : {
+      "comment" : "What the report leaves out.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paths are written with ~, so your user name stays out. AI keys are never included."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os caminhos usam ~, então o seu nome de usuário fica de fora. Chaves de IA nunca são incluídas."
+          }
+        }
+      }
+    },
+    "history.export.save.button" : {
+      "comment" : "Saves the report to a file.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar…"
+          }
+        }
+      }
+    },
+    "history.export.title" : {
+      "comment" : "Title of the export screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export report"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar relatório"
+          }
+        }
+      }
+    },
+    "history.header.summary" : {
+      "comment" : "Arguments: a number of scans, a number of cleanups, then a date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(scans)@ and %(cleanups)@ since %(date)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(scans)@ e %(cleanups)@ desde %(date)@"
+          }
+        }
+      }
+    },
+    "history.header.title" : {
+      "comment" : "Title of the History screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histórico"
+          }
+        }
+      }
+    },
+    "history.partial.detail" : {
+      "comment" : "Part of the history could not be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part of the history can't be read, so this list is incomplete."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte do histórico não pode ser lida, então esta lista está incompleta."
+          }
+        }
+      }
+    },
+    "history.report.cleanups.title" : {
+      "comment" : "Heading in the exported report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cleanups"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpezas"
+          }
+        }
+      }
+    },
+    "history.report.empty" : {
+      "comment" : "A section of the report with nothing in it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to list."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada a listar."
+          }
+        }
+      }
+    },
+    "history.report.grew.title" : {
+      "comment" : "Heading in the exported report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What grew"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que cresceu"
+          }
+        }
+      }
+    },
+    "history.report.result.command" : {
+      "comment" : "How an item was removed, in the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Command"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comando"
+          }
+        }
+      }
+    },
+    "history.report.result.deleted" : {
+      "comment" : "How an item was removed, in the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagado"
+          }
+        }
+      }
+    },
+    "history.report.result.notCleaned" : {
+      "comment" : "An item that was left alone, in the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not cleaned"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não limpo"
+          }
+        }
+      }
+    },
+    "history.report.result.trashed" : {
+      "comment" : "How an item was removed, in the report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lixo"
+          }
+        }
+      }
+    },
+    "history.report.shrank.title" : {
+      "comment" : "Heading in the exported report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What shrank"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que diminuiu"
+          }
+        }
+      }
+    },
+    "history.report.title" : {
+      "comment" : "Title inside the exported report. The argument is a date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura report, %(date)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatório do Vassoura, %(date)@"
+          }
+        }
+      }
+    },
+    "history.row.cleanup.freed" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ freed"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ liberados"
+          }
+        }
+      }
+    },
+    "history.row.cleanup.nothingTrashed" : {
+      "comment" : "Nothing was moved to the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing went to the Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada foi para o Lixo"
+          }
+        }
+      }
+    },
+    "history.row.cleanup.partial" : {
+      "comment" : "Arguments: items cleaned, then items chosen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cleanup, %(cleaned)lld of %(total)lld items"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpeza, %(cleaned)lld de %(total)lld itens"
+          }
+        }
+      }
+    },
+    "history.row.cleanup.trashed" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ moved to the Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ movidos para o Lixo"
+          }
+        }
+      }
+    },
+    "history.row.item.command" : {
+      "comment" : "How an item was removed: with the tool's own command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Official command"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comando oficial"
+          }
+        }
+      }
+    },
+    "history.row.item.deleted" : {
+      "comment" : "How an item was removed: for good.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted permanently"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagados definitivamente"
+          }
+        }
+      }
+    },
+    "history.row.item.trashed" : {
+      "comment" : "How an item was removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moved to Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movido para o Lixo"
+          }
+        }
+      }
+    },
+    "history.row.scan.first" : {
+      "comment" : "The first scan recorded.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First scan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primeira análise"
+          }
+        }
+      }
+    },
+    "history.row.scan.less" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ less"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ a menos"
+          }
+        }
+      }
+    },
+    "history.row.scan.more" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ more"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ a mais"
+          }
+        }
+      }
+    },
+    "history.row.scan.noEarlier" : {
+      "comment" : "Nothing to compare with.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no earlier scan to compare with."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há análise anterior para comparar."
+          }
+        }
+      }
+    },
+    "history.row.scan.scanned" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ scanned"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ analisados"
+          }
+        }
+      }
+    },
+    "history.row.scan.sweepable" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ could be swept"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ poderiam ser limpos"
+          }
+        }
+      }
+    },
+    "history.row.scan.title" : {
+      "comment" : "A scan in the history.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análise"
+          }
+        }
+      }
+    },
+    "history.row.scan.unchanged" : {
+      "comment" : "No folder changed much.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No folder changed by 0.1 GB or more."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma pasta mudou 0,1 GB ou mais."
+          }
+        }
+      }
+    },
+    "history.row.scan.unreadable" : {
+      "comment" : "The scan could not read some folders.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "some folders unreadable"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "algumas pastas ilegíveis"
+          }
+        }
+      }
+    },
+    "menuBar.icon.belowLimit" : {
+      "comment" : "Accessibility label when free space is low.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "below your limit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "abaixo do seu limite"
+          }
+        }
+      }
+    },
+    "menuBar.icon.free" : {
+      "comment" : "Accessibility label of the menu bar icon. The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ free"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ livres"
+          }
+        }
+      }
+    },
+    "menuBar.notification.weekFreed" : {
+      "comment" : "Body of the weekly notification. The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ freed automatically this week."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ liberados automaticamente nesta semana."
+          }
+        }
+      }
+    },
+    "menuBar.panel.automation.next" : {
+      "comment" : "The argument is a date and time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next cleanup: %(date)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima limpeza: %(date)@"
+          }
+        }
+      }
+    },
+    "menuBar.panel.automation.off" : {
+      "comment" : "The automatic cleanup is off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic cleanup is off"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A limpeza automática está desativada"
+          }
+        }
+      }
+    },
+    "menuBar.panel.free.belowLimit" : {
+      "comment" : "The argument is a number of gigabytes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Below your %(limit)lld GB limit"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abaixo do seu limite de %(limit)lld GB"
+          }
+        }
+      }
+    },
+    "menuBar.panel.free.unknown" : {
+      "comment" : "The free space could not be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free space unknown"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espaço livre desconhecido"
+          }
+        }
+      }
+    },
+    "menuBar.panel.open.button" : {
+      "comment" : "Opens the main window.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Vassoura"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o Vassoura"
+          }
+        }
+      }
+    },
+    "menuBar.panel.quit.button" : {
+      "comment" : "Quits the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit Vassoura"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encerrar o Vassoura"
+          }
+        }
+      }
+    },
+    "menuBar.panel.scan.date" : {
+      "comment" : "The argument is a date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanned %(date)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisado %(date)@"
+          }
+        }
+      }
+    },
+    "menuBar.panel.scan.inProgress" : {
+      "comment" : "A scan is running.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanning…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisando…"
+          }
+        }
+      }
+    },
+    "menuBar.panel.scan.never" : {
+      "comment" : "No scan was made yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not scanned yet"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não analisado"
+          }
+        }
+      }
+    },
+    "menuBar.panel.settings.button" : {
+      "comment" : "Opens Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes…"
+          }
+        }
+      }
+    },
+    "menuBar.panel.sweepable.label" : {
+      "comment" : "Label of the space that can be removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can be swept"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pode ser limpo"
+          }
+        }
+      }
+    },
+    "menuBar.panel.sweepable.searching" : {
+      "comment" : "The space is still being worked out.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurando…"
+          }
+        }
+      }
+    },
+    "report.automationSettings.button" : {
+      "comment" : "Opens the automation settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automation Settings…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes de Automação…"
+          }
+        }
+      }
+    },
+    "report.header.freed" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ freed automatically"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ liberados automaticamente"
+          }
+        }
+      }
+    },
+    "report.header.trashed" : {
+      "comment" : "The argument is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another %(size)@ is in the Trash."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outros %(size)@ estão no Lixo."
+          }
+        }
+      }
+    },
+    "report.night.skipped.runner" : {
+      "comment" : "A night the cleanup did not run.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped. A runner job was in progress."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulada. Havia um job do runner em andamento."
+          }
+        }
+      }
+    },
+    "report.openHistory.button" : {
+      "comment" : "Opens the History screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open History"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Histórico"
+          }
+        }
+      }
+    },
+    "report.removed.empty" : {
+      "comment" : "Nothing was removed automatically.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing was removed automatically this week."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada foi removido automaticamente nesta semana."
+          }
+        }
+      }
+    },
+    "report.removed.title" : {
+      "comment" : "Title of what was removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What was removed"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que foi removido"
+          }
+        }
+      }
+    },
+    "report.simulators.label" : {
+      "comment" : "Simulators are never cleaned automatically.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulators, never automated"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simuladores, nunca automatizados"
+          }
+        }
+      }
+    },
+    "report.used.ofLimit" : {
+      "comment" : "Arguments: a size, then the limit in gigabytes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(used)@ of %(limit)lld GB"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(used)@ de %(limit)lld GB"
+          }
+        }
+      }
+    },
+    "report.used.pending" : {
+      "comment" : "The size is measured later.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measured at the next scheduled cleanup."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Será medido na próxima limpeza agendada."
+          }
+        }
+      }
+    },
+    "report.used.title" : {
+      "comment" : "Title of space used against the limits.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space used, against your limits"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espaço usado, em relação aos seus limites"
+          }
+        }
+      }
+    },
+    "runner.empty.detail" : {
+      "comment" : "No runner was found on this Mac.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No runner found. A running one is found on its own; otherwise, pick its folder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum runner encontrado. Um runner em execução é encontrado sozinho; caso contrário, escolha a pasta dele."
+          }
+        }
+      }
+    },
+    "runner.folder.choose.button" : {
+      "comment" : "Opens the folder picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Runner Folder…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher Pasta do Runner…"
+          }
+        }
+      }
+    },
+    "runner.folder.error.notRunner" : {
+      "comment" : "The chosen folder is not a runner.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That folder has no configured runner."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essa pasta não tem um runner configurado."
+          }
+        }
+      }
+    },
+    "runner.folder.forget.button" : {
+      "comment" : "Forgets the chosen folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget Folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esquecer Pasta"
+          }
+        }
+      }
+    },
+    "runner.hooks.access.detail" : {
+      "comment" : "The app needs the home folder to read the notes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow your home folder in Settings so Vassoura can read the job notes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita a pasta pessoal nos Ajustes para que o Vassoura possa ler as anotações dos jobs."
+          }
+        }
+      }
+    },
+    "runner.hooks.create.button" : {
+      "comment" : "Creates the scripts.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Scripts"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar Scripts"
+          }
+        }
+      }
+    },
+    "runner.hooks.createAgain.button" : {
+      "comment" : "Creates the scripts again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Scripts Again"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar Scripts Novamente"
+          }
+        }
+      }
+    },
+    "runner.hooks.detail" : {
+      "comment" : "Explains what the hook scripts do.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your runner calls two scripts before and after each job. They only leave a note, for a history of jobs. They don't clean anything or make jobs fail."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O seu runner chama dois scripts antes e depois de cada job. Eles só deixam uma anotação, para o histórico de jobs. Não limpam nada nem fazem jobs falharem."
+          }
+        }
+      }
+    },
+    "runner.hooks.error" : {
+      "comment" : "The scripts could not be written.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The scripts couldn't be created."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível criar os scripts."
+          }
+        }
+      }
+    },
+    "runner.hooks.step.create.terminal" : {
+      "comment" : "First step, when the person runs the command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Create the scripts: run this in Terminal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Crie os scripts: execute isto no Terminal"
+          }
+        }
+      }
+    },
+    "runner.hooks.step.create.title" : {
+      "comment" : "First step, when the app creates the scripts.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Create the scripts"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Crie os scripts"
+          }
+        }
+      }
+    },
+    "runner.hooks.step.environment" : {
+      "comment" : "Second step. .env is a file name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Add these lines to the runner's .env file"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Adicione estas linhas ao arquivo .env do runner"
+          }
+        }
+      }
+    },
+    "runner.hooks.step.restart" : {
+      "comment" : "Third step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Restart the runner, in its folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Reinicie o runner, na pasta dele"
+          }
+        }
+      }
+    },
+    "runner.hooks.title" : {
+      "comment" : "Hooks are scripts the runner calls.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Job hooks"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hooks de job"
+          }
+        }
+      }
+    },
+    "runner.jobs.repository.summary" : {
+      "comment" : "Arguments: the number of jobs, then when the last one started.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld · %(date)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld · %(date)@"
+          }
+        }
+      }
+    },
+    "runner.jobs.title" : {
+      "comment" : "Title of the job history.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jobs by repository"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jobs por repositório"
+          }
+        }
+      }
+    },
+    "runner.jobs.waiting" : {
+      "comment" : "No job was recorded yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for the first job. Run one to confirm."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando o primeiro job. Execute um para confirmar."
+          }
+        }
+      }
+    },
+    "runner.size.logs" : {
+      "comment" : "A part of what the runner takes up.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logs"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros"
+          }
+        }
+      }
+    },
+    "runner.size.measuring" : {
+      "comment" : "The size is still being worked out.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measuring…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medindo…"
+          }
+        }
+      }
+    },
+    "runner.size.tools" : {
+      "comment" : "A part of what the runner takes up.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed tools"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferramentas instaladas"
+          }
+        }
+      }
+    },
+    "runner.size.work" : {
+      "comment" : "A part of what the runner takes up.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkouts and build output"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkouts e arquivos de compilação"
+          }
+        }
+      }
+    },
+    "runner.status.busy" : {
+      "comment" : "The runner is running a job.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running a job"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Executando um job"
+          }
+        }
+      }
+    },
+    "runner.status.busy.detail" : {
+      "comment" : "Cleanups wait while a job runs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is cleaned while a job runs."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada é limpo enquanto um job está rodando."
+          }
+        }
+      }
+    },
+    "runner.status.idle" : {
+      "comment" : "The runner is waiting.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocioso"
+          }
+        }
+      }
+    },
+    "runner.title" : {
+      "comment" : "Title of the runner screen. Runner is the GitHub Actions program.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner"
           }
         }
       }
@@ -4551,6 +7341,366 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iriam para o Lixo"
+          }
+        }
+      }
+    },
+    "history.row.cleanup.count" : {
+      "comment" : "A cleanup in the history, with the number of items.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cleanup, %(count)lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cleanup, %(count)lld items"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cleanup, %(count)lld items"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limpeza, %(count)lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limpeza, %(count)lld itens"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Limpeza, %(count)lld itens"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "history.header.scans.count" : {
+      "comment" : "A number of scans.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld scan"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld scans"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld scans"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld análise"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld análises"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld análises"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "history.header.cleanups.count" : {
+      "comment" : "A number of cleanups.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld cleanup"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld cleanups"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld cleanups"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld limpeza"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld limpezas"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld limpezas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "report.night.skipped.count" : {
+      "comment" : "How many nights the cleanup did not run.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "One night was skipped."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld nights were skipped."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld nights were skipped."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Uma noite foi pulada."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld noites foram puladas."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld noites foram puladas."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "firstRun.scan.cancel.button" : {
+      "comment" : "Stops the first scan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "history.export.cancel.button" : {
+      "comment" : "Closes the export sheet without saving.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "runner.refresh.button" : {
+      "comment" : "Looks for the runner again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Again"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificar Novamente"
+          }
+        }
+      }
+    },
+    "firstRun.welcome.scan.button" : {
+      "comment" : "Scans the home folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Home Folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisar Pasta Pessoal"
+          }
+        }
+      }
+    },
+    "report.header.period" : {
+      "comment" : "The week the report covers. Arguments: the first day, then the last.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(start)@ to %(end)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de %(start)@ para %(end)@"
+          }
+        }
+      }
+    },
+    "history.report.scans.title" : {
+      "comment" : "Heading of the scans in the exported report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scans"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análises"
+          }
+        }
+      }
+    },
+    "history.row.item.notCleaned" : {
+      "comment" : "Marks an item that was left in place.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not cleaned"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não limpo"
+          }
+        }
+      }
+    },
+    "report.removed.trashed" : {
+      "comment" : "Marks a removal of the week that went to the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moved to Trash"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movido para o Lixo"
           }
         }
       }

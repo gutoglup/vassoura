@@ -18,10 +18,10 @@ struct FirstScanView: View {
     VStack(spacing: 0) {
       BroomView(.sweeping, size: disc)
         .padding(.bottom, Spacing.xLarge)
-      Text("Scanning your home folder")
+      Text(.firstRunScanTitle)
         .font(.title2.bold())
         .padding(.bottom, Spacing.medium)
-      Text("\(folders) folders read")
+      Text(.firstRunScanFolders(count: folders))
         .monospacedDigit()
         .padding(.bottom, Spacing.large + Spacing.xSmall)
       // Indeterminate: how many folders there are isn't known beforehand.
@@ -29,10 +29,10 @@ struct FirstScanView: View {
         .progressViewStyle(.linear)
         .frame(width: 280)
         .padding(.bottom, Spacing.large + Spacing.xSmall)
-      Text("This can take a few minutes. You can keep using your Mac.")
+      Text(.firstRunScanDetail)
         .detailStyle()
         .padding(.bottom, Spacing.xLarge)
-      Button("Cancel", action: cancel)
+      Button(.firstRunScanCancelButton, action: cancel)
     }
     .padding(Spacing.large)
   }

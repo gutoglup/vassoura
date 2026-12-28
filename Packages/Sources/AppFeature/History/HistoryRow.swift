@@ -43,13 +43,11 @@ struct HistoryRow: View {
     case let .cleanup(items):
       let cleaned = items.filter { $0.result != .notCleaned }.count
       if cleaned < items.count {
-        return String(localized: "Cleanup, \(cleaned) of \(items.count) items")
+        return String(localized: .historyRowCleanupPartial(cleaned: cleaned, total: items.count))
       }
-      return cleaned == 1
-        ? String(localized: "Cleanup, 1 item")
-        : String(localized: "Cleanup, \(cleaned) items")
+      return String(localized: .historyRowCleanupCount(count: cleaned))
     case .scan:
-      return String(localized: "Scan")
+      return String(localized: .historyRowScanTitle)
     }
   }
 
@@ -58,14 +56,14 @@ struct HistoryRow: View {
     case let .cleanup(items):
       let trashed = items.reduce(0) { $0 + $1.trashedBytes }
       return trashed > 0
-        ? String(localized: "\(size(trashed)) moved to the Trash")
-        : String(localized: "Nothing went to the Trash")
+        ? String(localized: .historyRowCleanupTrashed(size: size(trashed)))
+        : String(localized: .historyRowCleanupNothingTrashed)
     case let .scan(scan, _):
-      var text = String(localized: "\(size(scan.totalBytes)) scanned")
+      var text = String(localized: .historyRowScanScanned(size: size(scan.totalBytes)))
       if let sweepable = scan.sweepableBytes {
-        text += ", " + String(localized: "\(size(sweepable)) could be swept")
+        text += ", " + String(localized: .historyRowScanSweepable(size: size(sweepable)))
       }
-      if scan.unreadableCount > 0 { text += ", " + String(localized: "some folders unreadable") }
+      if scan.unreadableCount > 0 { text += ", " + String(localized: .historyRowScanUnreadable) }
       return text
     }
   }
@@ -73,13 +71,13 @@ struct HistoryRow: View {
   private var figure: String {
     switch entry.kind {
     case let .cleanup(items):
-      return String(localized: "\(size(items.reduce(0) { $0 + $1.freedBytes })) freed")
+      return String(localized: .historyRowCleanupFreed(size: size(items.reduce(0) { $0 + $1.freedBytes })))
     case let .scan(scan, previous):
-      guard let previous else { return String(localized: "First scan") }
+      guard let previous else { return String(localized: .historyRowScanFirst) }
       let delta = scan.totalBytes - previous.totalBytes
       return delta < 0
-        ? String(localized: "\(size(abs(delta))) less")
-        : String(localized: "\(size(abs(delta))) more")
+        ? String(localized: .historyRowScanLess(size: size(abs(delta))))
+        : String(localized: .historyRowScanMore(size: size(abs(delta))))
     }
   }
 
@@ -92,11 +90,11 @@ struct HistoryRow: View {
       }
     case let .scan(_, previous):
       if previous == nil {
-        Text("There is no earlier scan to compare with.").detailStyle()
+        Text(.historyRowScanNoEarlier).detailStyle()
       } else if let changes = store.changes[entry.id] {
         let largest = (changes.grew + changes.shrank).sorted { abs($0.delta) > abs($1.delta) }.prefix(5)
         if largest.isEmpty {
-          Text("No folder changed by 0.1 GB or more.").detailStyle()
+          Text(.historyRowScanUnchanged).detailStyle()
         }
         ForEach(largest) { ChangeRow(change: $0) }
       } else {
@@ -133,10 +131,10 @@ private struct CleanedItemRow: View {
 
   private var label: (String, String) {
     switch item.result {
-    case .movedToTrash: (String(localized: "Moved to Trash"), "trash")
-    case .officialCommand: (String(localized: "Official command"), "terminal")
-    case .deletedPermanently: (String(localized: "Deleted permanently"), "exclamationmark.triangle")
-    case .notCleaned: (String(localized: "Not cleaned"), "pause.circle")
+    case .movedToTrash: (String(localized: .historyRowItemTrashed), "trash")
+    case .officialCommand: (String(localized: .historyRowItemCommand), "terminal")
+    case .deletedPermanently: (String(localized: .historyRowItemDeleted), "exclamationmark.triangle")
+    case .notCleaned: (String(localized: .historyRowItemNotCleaned), "pause.circle")
     }
   }
 }

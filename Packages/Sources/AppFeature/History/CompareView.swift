@@ -15,7 +15,7 @@ struct CompareView: View {
         list(compare.comparison)
         Divider()
         BottomBar {
-          Text("Folders that changed by less than 0.1 GB aren't listed.").detailStyle()
+          Text(.compareHiddenDetail).detailStyle()
           Spacer()
         }
       }
@@ -29,19 +29,19 @@ struct CompareView: View {
       HStack {
         Heading(
           delta < 0
-            ? String(localized: "\(change) less than on \(day(compare.from))")
-            : String(localized: "\(change) more than on \(day(compare.from))"),
+            ? String(localized: .compareTotalLess(size: change, date: day(compare.from)))
+            : String(localized: .compareTotalMore(size: change, date: day(compare.from))),
           subtitle: summary(compare)
         )
         Spacer()
-        Button("Back to History") { store.send(.backTapped) }
+        Button(.compareBackButton) { store.send(.backTapped) }
       }
       HStack {
-        picker(String(localized: "From"), selected: compare.from.id) { store.send(.fromSelected($0)) }
-        picker(String(localized: "To"), selected: compare.to.id) { store.send(.toSelected($0)) }
+        picker(String(localized: .comparePickerFromLabel), selected: compare.from.id) { store.send(.fromSelected($0)) }
+        picker(String(localized: .comparePickerToLabel), selected: compare.to.id) { store.send(.toSelected($0)) }
       }
       if compare.from.unreadableCount > 0 || compare.to.unreadableCount > 0 {
-        Text("Some folders couldn't be read, so a change may be missing access rather than real growth.")
+        Text(.compareUnreadableDetail)
           .detailStyle()
       }
     }
@@ -51,10 +51,10 @@ struct CompareView: View {
   private func summary(_ compare: HistoryFeature.Compare) -> String {
     let before = compare.from.totalBytes.formatted(.byteCount(style: .file))
     let after = compare.to.totalBytes.formatted(.byteCount(style: .file))
-    var text = String(localized: "\(before) then, \(after) on \(day(compare.to)).")
-    if let name = compare.comparison?.grew.first?.path.last { text += " " + String(localized: """
-      \(name) grew the most.
-      """) }
+    var text = String(localized: .compareTotalDetail(before: before, after: after, date: day(compare.to)))
+    if let name = compare.comparison?.grew.first?.path.last {
+      text += " " + String(localized: .compareHeadlineGrew(name: name))
+    }
     return text
   }
 
@@ -71,11 +71,11 @@ struct CompareView: View {
   private func list(_ comparison: ScanComparison?) -> some View {
     if let comparison {
       if comparison.grew.isEmpty, comparison.shrank.isEmpty {
-        ContentUnavailableView("No folder changed by 0.1 GB or more", systemImage: "equal.circle")
+        ContentUnavailableView(.compareHeadlineUnchanged, systemImage: "equal.circle")
       } else {
         List {
-          section(String(localized: "Grew"), comparison.grew, total: comparison.grownBytes)
-          section(String(localized: "Shrank"), comparison.shrank, total: comparison.shrunkBytes)
+          section(String(localized: .compareSectionGrew), comparison.grew, total: comparison.grownBytes)
+          section(String(localized: .compareSectionShrank), comparison.shrank, total: comparison.shrunkBytes)
         }
       }
     } else {
@@ -110,7 +110,7 @@ struct ChangeRow: View {
     HStack {
       VStack(alignment: .leading) {
         Text(change.path.last ?? "")
-        Text("\(size(change.bytesBefore)) to \(size(change.bytesAfter))").detailStyle()
+        Text(.compareRowSizes(before: size(change.bytesBefore), after: size(change.bytesAfter))).detailStyle()
       }
       Spacer()
       Text(Self.signed(change.delta)).bold().monospacedDigit()

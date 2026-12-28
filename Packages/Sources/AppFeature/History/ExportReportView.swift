@@ -10,17 +10,15 @@ struct ExportReportView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       Heading(
-        String(localized: "Export report"),
-        subtitle: String(localized: """
-          Paths are written with ~, so your user name stays out. AI keys are never included.
-          """)
+        String(localized: .historyExportTitle),
+        subtitle: String(localized: .historyExportPrivacyDetail)
       )
-      Text("Include").font(.headline)
-      toggle("Cleanups, with every item", \.cleanups) { .cleanupsIncluded($0) }
-      toggle("Scans", \.scans) { .scansIncluded($0) }
-      toggle("Comparison of the last two scans", \.comparison) { .comparisonIncluded($0) }
+      Text(.historyExportIncludeTitle).font(.headline)
+      toggle(.historyExportIncludeCleanups, \.cleanups) { .cleanupsIncluded($0) }
+      toggle(.historyExportIncludeScans, \.scans) { .scansIncluded($0) }
+      toggle(.historyExportIncludeComparison, \.comparison) { .comparisonIncluded($0) }
         .disabled(!store.state.canCompare)
-      Text("Preview").font(.headline)
+      Text(.historyExportPreviewTitle).font(.headline)
       ScrollView {
         Text(store.export?.text ?? "")
           .font(.system(.caption, design: .monospaced))
@@ -31,10 +29,10 @@ struct ExportReportView: View {
       .frame(height: 180)
       .background(.quaternary.opacity(0.4))
       HStack {
-        Text("Saved as a Markdown file.").detailStyle()
+        Text(.historyExportFormatDetail).detailStyle()
         Spacer()
-        Button("Cancel", role: .cancel) { store.send(.exportCancelled) }
-        Button("Export…") { store.send(.exportConfirmed) }
+        Button(.historyExportCancelButton, role: .cancel) { store.send(.exportCancelled) }
+        Button(.historyExportSaveButton) { store.send(.exportConfirmed) }
           .primaryButton()
           .disabled(store.export?.options.isEmpty != false)
       }
@@ -48,14 +46,14 @@ struct ExportReportView: View {
       ),
       document: MarkdownDocument(text: store.export?.text ?? ""),
       contentType: MarkdownDocument.type,
-      defaultFilename: String(localized: "Vassoura report.md")
+      defaultFilename: String(localized: .historyExportFileName)
     ) { result in
       if case .success = result { store.send(.exportSaved) }
     }
   }
 
   private func toggle(
-    _ title: LocalizedStringKey, _ option: KeyPath<HistoryReport.Options, Bool>,
+    _ title: LocalizedStringResource, _ option: KeyPath<HistoryReport.Options, Bool>,
     action: @escaping (Bool) -> HistoryFeature.Action
   ) -> some View {
     Toggle(

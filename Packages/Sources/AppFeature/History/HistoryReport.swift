@@ -25,16 +25,19 @@ struct HistoryReport {
   var compared: ReportComparison?
 
   func markdown(_ options: Options) -> String {
-    var lines = ["# " + String(localized: "Vassoura report, \(date.formatted(.dateTime.month(.wide).day().year()))")]
+    let day = date.formatted(.dateTime.month(.wide).day().year())
+    var lines = ["# " + String(localized: .historyReportTitle(date: day))]
     if options.cleanups {
-      section(String(localized: "Cleanups"), items.sorted { $0.date > $1.date }.map(line), in: &lines)
+      section(String(localized: .historyReportCleanupsTitle), items.sorted { $0.date > $1.date }.map(line), in: &lines)
     }
     if options.scans {
-      section(String(localized: "Scans"), scans.map(line), in: &lines)
+      section(String(localized: .historyReportScansTitle), scans.map(line), in: &lines)
     }
     if options.comparison, let compared {
-      section(String(localized: "What grew"), compared.comparison.grew.map { line($0, compared.root) }, in: &lines)
-      section(String(localized: "What shrank"), compared.comparison.shrank.map { line($0, compared.root) }, in: &lines)
+      let grew = compared.comparison.grew.map { line($0, compared.root) }
+      let shrank = compared.comparison.shrank.map { line($0, compared.root) }
+      section(String(localized: .historyReportGrewTitle), grew, in: &lines)
+      section(String(localized: .historyReportShrankTitle), shrank, in: &lines)
     }
     return lines.joined(separator: "\n") + "\n"
   }
@@ -43,7 +46,7 @@ struct HistoryReport {
   private func section(_ title: String, _ rows: [String], in lines: inout [String]) {
     lines += ["", "## \(title)", ""]
     guard !rows.isEmpty else {
-      lines.append(String(localized: "Nothing to list."))
+      lines.append(String(localized: .historyReportEmpty))
       return
     }
     lines.append("```text")
@@ -54,10 +57,10 @@ struct HistoryReport {
   private func line(_ item: CleanedItem) -> String {
     let what =
       switch item.result {
-      case .movedToTrash: String(localized: "Trash")
-      case .officialCommand: String(localized: "Command")
-      case .deletedPermanently: String(localized: "Deleted")
-      case .notCleaned: String(localized: "Not cleaned")
+      case .movedToTrash: String(localized: .historyReportResultTrashed)
+      case .officialCommand: String(localized: .historyReportResultCommand)
+      case .deletedPermanently: String(localized: .historyReportResultDeleted)
+      case .notCleaned: String(localized: .historyReportResultNotCleaned)
       }
     let detail = item.result == .notCleaned ? "\(item.name): \(item.detail)" : item.detail
     // A folder left alone was not measured.

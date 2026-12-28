@@ -12,14 +12,14 @@ struct AISetupView: View {
       AISettingsView(store: store)
       Divider()
       HStack {
-        Text("You can change this later in Settings, AI.")
+        Text(.firstRunAiLaterDetail)
           .detailStyle()
         Spacer()
         if store.settings.provider == .off {
-          Button("Skip for Now", action: close)
+          Button(.firstRunAiSkipButton, action: close)
             .keyboardShortcut(.cancelAction)
         } else {
-          Button("Done", action: close)
+          Button(.firstRunAiDoneButton, action: close)
             .primaryButton()
         }
       }

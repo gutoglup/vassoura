@@ -40,73 +40,69 @@ struct RunnerView: View {
   }
 
   @ViewBuilder private var status: some View {
-    Section("Runner") {
+    Section(.runnerTitle) {
       if let runner = store.runner {
-        LabeledContent(runner.name, value: store.isInJob ? String(localized: """
-          Running a job
-          """) : String(localized: """
-          Idle
-          """))
+        let status: LocalizedStringResource = store.isInJob ? .runnerStatusBusy : .runnerStatusIdle
+        LabeledContent(runner.name, value: String(localized: status))
         Text(runner.folder.path(percentEncoded: false)).detailStyle()
         if store.isInJob {
-          Text("Nothing is cleaned while a job runs.").detailStyle()
+          Text(.runnerStatusBusyDetail).detailStyle()
         }
-        size("Checkouts and build output", store.usage?.work)
-        size("Installed tools", store.usage?.tools)
-        size("Logs", store.usage?.logs)
+        size(.runnerSizeWork, store.usage?.work)
+        size(.runnerSizeTools, store.usage?.tools)
+        size(.runnerSizeLogs, store.usage?.logs)
       } else {
-        Text("No runner found. A running one is found on its own; otherwise, pick its folder.")
+        Text(.runnerEmptyDetail)
           .detailStyle()
       }
       if store.problem == .notARunner {
-        Text("That folder has no configured runner.").detailStyle()
+        Text(.runnerFolderErrorNotRunner).detailStyle()
       }
       HStack {
-        Button("Choose Runner Folder…") { isPicking = true }
+        Button(.runnerFolderChooseButton) { isPicking = true }
         if !store.pickedFolder.isEmpty {
-          Button("Forget Folder") { store.send(.forgetFolderTapped) }
+          Button(.runnerFolderForgetButton) { store.send(.forgetFolderTapped) }
         }
         Spacer()
-        Button("Check Again") { store.send(.refreshTapped) }
+        Button(.runnerRefreshButton) { store.send(.refreshTapped) }
       }
     }
   }
 
-  private func size(_ title: LocalizedStringKey, _ bytes: Int64?) -> some View {
-    LabeledContent(title) {
-      Text(bytes?.formatted(.byteCount(style: .file)) ?? String(localized: "Measuring…")).monospacedDigit()
+  private func size(_ title: LocalizedStringResource, _ bytes: Int64?) -> some View {
+    LabeledContent {
+      Text(bytes?.formatted(.byteCount(style: .file)) ?? String(localized: .runnerSizeMeasuring)).monospacedDigit()
+    } label: {
+      Text(title)
     }
   }
 
   private var hooks: some View {
-    Section("Job hooks") {
-      Text("""
-        Your runner calls two scripts before and after each job. They only leave a note, for a history \
-        of jobs. They don't clean anything or make jobs fail.
-        """)
+    Section(.runnerHooksTitle) {
+      Text(.runnerHooksDetail)
         .detailStyle()
       if store.isSandboxed {
-        step("1. Create the scripts: run this in Terminal", JobHooks.standard.setupCommand)
+        step(.runnerHooksStepCreateTerminal, JobHooks.standard.setupCommand)
         if store.needsHomeFolder {
-          Text("Allow your home folder in Settings so Vassoura can read the job notes.").detailStyle()
+          Text(.runnerHooksAccessDetail).detailStyle()
         }
       } else {
-        step("1. Create the scripts", JobHooks.standard.scripts.path(percentEncoded: false))
+        step(.runnerHooksStepCreateTitle, JobHooks.standard.scripts.path(percentEncoded: false))
         HStack {
-          Button(store.hooksAreCreated ? "Create Scripts Again" : "Create Scripts") {
+          Button(store.hooksAreCreated ? .runnerHooksCreateAgainButton : .runnerHooksCreateButton) {
             store.send(.createScriptsTapped)
           }
           if store.problem == .scriptsNotCreated {
-            Text("The scripts couldn't be created.").detailStyle()
+            Text(.runnerHooksError).detailStyle()
           }
         }
       }
-      step("2. Add these lines to the runner's .env file", JobHooks.standard.environment)
-      step("3. Restart the runner, in its folder", "./svc.sh stop\n./svc.sh start")
+      step(.runnerHooksStepEnvironment, JobHooks.standard.environment)
+      step(.runnerHooksStepRestart, "./svc.sh stop\n./svc.sh start")
     }
   }
 
-  private func step(_ title: LocalizedStringKey, _ code: String) -> some View {
+  private func step(_ title: LocalizedStringResource, _ code: String) -> some View {
     VStack(alignment: .leading, spacing: Spacing.xSmall) {
       Text(title).font(Typography.rowTitle)
       CommandLine(code) { store.send(.copyTapped(code)) }
@@ -114,13 +110,13 @@ struct RunnerView: View {
   }
 
   private var history: some View {
-    Section("Jobs by repository") {
+    Section(.runnerJobsTitle) {
       if store.repositories.isEmpty {
-        Text("Waiting for the first job. Run one to confirm.").detailStyle()
+        Text(.runnerJobsWaiting).detailStyle()
       }
       ForEach(store.repositories) { item in
         LabeledContent(item.repository) {
-          Text("\(item.count) · \(item.lastStartedAt.formatted(RelativeDate.style))")
+          Text(.runnerJobsRepositorySummary(count: item.count, date: item.lastStartedAt.formatted(RelativeDate.style)))
         }
       }
     }
