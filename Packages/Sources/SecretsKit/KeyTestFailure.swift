@@ -19,12 +19,10 @@ public enum KeyTestFailure: Error, Equatable, Sendable, LocalizedError {
 
   public var errorDescription: String? {
     switch self {
-    case .refusedKey: String(localized: "The provider refused this key. Check that it is complete and still active.")
-    case .unreachable: String(localized: "The server did not answer. Check the address and that the server is running.")
-    case .unknownModel: String(localized: "The server doesn't have a model with this name. Choose one from the list.")
-    case let .unexpectedAnswer(status): String(localized: """
-      The server answered with an error (\(status)). Try again later.
-      """)
+    case .refusedKey: String(localized: .secretsKeyTestRefusedKey)
+    case .unreachable: String(localized: .secretsKeyTestUnreachable)
+    case .unknownModel: String(localized: .secretsKeyTestUnknownModel)
+    case let .unexpectedAnswer(status): String(localized: .secretsKeyTestUnexpectedAnswer(status: status))
     }
   }
 }

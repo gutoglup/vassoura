@@ -130,6 +130,18 @@ struct LeakTests {
     }
   }
 
+  @Test func errorMessagesAreSentencesNotKeys() {
+    let failures: [any Error] = [
+      KeyTestFailure.refusedKey, KeyTestFailure.unreachable, KeyTestFailure.unknownModel,
+      KeyTestFailure.unexpectedAnswer(status: 500), SecretsError(status: errSecAuthFailed),
+    ]
+    for failure in failures {
+      // A lookup that fails shows the key, or only the argument.
+      #expect(!failure.localizedDescription.hasPrefix("secrets."))
+      #expect(failure.localizedDescription.contains(" "))
+    }
+  }
+
   @Test func ignoresSpacesAroundAPastedKey() {
     #expect(APIKey("  \(secret)\n")?.reveal() == secret)
     #expect(APIKey(" \n ") == nil)

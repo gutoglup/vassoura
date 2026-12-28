@@ -6461,23 +6461,6 @@
         }
       }
     },
-    "The Keychain could not be used (error %d)." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The Keychain could not be used (error %d)."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível usar as Chaves (erro %d)."
-          }
-        }
-      }
-    },
     "The _diag folder of GitHub Actions runners" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6699,23 +6682,6 @@
         }
       }
     },
-    "The provider refused this key. Check that it is complete and still active." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The provider refused this key. Check that it is complete and still active."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O provedor recusou esta chave. Confira se ela está completa e ainda ativa."
-          }
-        }
-      }
-    },
     "The request could not be completed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6780,57 +6746,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível criar os scripts."
-          }
-        }
-      }
-    },
-    "The server answered with an error (%lld). Try again later." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server answered with an error (%lld). Try again later."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O servidor respondeu com um erro (%lld). Tente mais tarde."
-          }
-        }
-      }
-    },
-    "The server did not answer. Check the address and that the server is running." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server did not answer. Check the address and that the server is running."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O servidor não respondeu. Confira o endereço e se o servidor está rodando."
-          }
-        }
-      }
-    },
-    "The server doesn't have a model with this name. Choose one from the list." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server doesn't have a model with this name. Choose one from the list."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O servidor não tem um modelo com este nome. Escolha um da lista."
           }
         }
       }
