@@ -11,27 +11,27 @@ public struct AccessFolder: Equatable, Identifiable, Sendable {
 
     public var title: String {
       switch self {
-      case .home: String(localized: "Home folder")
-      case .developer: String(localized: "Xcode and simulators")
-      case .caches: String(localized: "App and package caches")
-      case .npm: String(localized: "npm downloads")
-      case .pnpm: String(localized: "pnpm store")
-      case .gradle: String(localized: "Gradle")
-      case .android: String(localized: "Android virtual devices")
-      case .simulatorRuntimes: String(localized: "Simulator runtimes")
+      case .home: String(localized: .folderAccessFolderHomeTitle)
+      case .developer: String(localized: .folderAccessFolderDeveloperTitle)
+      case .caches: String(localized: .folderAccessFolderCachesTitle)
+      case .npm: String(localized: .folderAccessFolderNpmTitle)
+      case .pnpm: String(localized: .folderAccessFolderPnpmTitle)
+      case .gradle: String(localized: .folderAccessFolderGradleTitle)
+      case .android: String(localized: .folderAccessFolderAndroidTitle)
+      case .simulatorRuntimes: String(localized: .folderAccessFolderSimulatorRuntimesTitle)
       }
     }
 
     public var reason: String {
       switch self {
-      case .home: String(localized: "Shows everything that takes up space and covers all the items below.")
-      case .developer: String(localized: "Build output, device symbols, archives and simulator data.")
-      case .caches: String(localized: "Homebrew, CocoaPods and Yarn downloads, among others.")
-      case .npm: String(localized: "Packages npm downloads again when needed.")
-      case .pnpm: String(localized: "Packages shared between your projects.")
-      case .gradle: String(localized: "Downloaded dependencies and Gradle versions.")
-      case .android: String(localized: "Emulators and the data inside them.")
-      case .simulatorRuntimes: String(localized: "Installed iOS, watchOS and tvOS versions.")
+      case .home: String(localized: .folderAccessFolderHomeReason)
+      case .developer: String(localized: .folderAccessFolderDeveloperReason)
+      case .caches: String(localized: .folderAccessFolderCachesReason)
+      case .npm: String(localized: .folderAccessFolderNpmReason)
+      case .pnpm: String(localized: .folderAccessFolderPnpmReason)
+      case .gradle: String(localized: .folderAccessFolderGradleReason)
+      case .android: String(localized: .folderAccessFolderAndroidReason)
+      case .simulatorRuntimes: String(localized: .folderAccessFolderSimulatorRuntimesReason)
       }
     }
 

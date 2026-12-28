@@ -1,0 +1,150 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "commandLine.copied" : {
+      "comment" : "Shown for a moment after the command was copied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        }
+      }
+    },
+    "commandLine.copy.button" : {
+      "comment" : "Tooltip and accessibility label of the button that copies a Terminal command.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Command"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar Comando"
+          }
+        }
+      }
+    },
+    "folderRow.detail.used" : {
+      "comment" : "Under a folder name: the owner, then when it was last used, such as \"2 days ago\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(owner)@ · used %(date)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(owner)@ · usada %(date)@"
+          }
+        }
+      }
+    },
+    "folderRow.owner.unknown" : {
+      "comment" : "Shown under a folder name when no app is known to own it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown origin"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origem não identificada"
+          }
+        }
+      }
+    },
+    "folderRow.size.unknown" : {
+      "comment" : "Accessibility label when a folder's size is not known.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size unknown"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho desconhecido"
+          }
+        }
+      }
+    },
+    "sweepStatus.canSweep" : {
+      "comment" : "Verdict badge of a folder that a rule recognizes and that is safe to remove.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can sweep"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pode limpar"
+          }
+        }
+      }
+    },
+    "sweepStatus.protected" : {
+      "comment" : "Verdict badge of a folder that can never be selected for removal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protected"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protegida"
+          }
+        }
+      }
+    },
+    "sweepStatus.review" : {
+      "comment" : "Verdict badge of a folder the person should look into before removing. Adjective-like status, not a button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
