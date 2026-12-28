@@ -40,12 +40,15 @@ explains each folder in plain words and lets you sweep what you choose.
 
 ## Get Vassoura
 
-> **There is no download yet.** Vassoura is in early development. To be told
-> about the first release, click **Watch → Custom → Releases** at the top of
-> this page. Today you can [build it from source](#for-developers).
+**[Download the latest release](https://github.com/gutoglup/vassoura/releases/latest)**
+(macOS 26 or later). Unzip it and move Vassoura to the Applications folder. It
+is signed and notarized by Apple.
 
-Two editions are planned: a notarized direct download and a sandboxed Mac App
-Store version ([how they differ](docs/distribution.md)).
+There is no automatic update yet. To be told about new releases, click
+**Watch → Custom → Releases** at the top of this page.
+
+A sandboxed Mac App Store edition is on its way
+([how the two differ](docs/distribution.md)).
 
 ## What it finds
 
