@@ -24,9 +24,9 @@ enum Edition: Equatable, CaseIterable {
 
   var title: String {
     switch self {
-    case .development: String(localized: "Development build")
-    case .appStore: String(localized: "App Store edition")
-    case .direct: String(localized: "Direct download edition")
+    case .development: String(localized: .settingsEditionDevelopment)
+    case .appStore: String(localized: .settingsEditionAppStore)
+    case .direct: String(localized: .settingsEditionDirect)
     }
   }
 }
