@@ -11,6 +11,12 @@
             "value" : "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew, CocoaPods, Yarn, npm, pnpm y Gradle"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27,6 +33,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Package downloads"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargas de paquetes"
           }
         },
         "pt-BR" : {
@@ -47,6 +59,12 @@
             "value" : "The _diag folder of GitHub Actions runners"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carpeta _diag de los runners de GitHub Actions"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63,6 +81,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runner logs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros del runner"
           }
         },
         "pt-BR" : {
@@ -83,6 +107,12 @@
             "value" : "DerivedData and iOS DeviceSupport"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DerivedData e iOS DeviceSupport"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xcode build output"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivos de compilación de Xcode"
           }
         },
         "pt-BR" : {
@@ -119,6 +155,12 @@
             "value" : "Every night"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada noche"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,6 +177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saturday night"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sábado por la noche"
           }
         },
         "pt-BR" : {
@@ -155,6 +203,12 @@
             "value" : "Weeknights"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noches entre semana"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(when)@ at %(time)@, Vassoura cleans %(list)@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(when)@ (%(time)@), Vassoura limpia %(list)@. Usa el comando oficial cuando existe y mueve el resto a la Papelera, que solo libera espacio cuando la vacías. Se salta la noche si hay un trabajo del runner en curso, y se salta cualquier app que esté abierta."
           }
         },
         "pt-BR" : {
@@ -191,6 +251,12 @@
             "value" : "%(list)@ and %(last)@"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(list)@ y %(last)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -207,6 +273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(when)@ at %(time)@, Vassoura moves %(list)@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(when)@ (%(time)@), Vassoura mueve %(list)@ a la Papelera, que solo libera espacio cuando la vacías. Se salta la noche si hay un trabajo del runner en curso, y se salta cualquier app que esté abierta."
           }
         },
         "pt-BR" : {
@@ -227,6 +299,12 @@
             "value" : "Nothing: no rule is selected."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada: no hay ninguna regla seleccionada."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -243,6 +321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nothing. Vassoura cleans only when you do it yourself in Sweep."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada. Vassoura solo limpia cuando lo haces tú en Limpieza."
           }
         },
         "pt-BR" : {
@@ -263,6 +347,12 @@
             "value" : "%(name)@ over %(limit)lld GB"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ si superan %(limit)lld GB"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -279,6 +369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "package downloads"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "descargas de paquetes"
           }
         },
         "pt-BR" : {
@@ -299,6 +395,12 @@
             "value" : "runner logs"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "registros del runner"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -315,6 +417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Every Saturday night"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada sábado por la noche"
           }
         },
         "pt-BR" : {
@@ -335,10 +443,40 @@
             "value" : "On weeknights"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las noches entre semana"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nas noites de semana"
+          }
+        }
+      }
+    },
+    "automation.summary.xcodeBuild" : {
+      "comment" : "Group name inside the summary sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode build output"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "archivos de compilación de Xcode"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arquivos de compilação do Xcode"
           }
         }
       }

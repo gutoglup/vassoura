@@ -66,7 +66,7 @@ struct LocalizationTests {
       .filter { files.fileExists(atPath: repository.appending(path: $0).path()) }
   }
 
-  @Test func everyKeyIsSemanticWithEnglishAndPortuguese() throws {
+  @Test func everyKeyIsSemanticAndTranslated() throws {
     let modules = try Self.moduleCatalogs()
     #expect(!modules.isEmpty)
     for path in ["App/Localizable.xcstrings"] + modules {
@@ -74,14 +74,14 @@ struct LocalizationTests {
         #expect(Self.isSemantic(key), "\(path): \(key)")
         #expect(entry.comment?.isEmpty == false, "\(key)")
         var taken: [[String: String]] = []
-        for language in ["en", "pt-BR"] {
+        for language in ["en", "es", "pt-BR"] {
           let units = entry.localizations[language]?.units ?? []
           #expect(!units.isEmpty, "\(language): \(key)")
           #expect(units.allSatisfy { $0.state == "translated" && !$0.value.isEmpty }, "\(language): \(key)")
           // A plural form may leave the number out, so all the forms count together.
           taken.append(units.reduce(into: [:]) { $0.merge(Self.arguments($1.value)) { first, _ in first } })
         }
-        #expect(taken.first == taken.last, "\(key)")
+        #expect(taken.allSatisfy { $0 == taken.first }, "\(key)")
       }
     }
   }
