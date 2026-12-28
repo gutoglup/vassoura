@@ -1,0 +1,330 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "folderAccess.folder.android.reason" : {
+      "comment" : "Why access to the folder is asked, shown under its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulators and the data inside them."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emuladores e os dados dentro deles."
+          }
+        }
+      }
+    },
+    "folderAccess.folder.android.title" : {
+      "comment" : "Name of a folder the person can give access to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android virtual devices"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos virtuais Android"
+          }
+        }
+      }
+    },
+    "folderAccess.folder.caches.reason" : {
+      "comment" : "Why access to the folder is asked, shown under its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew, CocoaPods and Yarn downloads, among others."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads do Homebrew, CocoaPods e Yarn, entre outros."
+          }
+        }
+      }
+    },
+    "folderAccess.folder.caches.title" : {
+      "comment" : "Name of a folder the person can give access to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App and package caches"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches de apps e pacotes"
+          }
+        }
+      }
+    },
+    "folderAccess.folder.developer.reason" : {
+      "comment" : "Why access to the folder is asked, shown under its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build output, device symbols, archives and simulator data."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saídas de build, símbolos de dispositivos, archives e dados de simuladores."
+          }
+        }
+      }
+    },
+    "folderAccess.folder.developer.title" : {
+      "comment" : "Name of a folder the person can give access to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode and simulators"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode e simuladores"
+          }
+        }
+      }
+    },
+    "folderAccess.folder.gradle.reason" : {
+      "comment" : "Why access to the folder is asked, shown under its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded dependencies and Gradle versions."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dependências e versões do Gradle baixadas."
+          }
+        }
+      }
+    },
+    "folderAccess.folder.gradle.title" : {
+      "comment" : "Name of a folder the person can give access to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradle"
+          }
+        }
+      }
+    },
+    "folderAccess.folder.home.reason" : {
+      "comment" : "Why access to the folder is asked, shown under its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows everything that takes up space and covers all the items below."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra tudo que ocupa espaço e cobre os itens abaixo."
+          }
+        }
+      }
+    },
+    "folderAccess.folder.home.title" : {
+      "comment" : "Name of a folder the person can give access to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home folder"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasta pessoal"
+          }
+        }
+      }
+    },
+    "folderAccess.folder.npm.reason" : {
+      "comment" : "Why access to the folder is asked, shown under its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages npm downloads again when needed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes que o npm baixa de novo quando precisar."
+          }
+        }
+      }
+    },
+    "folderAccess.folder.npm.title" : {
+      "comment" : "Name of a folder the person can give access to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "npm downloads"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads do npm"
+          }
+        }
+      }
+    },
+    "folderAccess.folder.pnpm.reason" : {
+      "comment" : "Why access to the folder is asked, shown under its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages shared between your projects."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes compartilhados entre seus projetos."
+          }
+        }
+      }
+    },
+    "folderAccess.folder.pnpm.title" : {
+      "comment" : "Name of a folder the person can give access to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pnpm store"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Armazenamento do pnpm"
+          }
+        }
+      }
+    },
+    "folderAccess.folder.simulatorRuntimes.reason" : {
+      "comment" : "Why access to the folder is asked, shown under its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed iOS, watchOS and tvOS versions."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versões instaladas de iOS, watchOS e tvOS."
+          }
+        }
+      }
+    },
+    "folderAccess.folder.simulatorRuntimes.title" : {
+      "comment" : "Name of a folder the person can give access to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulator runtimes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtimes de simulador"
+          }
+        }
+      }
+    },
+    "folderAccess.panel.allow.button" : {
+      "comment" : "Button of the folder picker that grants access.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir"
+          }
+        }
+      }
+    },
+    "folderAccess.panel.message" : {
+      "comment" : "Text in the folder picker asking for access to the folder it opened at.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the folder shown, then allow access."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha a pasta indicada e permita o acesso."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
