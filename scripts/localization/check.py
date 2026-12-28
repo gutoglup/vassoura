@@ -5,20 +5,19 @@ Run after a build with SWIFT_EMIT_LOC_STRINGS=YES:
 
     scripts/localization/check.py <derived data path>
 
-There are two kinds of catalog. App/Localizable.xcstrings is read from the main
-bundle; its keys are semantic (`feature.screen.element`) or, until every module
-has moved, the English text. A module that moved keeps its own catalog in
-Packages/Sources/<module>/Resources/, with semantic keys only, used through the
-symbols Xcode generates from them.
+Keys are semantic (`feature.screen.element`). Each module keeps its own catalog
+in Packages/Sources/<module>/Resources/, used through the symbols Xcode generates
+from it. App/Localizable.xcstrings, read from the main bundle, has only what the
+app target shows, as the titles of its windows.
 
 It checks four things:
-- every key the compiler found is in App/Localizable.xcstrings and translated,
-  and every key built at run time is in the catalog of RulesKit;
-- every semantic key has an English and a Portuguese value that take the same
-  arguments, and a comment for translators;
+- every key the compiler found is in App/Localizable.xcstrings, and every key
+  built at run time is in the catalog of RulesKit;
+- every key is semantic, with an English and a Portuguese value that take the
+  same arguments, and a comment for translators;
 - no interface module keeps words in a literal the compiler did not take for
   localizable, as `return "Nothing yet"` from a function returning String;
-- and it reports, without failing, catalog entries that no code uses.
+- no catalog entry is left unused.
 
 A symbol that does not exist fails the build, so there is nothing to check here.
 """
@@ -28,9 +27,8 @@ import pathlib
 import re
 import sys
 
-LANGUAGES = ["pt-BR"]
-# A semantic key has its English in the catalog too: without it, the key shows.
-SEMANTIC_LANGUAGES = ["en", *LANGUAGES]
+# English is in the catalog too: without it, the key shows.
+LANGUAGES = ["en", "pt-BR"]
 SEMANTIC = re.compile(r"[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+")
 ARGUMENT = re.compile(r"%(?:(\d+)\$)?(?:\((\w+)\))?(@|lld|d|lf|f)")
 
@@ -194,7 +192,7 @@ def entry_problems(key, entry):
     if not entry.get("comment"):
         yield f"no comment for translators: {key!r}"
     taken = {}
-    for language in SEMANTIC_LANGUAGES:
+    for language in LANGUAGES:
         found = list(units(entry.get("localizations", {}).get(language, {})))
         if not found or any(unit.get("state") != "translated" or not unit.get("value") for unit in found):
             yield f"not translated to {language}: {key!r}"
@@ -212,7 +210,7 @@ def symbol(key):
 
 
 def check(derived_data, repository):
-    """(problems, unused keys)."""
+    """The problems found."""
     app_file = repository / "App/Localizable.xcstrings"
     catalog = read_catalog(app_file)
     keys, places = extracted(derived_data, repository)
@@ -220,60 +218,49 @@ def check(derived_data, repository):
         sys.exit("No extracted strings. Build with SWIFT_EMIT_LOC_STRINGS=YES first.")
     modules = package_catalogs(repository)
     built = runtime_keys(repository)
-    # Once RulesKit has its own catalog, what it builds while running is read there.
-    rules = modules.get(repository / "Packages/Sources/RulesKit")
+    rules_file, rules = modules.get(repository / "Packages/Sources/RulesKit", (None, {}))
 
-    problems, unused = [], []
-    if rules is None:
-        keys = {**keys, **built}
-    else:
-        for key, where in sorted(built.items()):
-            if key not in rules[1]:
-                problems.append(f"{where}: not in the catalog of RulesKit: {key!r}")
+    problems = []
+    for key, where in sorted(built.items()):
+        if key not in rules:
+            problems.append(f"{where}: not in the catalog of RulesKit: {key!r}")
     for key, where in sorted(keys.items()):
         if key in catalog:
-            # A semantic key is checked with the rest of its catalog, below.
-            if SEMANTIC.fullmatch(key):
-                continue
-            for language in LANGUAGES:
-                unit = catalog[key].get("localizations", {}).get(language, {}).get("stringUnit", {})
-                if unit.get("state") != "translated":
-                    problems.append(f"{where}: not translated to {language}: {key!r}")
-        elif any(key in strings for _, strings in modules.values()):
+            continue
+        if any(key in strings for _, strings in modules.values()):
             # A literal is looked up in the app's catalog, so the key would show.
             problems.append(f"{where}: use the generated symbol .{symbol(key)}, not the key {key!r}")
         else:
             problems.append(f"{where}: not in the catalog: {key!r}")
 
-    for key, entry in sorted(catalog.items()):
-        if SEMANTIC.fullmatch(key):
-            problems += [f"{app_file.relative_to(repository)}: {text}" for text in entry_problems(key, entry)]
-    unused += sorted(set(catalog) - set(keys))
-
-    for module, (file, strings) in modules.items():
-        code = "".join(source.read_text() for source in sorted(module.rglob("*.swift")))
+    catalogs = [(app_file, catalog, None)]
+    catalogs += [(file, strings, module) for module, (file, strings) in modules.items()]
+    for file, strings, module in catalogs:
+        # The app's catalog is read by key, a module's by the symbol of the key.
+        code = "" if module is None else "".join(source.read_text() for source in sorted(module.rglob("*.swift")))
         where = file.relative_to(repository)
         for key, entry in sorted(strings.items()):
             if not SEMANTIC.fullmatch(key):
                 problems.append(f"{where}: not a semantic key: {key!r}")
                 continue
             problems += [f"{where}: {text}" for text in entry_problems(key, entry)]
-            used_by_name = rules is not None and file == rules[0] and key in built
-            if not used_by_name and not re.search(rf"\.{symbol(key)}\b", code):
-                unused.append(key)
+            if module is None:
+                used = key in keys
+            else:
+                used = (file == rules_file and key in built) or re.search(rf"\.{symbol(key)}\b", code)
+            if not used:
+                problems.append(f"{where}: no code uses the entry {key!r}")
 
     for where, text in hidden(places, repository):
         problems.append(f"{where}: shown as written, use String(localized:): {text!r}")
-    return problems, sorted(unused)
+    return problems
 
 
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     repository = pathlib.Path(__file__).resolve().parents[2]
-    problems, unused = check(pathlib.Path(sys.argv[1]).resolve(), repository)
-    for key in unused:
-        print(f"warning: no code uses the catalog entry {key!r}")
+    problems = check(pathlib.Path(sys.argv[1]).resolve(), repository)
     for problem in problems:
         print(f"error: {problem}")
     if problems:

@@ -53,24 +53,22 @@ string catalog, under a **semantic key**:
 - Each entry has a comment for translators.
 - Arguments have names: `%(app)@ is open.` Counts use plural variations.
 
-Modules are moving one at a time from keys that are the English text
-([#131](https://github.com/gutoglup/vassoura/issues/131)):
+Each module that shows text has its own catalog in
+`Packages/Sources/<module>/Resources/Localizable.xcstrings`, with keys added by
+hand. Use the generated symbol, never the key:
+`String(localized: .cleanRefusalAppRunning(app: name))`. A wrong or removed key
+then fails the build. A new module needs
+`resources: [.process("Resources")]` on its target in `Package.swift`.
 
-- **A module that moved** (all of them; `AppFeature` is moving screen by screen) has its own catalog in
-  `Packages/Sources/<module>/Resources/Localizable.xcstrings`, with keys added by
-  hand. Use the generated symbol, never the key:
-  `String(localized: .cleanRefusalAppRunning(app: name))`. A wrong or removed
-  key then fails the build. To move a module, give its target
-  `resources: [.process("Resources")]` in `Package.swift` and take its entries
-  out of the app's catalog.
-- **The other modules** still read `App/Localizable.xcstrings` through
-  `String(localized:)` or a SwiftUI view that takes a literal. Don't rename their
-  keys one by one.
+`App/Localizable.xcstrings` is only for what the app target shows, as the titles
+of its windows, named by key: `Window("app.window.disks.title", id: …)`. Keep
+English and Portuguese there, or the app loses the language.
 
 Symbols are internal to their module, so a `common.` key used by two modules
 needs a shared module with public accessors. None exists yet.
 
-CI checks the catalogs. To run the check, build with
-`SWIFT_EMIT_LOC_STRINGS=YES -derivedDataPath build` and then
+CI checks the catalogs, and fails on a missing translation, a key that is not
+semantic, a key no code uses and text written directly in a view. To run the
+check, build with `SWIFT_EMIT_LOC_STRINGS=YES -derivedDataPath build` and then
 `scripts/localization/check.py build`. Why it works this way:
 [docs/localization.md](docs/localization.md).

@@ -2544,15 +2544,51 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "After this, up to %(limit)lld requests per scan go to this address without asking, one for each unrecognized folder you select. If you change the provider or its address, Vassoura asks again. Every request is kept in What Was Sent."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "After this, up to %(limit)lld request per scan goes to this address without asking, one for each unrecognized folder you select. If you change the provider or its address, Vassoura asks again. Every request is kept in What Was Sent."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "After this, up to %(limit)lld requests per scan go to this address without asking, one for each unrecognized folder you select. If you change the provider or its address, Vassoura asks again. Every request is kept in What Was Sent."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "After this, up to %(limit)lld requests per scan go to this address without asking, one for each unrecognized folder you select. If you change the provider or its address, Vassoura asks again. Every request is kept in What Was Sent."
+                }
+              }
+            }
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Depois disso, até %(limit)lld pedidos por análise vão para este endereço sem perguntar, um para cada pasta não reconhecida que você selecionar. Se você mudar o provedor ou o endereço, o Vassoura pergunta de novo. Todo pedido fica guardado em O Que Foi Enviado."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Depois disso, até %(limit)lld pedido por análise vai para este endereço sem perguntar, um para cada pasta não reconhecida que você selecionar. Se você mudar o provedor ou o endereço, o Vassoura pergunta de novo. Todo pedido fica guardado em O Que Foi Enviado."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Depois disso, até %(limit)lld pedidos por análise vão para este endereço sem perguntar, um para cada pasta não reconhecida que você selecionar. Se você mudar o provedor ou o endereço, o Vassoura pergunta de novo. Todo pedido fica guardado em O Que Foi Enviado."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Depois disso, até %(limit)lld pedidos por análise vão para este endereço sem perguntar, um para cada pasta não reconhecida que você selecionar. Se você mudar o provedor ou o endereço, o Vassoura pergunta de novo. Todo pedido fica guardado em O Que Foi Enviado."
+                }
+              }
+            }
           }
         }
       }
@@ -7701,6 +7737,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Movido para o Lixo"
+          }
+        }
+      }
+    },
+    "sweep.result.summary.line" : {
+      "comment" : "A line of the result. Arguments: a number of items, then what was done with them.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@ %(action)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@ %(action)@"
           }
         }
       }
