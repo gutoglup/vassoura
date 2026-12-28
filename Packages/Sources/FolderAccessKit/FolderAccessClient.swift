@@ -118,8 +118,8 @@ extension FolderAccessStore {
           panel.canChooseFiles = false
           panel.showsHiddenFiles = true
           panel.directoryURL = folder
-          panel.message = String(localized: "Choose the folder shown, then allow access.")
-          panel.prompt = String(localized: "Allow")
+          panel.message = String(localized: .folderAccessPanelMessage)
+          panel.prompt = String(localized: .folderAccessPanelAllowButton)
           return panel.runModal() == .OK ? panel.url : nil
         }
       },
