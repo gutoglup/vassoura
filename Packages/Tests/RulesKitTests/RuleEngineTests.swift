@@ -9,6 +9,14 @@ struct RuleEngineTests {
     URL(filePath: path.replacingOccurrences(of: "~", with: "/Users/someone", options: .anchored))
   }
 
+  @Test func everyRuleExplainsItselfInASentence() throws {
+    for rule in try RuleEngine.builtInRules() {
+      let shown = String(localized: String.LocalizationValue(rule.explanation), bundle: RuleEngine.textBundle)
+      // A lookup that fails shows the key.
+      #expect(shown != rule.explanation, "\(rule.explanation)")
+    }
+  }
+
   private func engine() throws -> RuleEngine {
     RuleEngine(rules: try RuleEngine.builtInRules(), home: home)
   }

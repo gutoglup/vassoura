@@ -20,8 +20,9 @@ Open an issue with the "Suggest a rule" form.
 
 Rules live in `Packages/Sources/RulesKit/Resources/rules-*.json`. Each file has a
 format `version`, and each rule carries its own `examples`: paths it must match
-(`matching`) and look-alikes it must not (`other`). A new explanation also needs
-its Portuguese text in `App/Localizable.xcstrings`.
+(`matching`) and look-alikes it must not (`other`). Its `explanation` is a key,
+`rules.<rule id>.explanation`, with the English and Portuguese sentences in
+`Packages/Sources/RulesKit/Resources/Localizable.xcstrings`.
 
 ## Working on the code
 
@@ -55,7 +56,7 @@ string catalog, under a **semantic key**:
 Modules are moving one at a time from keys that are the English text
 ([#131](https://github.com/gutoglup/vassoura/issues/131)):
 
-- **A module that moved** (`AlertKit`, `CleanKit`, `DesignSystem`) has its own catalog in
+- **A module that moved** (every one but `AppFeature`) has its own catalog in
   `Packages/Sources/<module>/Resources/Localizable.xcstrings`, with keys added by
   hand. Use the generated symbol, never the key:
   `String(localized: .cleanRefusalAppRunning(app: name))`. A wrong or removed

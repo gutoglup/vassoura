@@ -9,7 +9,7 @@
       "paths": [
         "~/.npm/_cacache"
       ],
-      "explanation": "Downloaded packages. npm fetches them again when needed.",
+      "explanation": "rules.npm.cache.explanation",
       "command": "npm cache clean --force",
       "examples": {
         "matching": [
@@ -30,7 +30,7 @@
         "~/Library/pnpm/store",
         "~/.pnpm-store"
       ],
-      "explanation": "Packages shared between projects. Prune removes the ones no project uses.",
+      "explanation": "rules.pnpm.store.explanation",
       "command": "pnpm store prune",
       "examples": {
         "matching": [
@@ -51,7 +51,7 @@
         "~/Library/Caches/Yarn",
         "~/.yarn/berry/cache"
       ],
-      "explanation": "Downloaded packages. Yarn fetches them again when needed.",
+      "explanation": "rules.yarn.cache.explanation",
       "command": "yarn cache clean",
       "examples": {
         "matching": [
@@ -71,7 +71,7 @@
       "paths": [
         "~/Library/Caches/CocoaPods"
       ],
-      "explanation": "Downloaded pods. Fetched again by the next install.",
+      "explanation": "rules.cocoapods.cache.explanation",
       "command": "pod cache clean --all",
       "examples": {
         "matching": [
@@ -90,7 +90,7 @@
       "paths": [
         "~/Library/Caches/Homebrew"
       ],
-      "explanation": "Downloaded installers and bottles. Fetched again when needed.",
+      "explanation": "rules.homebrew.cache.explanation",
       "command": "brew cleanup",
       "examples": {
         "matching": [

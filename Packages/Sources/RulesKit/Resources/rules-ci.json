@@ -9,7 +9,7 @@
       "paths": [
         "**/actions-runner*/_work"
       ],
-      "explanation": "Checkouts and build output of CI jobs. A running job may be using them.",
+      "explanation": "rules.runner.work.explanation",
       "examples": {
         "matching": [
           "~/actions-runner/_work/repo",
@@ -29,7 +29,7 @@
       "paths": [
         "**/actions-runner*/_diag"
       ],
-      "explanation": "Runner logs. Only needed to investigate past jobs.",
+      "explanation": "rules.runner.diag.explanation",
       "examples": {
         "matching": [
           "~/ci/actions-runner/_diag"

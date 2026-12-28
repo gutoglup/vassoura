@@ -1,0 +1,690 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "rules.android.avd.explanation" : {
+      "comment" : "Why the folders of the rule android.avd are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtual devices and their data. Delete the ones you no longer use in Android Studio."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos virtuais e os dados deles. Apague no Android Studio os que você não usa mais."
+          }
+        }
+      }
+    },
+    "rules.cocoapods.cache.explanation" : {
+      "comment" : "Why the folders of the rule cocoapods.cache are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded pods. Fetched again by the next install."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pods baixados. Buscados de novo na próxima instalação."
+          }
+        }
+      }
+    },
+    "rules.docker.data.explanation" : {
+      "comment" : "Why the folders of the rule docker.data are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holds Docker.raw: images, containers and volumes. Free space from Docker, not by deleting the file."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda o Docker.raw: imagens, contêineres e volumes. Libere espaço pelo Docker, não apagando o arquivo."
+          }
+        }
+      }
+    },
+    "rules.gradle.cache.explanation" : {
+      "comment" : "Why the folders of the rule gradle.cache are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dependencies and Gradle distributions. Downloaded again on the next build."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dependências e distribuições do Gradle. Baixadas de novo na próxima compilação."
+          }
+        }
+      }
+    },
+    "rules.homebrew.cache.explanation" : {
+      "comment" : "Why the folders of the rule homebrew.cache are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded installers and bottles. Fetched again when needed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instaladores e bottles baixados. Buscados de novo quando precisar."
+          }
+        }
+      }
+    },
+    "rules.kind.cache" : {
+      "comment" : "Completes 'its path suggests …'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a cache"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "um cache"
+          }
+        }
+      }
+    },
+    "rules.kind.logs" : {
+      "comment" : "Completes 'its path suggests …'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "logs"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "registros"
+          }
+        }
+      }
+    },
+    "rules.kind.temporaryFiles" : {
+      "comment" : "Completes 'its path suggests …'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "temporary files"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arquivos temporários"
+          }
+        }
+      }
+    },
+    "rules.kind.xcodeBuildOutput" : {
+      "comment" : "Completes 'its path suggests …'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode build output"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arquivos de compilação do Xcode"
+          }
+        }
+      }
+    },
+    "rules.kotlin.konan.explanation" : {
+      "comment" : "Why the folders of the rule kotlin.konan are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compiler toolchains and caches. Downloaded again on the next build."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferramentas e caches do compilador. Baixados de novo na próxima compilação."
+          }
+        }
+      }
+    },
+    "rules.nodeProject.active" : {
+      "comment" : "Why a project's packages are not suggested for removal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project was active in the last 30 days."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O projeto esteve ativo nos últimos 30 dias."
+          }
+        }
+      }
+    },
+    "rules.nodeProject.explanation" : {
+      "comment" : "Explanation of a node_modules folder. Arguments: the install command, then the reason sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages this project downloaded. Run %(command)@ to bring them back. %(reason)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes que este projeto baixou. Execute %(command)@ para trazê-los de volta. %(reason)@"
+          }
+        }
+      }
+    },
+    "rules.nodeProject.noLockfile" : {
+      "comment" : "Why a project's packages are not suggested for removal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no lockfile, so reinstalling may bring different versions."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há lockfile, então reinstalar pode trazer outras versões."
+          }
+        }
+      }
+    },
+    "rules.nodeProject.notTracked" : {
+      "comment" : "Why a project's packages are not suggested for removal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git doesn't track this project, so its changes can't be checked."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Git não acompanha este projeto, então não dá para verificar as alterações."
+          }
+        }
+      }
+    },
+    "rules.nodeProject.quiet" : {
+      "comment" : "Why a project's packages can be removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project is quiet and has nothing uncommitted."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O projeto está parado e não tem alterações pendentes."
+          }
+        }
+      }
+    },
+    "rules.nodeProject.uncommitted" : {
+      "comment" : "Why a project's packages are not suggested for removal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project has uncommitted changes, so it is never suggested."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O projeto tem alterações pendentes, então nunca é sugerido."
+          }
+        }
+      }
+    },
+    "rules.nodeProject.unknownChanges" : {
+      "comment" : "Why a project's packages are not suggested for removal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura couldn't check this project for uncommitted changes."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Vassoura não conseguiu verificar se este projeto tem alterações pendentes."
+          }
+        }
+      }
+    },
+    "rules.nodeProject.unreadable" : {
+      "comment" : "Why a project's packages are not suggested for removal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura couldn't read the whole project."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Vassoura não conseguiu ler o projeto inteiro."
+          }
+        }
+      }
+    },
+    "rules.npm.cache.explanation" : {
+      "comment" : "Why the folders of the rule npm.cache are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded packages. npm fetches them again when needed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes baixados. O npm os busca de novo quando precisar."
+          }
+        }
+      }
+    },
+    "rules.owner.photos" : {
+      "comment" : "Owner of the photo library: Apple's Photos app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos"
+          }
+        }
+      }
+    },
+    "rules.owner.you" : {
+      "comment" : "Owner of the person's own files.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Você"
+          }
+        }
+      }
+    },
+    "rules.pathHint.explanation" : {
+      "comment" : "Explanation of an unknown folder. The argument is what its path suggests, such as 'a cache'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No rule recognizes this folder, but its path suggests %(kind)@. Look inside before removing anything."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma regra reconhece esta pasta, mas o caminho sugere %(kind)@. Olhe o conteúdo antes de remover algo."
+          }
+        }
+      }
+    },
+    "rules.pnpm.store.explanation" : {
+      "comment" : "Why the folders of the rule pnpm.store are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages shared between projects. Prune removes the ones no project uses."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes compartilhados entre projetos. O prune remove os que nenhum projeto usa."
+          }
+        }
+      }
+    },
+    "rules.runner.diag.explanation" : {
+      "comment" : "Why the folders of the rule runner.diag are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner logs. Only needed to investigate past jobs."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros do runner. Só servem para investigar jobs antigos."
+          }
+        }
+      }
+    },
+    "rules.runner.work.explanation" : {
+      "comment" : "Why the folders of the rule runner.work are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkouts and build output of CI jobs. A running job may be using them."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkouts e arquivos de compilação de jobs de CI. Um job em execução pode estar usando."
+          }
+        }
+      }
+    },
+    "rules.simulators.caches.explanation" : {
+      "comment" : "Why the folders of the rule simulators.caches are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulator caches. Rebuilt when a simulator starts."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches do Simulador. Recriados quando um simulador inicia."
+          }
+        }
+      }
+    },
+    "rules.simulators.devices.explanation" : {
+      "comment" : "Why the folders of the rule simulators.devices are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulated devices and the data inside their apps. The command removes only those no runtime can run."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos simulados e os dados dos apps deles. O comando remove só os que nenhum runtime consegue executar."
+          }
+        }
+      }
+    },
+    "rules.simulators.runtimes.explanation" : {
+      "comment" : "Why the folders of the rule simulators.runtimes are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed simulator runtimes. Remove the ones you no longer test on; they can be downloaded again."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtimes de simulador instalados. Remova os que você não usa mais para testar; dá para baixar de novo."
+          }
+        }
+      }
+    },
+    "rules.unrecognized.explanation" : {
+      "comment" : "Explanation of a folder no rule knows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No rule recognizes this folder yet. Look inside before removing anything."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma regra reconhece esta pasta ainda. Olhe o conteúdo antes de remover algo."
+          }
+        }
+      }
+    },
+    "rules.user.documents.explanation" : {
+      "comment" : "Why the folders of the rule user.documents are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own files. Vassoura never offers them."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus próprios arquivos. O Vassoura nunca os oferece."
+          }
+        }
+      }
+    },
+    "rules.user.icloud.explanation" : {
+      "comment" : "Why the folders of the rule user.icloud are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synced with iCloud: removing it here removes it everywhere."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizado com o iCloud: remover aqui remove em todos os lugares."
+          }
+        }
+      }
+    },
+    "rules.user.keychains.explanation" : {
+      "comment" : "Why the folders of the rule user.keychains are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your passwords and keys. Vassoura never offers them."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas senhas e chaves. O Vassoura nunca as oferece."
+          }
+        }
+      }
+    },
+    "rules.user.mail.explanation" : {
+      "comment" : "Why the folders of the rule user.mail are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your mail. Vassoura never offers it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus e-mails. O Vassoura nunca os oferece."
+          }
+        }
+      }
+    },
+    "rules.user.pictures.explanation" : {
+      "comment" : "Why the folders of the rule user.pictures are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your photos. Vassoura never offers them."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suas fotos. O Vassoura nunca as oferece."
+          }
+        }
+      }
+    },
+    "rules.xcode.archives.explanation" : {
+      "comment" : "Why the folders of the rule xcode.archives are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Builds you archived, with the symbols needed to read their crash reports. They cannot be recreated."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Builds que você arquivou, com os símbolos necessários para ler os relatórios de falha. Não podem ser recriados."
+          }
+        }
+      }
+    },
+    "rules.xcode.derivedData.explanation" : {
+      "comment" : "Why the folders of the rule xcode.derived-data are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build output. Xcode recreates it on the next build."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivos de compilação. O Xcode os recria na próxima compilação."
+          }
+        }
+      }
+    },
+    "rules.xcode.deviceSupport.explanation" : {
+      "comment" : "Why the folders of the rule xcode.device-support are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debug symbols copied from your devices. Copied again the next time a device is connected."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Símbolos de depuração copiados dos seus dispositivos. São copiados de novo quando um dispositivo for conectado."
+          }
+        }
+      }
+    },
+    "rules.yarn.cache.explanation" : {
+      "comment" : "Why the folders of the rule yarn.cache are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded packages. Yarn fetches them again when needed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes baixados. O Yarn os busca de novo quando precisar."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

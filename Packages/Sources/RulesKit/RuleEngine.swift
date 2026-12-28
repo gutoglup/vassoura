@@ -31,6 +31,9 @@ struct RuleEngine: Sendable {
     }
   }
 
+  /// Where the explanations the rules name by key are.
+  static var textBundle: Bundle { .module }
+
   static func builtInRules() throws -> [Rule] {
     let files = Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []
     let ruleFiles = files.filter { $0.lastPathComponent.hasPrefix("rules-") }
@@ -72,7 +75,7 @@ struct RuleEngine: Sendable {
     return FolderVerdict(
       status: status(rule.risk),
       owner: localizedOwner(rule.owner),
-      explanation: String(localized: String.LocalizationValue(rule.explanation)),
+      explanation: String(localized: String.LocalizationValue(rule.explanation), bundle: Self.textBundle),
       command: rule.command,
       ruleID: rule.id,
       isUserData: isUserData
@@ -82,8 +85,8 @@ struct RuleEngine: Sendable {
   /// Most owners are product names. These two are words.
   private func localizedOwner(_ owner: String) -> String {
     switch owner {
-    case "You": String(localized: "You")
-    case "Photos": String(localized: "Photos")
+    case "You": String(localized: .rulesOwnerYou)
+    case "Photos": String(localized: .rulesOwnerPhotos)
     default: owner
     }
   }

@@ -9,7 +9,7 @@
       "paths": [
         "~/Library/Developer/Xcode/DerivedData"
       ],
-      "explanation": "Build output. Xcode recreates it on the next build.",
+      "explanation": "rules.xcode.derivedData.explanation",
       "examples": {
         "matching": [
           "~/Library/Developer/Xcode/DerivedData",
@@ -29,7 +29,7 @@
       "paths": [
         "~/Library/Developer/Xcode/iOS DeviceSupport"
       ],
-      "explanation": "Debug symbols copied from your devices. Copied again the next time a device is connected.",
+      "explanation": "rules.xcode.deviceSupport.explanation",
       "examples": {
         "matching": [
           "~/Library/Developer/Xcode/iOS DeviceSupport/iPhone 27.0"
@@ -47,7 +47,7 @@
       "paths": [
         "~/Library/Developer/Xcode/Archives"
       ],
-      "explanation": "Builds you archived, with the symbols needed to read their crash reports. They cannot be recreated.",
+      "explanation": "rules.xcode.archives.explanation",
       "examples": {
         "matching": [
           "~/Library/Developer/Xcode/Archives/2026-12-22"
@@ -65,7 +65,7 @@
       "paths": [
         "~/Library/Developer/CoreSimulator/Caches"
       ],
-      "explanation": "Simulator caches. Rebuilt when a simulator starts.",
+      "explanation": "rules.simulators.caches.explanation",
       "examples": {
         "matching": [
           "~/Library/Developer/CoreSimulator/Caches/dyld"
@@ -83,7 +83,7 @@
       "paths": [
         "~/Library/Developer/CoreSimulator/Devices"
       ],
-      "explanation": "Simulated devices and the data inside their apps. The command removes only those no runtime can run.",
+      "explanation": "rules.simulators.devices.explanation",
       "command": "xcrun simctl delete unavailable",
       "examples": {
         "matching": [
@@ -103,7 +103,7 @@
         "/Library/Developer/CoreSimulator/Volumes",
         "/Library/Developer/CoreSimulator/Images"
       ],
-      "explanation": "Installed simulator runtimes. Remove the ones you no longer test on; they can be downloaded again.",
+      "explanation": "rules.simulators.runtimes.explanation",
       "command": "xcrun simctl runtime delete <identifier>",
       "examples": {
         "matching": [

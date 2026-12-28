@@ -52,28 +52,24 @@ public struct NodeProject: Equatable, Sendable {
     let reason: String
     switch changes {
     case .uncommitted:
-      (status, reason) = (.review, String(localized: "The project has uncommitted changes, so it is never suggested."))
+      (status, reason) = (.review, String(localized: .rulesNodeProjectUncommitted))
     case .notTracked:
-      (status, reason) = (.review, String(localized: """
-        Git doesn't track this project, so its changes can't be checked.
-        """))
+      (status, reason) = (.review, String(localized: .rulesNodeProjectNotTracked))
     case .unknown:
-      (status, reason) = (.review, String(localized: "Vassoura couldn't check this project for uncommitted changes."))
+      (status, reason) = (.review, String(localized: .rulesNodeProjectUnknownChanges))
     case .none where lastActive == nil:
-      (status, reason) = (.review, String(localized: "Vassoura couldn't read the whole project."))
+      (status, reason) = (.review, String(localized: .rulesNodeProjectUnreadable))
     case .none where !isQuiet:
-      (status, reason) = (.review, String(localized: "The project was active in the last 30 days."))
+      (status, reason) = (.review, String(localized: .rulesNodeProjectActive))
     case .none where packageManager == nil:
-      (status, reason) = (.review, String(localized: """
-        There is no lockfile, so reinstalling may bring different versions.
-        """))
+      (status, reason) = (.review, String(localized: .rulesNodeProjectNoLockfile))
     case .none:
-      (status, reason) = (.canSweep, String(localized: "The project is quiet and has nothing uncommitted."))
+      (status, reason) = (.canSweep, String(localized: .rulesNodeProjectQuiet))
     }
     return FolderVerdict(
       status: status,
       owner: packageManager?.rawValue ?? "Node.js",
-      explanation: String(localized: "Packages this project downloaded. Run \(install) to bring them back. \(reason)"),
+      explanation: String(localized: .rulesNodeProjectExplanation(command: install, reason: reason)),
       ruleID: "node_modules"
     )
   }

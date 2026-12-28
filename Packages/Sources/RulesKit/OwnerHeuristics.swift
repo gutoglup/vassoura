@@ -17,10 +17,8 @@ struct OwnerHeuristics: Sendable {
     var hinted = verdict
     hinted.owner = Self.nearestOwner(names, appName: owner)
     if let kind = names.lazy.compactMap({ Self.kinds[$0.lowercased()] }).first {
-      hinted.explanation = String(localized: """
-        No rule recognizes this folder, but its path suggests \(String(localized: String.LocalizationValue(kind))). \
-        Look inside before removing anything.
-        """)
+      let suggested = String(localized: String.LocalizationValue(kind), bundle: .module)
+      hinted.explanation = String(localized: .rulesPathHintExplanation(kind: suggested))
     }
     return hinted
   }
@@ -55,10 +53,10 @@ struct OwnerHeuristics: Sendable {
   ]
 
   private static let kinds = [
-    "caches": "a cache", "cache": "a cache",
-    "tmp": "temporary files", "temp": "temporary files",
-    "logs": "logs", "log": "logs",
-    "deriveddata": "Xcode build output",
+    "caches": "rules.kind.cache", "cache": "rules.kind.cache",
+    "tmp": "rules.kind.temporaryFiles", "temp": "rules.kind.temporaryFiles",
+    "logs": "rules.kind.logs", "log": "rules.kind.logs",
+    "deriveddata": "rules.kind.xcodeBuildOutput",
   ]
 
   /// `com.company.app`, also with what macOS and helpers add around it, as in

@@ -12,8 +12,8 @@ Packages/Sources/<module>/Resources/, with semantic keys only, used through the
 symbols Xcode generates from them.
 
 It checks four things:
-- every key the compiler found, and every key built at run time, is in
-  App/Localizable.xcstrings and translated;
+- every key the compiler found is in App/Localizable.xcstrings and translated,
+  and every key built at run time is in the catalog of RulesKit;
 - every semantic key has an English and a Portuguese value that take the same
   arguments, and a comment for translators;
 - no interface module keeps words in a literal the compiler did not take for
@@ -218,10 +218,18 @@ def check(derived_data, repository):
     keys, places = extracted(derived_data, repository)
     if not keys:
         sys.exit("No extracted strings. Build with SWIFT_EMIT_LOC_STRINGS=YES first.")
-    keys = {**keys, **runtime_keys(repository)}
     modules = package_catalogs(repository)
+    built = runtime_keys(repository)
+    # Once RulesKit has its own catalog, what it builds while running is read there.
+    rules = modules.get(repository / "Packages/Sources/RulesKit")
 
     problems, unused = [], []
+    if rules is None:
+        keys = {**keys, **built}
+    else:
+        for key, where in sorted(built.items()):
+            if key not in rules[1]:
+                problems.append(f"{where}: not in the catalog of RulesKit: {key!r}")
     for key, where in sorted(keys.items()):
         if key in catalog:
             # A semantic key is checked with the rest of its catalog, below.
@@ -250,7 +258,8 @@ def check(derived_data, repository):
                 problems.append(f"{where}: not a semantic key: {key!r}")
                 continue
             problems += [f"{where}: {text}" for text in entry_problems(key, entry)]
-            if not re.search(rf"\.{symbol(key)}\b", code):
+            used_by_name = rules is not None and file == rules[0] and key in built
+            if not used_by_name and not re.search(rf"\.{symbol(key)}\b", code):
                 unused.append(key)
 
     for where, text in hidden(places, repository):

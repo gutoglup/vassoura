@@ -10,7 +10,7 @@
         "~/Documents",
         "~/Desktop"
       ],
-      "explanation": "Your own files. Vassoura never offers them.",
+      "explanation": "rules.user.documents.explanation",
       "examples": {
         "matching": [
           "~/Documents",
@@ -31,7 +31,7 @@
       "paths": [
         "~/Pictures"
       ],
-      "explanation": "Your photos. Vassoura never offers them.",
+      "explanation": "rules.user.pictures.explanation",
       "examples": {
         "matching": [
           "~/Pictures/Library.photoslibrary"
@@ -49,7 +49,7 @@
       "paths": [
         "~/Library/Mail"
       ],
-      "explanation": "Your mail. Vassoura never offers it.",
+      "explanation": "rules.user.mail.explanation",
       "examples": {
         "matching": [
           "~/Library/Mail/V10"
@@ -67,7 +67,7 @@
       "paths": [
         "~/Library/Keychains"
       ],
-      "explanation": "Your passwords and keys. Vassoura never offers them.",
+      "explanation": "rules.user.keychains.explanation",
       "examples": {
         "matching": [
           "~/Library/Keychains"
@@ -85,7 +85,7 @@
       "paths": [
         "~/Library/Mobile Documents"
       ],
-      "explanation": "Synced with iCloud: removing it here removes it everywhere.",
+      "explanation": "rules.user.icloud.explanation",
       "examples": {
         "matching": [
           "~/Library/Mobile Documents/com~apple~CloudDocs"

@@ -28,14 +28,17 @@ struct OwnerHeuristicsTests {
   }
 
   @Test(arguments: [
-    ("/Users/someone/project/Caches", "a cache"),
-    ("/Users/someone/project/tmp/build", "temporary files"),
-    ("/Users/someone/project/Logs", "logs"),
-    ("/Users/someone/project/DerivedData", "Xcode build output"),
-    ("/Users/someone/logs/cache", "a cache"),
+    ("/Users/someone/project/Caches", LocalizedStringResource.rulesKindCache),
+    ("/Users/someone/project/tmp/build", .rulesKindTemporaryFiles),
+    ("/Users/someone/project/Logs", .rulesKindLogs),
+    ("/Users/someone/project/DerivedData", .rulesKindXcodeBuildOutput),
+    ("/Users/someone/logs/cache", .rulesKindCache),
   ])
-  func readsTheKindFromTheNearestName(path: String, kind: String) {
-    #expect(hint(path).explanation.contains("suggests \(kind)."))
+  func readsTheKindFromTheNearestName(path: String, kind: LocalizedStringResource) {
+    let expected = String(localized: .rulesPathHintExplanation(kind: String(localized: kind)))
+    #expect(hint(path).explanation == expected)
+    // A lookup that fails shows the key.
+    #expect(!expected.contains("rules."))
   }
 
   @Test func saysNothingMoreAboutAPlainName() {
