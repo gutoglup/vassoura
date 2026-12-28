@@ -562,23 +562,6 @@
         }
       }
     },
-    "%@ · used %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · used %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · usada %2$@"
-          }
-        }
-      }
-    },
     "%@, %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1565,23 +1548,6 @@
         }
       }
     },
-    "Can sweep" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Can sweep"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pode limpar"
-          }
-        }
-      }
-    },
     "Cancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2054,23 +2020,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conexão"
-          }
-        }
-      }
-    },
-    "Copied" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copied"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiado"
           }
         }
       }
@@ -5118,23 +5067,6 @@
         }
       }
     },
-    "Protected" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protected"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protegida"
-          }
-        }
-      }
-    },
     "Provider" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5318,23 +5250,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar no Finder"
-          }
-        }
-      }
-    },
-    "Review" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Review"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Revisar"
           }
         }
       }
@@ -6134,23 +6049,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamanho"
-          }
-        }
-      }
-    },
-    "Size unknown" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Size unknown"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tamanho desconhecido"
           }
         }
       }

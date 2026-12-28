@@ -11,9 +11,9 @@ public enum SweepStatus: String, CaseIterable, Sendable {
 
   public var title: String {
     switch self {
-    case .canSweep: String(localized: "Can sweep")
-    case .review: String(localized: "Review")
-    case .protected: String(localized: "Protected")
+    case .canSweep: String(localized: .sweepStatusCanSweep)
+    case .review: String(localized: .sweepStatusReview)
+    case .protected: String(localized: .sweepStatusProtected)
     }
   }
 
