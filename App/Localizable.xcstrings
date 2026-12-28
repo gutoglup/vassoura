@@ -120,23 +120,6 @@
         }
       }
     },
-    "%@ can be swept." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ can be swept."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ podem ser limpos."
-          }
-        }
-      }
-    },
     "%@ could be swept" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -184,23 +167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ livres de %@"
-          }
-        }
-      }
-    },
-    "%@ free, below your %lld GB limit." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ free, below your %lld GB limit."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ livres, abaixo do seu limite de %2$lld GB."
           }
         }
       }
@@ -2411,23 +2377,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edição de download direto"
-          }
-        }
-      }
-    },
-    "Disk space is low" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disk space is low"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pouco espaço em disco"
           }
         }
       }
@@ -5254,23 +5203,6 @@
         }
       }
     },
-    "Remind Me Later" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remind Me Later"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lembrar Mais Tarde"
-          }
-        }
-      }
-    },
     "Remove Access" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7579,23 +7511,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Relatório Semanal"
-          }
-        }
-      }
-    },
-    "Weekly report" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weekly report"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Relatório semanal"
           }
         }
       }
