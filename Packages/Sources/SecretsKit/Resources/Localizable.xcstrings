@@ -1,0 +1,96 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "secrets.keyTest.refusedKey" : {
+      "comment" : "Result of testing an AI key: the provider did not accept it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider refused this key. Check that it is complete and still active."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O provedor recusou esta chave. Confira se ela está completa e ainda ativa."
+          }
+        }
+      }
+    },
+    "secrets.keyTest.unexpectedAnswer" : {
+      "comment" : "Result of testing an AI connection. The argument is the HTTP status code.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server answered with an error (%(status)lld). Try again later."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O servidor respondeu com um erro (%(status)lld). Tente mais tarde."
+          }
+        }
+      }
+    },
+    "secrets.keyTest.unknownModel" : {
+      "comment" : "Result of testing an AI connection: the model name is not known to the server.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server doesn't have a model with this name. Choose one from the list."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O servidor não tem um modelo com este nome. Escolha um da lista."
+          }
+        }
+      }
+    },
+    "secrets.keyTest.unreachable" : {
+      "comment" : "Result of testing an AI connection: no answer from the server.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server did not answer. Check the address and that the server is running."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O servidor não respondeu. Confira o endereço e se o servidor está rodando."
+          }
+        }
+      }
+    },
+    "secrets.keychain.failed" : {
+      "comment" : "Error saving or reading a key. Keychain is the macOS password store. The argument is the system's error code.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Keychain could not be used (error %(status)d)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível usar as Chaves (erro %(status)d)."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
