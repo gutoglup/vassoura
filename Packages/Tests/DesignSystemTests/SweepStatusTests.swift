@@ -6,6 +6,8 @@ struct SweepStatusTests {
   @Test func everyStatusHasATitleAndAnIcon() {
     for status in SweepStatus.allCases {
       #expect(!status.title.isEmpty)
+      // A lookup that fails shows the key.
+      #expect(!status.title.hasPrefix("sweepStatus."))
       #expect(!status.systemImage.isEmpty)
     }
   }

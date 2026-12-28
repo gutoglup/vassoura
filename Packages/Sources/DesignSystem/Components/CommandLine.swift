@@ -39,10 +39,10 @@ public struct CommandLine: View {
             .frame(width: Spacing.large)
         }
         .buttonStyle(.borderless)
-        .help("Copy Command")
-        .accessibilityLabel("Copy Command")
+        .help(Text(.commandLineCopyButton))
+        .accessibilityLabel(Text(.commandLineCopyButton))
         if isCopied {
-          Text("Copied").detailStyle()
+          Text(.commandLineCopied).detailStyle()
         }
       }
       if let note {
