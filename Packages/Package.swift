@@ -128,7 +128,8 @@ let package = Package(
         "SecretsKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
-      ]
+      ],
+      resources: [.process("Resources")]
     ),
     .testTarget(
       name: "ClassifierKitTests",
