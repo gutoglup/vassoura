@@ -179,15 +179,13 @@ extension AIClient: DependencyKey {
 
   private static func words(for error: ClassifierError) -> String {
     switch error {
-    case .noProvider: String(localized: "No provider is chosen.")
-    case .providerUnavailable: String(localized: """
-      The provider isn't ready. Check the address, the model and the settings.
-      """)
-    case .noAnswer: String(localized: "The provider gave no answer for this folder.")
-    case .requestLimitReached: String(localized: "This scan already made all the requests you allow.")
-    case .insecureAddress: String(localized: "A key is only sent to another computer over https.")
-    case .noRecordedAnswer: String(localized: "There is no answer for this folder.")
-    case .missingKey: String(localized: "Save an API key first.")
+    case .noProvider: String(localized: .aiErrorNoProvider)
+    case .providerUnavailable: String(localized: .aiErrorProviderUnavailable)
+    case .noAnswer: String(localized: .aiErrorNoAnswer)
+    case .requestLimitReached: String(localized: .aiErrorRequestLimitReached)
+    case .insecureAddress: String(localized: .aiErrorInsecureAddress)
+    case .noRecordedAnswer: String(localized: .aiErrorNoRecordedAnswer)
+    case .missingKey: String(localized: .aiErrorMissingKey)
     }
   }
 
@@ -197,7 +195,7 @@ extension AIClient: DependencyKey {
     case let error as ClassifierError: words(for: error)
     case let error as KeyTestFailure: error.localizedDescription
     case let error as SecretsError: error.localizedDescription
-    default: String(localized: "The request could not be completed.")
+    default: String(localized: .aiErrorRequestFailed)
     }
   }
 }
