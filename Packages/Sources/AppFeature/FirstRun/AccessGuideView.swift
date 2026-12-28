@@ -16,23 +16,20 @@ struct AccessGuideView: View {
           .frame(width: 115, height: 92, alignment: .bottom)
           .clipped()
         VStack(alignment: .leading, spacing: Spacing.small) {
-          Text("Turn on Full Disk Access")
+          Text(.firstRunAccessTitle)
             .font(.title2.bold())
-          Text("""
-            This lets Vassoura measure every folder. It still removes nothing without your review, \
-            and you can turn it off at any time.
-            """)
+          Text(.firstRunAccessDetail)
             .foregroundStyle(Palette.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
         }
       }
       HStack(alignment: .top, spacing: Spacing.large) {
         step(
-          String(localized: "1. Open the setting"),
-          String(localized: "In Privacy & Security, choose Full Disk Access.")
+          String(localized: .firstRunAccessStepOpenTitle),
+          String(localized: .firstRunAccessStepOpenDetail)
         ) {
           row()
-          Text("Full Disk Access")
+          Text(.firstRunAccessStepOpenButton)
             .font(Typography.rowDetail.bold())
             .foregroundStyle(.white)
             .padding(.horizontal, Spacing.small)
@@ -41,8 +38,8 @@ struct AccessGuideView: View {
           row()
         }
         step(
-          String(localized: "2. Turn on Vassoura"),
-          String(localized: "macOS asks for your password or Touch ID.")
+          String(localized: .firstRunAccessStepEnableTitle),
+          String(localized: .firstRunAccessStepEnableDetail)
         ) {
           row(toggle: true)
           HStack(spacing: Spacing.small) {
@@ -56,8 +53,8 @@ struct AccessGuideView: View {
           row(toggle: true)
         }
         step(
-          String(localized: "Not in the list?"),
-          String(localized: "Click +, choose Vassoura in Applications, then turn it on.")
+          String(localized: .firstRunAccessStepMissingTitle),
+          String(localized: .firstRunAccessStepMissingDetail)
         ) {
           row(toggle: true)
           row(toggle: true)
@@ -69,12 +66,12 @@ struct AccessGuideView: View {
         }
       }
       HStack {
-        Text("macOS may ask to quit and reopen Vassoura.")
+        Text(.firstRunAccessStepReopenDetail)
           .detailStyle()
         Spacer()
-        Button("Not Now", action: notNow)
+        Button(.firstRunAccessLaterButton, action: notNow)
           .keyboardShortcut(.cancelAction)
-        Button("Open System Settings", action: openSettings)
+        Button(.firstRunAccessOpenSettingsButton, action: openSettings)
           .primaryButton()
       }
     }

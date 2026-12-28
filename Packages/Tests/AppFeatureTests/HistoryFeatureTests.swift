@@ -109,7 +109,11 @@ struct HistoryFeatureTests {
     #expect(!text.contains("fake-home"))
 
     await store.send(.cleanupsIncluded(false))
-    #expect(store.state.export?.text.contains("## Cleanups") == false)
+    #expect(store.state.export?.text.contains(heading(.historyReportCleanupsTitle)) == false)
+  }
+
+  private func heading(_ title: LocalizedStringResource) -> String {
+    "## " + String(localized: title)
   }
 
   /// A key is kept only in the Keychain, and a report is something people send around.
@@ -133,7 +137,8 @@ struct HistoryFeatureTests {
     await store.send(.exportTapped)
     await store.receive(\.exportCompared)
     let text = store.state.export?.text ?? ""
-    #expect(["## Cleanups", "## Scans", "## What grew"].allSatisfy(text.contains))
+    let sections = [.historyReportCleanupsTitle, .historyReportScansTitle, .historyReportGrewTitle].map(heading)
+    #expect(sections.allSatisfy(text.contains))
     #expect(!text.contains(key))
     #expect(reads.value == 0)
   }

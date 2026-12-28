@@ -30,11 +30,11 @@ enum MenuBarIcon {
       return true
     }
     image.isTemplate = true
-    image.accessibilityDescription = ["Vassoura", free.map { String(localized: """
-      \($0) free
-      """) }, isLow ? String(localized: """
-      below your limit
-      """) : nil]
+    image.accessibilityDescription = [
+      "Vassoura",
+      free.map { String(localized: .menuBarIconFree(size: $0)) },
+      isLow ? String(localized: .menuBarIconBelowLimit) : nil
+    ]
       .compactMap { $0 }
       .joined(separator: ", ")
     return image

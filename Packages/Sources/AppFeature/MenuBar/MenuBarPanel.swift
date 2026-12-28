@@ -14,28 +14,33 @@ struct MenuBarPanel: View {
   var settings: () -> Void = {}
   var quit: () -> Void = {}
 
+  private var sweepable: String {
+    sweepableBytes?.formatted(.byteCount(style: .file)) ?? String(localized: .menuBarPanelSweepableSearching)
+  }
+
+  private var free: String {
+    guard let freeBytes else { return String(localized: .menuBarPanelFreeUnknown) }
+    return String(localized: .menuBarIconFree(size: freeBytes.formatted(.byteCount(style: .file))))
+  }
+
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       VStack(alignment: .leading, spacing: Spacing.xSmall) {
-        Text(freeBytes.map { String(localized: """
-          \($0.formatted(.byteCount(style: .file))) free
-          """) } ?? String(localized: """
-          Free space unknown
-          """))
+        Text(free)
           .font(Typography.headline)
         Text(scanned)
           .detailStyle()
       }
       if isLow {
-        Label("Below your \(limitGB) GB limit", systemImage: "exclamationmark.circle.fill")
+        Label(.menuBarPanelFreeBelowLimit(limit: limitGB), systemImage: "exclamationmark.circle.fill")
           .font(Typography.rowTitle)
           .foregroundStyle(Palette.review)
       }
       if scannedAt != nil {
         HStack {
-          Text("Can be swept")
+          Text(.menuBarPanelSweepableLabel)
           Spacer()
-          Text(sweepableBytes?.formatted(.byteCount(style: .file)) ?? String(localized: "Looking…"))
+          Text(sweepable)
             .font(Typography.size)
         }
         .accessibilityElement(children: .combine)
@@ -43,11 +48,11 @@ struct MenuBarPanel: View {
       Text(cleanup)
         .detailStyle()
       Divider()
-      item(String(localized: "Open Vassoura"), action: open)
-      item(String(localized: "Settings…"), shortcut: "⌘,", action: settings)
+      item(String(localized: .menuBarPanelOpenButton), action: open)
+      item(String(localized: .menuBarPanelSettingsButton), shortcut: "⌘,", action: settings)
         .keyboardShortcut(",")
       Divider()
-      item(String(localized: "Quit Vassoura"), shortcut: "⌘Q", action: quit)
+      item(String(localized: .menuBarPanelQuitButton), shortcut: "⌘Q", action: quit)
         .keyboardShortcut("q")
     }
     .padding(Spacing.large)
@@ -55,15 +60,15 @@ struct MenuBarPanel: View {
   }
 
   private var cleanup: String {
-    guard let nextCleanup else { return String(localized: "Automatic cleanup is off") }
+    guard let nextCleanup else { return String(localized: .menuBarPanelAutomationOff) }
     let when = nextCleanup.formatted(.dateTime.weekday(.abbreviated).hour().minute())
-    return String(localized: "Next cleanup: \(when)")
+    return String(localized: .menuBarPanelAutomationNext(date: when))
   }
 
   private var scanned: String {
-    if isScanning { return String(localized: "Scanning…") }
-    guard let scannedAt else { return String(localized: "Not scanned yet") }
-    return String(localized: "Scanned \(scannedAt.formatted(RelativeDate.style))")
+    if isScanning { return String(localized: .menuBarPanelScanInProgress) }
+    guard let scannedAt else { return String(localized: .menuBarPanelScanNever) }
+    return String(localized: .menuBarPanelScanDate(date: scannedAt.formatted(RelativeDate.style)))
   }
 
   private func item(_ title: String, shortcut: String = "", action: @escaping () -> Void) -> some View {

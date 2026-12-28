@@ -41,38 +41,38 @@ struct WelcomeView: View {
     VStack(spacing: 0) {
       BroomView(.idle, size: metrics.broom, held: isBroomHeld)
         .padding(.bottom, metrics.afterBroom)
-      Text("See what takes up space on your Mac")
+      Text(.firstRunWelcomeTitle)
         .font(metrics.title)
         .multilineTextAlignment(.center)
         .padding(.bottom, metrics.section)
       VStack(alignment: .leading, spacing: metrics.row) {
         point(
-          "folder", String(localized: "Finds the biggest folders"),
-          String(localized: "Reads your home folder and sorts it by size.")
+          "folder", String(localized: .firstRunWelcomeFindTitle),
+          String(localized: .firstRunWelcomeFindDetail)
         )
         point(
-          "checkmark.circle.fill", String(localized: "Points out what can be swept"),
-          String(localized: "Caches, build folders, old node_modules.")
+          "checkmark.circle.fill", String(localized: .firstRunWelcomeSweepTitle),
+          String(localized: .firstRunWelcomeSweepDetail)
         )
         point(
-          "lock.fill", String(localized: "Leaves the decision to you"),
-          String(localized: "Nothing is removed without your review.")
+          "lock.fill", String(localized: .firstRunWelcomeDecideTitle),
+          String(localized: .firstRunWelcomeDecideDetail)
         )
       }
       .padding(.bottom, metrics.section)
       if scanFailed {
-        Text("The scan could not finish.")
+        Text(.firstRunWelcomeScanFailed)
           .foregroundStyle(Palette.review)
           .padding(.bottom, Spacing.small)
       }
-      Button("Scan Home Folder", action: scan)
+      Button(.firstRunWelcomeScanButton, action: scan)
         .primaryButton()
         .controlSize(.large)
         .padding(.bottom, Spacing.small)
-      Button("Set Up AI (Optional)", action: setUpAI)
+      Button(.firstRunWelcomeAiButton, action: setUpAI)
         .buttonStyle(.link)
         .padding(.bottom, metrics.footnote)
-      Text("macOS may ask for access to some folders after you start.")
+      Text(.firstRunWelcomeAccessDetail)
         .detailStyle()
     }
     .padding(Spacing.large)

@@ -61,8 +61,8 @@ public struct WeeklyReportRootView: View {
       Divider()
       BottomBar {
         Spacer()
-        SettingsLink { Text("Automation Settings…") }
-        Button("Open History") {
+        SettingsLink { Text(.reportAutomationSettingsButton) }
+        Button(.reportOpenHistoryButton) {
           Stores.app.send(.sectionSelected(.history))
           openWindow(id: mainWindowID)
         }
@@ -80,21 +80,21 @@ struct WeeklyReportView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.large) {
       header
-      Text("What was removed").font(.headline)
+      Text(.reportRemovedTitle).font(.headline)
       if report.nights.isEmpty {
-        Text("Nothing was removed automatically this week.").detailStyle()
+        Text(.reportRemovedEmpty).detailStyle()
       }
       ForEach(report.nights, id: \.date) { night($0) }
-      Text("Space used, against your limits").font(.headline)
+      Text(.reportUsedTitle).font(.headline)
       if let latest = report.latest {
         ForEach(AutomationPolicy.Category.allCases) { category in
           usage(category, latest.used[category.rawValue] ?? 0)
         }
         if let bytes = latest.simulatorBytes {
-          LabeledContent("Simulators, never automated", value: size(bytes))
+          LabeledContent(.reportSimulatorsLabel, value: size(bytes))
         }
       } else {
-        Text("Measured at the next scheduled cleanup.").detailStyle()
+        Text(.reportUsedPending).detailStyle()
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -102,8 +102,8 @@ struct WeeklyReportView: View {
 
   private var header: some View {
     VStack(alignment: .leading, spacing: Spacing.xSmall) {
-      Text(String(localized: "\(day(report.start)) to \(day(report.end))")).detailStyle()
-      Text("\(size(report.freedBytes)) freed automatically").font(.largeTitle.bold())
+      Text(String(localized: .reportHeaderPeriod(start: day(report.start), end: day(report.end)))).detailStyle()
+      Text(.reportHeaderFreed(size: size(report.freedBytes))).font(.largeTitle.bold())
       Text(note).detailStyle()
     }
   }
@@ -111,12 +111,10 @@ struct WeeklyReportView: View {
   private var note: String {
     var parts: [String] = []
     if report.trashedBytes > 0 { let trashed = size(report.trashedBytes)
-      parts.append(String(localized: "Another \(trashed) is in the Trash.")) }
+      parts.append(String(localized: .reportHeaderTrashed(size: trashed))) }
     if report.skippedNights > 0 {
       parts.append(
-        report.skippedNights == 1
-          ? String(localized: "One night was skipped.")
-          : String(localized: "\(report.skippedNights) nights were skipped.")
+        String(localized: .reportNightSkippedCount(count: report.skippedNights))
       )
     }
     return parts.joined(separator: " ")
@@ -128,14 +126,14 @@ struct WeeklyReportView: View {
         .frame(minWidth: 120, alignment: .leading)
       VStack(alignment: .leading, spacing: Spacing.xSmall) {
         if run.skippedForRunner {
-          Label("Skipped. A runner job was in progress.", systemImage: "pause.circle")
+          Label(.reportNightSkippedRunner, systemImage: "pause.circle")
         }
         ForEach(Array(run.removals.enumerated()), id: \.offset) { _, removal in
           HStack {
             Text(removal.name)
             Spacer()
             Label(
-              removal.command ?? String(localized: "Moved to Trash"),
+              removal.command ?? String(localized: .reportRemovedTrashed),
               systemImage: removal.command == nil ? "trash" : "terminal"
             )
               .foregroundStyle(.secondary)
@@ -151,7 +149,9 @@ struct WeeklyReportView: View {
     return HStack {
       Text(category.title).frame(width: 160, alignment: .leading)
       ProgressView(value: min(Double(bytes) / (Double(limit) * 1_000_000_000), 1))
-      Text("\(size(bytes)) of \(limit) GB").monospacedDigit().frame(width: 140, alignment: .trailing)
+      Text(.reportUsedOfLimit(used: size(bytes), limit: limit))
+        .monospacedDigit()
+        .frame(width: 140, alignment: .trailing)
     }
   }
 

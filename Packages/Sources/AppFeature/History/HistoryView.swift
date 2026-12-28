@@ -34,18 +34,18 @@ struct HistoryView: View {
   private var empty: some View {
     ContentUnavailableView {
       if store.readFailed {
-        Label("The history can't be read", systemImage: "clock.arrow.circlepath")
+        Label(.historyErrorTitle, systemImage: "clock.arrow.circlepath")
       } else {
-        BroomLabel(Text("No history yet"))
+        BroomLabel(Text(.historyEmptyTitle))
       }
     } description: {
       Text(
         store.readFailed
-          ? "The files were left as they are."
-          : "Every scan and cleanup is recorded here, so you can see what grew and what was removed."
+          ? .historyErrorDetail
+          : .historyEmptyDetail
       )
     } actions: {
-      Button("Scan Home Folder") { store.send(.scanTapped) }
+      Button(.historyEmptyScanButton) { store.send(.scanTapped) }
         .primaryButton()
     }
   }
@@ -53,17 +53,17 @@ struct HistoryView: View {
   private var timeline: some View {
     VStack(spacing: 0) {
       HStack {
-        Heading(String(localized: "History"), subtitle: summary)
+        Heading(String(localized: .historyHeaderTitle), subtitle: summary)
         Spacer()
-        Button("Export Report…") { store.send(.exportTapped) }
-        Button("Compare Scans") { store.send(.compareTapped) }
+        Button(.historyExportButton) { store.send(.exportTapped) }
+        Button(.historyCompareButton) { store.send(.compareTapped) }
           .primaryButton()
           .disabled(!store.canCompare)
       }
       .padding(Spacing.large)
       Divider()
       if store.readFailed {
-        Text("Part of the history can't be read, so this list is incomplete.")
+        Text(.historyPartialDetail)
           .detailStyle()
           .padding(Spacing.medium)
       }
@@ -89,8 +89,8 @@ struct HistoryView: View {
     let scans = store.scans.count
     let cleanups = store.entries.count - scans
     let since = store.entries.last.map { $0.date.formatted(.dateTime.month(.wide).day()) } ?? ""
-    let scanned = scans == 1 ? String(localized: "1 scan") : String(localized: "\(scans) scans")
-    let cleaned = cleanups == 1 ? String(localized: "1 cleanup") : String(localized: "\(cleanups) cleanups")
-    return String(localized: "\(scanned) and \(cleaned) since \(since)")
+    let scanned = String(localized: .historyHeaderScansCount(count: scans))
+    let cleaned = String(localized: .historyHeaderCleanupsCount(count: cleanups))
+    return String(localized: .historyHeaderSummary(scans: scanned, cleanups: cleaned, date: since))
   }
 }
