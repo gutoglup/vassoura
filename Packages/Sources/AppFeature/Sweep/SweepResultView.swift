@@ -15,32 +15,32 @@ struct SweepResultView: View {
         } else {
           BroomView(.idle, size: 120, held: true)
         }
-        Text("\(run.cleaned.count) of \(itemCount(run.reports.count + run.notStarted)) cleaned")
+        Text(.sweepResultTitle(cleaned: run.cleaned.count, items: itemCount(run.reports.count + run.notStarted)))
           .font(Typography.headline)
         Text(freed)
           .foregroundStyle(Palette.secondaryText)
         if run.notStarted > 0 {
-          Text("Stopped. \(itemCount(run.notStarted)) left untouched.")
+          Text(.sweepResultStopped(items: itemCount(run.notStarted)))
         }
         ForEach(run.failed) { report in
           NoticeRow(
-            title: String(localized: """
-              \(report.planned.item.name) wasn't cleaned, \(size(report.planned.item.sizeInBytes))
-              """),
+            title: String(localized: .sweepResultFailed(
+              folder: report.planned.item.name, size: size(report.planned.item.sizeInBytes)
+            )),
             message: report.outcome.refusal?.message ?? "",
             systemImage: "exclamationmark.triangle"
           ) {
-            Button("Try Again") { store.send(.retryTapped(report.id)) }
+            Button(.sweepResultRetryButton) { store.send(.retryTapped(report.id)) }
           }
           .padding(Spacing.medium)
           .background(Palette.rowBackground, in: RoundedRectangle(cornerRadius: Spacing.small))
         }
-        summary(.trash, String(localized: "moved to the Trash"), "trash")
-        summary(.officialCommand, String(localized: "cleaned by official commands"), "terminal")
-        summary(.deletePermanently, String(localized: "deleted permanently"), "xmark.bin")
+        summary(.trash, String(localized: .sweepResultTrashed), "trash")
+        summary(.officialCommand, String(localized: .sweepResultCommands), "terminal")
+        summary(.deletePermanently, String(localized: .sweepResultDeleted), "xmark.bin")
         HStack {
-          if run.trashedBytes > 0 { Button("Open Trash") { store.send(.openTrashTapped) } }
-          Button("Done") { store.send(.doneTapped) }
+          if run.trashedBytes > 0 { Button(.sweepResultOpenTrashButton) { store.send(.openTrashTapped) } }
+          Button(.sweepResultDoneButton) { store.send(.doneTapped) }
             .primaryButton()
         }
       }
@@ -52,9 +52,9 @@ struct SweepResultView: View {
   }
 
   private var freed: String {
-    let now = String(localized: "\(size(run.freedBytes)) freed.")
+    let now = String(localized: .sweepResultFreed(size: size(run.freedBytes)))
     guard run.trashedBytes > 0 else { return now }
-    return String(localized: "\(now) Emptying the Trash frees another \(size(run.trashedBytes)).")
+    return String(localized: .sweepResultFreedAndTrash(freed: now, size: size(run.trashedBytes)))
   }
 
   @ViewBuilder

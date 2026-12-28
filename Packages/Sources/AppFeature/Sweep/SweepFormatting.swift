@@ -4,9 +4,9 @@ import Foundation
 extension CleanMethod {
   var title: String {
     switch self {
-    case .trash: String(localized: "Move to Trash")
-    case .officialCommand: String(localized: "Official Command")
-    case .deletePermanently: String(localized: "Delete Permanently")
+    case .trash: String(localized: .sweepMethodTrash)
+    case .officialCommand: String(localized: .sweepMethodOfficialCommand)
+    case .deletePermanently: String(localized: .sweepMethodDeletePermanently)
     }
   }
 }
@@ -22,5 +22,5 @@ func size(_ bytes: Int64) -> String {
 }
 
 func itemCount(_ count: Int) -> String {
-  count == 1 ? String(localized: "1 item") : String(localized: "\(count) items")
+  String(localized: .sweepItemsCount(count: count))
 }

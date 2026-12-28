@@ -9,8 +9,8 @@ struct SweepListView: View {
     let selected = store.selected
     VStack(spacing: 0) {
       Heading(
-        String(localized: "Selected: \(itemCount(selected.count)) · \(size(selected.total))"),
-        subtitle: String(localized: "Safe items start selected. Anything marked Review waits for you.")
+        String(localized: .sweepListSelected(items: itemCount(selected.count), size: size(selected.total))),
+        subtitle: String(localized: .sweepListSafeSelected)
       )
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(Spacing.large)
@@ -32,19 +32,19 @@ struct SweepListView: View {
             }
           } header: {
             VStack(alignment: .leading, spacing: Spacing.xSmall) {
-              Text("Only their own command cleans these")
-              Text("Run it in Terminal. Vassoura can't, and the Trash would take your data with it.")
+              Text(.sweepListCommandOnlyTitle)
+              Text(.sweepListCommandOnlyDetail)
                 .detailStyle()
             }
           }
         }
       }
       BottomBar {
-        Text("Nothing is removed until you confirm the review.")
+        Text(.sweepListConfirmNotice)
           .detailStyle()
         Spacer()
-        Button("Simulate") { store.send(.simulateTapped) }
-        Button("Review \(itemCount(selected.count))…") { store.send(.reviewTapped) }
+        Button(.sweepListSimulateButton) { store.send(.simulateTapped) }
+        Button(.sweepSimulationReviewButton(items: itemCount(selected.count))) { store.send(.reviewTapped) }
           .primaryButton()
       }
       .disabled(selected.isEmpty)

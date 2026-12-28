@@ -18,7 +18,7 @@ struct SweepGroupHeader: View {
         },
         isOn: \.self
       ) {
-        Text("Select all in \(group.title)")
+        Text(.sweepGroupSelectAllToggle(group: group.title))
       }
       .toggleStyle(.checkbox)
       .labelsHidden()
@@ -26,7 +26,7 @@ struct SweepGroupHeader: View {
       Text(group.title)
         .font(Typography.rowTitle)
         .foregroundStyle(Palette.primaryText)
-      Text("\(group.subtitle) · \(count) of \(group.items.count) selected")
+      Text(.sweepGroupSelection(size: group.subtitle, selected: count, total: group.items.count))
         .detailStyle()
       Spacer()
       SizeText(group.sizeInBytes)

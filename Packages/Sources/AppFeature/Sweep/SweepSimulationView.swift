@@ -14,11 +14,7 @@ struct SweepSimulationView: View {
         VStack(alignment: .leading, spacing: Spacing.xLarge) {
           HStack(spacing: Spacing.medium) {
             Image(systemName: "eye").font(.title2)
-            Heading(String(localized: """
-              Simulation
-              """), subtitle: String(localized: """
-              Nothing on your Mac was changed. This is what a real cleanup would do.
-              """))
+            Heading(String(localized: .sweepSimulationTitle), subtitle: String(localized: .sweepSimulationDetail))
             Spacer()
           }
           .padding(Spacing.large)
@@ -27,31 +23,27 @@ struct SweepSimulationView: View {
               .strokeBorder(Palette.secondaryText, style: StrokeStyle(lineWidth: 1, dash: [5]))
           )
           HStack(alignment: .top) {
-            StatFigure(String(localized: "Free now"), value: describe(now))
-            StatFigure(String(localized: "Free right after"), value: describe(after))
+            StatFigure(String(localized: .sweepSimulationFreeNow), value: describe(now))
+            StatFigure(String(localized: .sweepSimulationFreeAfter), value: describe(after))
             StatFigure(
-              String(localized: """
-                Free once the Trash is emptied
-                """), value: describe(after.map { $0 + items.using(.trash).total })
+              String(localized: .sweepSimulationFreeAfterEmptying),
+              value: describe(after.map { $0 + items.using(.trash).total })
             )
           }
           Divider()
           MethodList(
-            title: String(localized: """
-              Would delete permanently
-              """), note: String(localized: """
-              These couldn't be put back.
-              """),
+            title: String(localized: .sweepSimulationDeleteTitle),
+            note: String(localized: .sweepSimulationDeleteDetail),
             systemImage: "exclamationmark.triangle", method: .deletePermanently,
             items: items.using(.deletePermanently)
           )
           MethodList(
-            title: String(localized: "Would move to the Trash"), note: String(localized: "You could put these back."),
+            title: String(localized: .sweepSimulationTrashTitle), note: String(localized: .sweepSimulationTrashDetail),
             systemImage: "trash", method: .trash, items: items.using(.trash)
           )
           MethodList(
-            title: String(localized: "Would run official commands"),
-            note: String(localized: "Without the Trash. They may free less than the folder's size."),
+            title: String(localized: .sweepSimulationCommandsTitle),
+            note: String(localized: .sweepSimulationCommandsDetail),
             systemImage: "terminal", method: .officialCommand, items: items.using(.officialCommand)
           )
         }
@@ -59,8 +51,8 @@ struct SweepSimulationView: View {
       }
       BottomBar {
         Spacer()
-        Button("Back to List") { store.send(.backToListTapped) }
-        Button("Review \(itemCount(items.count))…") { store.send(.reviewTapped) }
+        Button(.sweepSimulationBackButton) { store.send(.backToListTapped) }
+        Button(.sweepSimulationReviewButton(items: itemCount(items.count))) { store.send(.reviewTapped) }
           .primaryButton()
           .disabled(items.isEmpty)
       }
@@ -68,6 +60,6 @@ struct SweepSimulationView: View {
   }
 
   private func describe(_ bytes: Int64?) -> String {
-    bytes.map(size) ?? String(localized: "Unknown")
+    bytes.map(size) ?? String(localized: .sweepSimulationFreeUnknown)
   }
 }

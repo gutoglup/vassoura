@@ -31,16 +31,16 @@ struct SweepRow: View {
         .fixedSize(horizontal: false, vertical: true)
         if app == nil, let command = item.commandToCopy {
           HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
-            Text("Or run \(command) in Terminal.")
+            Text(.sweepRowCommandAlternative(command: command))
               .detailStyle()
               .textSelection(.enabled)
-            Button("Copy Command") { store.send(.copyCommandTapped(command)) }
+            Button(.sweepRowCommandCopyButton) { store.send(.copyCommandTapped(command)) }
               .buttonStyle(.link)
               .font(Typography.rowDetail)
           }
         }
         if method == .deletePermanently {
-          Label("Skips the Trash. This can't be undone.", systemImage: "exclamationmark.triangle")
+          Label(.sweepReviewDeleteDetail, systemImage: "exclamationmark.triangle")
             .font(Typography.rowDetail)
             .foregroundStyle(Palette.destructive)
         }
@@ -49,10 +49,10 @@ struct SweepRow: View {
       StatusColumn(item.verdict.status == .canSweep ? .canSweep : .review)
       Group {
         if app != nil {
-          Button("Try Again") { store.send(.retryBlockedTapped(item.path)) }
+          Button(.sweepResultRetryButton) { store.send(.retryBlockedTapped(item.path)) }
         } else {
           Picker(
-            "Method for \(item.name)",
+            .sweepRowMethodLabel(name: item.name),
             selection: Binding(get: { method }, set: { store.send(.methodChosen(item.path, $0)) })
           ) {
             ForEach(item.methods, id: \.self) { Text($0.title).tag($0) }
@@ -69,9 +69,9 @@ struct SweepRow: View {
 
   private func explanation(_ method: CleanMethod) -> String {
     if let lastActive = item.project?.lastActive {
-      return String(localized: "Project last active \(lastActive.formatted(RelativeDate.style)), nothing uncommitted.")
+      return String(localized: .sweepRowProjectQuiet(date: lastActive.formatted(RelativeDate.style)))
     }
     guard method == .officialCommand, let command = item.command else { return item.verdict.explanation }
-    return String(localized: "\(item.verdict.explanation) Runs \(command.line).")
+    return String(localized: .sweepRowCommandRuns(detail: item.verdict.explanation, command: command.line))
   }
 }

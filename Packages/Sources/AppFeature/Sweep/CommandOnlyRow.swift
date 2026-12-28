@@ -23,7 +23,7 @@ struct CommandOnlyRow: View {
       StatusColumn(.review)
       Group {
         if let command = item.commandToCopy {
-          Button("Copy Command") { store.send(.copyCommandTapped(command)) }
+          Button(.sweepRowCommandCopyButton) { store.send(.copyCommandTapped(command)) }
         }
       }
       .frame(width: 170)
