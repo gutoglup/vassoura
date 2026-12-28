@@ -167,8 +167,9 @@ public struct SweepFeature {
 
   @CasePathable
   public enum Delegate: Equatable {
-    /// Something was removed, so the last scan is out of date.
-    case cleaned
+    /// Something was removed, so the last scan is out of date in `folders`, and
+    /// in the Trash when something was moved there.
+    case cleaned(folders: [Path], movedToTrash: Bool)
   }
 
   static let packageCaches: Set<String> = [
@@ -328,6 +329,9 @@ public struct SweepFeature {
       return clean(next)
     }
     state.phase = .result(run)
-    return run.cleaned.isEmpty ? .none : .send(.delegate(.cleaned))
+    guard !run.cleaned.isEmpty else { return .none }
+    // What failed may have been removed in part, so it is read again too.
+    let movedToTrash = run.cleaned.contains { $0.planned.method == .trash }
+    return .send(.delegate(.cleaned(folders: run.reports.map(\.id), movedToTrash: movedToTrash)))
   }
 }

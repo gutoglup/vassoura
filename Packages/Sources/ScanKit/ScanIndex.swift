@@ -230,7 +230,7 @@ actor ScanIndex {
     guard try database.integer("PRAGMA user_version") == Self.schemaVersion, try hasCursor(database) else {
       return nil
     }
-    return try database.rows("SELECT event_id, volume FROM sync") { row in
+    return try database.rows("SELECT event_id, volume FROM sync WHERE volume <> ''") { row in
       EventCursor(eventID: UInt64(bitPattern: row.integer(0)), volume: row.text(1))
     }.first
   }

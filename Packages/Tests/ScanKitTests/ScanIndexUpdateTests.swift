@@ -86,6 +86,85 @@ struct ScanIndexUpdateTests {
     #expect(try await index.load()?.unreadableCount == 1)
   }
 
+  /// Every file and folder below the temporary home.
+  private func listing() throws -> [String] {
+    try FileManager.default.subpathsOfDirectory(atPath: home.path(percentEncoded: false)).sorted()
+  }
+
+  private func refresh(_ cleaned: [[String]], trash: [String]? = [".Trash"]) async throws -> IndexUpdate {
+    try await index.refresh(cleaned: cleaned, trash: trash, at: later)
+  }
+
+  @Test func aCleanupIsReadFromTheCleanedFoldersAndTheTrash() async throws {
+    defer { cleanUp() }
+    try write("work/cache/a", 100_000)
+    try write("tool/store/kept", 10_000)
+    try write("tool/store/gone", 200_000)
+    try write(".Trash/old", 10_000)
+    try await save()
+
+    // What a cleanup does: one folder moved to the Trash, one emptied in part.
+    try FileManager.default.moveItem(
+      at: home.appending(path: "work/cache"), to: home.appending(path: ".Trash/cache")
+    )
+    try remove("tool/store/gone")
+
+    #expect(try await refresh([["work", "cache"], ["tool", "store"]]) == .changed)
+    try await expectMatchesAFullScan()
+    #expect(try await index.load()?.updatedAt == later)
+    #expect(try await index.cursor() == cursor)
+  }
+
+  @Test func theFirstItemInTheTrashIsFound() async throws {
+    defer { cleanUp() }
+    try write("work/cache/a", 100_000)
+    try await save()
+    try FileManager.default.createDirectory(at: home.appending(path: ".Trash"), withIntermediateDirectories: true)
+    try FileManager.default.moveItem(
+      at: home.appending(path: "work/cache"), to: home.appending(path: ".Trash/cache")
+    )
+
+    #expect(try await refresh([["work", "cache"]]) == .changed)
+    try await expectMatchesAFullScan()
+  }
+
+  /// As with only some folders granted: there is no history of changes.
+  @Test func aScanWithoutACursorIsRefreshedToo() async throws {
+    defer { cleanUp() }
+    try write("work/cache/a", 100_000)
+    try await index.save(try await scan(), finishedAt: scanned)
+    try remove("work/cache")
+
+    #expect(try await refresh([["work", "cache"]], trash: nil) == .changed)
+    try await expectMatchesAFullScan()
+    #expect(try await index.load()?.updatedAt == later)
+    #expect(try await index.cursor() == nil)
+  }
+
+  @Test func nothingElseIsReadAgain() async throws {
+    defer { cleanUp() }
+    try write("work/cache/a", 100_000)
+    try write("other/b", 100_000)
+    try await save()
+    let before = try await index.children(of: []).first { $0.name == "other" }?.totalBytes
+    try write("other/c", 500_000)
+
+    _ = try await refresh([["work", "cache"], ["never", "stored"]], trash: nil)
+    #expect(try await index.children(of: []).first { $0.name == "other" }?.totalBytes == before)
+  }
+
+  @Test func refreshingNeverDeletes() async throws {
+    defer { cleanUp() }
+    try write("work/cache/a", 100_000)
+    try write("work/b", 10_000)
+    try write(".Trash/old", 10_000)
+    try await save()
+    let before = try listing()
+
+    _ = try await refresh([["work", "cache"], ["work"], []])
+    #expect(try listing() == before)
+  }
+
   @Test func readsAgainOnlyTheFoldersThatChanged() async throws {
     defer { cleanUp() }
     try write("a/b/file", 10_000)

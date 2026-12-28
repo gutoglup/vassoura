@@ -139,13 +139,76 @@ struct AppFeatureScanIndexTests {
     }
   }
 
-  @Test func cleaningSomethingStartsANewScan() async {
+  /// `previous` after something was read again.
+  private var updated: IndexedScan {
+    IndexedScan(
+      root: previous.root, finishedAt: previous.finishedAt, totalBytes: 4, unreadableCount: 0, folders: [],
+      updatedAt: Date(timeIntervalSinceReferenceDate: 60)
+    )
+  }
+
+  private let cleaned = AppFeature.Action.sweep(.delegate(.cleaned(folders: [["a"]], movedToTrash: true)))
+
+  // No full scan and no cleaner: both are left unimplemented.
+  @Test func afterACleanupOnlyWhatWasCleanedIsReadAgain() async {
+    let asked = LockIsolated<[[[String]]]>([])
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = previous
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.scanIndex.refresh = { [updated] folders, trash, _ in
+        asked.withValue { $0.append(folders + [trash ?? []]) }
+        return .changed
+      }
+      $0.scanIndex.load = { [updated] in updated }
+      $0.scanIndex.cursor = { nil }
+      $0.date = .constant(.now)
+    }
+
+    await store.send(cleaned) {
+      $0.refresh = AppFeature.Refresh(folders: [["a"]], movedToTrash: true)
+    }
+    #expect(store.state.sweepActivity == .updating)
+    await store.receive(.indexUpdated(updated)) { $0.lastScan = updated }
+    await store.receive(.refreshFinished) { $0.refresh = nil }
+    #expect(asked.value == [[["a"], [".Trash"]]])
+  }
+
+  @Test func afterACleanupWhatElseChangedIsReadToo() async {
+    let changes = FileChanges(folders: [["b"]], cursor: EventCursor(eventID: 2, volume: "volume"))
+    let applied = LockIsolated<[FileChanges]>([])
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = previous
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.scanIndex.refresh = { _, _, _ in .unchanged }
+      $0.scanIndex.cursor = { EventCursor(eventID: 1, volume: "volume") }
+      $0.fileEvents.changes = { _, _ in changes }
+      $0.scanIndex.update = { changes, _ in
+        applied.withValue { $0.append(changes) }
+        return .unchanged
+      }
+      $0.date = .constant(.now)
+    }
+
+    await store.send(cleaned) {
+      $0.refresh = AppFeature.Refresh(folders: [["a"]], movedToTrash: true)
+    }
+    await store.receive(.refreshFinished) { $0.refresh = nil }
+    #expect(applied.value == [changes])
+  }
+
+  @Test func aScanCutShortByACleanupStartsOver() async {
     let requested = LockIsolated(0)
-    var state = AppFeature.State()
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = previous
     state.isScanning = true
     let store = TestStore(initialState: state) {
       AppFeature()
     } withDependencies: {
+      $0.scanIndex.refresh = { _, _, _ in .unchanged }
       $0.scanClient.scan = { _ in
         requested.withValue { $0 += 1 }
         return AsyncThrowingStream { $0.finish() }
@@ -154,10 +217,48 @@ struct AppFeatureScanIndexTests {
       $0.date = .constant(.now)
     }
 
-    // Even with a scan running: it may have read what is gone now.
-    await store.send(.sweep(.delegate(.cleaned)))
+    await store.send(cleaned) {
+      $0.isScanning = false
+      $0.refresh = AppFeature.Refresh(folders: [["a"]], movedToTrash: true, needsFullScan: true)
+    }
+    await store.receive(.fullScanNeeded) { $0.isScanning = true }
+    await store.receive(.refreshFinished) { $0.refresh = nil }
     await store.finish()
     #expect(requested.value == 1)
+  }
+
+  @Test func aRefreshThatFailsFallsBackToAFullScan() async {
+    struct Failure: Error {}
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = previous
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.scanIndex.refresh = { _, _, _ in throw Failure() }
+      $0.scanClient.scan = { _ in AsyncThrowingStream { $0.finish() } }
+      $0.fileEvents.cursor = { _ in nil }
+      $0.date = .constant(.now)
+    }
+
+    await store.send(cleaned) {
+      $0.refresh = AppFeature.Refresh(folders: [["a"]], movedToTrash: true)
+    }
+    await store.receive(.fullScanNeeded) { $0.isScanning = true }
+    await store.receive(.refreshFinished) { $0.refresh = nil }
+  }
+
+  @Test func comingBackDoesNotInterruptTheRefreshAfterACleanup() async {
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = previous
+    state.refresh = AppFeature.Refresh(folders: [["a"]])
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.diskAccess.status = { .granted }
+    }
+
+    await store.send(.becameActive)
+    await store.receive(.diskAccessChecked(.granted))
   }
 
   @Test func comingBackUpdatesOnlyWhatChanged() async {

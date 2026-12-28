@@ -44,6 +44,9 @@ struct FoldersView: View {
   private var content: some View {
     if let scan = store.lastScan {
       VStack(spacing: 0) {
+        if store.isScanning || store.refresh != nil {
+          ActivityBanner(String(localized: .foldersScanUpdating))
+        }
         header(scan)
         Divider()
         if store.scanFailed, !store.isScanning { failedRefresh(scan) }
@@ -163,7 +166,7 @@ struct FoldersView: View {
       .disabled(store.lastScan == nil)
     }
     ToolbarItem(placement: .primaryAction) {
-      if store.isScanning {
+      if store.isScanning || store.refresh != nil {
         ProgressView()
           .controlSize(.small)
           .help(.foldersScanRefreshing)

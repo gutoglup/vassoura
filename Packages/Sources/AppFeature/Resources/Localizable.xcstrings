@@ -2197,6 +2197,24 @@
         }
       }
     },
+    "folders.scan.updating" : {
+      "comment" : "Line on the Folders screen while sizes are still being read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating the analysis…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizando a análise…"
+          }
+        }
+      }
+    },
     "folders.skipped.needsAccess" : {
       "comment" : "Reason: the folders need Full Disk Access.",
       "extractionState" : "manual",
@@ -7125,6 +7143,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analisando… O macOS pode pedir acesso a algumas pastas."
+          }
+        }
+      }
+    },
+    "sweep.scan.updating" : {
+      "comment" : "Progress text on the Sweep screen while cleaned folders are read again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating the analysis…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizando a análise…"
           }
         }
       }
