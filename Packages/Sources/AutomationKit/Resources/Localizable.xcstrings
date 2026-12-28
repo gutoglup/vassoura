@@ -1,0 +1,348 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "automation.category.packageDownloads.detail" : {
+      "comment" : "The tools whose downloads the group holds.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew, CocoaPods, Yarn, npm, pnpm e Gradle"
+          }
+        }
+      }
+    },
+    "automation.category.packageDownloads.title" : {
+      "comment" : "Name of a group of folders the automatic cleanup can clean.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package downloads"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads de pacotes"
+          }
+        }
+      }
+    },
+    "automation.category.runnerLogs.detail" : {
+      "comment" : "What the group holds.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The _diag folder of GitHub Actions runners"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pasta _diag dos runners do GitHub Actions"
+          }
+        }
+      }
+    },
+    "automation.category.runnerLogs.title" : {
+      "comment" : "Name of a group of folders the automatic cleanup can clean.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner logs"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logs do runner"
+          }
+        }
+      }
+    },
+    "automation.category.xcodeBuild.detail" : {
+      "comment" : "What the group holds. Folder names stay in English.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DerivedData and iOS DeviceSupport"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DerivedData e iOS DeviceSupport"
+          }
+        }
+      }
+    },
+    "automation.category.xcodeBuild.title" : {
+      "comment" : "Name of a group of folders the automatic cleanup can clean.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode build output"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arquivos de compilação do Xcode"
+          }
+        }
+      }
+    },
+    "automation.frequency.everyNight" : {
+      "comment" : "How often the automatic cleanup runs. Also starts the summary sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every night"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toda noite"
+          }
+        }
+      }
+    },
+    "automation.frequency.saturdayNight" : {
+      "comment" : "Choice of how often the automatic cleanup runs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saturday night"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sábado à noite"
+          }
+        }
+      }
+    },
+    "automation.frequency.weeknights" : {
+      "comment" : "Choice of how often the automatic cleanup runs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weeknights"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noites de semana"
+          }
+        }
+      }
+    },
+    "automation.summary.cleans" : {
+      "comment" : "Summary of the automatic cleanup. Arguments: how often, the time, the list of groups.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(when)@ at %(time)@, Vassoura cleans %(list)@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(when)@ às %(time)@, o Vassoura limpa %(list)@. Usa o comando oficial quando existe e move o restante para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
+          }
+        }
+      }
+    },
+    "automation.summary.list" : {
+      "comment" : "Ends a list inside the summary sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(list)@ and %(last)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(list)@ e %(last)@"
+          }
+        }
+      }
+    },
+    "automation.summary.movesToTrash" : {
+      "comment" : "Summary of the automatic cleanup. Arguments: how often, the time, the list of groups.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(when)@ at %(time)@, Vassoura moves %(list)@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(when)@ às %(time)@, o Vassoura move %(list)@ para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
+          }
+        }
+      }
+    },
+    "automation.summary.noRule" : {
+      "comment" : "Summary when no group is selected.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing: no rule is selected."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada: nenhuma regra está selecionada."
+          }
+        }
+      }
+    },
+    "automation.summary.off" : {
+      "comment" : "Summary when the automatic cleanup is off. Sweep is the name of a screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing. Vassoura cleans only when you do it yourself in Sweep."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada. O Vassoura só limpa quando você mesmo faz isso em Limpeza."
+          }
+        }
+      }
+    },
+    "automation.summary.overLimit" : {
+      "comment" : "Inside the summary sentence: a group name and the size it has to pass.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ over %(limit)lld GB"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ acima de %(limit)lld GB"
+          }
+        }
+      }
+    },
+    "automation.summary.packageDownloads" : {
+      "comment" : "Group name inside the summary sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "package downloads"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "downloads de pacotes"
+          }
+        }
+      }
+    },
+    "automation.summary.runnerLogs" : {
+      "comment" : "Group name inside the summary sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "runner logs"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "logs do runner"
+          }
+        }
+      }
+    },
+    "automation.summary.saturdayNight" : {
+      "comment" : "Starts the summary sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every Saturday night"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo sábado à noite"
+          }
+        }
+      }
+    },
+    "automation.summary.weeknights" : {
+      "comment" : "Starts the summary sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On weeknights"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nas noites de semana"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -22,7 +22,7 @@ struct AutomationPolicyTests {
     let policy = AutomationPolicy()
     #expect(!policy.isEnabled)
     #expect(!policy.isDue(at: time(3), lastRun: nil, calendar: calendar))
-    #expect(policy.summary(runsCommands: true).hasPrefix("Nothing."))
+    #expect(policy.summary(runsCommands: true) == String(localized: .automationSummaryOff))
   }
 
   @Test func runsOnceAtTheChosenTime() {
@@ -60,22 +60,41 @@ struct AutomationPolicyTests {
   @Test func promisesNoCommandsWhenTheAppCannotRunThem() {
     var policy = AutomationPolicy()
     policy.isEnabled = true
-    #expect(policy.summary(runsCommands: true).contains("official command"))
-    let summary = policy.summary(runsCommands: false)
-    #expect(!summary.contains("official command"))
-    #expect(summary.contains("to the Trash"))
+    policy[.runnerLogs].isOn = false
+    let when = String(localized: .automationFrequencyEveryNight)
+    let time = AutomationPolicy.time(policy.hour)
+    let list = twoGroups(of: policy)
+    #expect(
+      policy.summary(runsCommands: true)
+        == String(localized: .automationSummaryCleans(when: when, time: time, list: list))
+    )
+    #expect(
+      policy.summary(runsCommands: false)
+        == String(localized: .automationSummaryMovesToTrash(when: when, time: time, list: list))
+    )
   }
 
   @Test func saysWhatWillHappen() {
     var policy = AutomationPolicy()
     policy.isEnabled = true
     policy[.runnerLogs].isOn = false
-    #expect(policy.summary(runsCommands: true).hasPrefix(
-      """
-      Every night at \(AutomationPolicy.time(3)), Vassoura cleans Xcode build output over 40 GB and package \
-      downloads over 10 GB.
-      """
+    let summary = policy.summary(runsCommands: true)
+    // A lookup that fails shows the key, or only the arguments.
+    #expect(!summary.contains("automation."))
+    #expect(summary.contains("40 GB"))
+    #expect(summary.contains("10 GB"))
+    #expect(summary.contains(AutomationPolicy.time(3)))
+  }
+
+  /// The groups that stay on once the runner logs are off, as the summary lists them.
+  private func twoGroups(of policy: AutomationPolicy) -> String {
+    let builds = String(localized: .automationSummaryOverLimit(
+      name: String(localized: .automationCategoryXcodeBuildTitle), limit: policy[.xcodeBuild].overGB
     ))
+    let downloads = String(localized: .automationSummaryOverLimit(
+      name: String(localized: .automationSummaryPackageDownloads), limit: policy[.packageDownloads].overGB
+    ))
+    return String(localized: .automationSummaryList(list: builds, last: downloads))
   }
 }
 

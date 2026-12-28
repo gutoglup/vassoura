@@ -86,40 +86,6 @@
         }
       }
     },
-    "%@ at %@, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ at %@, Vassoura cleans %@. It runs the official command when there is one and moves the rest to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ às %@, o Vassoura limpa %@. Usa o comando oficial quando existe e move o restante para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
-          }
-        }
-      }
-    },
-    "%@ at %@, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ at %@, Vassoura moves %@ to the Trash, which frees space once you empty it. It skips the night if a runner job is in progress, and skips any app that's open."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ às %@, o Vassoura move %@ para o Lixo, que só libera espaço quando você o esvazia. Pula a noite se houver um job do runner em andamento, e pula qualquer app que esteja aberto."
-          }
-        }
-      }
-    },
     "%@ could be swept" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -405,23 +371,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ de %lld GB"
-          }
-        }
-      }
-    },
-    "%@ over %lld GB" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ over %lld GB"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ acima de %lld GB"
           }
         }
       }
@@ -2313,23 +2262,6 @@
         }
       }
     },
-    "DerivedData and iOS DeviceSupport" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DerivedData and iOS DeviceSupport"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DerivedData e iOS DeviceSupport"
-          }
-        }
-      }
-    },
     "Development build" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2564,40 +2496,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emuladores e os dados dentro deles."
-          }
-        }
-      }
-    },
-    "Every Saturday night" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every Saturday night"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todo sábado à noite"
-          }
-        }
-      }
-    },
-    "Every night" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every night"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toda noite"
           }
         }
       }
@@ -3227,23 +3125,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloads do Homebrew, CocoaPods e Yarn, entre outros."
-          }
-        }
-      }
-    },
-    "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Homebrew, CocoaPods, Yarn, npm, pnpm and Gradle"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Homebrew, CocoaPods, Yarn, npm, pnpm e Gradle"
           }
         }
       }
@@ -4387,40 +4268,6 @@
         }
       }
     },
-    "Nothing. Vassoura cleans only when you do it yourself in Sweep." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing. Vassoura cleans only when you do it yourself in Sweep."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada. O Vassoura só limpa quando você mesmo faz isso em Limpeza."
-          }
-        }
-      }
-    },
-    "Nothing: no rule is selected." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing: no rule is selected."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada: nenhuma regra está selecionada."
-          }
-        }
-      }
-    },
     "Notifications" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4642,23 +4489,6 @@
         }
       }
     },
-    "On weeknights" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On weeknights"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nas noites de semana"
-          }
-        }
-      }
-    },
     "One night was skipped." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4876,23 +4706,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acima de %lld GB"
-          }
-        }
-      }
-    },
-    "Package downloads" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Package downloads"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloads de pacotes"
           }
         }
       }
@@ -5390,23 +5203,6 @@
         }
       }
     },
-    "Runner logs" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runner logs"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Logs do runner"
-          }
-        }
-      }
-    },
     "Runner logs. Only needed to investigate past jobs." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5471,23 +5267,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Itens seguros começam selecionados. O que está marcado como Revisar espera por você."
-          }
-        }
-      }
-    },
-    "Saturday night" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saturday night"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sábado à noite"
           }
         }
       }
@@ -6474,23 +6253,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível usar as Chaves (erro %d)."
-          }
-        }
-      }
-    },
-    "The _diag folder of GitHub Actions runners" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The _diag folder of GitHub Actions runners"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A pasta _diag dos runners do GitHub Actions"
           }
         }
       }
@@ -7515,23 +7277,6 @@
         }
       }
     },
-    "Weeknights" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weeknights"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noites de semana"
-          }
-        }
-      }
-    },
     "What Was Sent" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8263,23 +8008,6 @@
         }
       }
     },
-    "package downloads" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "package downloads"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "downloads de pacotes"
-          }
-        }
-      }
-    },
     "pnpm store" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8310,23 +8038,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "projeto ativo %@"
-          }
-        }
-      }
-    },
-    "runner logs" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "runner logs"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "logs do runner"
           }
         }
       }
