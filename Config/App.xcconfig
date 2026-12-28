@@ -16,9 +16,13 @@ INFOPLIST_KEY_CFBundleDisplayName = Vassoura
 INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
 INFOPLIST_KEY_NSHumanReadableCopyright = Copyright © 2026 Augusto César Nascimento dos Reis
 
-// Vassoura will ship on the Mac App Store, which requires the sandbox. It stays
-// off until the app can work inside it: see docs/distribution.md.
-ENABLE_APP_SANDBOX = NO
+// Only the Mac App Store build is sandboxed: `fastlane appstore` sets both
+// variables. This file applies to the app target alone, so passing them does not
+// sandbox the packages' macro plugins. See docs/distribution.md.
+VASSOURA_SANDBOX = NO
+VASSOURA_ENTITLEMENTS =
+ENABLE_APP_SANDBOX = $(VASSOURA_SANDBOX)
+CODE_SIGN_ENTITLEMENTS = $(VASSOURA_ENTITLEMENTS)
 ENABLE_HARDENED_RUNTIME = YES
 CODE_SIGN_STYLE = Automatic
 CODE_SIGN_IDENTITY = -

@@ -44,3 +44,7 @@ Packages/.swiftpm/
 # --- Local scan index (holds folder names) ----------------------------------
 *.sqlite
 *.sqlite-*
+
+# --- fastlane ---------------------------------------------------------------
+fastlane/report.xml
+fastlane/README.md
