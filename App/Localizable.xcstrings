@@ -341,23 +341,6 @@
         }
       }
     },
-    "%@ is open. Quit it, then try again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ is open. Quit it, then try again."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ está em uso. Encerre e tente novamente."
-          }
-        }
-      }
-    },
     "%@ less" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -949,23 +932,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "3. Reinicie o runner, na pasta dele"
-          }
-        }
-      }
-    },
-    "A GitHub Actions job" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A GitHub Actions job"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um job do GitHub Actions"
           }
         }
       }
@@ -3469,23 +3435,6 @@
         }
       }
     },
-    "It could not be removed: %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It could not be removed: %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível remover: %@"
-          }
-        }
-      }
-    },
     "It is deleted from your Keychain." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4774,23 +4723,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma noite foi pulada."
-          }
-        }
-      }
-    },
-    "Only folders inside your home folder can be removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only folders inside your home folder can be removed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só pastas dentro da sua pasta pessoal podem ser removidas."
           }
         }
       }
@@ -6597,40 +6529,6 @@
         }
       }
     },
-    "The %@ command failed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The %@ command failed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O comando %@ falhou."
-          }
-        }
-      }
-    },
-    "The %@ command wasn't found. Nothing was removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The %@ command wasn't found. Nothing was removed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O comando %@ não foi encontrado. Nada foi removido."
-          }
-        }
-      }
-    },
     "The Keychain could not be used (error %d)." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6716,40 +6614,6 @@
         }
       }
     },
-    "The folder changed since you reviewed it. Scan again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The folder changed since you reviewed it. Scan again."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A pasta mudou desde a sua revisão. Analise novamente."
-          }
-        }
-      }
-    },
-    "The folder is no longer there." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The folder is no longer there."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A pasta não está mais lá."
-          }
-        }
-      }
-    },
     "The folder stays marked Review and is never selected for you." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6780,23 +6644,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível ler o histórico"
-          }
-        }
-      }
-    },
-    "The history can't be written, so nothing was removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The history can't be written, so nothing was removed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível gravar o histórico, então nada foi removido."
           }
         }
       }
@@ -7141,23 +6988,6 @@
         }
       }
     },
-    "There is no official command for this folder." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There is no official command for this folder."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não há comando oficial para esta pasta."
-          }
-        }
-      }
-    },
     "These are the results from %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7256,74 +7086,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Isso pode levar alguns minutos. Você pode continuar usando o Mac."
-          }
-        }
-      }
-    },
-    "This folder holds your data, so it is never removed as files." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This folder holds your data, so it is never removed as files."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta pasta guarda os seus dados, então nunca é removida como arquivos."
-          }
-        }
-      }
-    },
-    "This folder is protected. Nothing was removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This folder is protected. Nothing was removed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta pasta é protegida. Nada foi removido."
-          }
-        }
-      }
-    },
-    "This is a link to another place. Nothing was removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This is a link to another place. Nothing was removed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Isto é um atalho para outro lugar. Nada foi removido."
-          }
-        }
-      }
-    },
-    "This is part of a git repository. Nothing was removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This is part of a git repository. Nothing was removed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Isto faz parte de um repositório git. Nada foi removido."
           }
         }
       }
@@ -7664,23 +7426,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O Vassoura não abre bibliotecas de mídia se você não pedir. O macOS pode pedir sua permissão."
-          }
-        }
-      }
-    },
-    "Vassoura never cleans as root. Nothing was removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vassoura never cleans as root. Nothing was removed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Vassoura nunca limpa como root. Nada foi removido."
           }
         }
       }

@@ -2,11 +2,18 @@ import Foundation
 import Testing
 
 private struct Entry: Decodable {
+  let comment: String?
   let localizations: [String: Localization]
 }
 
+/// One value, or the forms of a plural.
 private struct Localization: Decodable {
-  let stringUnit: Unit
+  let stringUnit: Unit?
+  let variations: [String: [String: Localization]]?
+
+  var units: [Unit] {
+    (stringUnit.map { [$0] } ?? []) + (variations ?? [:]).values.flatMap(\.values).flatMap(\.units)
+  }
 }
 
 private struct Unit: Decodable {
@@ -14,7 +21,8 @@ private struct Unit: Decodable {
   let value: String
 }
 
-/// The app has one string catalog, read from the main bundle by every module.
+/// The app's catalog is read from the main bundle. A module that moved to
+/// semantic keys has its own, beside its code.
 struct LocalizationTests {
   private struct Catalog: Decodable {
     let strings: [String: Entry]
@@ -34,21 +42,60 @@ struct LocalizationTests {
     try JSONDecoder().decode(type, from: Data(contentsOf: repository.appending(path: path)))
   }
 
-  /// The arguments a format takes, by position: `%2$@` is the second.
-  private static func arguments(_ format: String) -> [Int: String] {
-    var result: [Int: String] = [:]
-    for (index, match) in format.matches(of: /%(?:(\d+)\$)?(@|lld|d)/).enumerated() {
-      result[match.1.flatMap { Int($0) } ?? index + 1] = String(match.2)
+  /// `feature.screen.element`. Any other key is still the English text.
+  private static func isSemantic(_ key: String) -> Bool {
+    key.wholeMatch(of: /[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+/) != nil
+  }
+
+  /// The arguments a format takes, by name or by position: `%2$@` is the second.
+  private static func arguments(_ format: String) -> [String: String] {
+    var result: [String: String] = [:]
+    let pattern = /%(?:(\d+)\$)?(?:\((\w+)\))?(@|lld|d|lf|f)/
+    for (index, match) in format.matches(of: pattern).enumerated() {
+      result[(match.2 ?? match.1).map(String.init) ?? String(index + 1)] = String(match.3)
     }
     return result
   }
 
-  @Test func everyStringIsTranslatedWithTheSameArguments() throws {
+  /// The catalogs of the modules that moved, by their path in the repository.
+  private static func moduleCatalogs() throws -> [String] {
+    let sources = "Packages/Sources"
+    let files = FileManager.default
+    return try files.contentsOfDirectory(atPath: repository.appending(path: sources).path())
+      .map { "\(sources)/\($0)/Resources/Localizable.xcstrings" }
+      .filter { files.fileExists(atPath: repository.appending(path: $0).path()) }
+  }
+
+  @Test func everyOldKeyIsTranslatedWithTheSameArguments() throws {
     let catalog = try Self.load(Catalog.self, "App/Localizable.xcstrings")
-    for (key, entry) in catalog.strings {
+    for (key, entry) in catalog.strings where !Self.isSemantic(key) {
       let portuguese = entry.localizations["pt-BR"]?.stringUnit
       #expect(portuguese?.state == "translated", "\(key)")
       #expect(Self.arguments(portuguese?.value ?? "") == Self.arguments(key), "\(key)")
+    }
+  }
+
+  @Test func everySemanticKeyHasEnglishAndPortuguese() throws {
+    let modules = try Self.moduleCatalogs()
+    #expect(!modules.isEmpty)
+    for path in ["App/Localizable.xcstrings"] + modules {
+      for (key, entry) in try Self.load(Catalog.self, path).strings {
+        // Only the app's catalog may still hold old keys.
+        guard Self.isSemantic(key) else {
+          #expect(path.hasPrefix("App/"), "\(path): \(key)")
+          continue
+        }
+        #expect(entry.comment?.isEmpty == false, "\(key)")
+        var taken: [[String: String]] = []
+        for language in ["en", "pt-BR"] {
+          let units = entry.localizations[language]?.units ?? []
+          #expect(!units.isEmpty, "\(language): \(key)")
+          #expect(units.allSatisfy { $0.state == "translated" && !$0.value.isEmpty }, "\(language): \(key)")
+          // A plural form may leave the number out, so all the forms count together.
+          taken.append(units.reduce(into: [:]) { $0.merge(Self.arguments($1.value)) { first, _ in first } })
+        }
+        #expect(taken.first == taken.last, "\(key)")
+      }
     }
   }
 

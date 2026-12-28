@@ -217,7 +217,7 @@ struct CleanerTests {
     let outcome = await sandbox.cleaner(running: "Xcode")
       .clean(CleanItem(folder: sandbox.folder(derivedData), offeredAs: .canSweep))
 
-    #expect(outcome.refusal?.message == "Xcode is open. Quit it, then try again.")
+    #expect(outcome.refusal?.message == CleanRefusal.appRunning("Xcode").message)
     #expect(sandbox.exists("\(derivedData)/a"))
     #expect(try sandbox.history.records().map(\.result) == [.notCleaned])
   }
