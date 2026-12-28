@@ -11,9 +11,9 @@ public struct AISettings: Codable, Equatable, Sendable {
 
     public var title: String {
       switch self {
-      case .off: String(localized: "None")
-      case .apple: String(localized: "Apple on-device model")
-      case .openAICompatible: String(localized: "OpenAI-compatible server")
+      case .off: String(localized: .aiProviderNone)
+      case .apple: String(localized: .aiProviderApple)
+      case .openAICompatible: String(localized: .aiProviderOpenAICompatible)
       case .anthropic: "Anthropic"
       }
     }
@@ -71,15 +71,13 @@ public struct AISettings: Codable, Equatable, Sendable {
   /// Where requests go, in words.
   public var destination: String {
     switch provider {
-    case .off: String(localized: "Nowhere")
-    case .apple: String(localized: "On this Mac")
+    case .off: String(localized: .aiDestinationNowhere)
+    case .apple: String(localized: .aiDestinationThisMac)
     case .anthropic: "api.anthropic.com"
     case .openAICompatible:
-      server.map { $0.destination == .thisMac ? String(localized: """
-        On this Mac
-        """) : ($0.baseURL.host() ?? address) } ?? String(localized: """
-        Nowhere
-        """)
+      server.map {
+        $0.destination == .thisMac ? String(localized: .aiDestinationThisMac) : ($0.baseURL.host() ?? address)
+      } ?? String(localized: .aiDestinationNowhere)
     }
   }
 

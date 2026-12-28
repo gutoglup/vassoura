@@ -1,0 +1,240 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "ai.destination.nowhere" : {
+      "comment" : "Where folder details are sent: they are not sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowhere"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lugar nenhum"
+          }
+        }
+      }
+    },
+    "ai.destination.thisMac" : {
+      "comment" : "Where folder details are sent: they do not leave the computer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this Mac"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neste Mac"
+          }
+        }
+      }
+    },
+    "ai.error.insecureAddress" : {
+      "comment" : "Why an AI request was not made: the server address is not secure.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A key is only sent to another computer over https."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma chave só é enviada a outro computador por https."
+          }
+        }
+      }
+    },
+    "ai.error.missingKey" : {
+      "comment" : "Why an AI request was not made: no API key is saved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save an API key first."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve primeiro uma chave de API."
+          }
+        }
+      }
+    },
+    "ai.error.noAnswer" : {
+      "comment" : "Why there is no AI explanation: the answer was empty.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider gave no answer for this folder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O provedor não respondeu sobre esta pasta."
+          }
+        }
+      }
+    },
+    "ai.error.noProvider" : {
+      "comment" : "Why an AI request failed: no provider is selected in Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No provider is chosen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum provedor foi escolhido."
+          }
+        }
+      }
+    },
+    "ai.error.noRecordedAnswer" : {
+      "comment" : "The log has no answer recorded for this folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no answer for this folder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há resposta para esta pasta."
+          }
+        }
+      }
+    },
+    "ai.error.providerUnavailable" : {
+      "comment" : "Why an AI request failed: the provider is not set up correctly.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider isn't ready. Check the address, the model and the settings."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O provedor não está pronto. Confira o endereço, o modelo e os ajustes."
+          }
+        }
+      }
+    },
+    "ai.error.requestFailed" : {
+      "comment" : "Generic message when an AI request fails.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The request could not be completed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível concluir o pedido."
+          }
+        }
+      }
+    },
+    "ai.error.requestLimitReached" : {
+      "comment" : "Why an AI request was not made: the limit per scan was reached.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This scan already made all the requests you allow."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta análise já fez todos os pedidos que você permite."
+          }
+        }
+      }
+    },
+    "ai.provider.apple" : {
+      "comment" : "AI provider choice: Apple's model that runs on the Mac.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple on-device model"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelo da Apple no dispositivo"
+          }
+        }
+      }
+    },
+    "ai.provider.none" : {
+      "comment" : "AI provider choice: no AI is used.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum"
+          }
+        }
+      }
+    },
+    "ai.provider.openAICompatible" : {
+      "comment" : "AI provider choice: a server that speaks the OpenAI API.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI-compatible server"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidor compatível com OpenAI"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
