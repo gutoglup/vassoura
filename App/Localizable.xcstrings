@@ -460,40 +460,6 @@
         }
       }
     },
-    "%@ · couldn't be read" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · couldn't be read"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · não pôde ser lida"
-          }
-        }
-      }
-    },
-    "%@ · skipped, needs Full Disk Access" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · skipped, needs Full Disk Access"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · pulada, precisa do Acesso Total ao Disco"
-          }
-        }
-      }
-    },
     "%@, %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -817,74 +783,6 @@
         }
       }
     },
-    "AI guess" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI guess"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Palpite da IA"
-          }
-        }
-      }
-    },
-    "Access" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Access"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acesso"
-          }
-        }
-      }
-    },
-    "Access was lost. Allow this folder again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Access was lost. Allow this folder again."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O acesso foi perdido. Permita esta pasta de novo."
-          }
-        }
-      }
-    },
-    "After this, up to %lld requests per scan go to this address without asking, one for each unrecognized folder you select. If you change the provider or its address, Vassoura asks again. Every request is kept in What Was Sent." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "After this, up to %lld requests per scan go to this address without asking, one for each unrecognized folder you select. If you change the provider or its address, Vassoura asks again. Every request is kept in What Was Sent."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Depois disso, até %lld pedidos por análise vão para este endereço sem perguntar, um para cada pasta não reconhecida que você selecionar. Se você mudar o provedor ou o endereço, o Vassoura pergunta de novo. Todo pedido fica guardado em O Que Foi Enviado."
-          }
-        }
-      }
-    },
     "Allow your home folder in Settings so Vassoura can read the job notes." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -902,40 +800,6 @@
         }
       }
     },
-    "Allowed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allowed"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitido"
-          }
-        }
-      }
-    },
-    "Allow…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permitir…"
-          }
-        }
-      }
-    },
     "Another %@ is in the Trash." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -949,40 +813,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outros %@ estão no Lixo."
-          }
-        }
-      }
-    },
-    "Ask AI…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask AI…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perguntar à IA…"
-          }
-        }
-      }
-    },
-    "Asking…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Asking…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perguntando…"
           }
         }
       }
@@ -1068,23 +898,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abaixo do seu limite de %lld GB"
-          }
-        }
-      }
-    },
-    "Build output" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Build output"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arquivos de compilação"
           }
         }
       }
@@ -1204,23 +1017,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escolha um disco para varrê-lo"
-          }
-        }
-      }
-    },
-    "Choose what Vassoura may read" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose what Vassoura may read"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escolha o que o Vassoura pode ler"
           }
         }
       }
@@ -1395,23 +1191,6 @@
         }
       }
     },
-    "Collapse %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collapse %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recolher %@"
-          }
-        }
-      }
-    },
     "Command" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1463,23 +1242,6 @@
         }
       }
     },
-    "Confidence of the guess" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confidence of the guess"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confiança do palpite"
-          }
-        }
-      }
-    },
     "Copy Command" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1493,23 +1255,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copiar Comando"
-          }
-        }
-      }
-    },
-    "Copy Path" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy Path"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copiar Caminho"
           }
         }
       }
@@ -1544,23 +1289,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Criar Scripts Novamente"
-          }
-        }
-      }
-    },
-    "Created by" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Created by"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Criado por"
           }
         }
       }
@@ -1616,40 +1344,6 @@
         }
       }
     },
-    "Dependencies" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dependencies"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dependências"
-          }
-        }
-      }
-    },
-    "Devices and caches" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Devices and caches"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispositivos e caches"
-          }
-        }
-      }
-    },
     "Disks" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1663,23 +1357,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Discos"
-          }
-        }
-      }
-    },
-    "Don't Send" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Don't Send"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não Enviar"
           }
         }
       }
@@ -1701,40 +1378,6 @@
         }
       }
     },
-    "Downloaded packages" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded packages"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pacotes baixados"
-          }
-        }
-      }
-    },
-    "Every request to an AI provider is listed here, word for word." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every request to an AI provider is listed here, word for word."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todo pedido a um provedor de IA aparece aqui, palavra por palavra."
-          }
-        }
-      }
-    },
     "Every scan and cleanup is recorded here, so you can see what grew and what was removed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1748,40 +1391,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toda análise e limpeza fica registrada aqui, para você ver o que cresceu e o que foi removido."
-          }
-        }
-      }
-    },
-    "Everything that was sent" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everything that was sent"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tudo o que foi enviado"
-          }
-        }
-      }
-    },
-    "Expand %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expand %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expandir %@"
           }
         }
       }
@@ -1837,23 +1446,6 @@
         }
       }
     },
-    "Filters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filters"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filtros"
-          }
-        }
-      }
-    },
     "Finds the biggest folders" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1888,57 +1480,6 @@
         }
       }
     },
-    "Folder by folder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folder by folder"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pasta por pasta"
-          }
-        }
-      }
-    },
-    "Folders" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folders"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pastas"
-          }
-        }
-      }
-    },
-    "Folders not readable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folders not readable"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pastas ilegíveis"
-          }
-        }
-      }
-    },
     "Folders that changed by less than 0.1 GB aren't listed." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1969,23 +1510,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esquecer Pasta"
-          }
-        }
-      }
-    },
-    "Free" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Livre"
           }
         }
       }
@@ -2071,23 +1595,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De"
-          }
-        }
-      }
-    },
-    "From %@, %@. It can be wrong." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "From %@, %@. It can be wrong."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De %1$@, %2$@. Pode estar errado."
           }
         }
       }
@@ -2194,40 +1701,6 @@
         }
       }
     },
-    "Home folder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home folder"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pasta pessoal"
-          }
-        }
-      }
-    },
-    "How to turn on access" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How to turn on access"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Como ativar o acesso"
-          }
-        }
-      }
-    },
     "Idle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2241,23 +1714,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ocioso"
-          }
-        }
-      }
-    },
-    "Images and containers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Images and containers"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imagens e contêineres"
           }
         }
       }
@@ -2309,40 +1765,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ferramentas instaladas"
-          }
-        }
-      }
-    },
-    "It reads these folders to measure them. Nothing is removed without your review." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It reads these folders to measure them. Nothing is removed without your review."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ele lê estas pastas para medi-las. Nada é removido sem a sua revisão."
-          }
-        }
-      }
-    },
-    "Job files" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Job files"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arquivos de jobs"
           }
         }
       }
@@ -2432,23 +1854,6 @@
         }
       }
     },
-    "Looking for what can be swept…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Looking for what can be swept…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Procurando o que pode ser limpo…"
-          }
-        }
-      }
-    },
     "Looking…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2462,23 +1867,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Procurando…"
-          }
-        }
-      }
-    },
-    "Measure Media Libraries" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Measure Media Libraries"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Medir bibliotecas de mídia"
           }
         }
       }
@@ -2568,23 +1956,6 @@
         }
       }
     },
-    "Needs Full Disk Access" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Needs Full Disk Access"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Precisa de Acesso Total ao Disco"
-          }
-        }
-      }
-    },
     "Next cleanup: %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2598,23 +1969,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Próxima limpeza: %@"
-          }
-        }
-      }
-    },
-    "No answer yet." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No answer yet."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ainda sem resposta."
           }
         }
       }
@@ -2653,23 +2007,6 @@
         }
       }
     },
-    "No folder here is older than 30 days." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No folder here is older than 30 days."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhuma pasta aqui tem mais de 30 dias."
-          }
-        }
-      }
-    },
     "No history yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2683,23 +2020,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ainda não há histórico"
-          }
-        }
-      }
-    },
-    "No more AI questions for this scan. The limit is in Settings." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No more AI questions for this scan. The limit is in Settings."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não há mais perguntas à IA nesta análise. O limite está nos Ajustes."
           }
         }
       }
@@ -2755,23 +2075,6 @@
         }
       }
     },
-    "Not allowed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not allowed"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sem permissão"
-          }
-        }
-      }
-    },
     "Not cleaned" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2785,23 +2088,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não limpo"
-          }
-        }
-      }
-    },
-    "Not identified" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not identified"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não identificado"
           }
         }
       }
@@ -2823,40 +2109,6 @@
         }
       }
     },
-    "Not measured" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not measured"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não medido"
-          }
-        }
-      }
-    },
-    "Not on this Mac" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not on this Mac"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não existe neste Mac"
-          }
-        }
-      }
-    },
     "Not scanned yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2870,40 +2122,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ainda não analisado"
-          }
-        }
-      }
-    },
-    "Nothing has been sent" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing has been sent"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada foi enviado"
-          }
-        }
-      }
-    },
-    "Nothing in this scan can be swept." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing in this scan can be swept."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada nesta análise pode ser limpo."
           }
         }
       }
@@ -2959,23 +2177,6 @@
         }
       }
     },
-    "Nothing matches" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing matches"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada corresponde"
-          }
-        }
-      }
-    },
     "Nothing on your Mac was changed. This is what a real cleanup would do." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2989,23 +2190,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada mudou no seu Mac. Isto é o que uma limpeza de verdade faria."
-          }
-        }
-      }
-    },
-    "Nothing that can be swept is older than 30 days." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing that can be swept is older than 30 days."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada que possa ser limpo tem mais de 30 dias."
           }
         }
       }
@@ -3095,23 +2279,6 @@
         }
       }
     },
-    "Off" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Off"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desativado"
-          }
-        }
-      }
-    },
     "Official Command" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3163,57 +2330,6 @@
         }
       }
     },
-    "Old node_modules" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Old node_modules"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "node_modules antigos"
-          }
-        }
-      }
-    },
-    "Older than 30 days" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Older than 30 days"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Há mais de 30 dias"
-          }
-        }
-      }
-    },
-    "On" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ativado"
-          }
-        }
-      }
-    },
     "One night was skipped." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3227,23 +2343,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uma noite foi pulada."
-          }
-        }
-      }
-    },
-    "Only sweepable" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only sweepable"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Só o que pode limpar"
           }
         }
       }
@@ -3346,40 +2445,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ou execute %@ no Terminal."
-          }
-        }
-      }
-    },
-    "Other disks connected to this Mac" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other disks connected to this Mac"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outros discos conectados a este Mac"
-          }
-        }
-      }
-    },
-    "Package managers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Package managers"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gerenciadores de pacotes"
           }
         }
       }
@@ -3503,57 +2568,6 @@
         }
       }
     },
-    "Refreshing…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Refreshing…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atualizando…"
-          }
-        }
-      }
-    },
-    "Remove Access" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove Access"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remover Acesso"
-          }
-        }
-      }
-    },
-    "Replace the part in angle brackets before running it." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replace the part in angle brackets before running it."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Troque o trecho entre < > antes de executar."
-          }
-        }
-      }
-    },
     "Return cancels." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3567,23 +2581,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Return cancela."
-          }
-        }
-      }
-    },
-    "Reveal in Finder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reveal in Finder"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar no Finder"
           }
         }
       }
@@ -3758,23 +2755,6 @@
         }
       }
     },
-    "Scanned" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scanned"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Analisado"
-          }
-        }
-      }
-    },
     "Scanned %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3860,23 +2840,6 @@
         }
       }
     },
-    "Section" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Section"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seção"
-          }
-        }
-      }
-    },
     "See what takes up space on your Mac" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3924,57 +2887,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seleção: %@ · %@"
-          }
-        }
-      }
-    },
-    "Send" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviar"
-          }
-        }
-      }
-    },
-    "Send this to %@?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send this to %@?"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviar isto para %@?"
-          }
-        }
-      }
-    },
-    "Sent to" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sent to"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviado para"
           }
         }
       }
@@ -4111,23 +3023,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pular por enquanto"
-          }
-        }
-      }
-    },
-    "Skipped folders" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skipped folders"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pastas puladas"
           }
         }
       }
@@ -4285,23 +3180,6 @@
         }
       }
     },
-    "Sweep" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sweep"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limpeza"
-          }
-        }
-      }
-    },
     "That folder has no configured runner." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4315,40 +3193,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Essa pasta não tem um runner configurado."
-          }
-        }
-      }
-    },
-    "That is another folder. Choose the one shown, so nothing else is opened." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "That is another folder. Choose the one shown, so nothing else is opened."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Essa é outra pasta. Escolha a indicada, para que nada além dela seja aberto."
-          }
-        }
-      }
-    },
-    "The access couldn't be saved." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The access couldn't be saved."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível salvar o acesso."
           }
         }
       }
@@ -4387,23 +3231,6 @@
         }
       }
     },
-    "The folder stays marked Review and is never selected for you." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The folder stays marked Review and is never selected for you."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A pasta continua marcada como Revisar e nunca é selecionada por você."
-          }
-        }
-      }
-    },
     "The history can't be read" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4417,23 +3244,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível ler o histórico"
-          }
-        }
-      }
-    },
-    "The last refresh didn't finish." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The last refresh didn't finish."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A última atualização não terminou."
           }
         }
       }
@@ -4489,23 +3299,6 @@
         }
       }
     },
-    "The settings couldn't be saved." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The settings couldn't be saved."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível salvar os ajustes."
-          }
-        }
-      }
-    },
     "The startup disk is in the main window." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4536,23 +3329,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não há análise anterior para comparar."
-          }
-        }
-      }
-    },
-    "These are the results from %@." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "These are the results from %@."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Estes são os resultados de %@."
           }
         }
       }
@@ -4608,23 +3384,6 @@
         }
       }
     },
-    "This is the first request that leaves your Mac. Below is the whole message, word for word. Nothing inside your files is included." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This is the first request that leaves your Mac. Below is the whole message, word for word. Nothing inside your files is included."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este é o primeiro pedido que sai do seu Mac. Abaixo está a mensagem inteira, palavra por palavra. Nada de dentro dos seus arquivos é incluído."
-          }
-        }
-      }
-    },
     "This lets Vassoura measure every folder. It still removes nothing without your review, and you can turn it off at any time." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4655,23 +3414,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para"
-          }
-        }
-      }
-    },
-    "Toolchains and caches" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toolchains and caches"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ferramentas e caches"
           }
         }
       }
@@ -4710,23 +3452,6 @@
         }
       }
     },
-    "Turn Off Filters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn Off Filters"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desativar Filtros"
-          }
-        }
-      }
-    },
     "Turn on Full Disk Access" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4761,23 +3486,6 @@
         }
       }
     },
-    "Unknown origin" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unknown origin"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Origem não identificada"
-          }
-        }
-      }
-    },
     "Vassoura" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4791,40 +3499,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vassoura"
-          }
-        }
-      }
-    },
-    "Vassoura can't see the whole disk yet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vassoura can't see the whole disk yet"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Vassoura ainda não vê o disco inteiro"
-          }
-        }
-      }
-    },
-    "Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Vassoura não abre bibliotecas de mídia se você não pedir. O macOS pode pedir sua permissão."
           }
         }
       }
@@ -4880,23 +3554,6 @@
         }
       }
     },
-    "Virtual devices" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Virtual devices"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispositivos virtuais"
-          }
-        }
-      }
-    },
     "Waiting for the first job. Run one to confirm." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4948,40 +3605,6 @@
         }
       }
     },
-    "What Was Sent…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What Was Sent…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Que Foi Enviado…"
-          }
-        }
-      }
-    },
-    "What came back" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What came back"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O que voltou"
-          }
-        }
-      }
-    },
     "What grew" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5029,40 +3652,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O que foi removido"
-          }
-        }
-      }
-    },
-    "When" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando"
-          }
-        }
-      }
-    },
-    "Without Full Disk Access some folders are skipped and their sizes are missing. Nothing is ever removed without your review." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Without Full Disk Access some folders are skipped and their sizes are missing. Nothing is ever removed without your review."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sem o Acesso Total ao Disco, algumas pastas são puladas e o tamanho delas não aparece. Nada é removido sem a sua revisão."
           }
         }
       }
@@ -5237,23 +3826,6 @@
         }
       }
     },
-    "changes not checked" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "changes not checked"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "alterações não verificadas"
-          }
-        }
-      }
-    },
     "cleaned by official commands" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5288,23 +3860,6 @@
         }
       }
     },
-    "high" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "high"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "alta"
-          }
-        }
-      }
-    },
     "low" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5322,23 +3877,6 @@
         }
       }
     },
-    "macOS also asks about Documents, Desktop and Downloads. You can say no: Vassoura never removes them." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS also asks about Documents, Desktop and Downloads. You can say no: Vassoura never removes them."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O macOS também pergunta sobre Documentos, Mesa e Transferências. Você pode negar: o Vassoura nunca remove esses arquivos."
-          }
-        }
-      }
-    },
     "macOS asks for your password or Touch ID." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5352,23 +3890,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O macOS pede sua senha ou o Touch ID."
-          }
-        }
-      }
-    },
-    "macOS didn't accept the scheduled cleanup, so it is off." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS didn't accept the scheduled cleanup, so it is off."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O macOS não aceitou a limpeza agendada, por isso ela está desligada."
           }
         }
       }
@@ -5407,23 +3928,6 @@
         }
       }
     },
-    "medium" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "medium"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "média"
-          }
-        }
-      }
-    },
     "moved to the Trash" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5441,57 +3945,6 @@
         }
       }
     },
-    "no uncommitted changes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no uncommitted changes"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "sem alterações pendentes"
-          }
-        }
-      }
-    },
-    "not in git" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "not in git"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "fora do git"
-          }
-        }
-      }
-    },
-    "project active %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "project active %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "projeto ativo %@"
-          }
-        }
-      }
-    },
     "some folders unreadable" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5505,23 +3958,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "algumas pastas ilegíveis"
-          }
-        }
-      }
-    },
-    "uncommitted changes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "uncommitted changes"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "alterações pendentes"
           }
         }
       }

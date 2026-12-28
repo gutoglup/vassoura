@@ -74,13 +74,13 @@ public struct FolderAccessFeature {
 
       case let .chose(result):
         if result == .wrongFolder {
-          state.problem = String(localized: "That is another folder. Choose the one shown, so nothing else is opened.")
+          state.problem = String(localized: .accessFolderErrorOtherFolder)
         }
         state.folders = folderAccess.folders()
         return .none
 
       case .chooseFailed:
-        state.problem = String(localized: "The access couldn't be saved.")
+        state.problem = String(localized: .accessFolderErrorNotSaved)
         return .none
 
       case .closeTapped:

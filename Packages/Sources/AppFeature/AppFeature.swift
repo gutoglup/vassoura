@@ -74,9 +74,9 @@ public struct AppFeature {
 
     public var title: String {
       switch self {
-      case .folders: String(localized: "Folders")
-      case .sweep: String(localized: "Sweep")
-      case .history: String(localized: "History")
+      case .folders: String(localized: .appSectionFolders)
+      case .sweep: String(localized: .appSectionSweep)
+      case .history: String(localized: .appSectionHistory)
       }
     }
   }

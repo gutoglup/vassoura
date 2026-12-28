@@ -30,7 +30,7 @@ struct FolderAccessFeatureTests {
 
     await store.send(.allowTapped(.npm))
     await store.receive(\.chose) {
-      $0.problem = "That is another folder. Choose the one shown, so nothing else is opened."
+      $0.problem = String(localized: .accessFolderErrorOtherFolder)
     }
   }
 

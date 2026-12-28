@@ -81,19 +81,24 @@ extension SweepFeature {
   static func groupName(_ item: Item) -> GroupName {
     let owner = item.verdict.owner ?? "Node.js"
     let ruleID = item.verdict.ruleID ?? ""
-    if item.project != nil { return GroupName(title: owner, subtitle: String(localized: "Old node_modules")) }
+    if item.project != nil {
+      return GroupName(title: owner, subtitle: String(localized: .suggestionsGroupOldNodeModules))
+    }
     if packageCaches.contains(ruleID) {
-      return GroupName(title: String(localized: "Package managers"), subtitle: String(localized: "Downloaded packages"))
+      return GroupName(
+        title: String(localized: .suggestionsGroupPackageManagers),
+        subtitle: String(localized: .suggestionsGroupDownloadedPackages)
+      )
     }
     let subtitle =
       switch ruleID.split(separator: ".").first {
-      case "xcode": String(localized: "Build output")
-      case "simulators": String(localized: "Devices and caches")
-      case "runner": String(localized: "Job files")
-      case "gradle": String(localized: "Dependencies")
-      case "docker": String(localized: "Images and containers")
-      case "android": String(localized: "Virtual devices")
-      default: String(localized: "Toolchains and caches")
+      case "xcode": String(localized: .suggestionsGroupBuildOutput)
+      case "simulators": String(localized: .suggestionsGroupDevicesAndCaches)
+      case "runner": String(localized: .suggestionsGroupJobFiles)
+      case "gradle": String(localized: .suggestionsGroupDependencies)
+      case "docker": String(localized: .suggestionsGroupImagesAndContainers)
+      case "android": String(localized: .suggestionsGroupVirtualDevices)
+      default: String(localized: .suggestionsGroupToolchains)
       }
     return GroupName(title: owner, subtitle: subtitle)
   }

@@ -4,15 +4,15 @@ import SwiftUI
 /// and copies: running it is up to the person.
 public struct CommandLine: View {
   let command: String
-  let label: LocalizedStringKey?
-  let note: LocalizedStringKey?
+  let label: LocalizedStringResource?
+  let note: LocalizedStringResource?
   let copy: () -> Void
   @State private var copies = 0
   @State private var isCopied = false
 
   /// `label` comes before the command, and `note` below it.
   public init(
-    _ command: String, label: LocalizedStringKey? = nil, note: LocalizedStringKey? = nil,
+    _ command: String, label: LocalizedStringResource? = nil, note: LocalizedStringResource? = nil,
     copy: @escaping () -> Void
   ) {
     self.command = command

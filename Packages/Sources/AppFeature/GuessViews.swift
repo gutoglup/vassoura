@@ -14,23 +14,23 @@ struct GuessSection: View {
     case .hidden:
       EmptyView()
     case .available:
-      Button("Ask AI…", action: ask)
+      Button(.guessAskButton, action: ask)
     case .asking:
       // About the height of an answer, so the list moves once.
       card(minHeight: Spacing.xLarge * 5) {
         HStack(spacing: Spacing.small) {
           badge
           ProgressView().controlSize(.small)
-          Text("Asking…").detailStyle()
+          Text(.guessAskInProgress).detailStyle()
         }
       }
     case let .failed(message):
       HStack(spacing: Spacing.small) {
         Text(message).detailStyle()
-        Button("Try Again", action: ask)
+        Button(.guessAskRetryButton, action: ask)
       }
     case .limitReached:
-      Text("No more AI questions for this scan. The limit is in Settings.")
+      Text(.guessAskLimitReached)
         .detailStyle()
     case let .answered(record):
       if let answer = record.answer { guess(answer, record) }
@@ -38,7 +38,7 @@ struct GuessSection: View {
   }
 
   private var badge: some View {
-    Label("AI guess", systemImage: "sparkle")
+    Label(.guessCardTitle, systemImage: "sparkle")
       .font(Typography.badge)
       .padding(.horizontal, Spacing.small)
       .padding(.vertical, Spacing.xSmall / 2)
@@ -57,7 +57,7 @@ struct GuessSection: View {
     card {
       HStack(spacing: Spacing.small) {
         badge
-        Text("From \(record.provider.title), \(record.date.formatted(RelativeDate.style)). It can be wrong.")
+        Text(.guessCardSource(provider: record.provider.title, date: record.date.formatted(RelativeDate.style)))
           .detailStyle()
       }
       Text(answer.explanation)
@@ -65,19 +65,19 @@ struct GuessSection: View {
         .fixedSize(horizontal: false, vertical: true)
       Grid(alignment: .leading, horizontalSpacing: Spacing.large, verticalSpacing: Spacing.small) {
         GridRow {
-          Text("Created by").detailStyle()
-          Text(answer.owner ?? String(localized: "Not identified")).font(Typography.rowDetail)
+          Text(.guessCardOwnerLabel).detailStyle()
+          Text(answer.owner ?? String(localized: .guessCardOwnerUnknown)).font(Typography.rowDetail)
         }
         GridRow {
-          Text("Confidence of the guess").detailStyle()
+          Text(.guessCardConfidenceLabel).detailStyle()
           ConfidenceBar(answer.confidenceLevel, word: answer.confidenceWord.capitalized)
         }
       }
       HStack(alignment: .firstTextBaseline, spacing: Spacing.medium) {
-        Text("The folder stays marked Review and is never selected for you.")
+        Text(.guessCardStillReview)
           .detailStyle()
         Spacer(minLength: Spacing.medium)
-        Button("What Was Sent…", action: showSent)
+        Button(.guessCardSentLogButton, action: showSent)
           .buttonStyle(.link)
           .font(Typography.rowDetail)
       }
@@ -92,15 +92,9 @@ extension Classification {
 
   var confidenceWord: String {
     switch confidenceLevel {
-    case .low: String(localized: """
-      low
-      """)
-    case .medium: String(localized: """
-      medium
-      """)
-    case .high: String(localized: """
-      high
-      """)
+    case .low: String(localized: .guessConfidenceLow)
+    case .medium: String(localized: .guessConfidenceMedium)
+    case .high: String(localized: .guessConfidenceHigh)
     }
   }
 }
@@ -118,29 +112,21 @@ struct SendConfirmationView: View {
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.medium) {
       Heading(
-        String(localized: "Send this to \(recipient)?"),
-        subtitle: String(localized: """
-          This is the first request that leaves your Mac. Below is the whole message, word for \
-          word. Nothing inside your files is included.
-          """)
+        String(localized: .guessConsentTitle(destination: recipient)),
+        subtitle: String(localized: .guessConsentMessage)
       )
       MessageBox(confirmation.message)
         .frame(height: 260)
       Text(
-        String(localized: """
-        After this, up to \(confirmation.settings.requestsPerScan) requests per scan go to \
-        this address without asking, one for each unrecognized folder you select. If you \
-        change the provider or its address, Vassoura asks again. Every request is kept in What \
-        Was Sent.
-        """)
+        String(localized: .guessConsentFollowing(limit: confirmation.settings.requestsPerScan))
       )
       .detailStyle()
       .fixedSize(horizontal: false, vertical: true)
       HStack {
         Spacer()
-        Button("Don't Send", role: .cancel, action: dontSend)
+        Button(.guessConsentCancelButton, role: .cancel, action: dontSend)
           .keyboardShortcut(.cancelAction)
-        Button("Send", action: send)
+        Button(.guessConsentSendButton, action: send)
           .primaryButton()
       }
     }
