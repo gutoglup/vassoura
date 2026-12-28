@@ -81,7 +81,8 @@ export), **low space alerts** and an optional **scheduled cleanup**.
 [license](#license). It is source-available, not open source.
 
 **Does anything leave my Mac?** Not unless you set up an AI provider that is
-outside it. Then only folder metadata is sent, never file contents.
+outside it. Then only folder metadata is sent, never file contents. See the
+[privacy policy](PRIVACY.md).
 
 **Why does it ask for Full Disk Access?** To measure the whole disk. Without it
 the app works in a limited mode and tells you which folders it skipped. The App
