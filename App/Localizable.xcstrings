@@ -1310,40 +1310,6 @@
         }
       }
     },
-    "Build output. Xcode recreates it on the next build." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Build output. Xcode recreates it on the next build."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arquivos de compilação. O Xcode os recria na próxima compilação."
-          }
-        }
-      }
-    },
-    "Builds you archived, with the symbols needed to read their crash reports. They cannot be recreated." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Builds you archived, with the symbols needed to read their crash reports. They cannot be recreated."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Builds que você arquivou, com os símbolos necessários para ler os relatórios de falha. Não podem ser recriados."
-          }
-        }
-      }
-    },
     "Built into macOS. Works offline, with no account." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1442,23 +1408,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Checkouts e arquivos de compilação"
-          }
-        }
-      }
-    },
-    "Checkouts and build output of CI jobs. A running job may be using them." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Checkouts and build output of CI jobs. A running job may be using them."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Checkouts e arquivos de compilação de jobs de CI. Um job em execução pode estar usando."
           }
         }
       }
@@ -1803,23 +1752,6 @@
         }
       }
     },
-    "Compiler toolchains and caches. Downloaded again on the next build." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compiler toolchains and caches. Downloaded again on the next build."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ferramentas e caches do compilador. Baixados de novo na próxima compilação."
-          }
-        }
-      }
-    },
     "Confidence of the guess" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1973,23 +1905,6 @@
         }
       }
     },
-    "Debug symbols copied from your devices. Copied again the next time a device is connected." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Debug symbols copied from your devices. Copied again the next time a device is connected."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Símbolos de depuração copiados dos seus dispositivos. São copiados de novo quando um dispositivo for conectado."
-          }
-        }
-      }
-    },
     "Delete Permanently" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2054,23 +1969,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dependências"
-          }
-        }
-      }
-    },
-    "Dependencies and Gradle distributions. Downloaded again on the next build." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dependencies and Gradle distributions. Downloaded again on the next build."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dependências e distribuições do Gradle. Baixadas de novo na próxima compilação."
           }
         }
       }
@@ -2194,23 +2092,6 @@
         }
       }
     },
-    "Downloaded installers and bottles. Fetched again when needed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded installers and bottles. Fetched again when needed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instaladores e bottles baixados. Buscados de novo quando precisar."
-          }
-        }
-      }
-    },
     "Downloaded packages" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2224,57 +2105,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pacotes baixados"
-          }
-        }
-      }
-    },
-    "Downloaded packages. Yarn fetches them again when needed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded packages. Yarn fetches them again when needed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pacotes baixados. O Yarn os busca de novo quando precisar."
-          }
-        }
-      }
-    },
-    "Downloaded packages. npm fetches them again when needed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded packages. npm fetches them again when needed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pacotes baixados. O npm os busca de novo quando precisar."
-          }
-        }
-      }
-    },
-    "Downloaded pods. Fetched again by the next install." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded pods. Fetched again by the next install."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pods baixados. Buscados de novo na próxima instalação."
           }
         }
       }
@@ -2738,23 +2568,6 @@
         }
       }
     },
-    "Git doesn't track this project, so its changes can't be checked." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Git doesn't track this project, so its changes can't be checked."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Git não acompanha este projeto, então não dá para verificar as alterações."
-          }
-        }
-      }
-    },
     "GitHub Actions Runner" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2874,23 +2687,6 @@
         }
       }
     },
-    "Holds Docker.raw: images, containers and volumes. Free space from Docker, not by deleting the file." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Holds Docker.raw: images, containers and volumes. Free space from Docker, not by deleting the file."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarda o Docker.raw: imagens, contêineres e volumes. Libere espaço pelo Docker, não apagando o arquivo."
-          }
-        }
-      }
-    },
     "Home folder" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2989,23 +2785,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incluir"
-          }
-        }
-      }
-    },
-    "Installed simulator runtimes. Remove the ones you no longer test on; they can be downloaded again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Installed simulator runtimes. Remove the ones you no longer test on; they can be downloaded again."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runtimes de simulador instalados. Remova os que você não usa mais para testar; dá para baixar de novo."
           }
         }
       }
@@ -3550,40 +3329,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum outro disco conectado"
-          }
-        }
-      }
-    },
-    "No rule recognizes this folder yet. Look inside before removing anything." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No rule recognizes this folder yet. Look inside before removing anything."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhuma regra reconhece esta pasta ainda. Olhe o conteúdo antes de remover algo."
-          }
-        }
-      }
-    },
-    "No rule recognizes this folder, but its path suggests %@. Look inside before removing anything." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No rule recognizes this folder, but its path suggests %@. Look inside before removing anything."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhuma regra reconhece esta pasta, mas o caminho sugere %@. Olhe o conteúdo antes de remover algo."
           }
         }
       }
@@ -4404,40 +4149,6 @@
         }
       }
     },
-    "Packages shared between projects. Prune removes the ones no project uses." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Packages shared between projects. Prune removes the ones no project uses."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pacotes compartilhados entre projetos. O prune remove os que nenhum projeto usa."
-          }
-        }
-      }
-    },
-    "Packages this project downloaded. Run %@ to bring them back. %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Packages this project downloaded. Run %@ to bring them back. %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pacotes que este projeto baixou. Execute %1$@ para trazê-los de volta. %2$@"
-          }
-        }
-      }
-    },
     "Part of the history can't be read, so this list is incomplete." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4485,23 +4196,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os caminhos usam ~, então o seu nome de usuário fica de fora. Chaves de IA nunca são incluídas."
-          }
-        }
-      }
-    },
-    "Photos" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photos"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotos"
           }
         }
       }
@@ -4808,23 +4502,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runner"
-          }
-        }
-      }
-    },
-    "Runner logs. Only needed to investigate past jobs." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runner logs. Only needed to investigate past jobs."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registros do runner. Só servem para investigar jobs antigos."
           }
         }
       }
@@ -5373,23 +5050,6 @@
         }
       }
     },
-    "Simulated devices and the data inside their apps. The command removes only those no runtime can run." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simulated devices and the data inside their apps. The command removes only those no runtime can run."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispositivos simulados e os dados dos apps deles. O comando remove só os que nenhum runtime consegue executar."
-          }
-        }
-      }
-    },
     "Simulation" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5403,23 +5063,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simulação"
-          }
-        }
-      }
-    },
-    "Simulator caches. Rebuilt when a simulator starts." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simulator caches. Rebuilt when a simulator starts."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caches do Simulador. Recriados quando um simulador inicia."
           }
         }
       }
@@ -5713,23 +5356,6 @@
         }
       }
     },
-    "Synced with iCloud: removing it here removes it everywhere." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Synced with iCloud: removing it here removes it everywhere."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sincronizado com o iCloud: remover aqui remove em todos os lugares."
-          }
-        }
-      }
-    },
     "Test Connection" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5900,57 +5526,6 @@
         }
       }
     },
-    "The project has uncommitted changes, so it is never suggested." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The project has uncommitted changes, so it is never suggested."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O projeto tem alterações pendentes, então nunca é sugerido."
-          }
-        }
-      }
-    },
-    "The project is quiet and has nothing uncommitted." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The project is quiet and has nothing uncommitted."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O projeto está parado e não tem alterações pendentes."
-          }
-        }
-      }
-    },
-    "The project was active in the last 30 days." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The project was active in the last 30 days."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O projeto esteve ativo nos últimos 30 dias."
-          }
-        }
-      }
-    },
     "The saved key was typed for another address, so it isn't sent. Type a key for this one." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6049,23 +5624,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não há análise anterior para comparar."
-          }
-        }
-      }
-    },
-    "There is no lockfile, so reinstalling may bring different versions." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There is no lockfile, so reinstalling may bring different versions."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não há lockfile, então reinstalar pode trazer outras versões."
           }
         }
       }
@@ -6444,40 +6002,6 @@
         }
       }
     },
-    "Vassoura couldn't check this project for uncommitted changes." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vassoura couldn't check this project for uncommitted changes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Vassoura não conseguiu verificar se este projeto tem alterações pendentes."
-          }
-        }
-      }
-    },
-    "Vassoura couldn't read the whole project." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vassoura couldn't read the whole project."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Vassoura não conseguiu ler o projeto inteiro."
-          }
-        }
-      }
-    },
     "Vassoura leaves media libraries alone unless you ask. macOS may ask for your permission." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6576,23 +6100,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos virtuais"
-          }
-        }
-      }
-    },
-    "Virtual devices and their data. Delete the ones you no longer use in Android Studio." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Virtual devices and their data. Delete the ones you no longer use in Android Studio."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispositivos virtuais e os dados deles. Apague no Android Studio os que você não usa mais."
           }
         }
       }
@@ -6886,23 +6393,6 @@
         }
       }
     },
-    "Xcode build output" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xcode build output"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "arquivos de compilação do Xcode"
-          }
-        }
-      }
-    },
     "You" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6971,74 +6461,6 @@
         }
       }
     },
-    "Your mail. Vassoura never offers it." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your mail. Vassoura never offers it."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seus e-mails. O Vassoura nunca os oferece."
-          }
-        }
-      }
-    },
-    "Your own files. Vassoura never offers them." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your own files. Vassoura never offers them."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seus próprios arquivos. O Vassoura nunca os oferece."
-          }
-        }
-      }
-    },
-    "Your passwords and keys. Vassoura never offers them." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your passwords and keys. Vassoura never offers them."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas senhas e chaves. O Vassoura nunca as oferece."
-          }
-        }
-      }
-    },
-    "Your photos. Vassoura never offers them." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your photos. Vassoura never offers them."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suas fotos. O Vassoura nunca as oferece."
-          }
-        }
-      }
-    },
     "Your runner calls two scripts before and after each job. They only leave a note, for a history of jobs. They don't clean anything or make jobs fail." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7052,23 +6474,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O seu runner chama dois scripts antes e depois de cada job. Eles só deixam uma anotação, para o histórico de jobs. Não limpam nada nem fazem jobs falharem."
-          }
-        }
-      }
-    },
-    "a cache" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "a cache"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "um cache"
           }
         }
       }
@@ -7154,23 +6559,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "alta"
-          }
-        }
-      }
-    },
-    "logs" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "logs"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "registros"
           }
         }
       }
@@ -7375,23 +6763,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "algumas pastas ilegíveis"
-          }
-        }
-      }
-    },
-    "temporary files" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "temporary files"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "arquivos temporários"
           }
         }
       }

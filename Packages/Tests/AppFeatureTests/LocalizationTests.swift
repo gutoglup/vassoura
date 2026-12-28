@@ -100,7 +100,7 @@ struct LocalizationTests {
   }
 
   @Test func everyRuleExplanationIsInTheCatalog() throws {
-    let catalog = try Self.load(Catalog.self, "App/Localizable.xcstrings")
+    let catalog = try Self.load(Catalog.self, "Packages/Sources/RulesKit/Resources/Localizable.xcstrings")
     let resources = "Packages/Sources/RulesKit/Resources"
     let files = try FileManager.default.contentsOfDirectory(atPath: Self.repository.appending(path: resources).path())
     for file in files where file.hasPrefix("rules-") {

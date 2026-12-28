@@ -124,6 +124,18 @@ class CheckTests(unittest.TestCase):
         result = self.run_semantic(module={"clean.folders": entry}, swift=".cleanFolders(3)")
         self.assertEqual(result, ([], []))
 
+    def test_looks_for_keys_built_at_run_time_in_the_catalog_of_rules(self):
+        rules = {"rules": [{"explanation": "rules.a.explanation"}, {"explanation": "rules.b.explanation"}]}
+        self.write("Packages/Sources/RulesKit/Resources/rules-a.json", json.dumps(rules))
+        catalog = {"rules.a.explanation": self.entry()}
+        self.write("Packages/Sources/RulesKit/Resources/Localizable.xcstrings", json.dumps({"strings": catalog}))
+        problems, unused = self.run_semantic()
+        self.assertEqual(
+            problems,
+            ["Packages/Sources/RulesKit/Resources/rules-a.json: not in the catalog of RulesKit: 'rules.b.explanation'"],
+        )
+        self.assertEqual(unused, [])
+
     def test_passes_when_every_string_is_in_the_catalog(self):
         problems, unused = self.run_check('Text("Scan again")\n', [("Scan again", 1, 6)], ["Scan again"])
         self.assertEqual((problems, unused), ([], []))

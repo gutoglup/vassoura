@@ -10,7 +10,7 @@
         "~/.gradle/caches",
         "~/.gradle/wrapper/dists"
       ],
-      "explanation": "Dependencies and Gradle distributions. Downloaded again on the next build.",
+      "explanation": "rules.gradle.cache.explanation",
       "examples": {
         "matching": [
           "~/.gradle/caches/modules-2",
@@ -30,7 +30,7 @@
       "paths": [
         "~/.konan"
       ],
-      "explanation": "Compiler toolchains and caches. Downloaded again on the next build.",
+      "explanation": "rules.kotlin.konan.explanation",
       "examples": {
         "matching": [
           "~/.konan/dependencies"
@@ -48,7 +48,7 @@
       "paths": [
         "~/.android/avd"
       ],
-      "explanation": "Virtual devices and their data. Delete the ones you no longer use in Android Studio.",
+      "explanation": "rules.android.avd.explanation",
       "examples": {
         "matching": [
           "~/.android/avd/Pixel.avd"
@@ -66,7 +66,7 @@
       "paths": [
         "~/Library/Containers/com.docker.docker"
       ],
-      "explanation": "Holds Docker.raw: images, containers and volumes. Free space from Docker, not by deleting the file.",
+      "explanation": "rules.docker.data.explanation",
       "command": "docker system prune",
       "examples": {
         "matching": [
