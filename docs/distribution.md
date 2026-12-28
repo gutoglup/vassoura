@@ -43,7 +43,7 @@ release is only made from a clean checkout of `origin/main`.
 
 Publishing the draft and submitting for review are done by hand. The App Store
 edition is not ready to be released ([#84](https://github.com/gutoglup/vassoura/issues/84)):
-`fastlane appstore` has never been run.
+the lane has only been used to upload test builds.
 
 ## What the sandbox changes
 

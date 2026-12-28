@@ -3,6 +3,7 @@
 #   fastlane direct                    notarized app in a draft GitHub release
 #   fastlane direct build_only:true    build and sign it only
 #   fastlane appstore                  sandboxed build uploaded to TestFlight
+#   fastlane appstore build_only:true  build and export the package only
 #
 # Settings are read from fastlane/.env: see fastlane/.env.example. Nothing here
 # publishes: a person publishes the draft, or submits the build for review.
@@ -70,6 +71,15 @@ def verify_direct_app(app)
   UI.user_error!("wrong icon: #{icon}") unless icon == "AppIconDirect"
 end
 
+# Xcode signs the packages' resource bundles with the development certificate
+# and the export leaves them like that, which the App Store rejects (90284).
+# They hold no code, so they ship unsigned, sealed by the app's signature.
+def unsign_resource_bundles(app)
+  Dir.glob(File.join(app, "Contents/Resources/*.bundle")).each do |bundle|
+    sh("codesign", "--remove-signature", bundle) if File.exist?(File.join(bundle, "Contents/_CodeSignature"))
+  end
+end
+
 platform :mac do
   desc "Direct download: notarized app in a draft GitHub release"
   lane :direct do |options|
@@ -133,9 +143,10 @@ platform :mac do
   end
 
   desc "Mac App Store: sandboxed build uploaded to TestFlight"
-  lane :appstore do
+  lane :appstore do |options|
+    build_only = options[:build_only]
     team = setting("TEAM_ID")
-    ensure_releasing_main
+    ensure_releasing_main unless build_only
     key = api_key
     key_path = File.expand_path(setting("ASC_KEY_PATH"))
     version = marketing_version
@@ -151,22 +162,33 @@ platform :mac do
               "-authenticationKeyIssuerID #{setting('ASC_ISSUER_ID')}"
 
     output = File.join(ROOT, "build/appstore")
-    build_app(
+    archive = File.join(output, "Vassoura.xcarchive")
+    settings = {
       workspace: File.join(ROOT, "Vassoura.xcworkspace"),
       scheme: "Vassoura",
       configuration: "Release",
       destination: "generic/platform=macOS",
-      clean: true,
       output_directory: output,
       derived_data_path: File.join(output, "derived"),
+      archive_path: archive,
       export_method: "app-store",
       export_team_id: team,
-      export_options: { signingStyle: "automatic" },
-      export_xcargs: signing,
+      export_options: { signingStyle: "automatic", manageAppVersionAndBuildNumber: false },
+      # fastlane passes these to the export as well.
       xcargs: "#{PACKAGE_FLAGS} #{signing} DEVELOPMENT_TEAM=#{team} CODE_SIGN_STYLE=Automatic " \
               "CODE_SIGN_IDENTITY='Apple Development' CURRENT_PROJECT_VERSION=#{build} " \
               "VASSOURA_SANDBOX=YES VASSOURA_ENTITLEMENTS=Config/AppStore.entitlements"
-    )
+    }
+
+    # Archive, fix the archive, then export it.
+    build_app(**settings, clean: true, skip_package_pkg: true)
+    unsign_resource_bundles(File.join(archive, "Products/Applications/Vassoura.app"))
+    build_app(**settings, skip_build_archive: true)
+
+    if build_only
+      UI.success("Exported, not uploaded: #{lane_context[SharedValues::PKG_OUTPUT_PATH]}")
+      next
+    end
 
     upload_to_testflight(
       api_key: key,
