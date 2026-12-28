@@ -902,23 +902,6 @@
         }
       }
     },
-    "A key is only sent to another computer over https." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A key is only sent to another computer over https."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma chave só é enviada a outro computador por https."
-          }
-        }
-      }
-    },
     "A paid service bills each request to your account." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1221,23 +1204,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Caches de apps e pacotes"
-          }
-        }
-      }
-    },
-    "Apple on-device model" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple on-device model"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modelo da Apple no dispositivo"
           }
         }
       }
@@ -3911,23 +3877,6 @@
         }
       }
     },
-    "No provider is chosen." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No provider is chosen."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum provedor foi escolhido."
-          }
-        }
-      }
-    },
     "No rule recognizes this folder yet. Look inside before removing anything." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3975,23 +3924,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhum runner encontrado. Um runner em execução é encontrado sozinho; caso contrário, escolha a pasta dele."
-          }
-        }
-      }
-    },
-    "None" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nenhum"
           }
         }
       }
@@ -4472,23 +4404,6 @@
         }
       }
     },
-    "Nowhere" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nowhere"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lugar nenhum"
-          }
-        }
-      }
-    },
     "Off" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4621,23 +4536,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativado"
-          }
-        }
-      }
-    },
-    "On this Mac" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On this Mac"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neste Mac"
           }
         }
       }
@@ -4791,23 +4689,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir o Vassoura"
-          }
-        }
-      }
-    },
-    "OpenAI-compatible server" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OpenAI-compatible server"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Servidor compatível com OpenAI"
           }
         }
       }
@@ -5505,23 +5386,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar chave"
-          }
-        }
-      }
-    },
-    "Save an API key first." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save an API key first."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salve primeiro uma chave de API."
           }
         }
       }
@@ -6648,57 +6512,6 @@
         }
       }
     },
-    "The provider gave no answer for this folder." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The provider gave no answer for this folder."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O provedor não respondeu sobre esta pasta."
-          }
-        }
-      }
-    },
-    "The provider isn't ready. Check the address, the model and the settings." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The provider isn't ready. Check the address, the model and the settings."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O provedor não está pronto. Confira o endereço, o modelo e os ajustes."
-          }
-        }
-      }
-    },
-    "The request could not be completed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The request could not be completed."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não foi possível concluir o pedido."
-          }
-        }
-      }
-    },
     "The saved key was typed for another address, so it isn't sent. Type a key for this one." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6780,23 +6593,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O disco de inicialização está na janela principal."
-          }
-        }
-      }
-    },
-    "There is no answer for this folder." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There is no answer for this folder."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não há resposta para esta pasta."
           }
         }
       }
@@ -6967,23 +6763,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Assim o Vassoura consegue medir todas as pastas. Ele continua sem remover nada sem a sua revisão, e você pode desativar quando quiser."
-          }
-        }
-      }
-    },
-    "This scan already made all the requests you allow." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This scan already made all the requests you allow."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta análise já fez todos os pedidos que você permite."
           }
         }
       }
