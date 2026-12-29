@@ -1,5 +1,6 @@
 @testable import CleanKit
 import Foundation
+import os
 import Testing
 
 private let myID: uid_t = 501
@@ -35,6 +36,26 @@ struct ProcessListTests {
   @Test func keepsTheGuardedRuleWhenInDoubt() {
     let apps = RunningApps.live(processes: list(nil))
     #expect(apps.owner("gradle.cache") == "Gradle")
+  }
+
+  @Test func aSnapshotListsTheProcessesOnce() {
+    let listings = OSAllocatedUnfairLock(initialState: 0)
+    let processes = ProcessList(
+      entries: {
+        listings.withLock { $0 += 1 }
+        return [entry("zsh", "zsh")]
+      },
+      userID: myID
+    )
+    let apps = RunningApps.live(processes: processes.snapshot())
+    for ruleID in ["gradle.cache", "swiftpm.build-folder", "node_modules", "npm.cache"] {
+      #expect(apps.owner(ruleID) == nil)
+    }
+    #expect(listings.withLock { $0 } == 1)
+  }
+
+  @Test func aSnapshotOfNothingListedCountsAsRunning() {
+    #expect(list(nil).snapshot().isRunning("xcodebuild"))
   }
 
   @Test func readsTheArgumentsAndLeavesTheEnvironmentOut() {

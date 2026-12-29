@@ -48,7 +48,7 @@ struct SweepFeatureTests {
       $0.volume.freeBytes = { _ in 1_000 }
       $0.rules.verdict = { Self.verdict($0) }
       $0.nodeProjects.inspect = { _ in nil }
-      $0.cleaner.blockingApp = { _ in nil }
+      $0.cleaner.appCheck = { { _ in nil } }
       $0.cleaner.canRun = { _ in true }
       $0.cleaner.isInstalled = { _ in false }
       $0.scanIndex.find = { visit in
@@ -117,7 +117,7 @@ struct SweepFeatureTests {
       $0.buildFolders.inspect = { [dirty, active] url in
         url.path.contains("/a/") ? quiet : url.path.contains("/b/") ? dirty : active
       }
-      $0.cleaner.blockingApp = { _ in "Xcode" }
+      $0.cleaner.appCheck = { { _ in "Xcode" } }
     }
 
     let item = try #require(store.state.items.first)
@@ -232,8 +232,8 @@ struct SweepFeatureTests {
   @Test func neverCleansWhatARunningAppBlocks() async {
     let running = LockIsolated(true)
     let store = await store(usual) {
-      $0.cleaner.blockingApp = { url in
-        running.value && url.lastPathComponent == "DerivedData" ? "Xcode" : nil
+      $0.cleaner.appCheck = {
+        { url in running.value && url.lastPathComponent == "DerivedData" ? "Xcode" : nil }
       }
     }
     #expect(store.state.selected.map(\.id) == [brew])
@@ -244,6 +244,25 @@ struct SweepFeatureTests {
     await store.send(.retryBlockedTapped(derived))
     await store.receive(\.blockedChecked)
     #expect(store.state.selected.map(\.id) == [derived, brew])
+  }
+
+  @Test func checksWhatIsRunningOncePerRefresh() async {
+    let checks = LockIsolated(0)
+    let quiet = NodeProject(packageManager: .npm, lastActive: .distantPast, changes: .none)
+    let projects = [(path: ["a", "node_modules"], bytes: Int64(5)), (path: ["b", "node_modules"], bytes: Int64(4))]
+    let store = await store(usual + projects) {
+      $0.nodeProjects.inspect = { _ in quiet }
+      $0.cleaner.appCheck = {
+        checks.withValue { $0 += 1 }
+        return { _ in nil }
+      }
+    }
+    #expect(store.state.items.count == 5)
+    #expect(checks.value == 1)
+
+    await store.send(.appeared)
+    await store.finish()
+    #expect(checks.value == 2)
   }
 
   @Test func offersTheTrashWhenTheCommandIsNotInstalled() async throws {

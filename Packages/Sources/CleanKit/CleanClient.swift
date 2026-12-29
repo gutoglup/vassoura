@@ -12,8 +12,10 @@ public struct CleanClient: Sendable {
   public var clean: @Sendable (_ items: [CleanItem]) -> AsyncStream<CleanOutcome> = { _ in
     AsyncStream { $0.finish() }
   }
-  /// The running app or job that keeps this folder from being cleaned, if any.
-  public var blockingApp: @Sendable (_ folder: URL) async -> String? = { _ in nil }
+  /// Starts one check of what is running, then tells for each folder the app or
+  /// job that keeps it from being cleaned, if any. The processes are listed once,
+  /// so start a new check to see what changed. `clean` checks again by itself.
+  public var appCheck: @Sendable () -> @Sendable (_ folder: URL) -> String? = { { _ in nil } }
   /// Whether the app can run an official command: its tool is installed where it
   /// is looked for, and the app is not sandboxed.
   public var canRun: @Sendable (_ command: OfficialCommand) -> Bool = { _ in false }
@@ -63,8 +65,11 @@ extension CleanClient: DependencyKey {
     )
     return Self(
       clean: { Self.stream($0, with: cleaner) },
-      blockingApp: { [rules, buildFolders] folder in
-        RunningApps.live.owner(rules.verdict(folder).ruleID ?? buildFolders.recognize(folder)?.ruleID ?? "")
+      appCheck: { [rules, buildFolders] in
+        let apps = RunningApps.live(processes: ProcessList.live.snapshot())
+        return { folder in
+          apps.owner(rules.verdict(folder).ruleID ?? buildFolders.recognize(folder)?.ruleID ?? "")
+        }
       },
       canRun: { !CommandRunner.isSandboxed && CommandRunner.executable(for: $0) != nil },
       isInstalled: { CommandRunner.isInstalled($0) },

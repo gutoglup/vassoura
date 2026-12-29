@@ -227,7 +227,7 @@ public struct SweepFeature {
 
       case let .found(items):
         state.items = items
-        return checkBlocked(items)
+        return .none
 
       case let .commandOnlyFound(items):
         state.commandOnly = items.sorted(by: SweepFeature.larger)
@@ -239,7 +239,7 @@ public struct SweepFeature {
       case let .projectFound(item):
         state.items.removeAll { $0.path == item.path }
         state.items.append(item)
-        return checkBlocked([item])
+        return .none
 
       case .searchFinished:
         state.isSearching = false

@@ -33,7 +33,7 @@ struct CommandKitTests {
     try await withDependencies { [asked] in
       $0.scanClient = .liveValue
       $0.rules = rules
-      $0.cleaner.blockingApp = { _ in nil }
+      $0.cleaner.appCheck = { { _ in nil } }
       $0.cleaner.canRun = { _ in isInstalled }
       $0.cleaner.clean = { items in
         asked.withValue { $0 += items }
