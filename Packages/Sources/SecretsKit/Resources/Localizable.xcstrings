@@ -11,6 +11,12 @@
             "value" : "The provider refused this key. Check that it is complete and still active."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El proveedor rechazó esta clave. Comprueba que esté completa y siga activa."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27,6 +33,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The server answered with an error (%(status)lld). Try again later."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor respondió con un error (%(status)lld). Inténtalo más tarde."
           }
         },
         "pt-BR" : {
@@ -47,6 +59,12 @@
             "value" : "The server doesn't have a model with this name. Choose one from the list."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor no tiene ningún modelo con este nombre. Elige uno de la lista."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65,6 +83,12 @@
             "value" : "The server did not answer. Check the address and that the server is running."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor no respondió. Comprueba la dirección y que el servidor esté en marcha."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -81,6 +105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The Keychain could not be used (error %(status)d)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo usar el Llavero (error %(status)d)."
           }
         },
         "pt-BR" : {

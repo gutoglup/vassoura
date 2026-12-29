@@ -13,8 +13,8 @@ app target shows, as the titles of its windows.
 It checks four things:
 - every key the compiler found is in App/Localizable.xcstrings, and every key
   built at run time is in the catalog of RulesKit;
-- every key is semantic, with an English and a Portuguese value that take the
-  same arguments, and a comment for translators;
+- every key is semantic, with English, Portuguese and Spanish values that take
+  the same arguments, and a comment for translators;
 - no interface module keeps words in a literal the compiler did not take for
   localizable, as `return "Nothing yet"` from a function returning String;
 - no catalog entry is left unused.
@@ -28,7 +28,7 @@ import re
 import sys
 
 # English is in the catalog too: without it, the key shows.
-LANGUAGES = ["en", "pt-BR"]
+LANGUAGES = ["en", "es", "pt-BR"]
 SEMANTIC = re.compile(r"[a-z][A-Za-z0-9]*(\.[a-z][A-Za-z0-9]*)+")
 ARGUMENT = re.compile(r"%(?:(\d+)\$)?(?:\((\w+)\))?(@|lld|d|lf|f)")
 

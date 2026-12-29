@@ -21,7 +21,7 @@ Open an issue with the "Suggest a rule" form.
 Rules live in `Packages/Sources/RulesKit/Resources/rules-*.json`. Each file has a
 format `version`, and each rule carries its own `examples`: paths it must match
 (`matching`) and look-alikes it must not (`other`). Its `explanation` is a key,
-`rules.<rule id>.explanation`, with the English and Portuguese sentences in
+`rules.<rule id>.explanation`, with the English, Portuguese and Spanish sentences in
 `Packages/Sources/RulesKit/Resources/Localizable.xcstrings`.
 
 ## Working on the code
@@ -40,8 +40,8 @@ format `version`, and each rule carries its own `examples`: paths it must match
 
 ## Localization
 
-Every string the app shows has an English and a Portuguese (`pt-BR`) value in a
-string catalog, under a **semantic key**:
+Every string the app shows has an English, a Portuguese (`pt-BR`) and a Spanish
+(`es`, neutral wording) value in a string catalog, under a **semantic key**:
 `<feature>.<screen or component>.<element>[.<state>]`.
 
 - Each segment is in lowerCamelCase, with letters and digits only:
@@ -62,7 +62,7 @@ then fails the build. A new module needs
 
 `App/Localizable.xcstrings` is only for what the app target shows, as the titles
 of its windows, named by key: `Window("app.window.disks.title", id: …)`. Keep
-English and Portuguese there, or the app loses the language.
+every language there, or the app loses the one left out.
 
 Symbols are internal to their module, so a `common.` key used by two modules
 needs a shared module with public accessors. None exists yet.

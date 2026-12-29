@@ -20,7 +20,7 @@ private func body(of classify: (@escaping HTTP.Transport) async throws -> Void) 
 }
 
 @Suite struct AnswerLanguageTests {
-  @Test(arguments: [("en", "in English."), ("pt-BR", "in Portuguese (Brazil).")])
+  @Test(arguments: [("en", "in English."), ("es", "in Spanish."), ("pt-BR", "in Portuguese (Brazil).")])
   func everyProviderAsksForTheLanguageOfTheApp(language: String, words: String) async throws {
     #expect(AppleProvider.instructions(in: language).contains(words))
 

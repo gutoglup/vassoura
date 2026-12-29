@@ -115,7 +115,7 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
     }
     let parts = Category.allCases.filter { self[$0].isOn }.map { category in
       let name = switch category {
-      case .xcodeBuild: String(localized: .automationCategoryXcodeBuildTitle)
+      case .xcodeBuild: String(localized: .automationSummaryXcodeBuild)
       case .packageDownloads: String(localized: .automationSummaryPackageDownloads)
       case .runnerLogs: String(localized: .automationSummaryRunnerLogs)
       }

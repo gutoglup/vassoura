@@ -11,6 +11,12 @@
             "value" : "A GitHub Actions job"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un trabajo de GitHub Actions"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27,6 +33,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(app)@ is open. Quit it, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(app)@ está en uso. Ciérralo e inténtalo de nuevo."
           }
         },
         "pt-BR" : {
@@ -47,6 +59,12 @@
             "value" : "The folder changed since you reviewed it. Scan again."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carpeta cambió desde que la revisaste. Vuelve a analizar."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63,6 +81,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The %(command)@ command failed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El comando %(command)@ falló."
           }
         },
         "pt-BR" : {
@@ -83,6 +107,12 @@
             "value" : "The %(command)@ command wasn't found. Nothing was removed."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró el comando %(command)@. No se eliminó nada."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "It could not be removed: %(reason)@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo eliminar: %(reason)@"
           }
         },
         "pt-BR" : {
@@ -119,6 +155,12 @@
             "value" : "The history can't be written, so nothing was removed."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede guardar el historial, así que no se eliminó nada."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,6 +177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The folder is no longer there."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carpeta ya no está ahí."
           }
         },
         "pt-BR" : {
@@ -155,6 +203,12 @@
             "value" : "There is no official command for this folder."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay un comando oficial para esta carpeta."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Only folders inside your home folder can be removed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se pueden eliminar carpetas que estén dentro de tu carpeta de inicio."
           }
         },
         "pt-BR" : {
@@ -191,6 +251,12 @@
             "value" : "This folder is protected. Nothing was removed."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta está protegida. No se eliminó nada."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -207,6 +273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This is part of a git repository. Nothing was removed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto forma parte de un repositorio git. No se eliminó nada."
           }
         },
         "pt-BR" : {
@@ -227,6 +299,12 @@
             "value" : "Vassoura never cleans as root. Nothing was removed."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura nunca limpia como root. No se eliminó nada."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -245,6 +323,12 @@
             "value" : "This is a link to another place. Nothing was removed."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto es un enlace a otro lugar. No se eliminó nada."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -261,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This folder holds your data, so it is never removed as files."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta guarda tus datos, así que nunca se elimina como archivos."
           }
         },
         "pt-BR" : {

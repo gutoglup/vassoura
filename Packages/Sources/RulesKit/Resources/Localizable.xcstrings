@@ -11,6 +11,12 @@
             "value" : "Virtual devices and their data. Delete the ones you no longer use in Android Studio."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos virtuales y sus datos. Elimina en Android Studio los que ya no uses."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -27,6 +33,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloaded pods. Fetched again by the next install."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pods descargados. La próxima instalación los vuelve a obtener."
           }
         },
         "pt-BR" : {
@@ -47,6 +59,12 @@
             "value" : "Holds Docker.raw: images, containers and volumes. Free space from Docker, not by deleting the file."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contiene Docker.raw: imágenes, contenedores y volúmenes. Libera espacio desde Docker, no eliminando el archivo."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63,6 +81,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dependencies and Gradle distributions. Downloaded again on the next build."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dependencias y distribuciones de Gradle. Se vuelven a descargar en la próxima compilación."
           }
         },
         "pt-BR" : {
@@ -83,6 +107,12 @@
             "value" : "Downloaded installers and bottles. Fetched again when needed."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instaladores y bottles descargados. Se vuelven a obtener cuando hacen falta."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "a cache"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "una caché"
           }
         },
         "pt-BR" : {
@@ -119,6 +155,12 @@
             "value" : "logs"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "registros"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -135,6 +177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "temporary files"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "archivos temporales"
           }
         },
         "pt-BR" : {
@@ -155,6 +203,12 @@
             "value" : "Xcode build output"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "archivos de compilación de Xcode"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compiler toolchains and caches. Downloaded again on the next build."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herramientas y cachés del compilador. Se vuelven a descargar en la próxima compilación."
           }
         },
         "pt-BR" : {
@@ -191,6 +251,12 @@
             "value" : "The project was active in the last 30 days."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El proyecto tuvo actividad en los últimos 30 días."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -207,6 +273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Packages this project downloaded. Run %(command)@ to bring them back. %(reason)@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes que descargó este proyecto. Ejecuta %(command)@ para recuperarlos. %(reason)@"
           }
         },
         "pt-BR" : {
@@ -227,6 +299,12 @@
             "value" : "There is no lockfile, so reinstalling may bring different versions."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay lockfile, así que al reinstalar podrían llegar otras versiones."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -243,6 +321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git doesn't track this project, so its changes can't be checked."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git no hace seguimiento de este proyecto, así que no se pueden comprobar sus cambios."
           }
         },
         "pt-BR" : {
@@ -263,6 +347,12 @@
             "value" : "The project is quiet and has nothing uncommitted."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El proyecto está inactivo y no tiene cambios sin confirmar."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -279,6 +369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The project has uncommitted changes, so it is never suggested."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El proyecto tiene cambios sin confirmar, así que nunca se sugiere."
           }
         },
         "pt-BR" : {
@@ -299,6 +395,12 @@
             "value" : "Vassoura couldn't check this project for uncommitted changes."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura no pudo comprobar si este proyecto tiene cambios sin confirmar."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -315,6 +417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vassoura couldn't read the whole project."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura no pudo leer el proyecto completo."
           }
         },
         "pt-BR" : {
@@ -335,6 +443,12 @@
             "value" : "Downloaded packages. npm fetches them again when needed."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes descargados. npm los vuelve a obtener cuando los necesita."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -351,6 +465,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Photos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos"
           }
         },
         "pt-BR" : {
@@ -371,6 +491,12 @@
             "value" : "You"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tú"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -387,6 +513,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No rule recognizes this folder, but its path suggests %(kind)@. Look inside before removing anything."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna regla reconoce esta carpeta, pero su ruta sugiere %(kind)@. Mira el contenido antes de eliminar nada."
           }
         },
         "pt-BR" : {
@@ -407,6 +539,12 @@
             "value" : "Packages shared between projects. Prune removes the ones no project uses."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes compartidos entre proyectos. El prune elimina los que ningún proyecto usa."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -423,6 +561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runner logs. Only needed to investigate past jobs."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registros del runner. Solo sirven para investigar trabajos pasados."
           }
         },
         "pt-BR" : {
@@ -443,6 +587,12 @@
             "value" : "Checkouts and build output of CI jobs. A running job may be using them."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkouts y archivos de compilación de trabajos de CI. Puede que un trabajo en curso los esté usando."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -459,6 +609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simulator caches. Rebuilt when a simulator starts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cachés del Simulador. Se vuelven a crear cuando se inicia un simulador."
           }
         },
         "pt-BR" : {
@@ -479,6 +635,12 @@
             "value" : "Simulated devices and the data inside their apps. The command removes only those no runtime can run."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos simulados y los datos de sus apps. El comando elimina solo los que ningún runtime puede ejecutar."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -495,6 +657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Installed simulator runtimes. Remove the ones you no longer test on; they can be downloaded again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtimes de simulador instalados. Elimina los que ya no uses para probar; se pueden volver a descargar."
           }
         },
         "pt-BR" : {
@@ -515,6 +683,12 @@
             "value" : "No rule recognizes this folder yet. Look inside before removing anything."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna regla reconoce todavía esta carpeta. Mira el contenido antes de eliminar nada."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -531,6 +705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your own files. Vassoura never offers them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus propios archivos. Vassoura nunca los ofrece."
           }
         },
         "pt-BR" : {
@@ -551,6 +731,12 @@
             "value" : "Synced with iCloud: removing it here removes it everywhere."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sincronizado con iCloud: si lo eliminas aquí, se elimina en todas partes."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -567,6 +753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your passwords and keys. Vassoura never offers them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus contraseñas y claves. Vassoura nunca las ofrece."
           }
         },
         "pt-BR" : {
@@ -587,6 +779,12 @@
             "value" : "Your mail. Vassoura never offers it."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu correo. Vassoura nunca lo ofrece."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -603,6 +801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your photos. Vassoura never offers them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus fotos. Vassoura nunca las ofrece."
           }
         },
         "pt-BR" : {
@@ -623,6 +827,12 @@
             "value" : "Builds you archived, with the symbols needed to read their crash reports. They cannot be recreated."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Builds que archivaste, con los símbolos necesarios para leer sus informes de fallos. No se pueden volver a crear."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -639,6 +849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Build output. Xcode recreates it on the next build."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivos de compilación. Xcode los vuelve a crear en la próxima compilación."
           }
         },
         "pt-BR" : {
@@ -659,6 +875,12 @@
             "value" : "Debug symbols copied from your devices. Copied again the next time a device is connected."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Símbolos de depuración copiados de tus dispositivos. Se vuelven a copiar la próxima vez que conectes un dispositivo."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -675,6 +897,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Downloaded packages. Yarn fetches them again when needed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes descargados. Yarn los vuelve a obtener cuando los necesita."
           }
         },
         "pt-BR" : {
