@@ -95,6 +95,46 @@ struct FoldersFeatureTests {
     #expect(store.state.rows.map(\.name) == ["Projects"])
   }
 
+  @Test(arguments: [false, true])
+  func closingAFolderTakesTheSelectionFromInsideIt(isAnimated: Bool) async {
+    let child = folder("app", bytes: 5, daysAgo: 1)
+    let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
+    store.dependencies.scanIndex.children = { _ in [child] }
+    // Nothing to guess about, so selecting a row only selects it.
+    store.dependencies.rules.verdict = { _ in FolderVerdict(status: .protected, owner: "Tests", explanation: "Kept.") }
+    store.dependencies.continuousClock = ImmediateClock()
+    await store.send(.scanChanged)
+    await store.send(.animationChanged(isAnimated))
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenLoaded)
+    await store.send(.rowSelected(["Projects", "app"]))
+
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.rowSelected) { $0.selection = ["Projects"] }
+    await store.finish()
+    await store.skipReceivedActions()
+    #expect(store.state.rows.map(\.name) == ["Projects"])
+  }
+
+  @Test func closingAFolderKeepsASelectionOutsideIt() async {
+    let child = folder("app", bytes: 5, daysAgo: 1)
+    let store = store([
+      folder("Projects", bytes: 90, daysAgo: 1, children: 1),
+      folder("Caches", bytes: 10, daysAgo: 1),
+    ])
+    store.dependencies.scanIndex.children = { _ in [child] }
+    // Nothing to guess about, so selecting a row only selects it.
+    store.dependencies.rules.verdict = { _ in FolderVerdict(status: .protected, owner: "Tests", explanation: "Kept.") }
+    await store.send(.scanChanged)
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenLoaded)
+    await store.send(.rowSelected(["Caches"]))
+
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.finish()
+    #expect(store.state.selection == ["Caches"])
+  }
+
   @Test func openingAgainWhileClosingKeepsTheRows() async {
     let child = folder("app", bytes: 5, daysAgo: 1)
     let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
