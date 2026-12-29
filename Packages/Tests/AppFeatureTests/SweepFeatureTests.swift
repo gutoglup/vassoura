@@ -39,11 +39,9 @@ struct SweepFeatureTests {
   /// A store that has already looked through a scan with the given folders.
   private func store(
     _ folders: [(path: [String], bytes: Int64)],
-    configure: (inout DependencyValues) -> Void = { _ in }
+    configure: @escaping (inout DependencyValues) -> Void = { _ in }
   ) async -> TestStoreOf<SweepFeature> {
-    let store = TestStore(initialState: SweepFeature.State(scan: scan)) {
-      SweepFeature()
-    } withDependencies: {
+    let dependencies: (inout DependencyValues) -> Void = {
       $0.date = .constant(now)
       $0.volume.freeBytes = { _ in 1_000 }
       $0.rules.verdict = { Self.verdict($0) }
@@ -53,17 +51,33 @@ struct SweepFeatureTests {
       $0.cleaner.isInstalled = { _ in false }
       $0.scanIndex.find = { visit in
         folders.compactMap { folder in
-          visit(folder.path) == .take
+          [.take, .takeAndDescend].contains(visit(folder.path))
             ? FoundFolder(path: folder.path, totalBytes: folder.bytes, lastModified: nil, lastAccessed: nil)
             : nil
         }
       }
       configure(&$0)
     }
+    // The app searches the scan; the screen is then tested with what it got.
+    var state = AppFeature.State()
+    state.lastScan = scan
+    let app = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      dependencies(&$0)
+      $0.scanHistory.setSweepable = { _, _ in }
+    }
+    app.exhaustivity = .off
+    await app.send(.sweep(.scanChanged))
+    await app.finish()
+    await app.skipReceivedActions()
+
+    let store = TestStore(initialState: app.state.sweep) {
+      SweepFeature()
+    } withDependencies: {
+      dependencies(&$0)
+    }
     store.exhaustivity = .off
-    await store.send(.scanChanged)
-    await store.finish()
-    await store.skipReceivedActions()
     return store
   }
 

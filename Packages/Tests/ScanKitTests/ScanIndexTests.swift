@@ -80,6 +80,16 @@ struct ScanIndexTests {
 
     #expect(found.map(\.path) == [["a", "cache"]])
     #expect(found.first?.totalBytes == 20)
+
+    let inside = try await index.find { path in
+      switch path.last {
+      case "cache": .takeAndDescend
+      case "private": .skip
+      default: .descend
+      }
+    }
+
+    #expect(inside.map(\.path) == [["a", "cache"], ["a", "cache", "cache"]])
   }
 
   @Test func readsOneLevelByPath() async throws {
