@@ -28,6 +28,7 @@ extension CleanClient: DependencyKey {
   public static var liveValue: Self {
     @Dependency(\.rules) var rules
     @Dependency(\.nodeProjects) var nodeProjects
+    @Dependency(\.buildFolders) var buildFolders
     let home = HomeFolder.real
     let history = CleanHistory(file: CleanHistory.defaultFile)
     let cleaner = Cleaner(
@@ -37,6 +38,7 @@ extension CleanClient: DependencyKey {
       commands: .live(home: home),
       verdict: { [rules] in rules.verdict($0) },
       project: { [nodeProjects] in await nodeProjects.inspect($0) },
+      builds: buildFolders,
       moveToTrash: { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) },
       delete: { try FileManager.default.removeItem(at: $0) },
       now: { Date() },
@@ -44,7 +46,9 @@ extension CleanClient: DependencyKey {
     )
     return Self(
       clean: { Self.stream($0, with: cleaner) },
-      blockingApp: { [rules] in RunningApps.live.owner(rules.verdict($0).ruleID ?? "") },
+      blockingApp: { [rules, buildFolders] folder in
+        RunningApps.live.owner(rules.verdict(folder).ruleID ?? buildFolders.recognize(folder)?.ruleID ?? "")
+      },
       canRun: { !CommandRunner.isSandboxed && CommandRunner.executable(for: $0) != nil },
       isInstalled: { CommandRunner.isInstalled($0) },
       runnerJob: { RunningApps.live.owner("runner.work") != nil },

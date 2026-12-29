@@ -68,7 +68,7 @@ struct SweepRow: View {
   }
 
   private func explanation(_ method: CleanMethod) -> String {
-    if let lastActive = item.project?.lastActive {
+    if let lastActive = item.project?.lastActive ?? item.buildProject?.lastActive {
       return String(localized: .sweepRowProjectQuiet(date: lastActive.formatted(RelativeDate.style)))
     }
     guard method == .officialCommand, let command = item.command else { return item.verdict.explanation }

@@ -1,0 +1,93 @@
+@testable import CleanKit
+import Foundation
+@testable import RulesKit
+import Testing
+
+private let build = "Projects/app/.build"
+
+/// Removing build folders inside projects, with the real recognition.
+struct BuildFolderCleanTests {
+  /// A year from now, so that a project just created counts as quiet.
+  private func cleaner(_ sandbox: Sandbox, git: Git, running: String? = nil) -> Cleaner {
+    var cleaner = sandbox.cleaner(running: running)
+    cleaner.builds = sandbox.builds(git: git)
+    cleaner.now = { Date().addingTimeInterval(365 * 24 * 60 * 60) }
+    return cleaner
+  }
+
+  @Test(arguments: [CleanMethod.trash, .deletePermanently])
+  func removesTheBuildFolderOfAQuietProjectAndNothingElse(method: CleanMethod) async throws {
+    let git = try #require(Git.installed())
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.package("Projects/app", git: git)
+
+    let outcome = await cleaner(sandbox, git: git)
+      .clean(CleanItem(folder: sandbox.folder(build), method: method, offeredAs: .canSweep))
+
+    #expect(outcome.refusal == nil)
+    #expect(!sandbox.exists(build))
+    #expect(sandbox.exists("Projects/app/Package.swift"))
+    #expect(sandbox.exists("Projects/app/.git"))
+  }
+
+  @Test func neverDeletesItOnceTheProjectHasUncommittedWork() async throws {
+    let git = try #require(Git.installed())
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.package("Projects/app", git: git)
+    try sandbox.file("Projects/app/new.swift")
+
+    let outcome = await cleaner(sandbox, git: git)
+      .clean(CleanItem(folder: sandbox.folder(build), offeredAs: .canSweep))
+
+    #expect(outcome.refusal == .changedSinceReview)
+    #expect(sandbox.exists("\(build)/workspace-state.json"))
+  }
+
+  /// Something was put there since the review, so it is no longer a build folder.
+  @Test(arguments: [FolderVerdict.Status.canSweep, .review])
+  func neverDeletesALookAlike(offeredAs: FolderVerdict.Status) async throws {
+    let git = try #require(Git.installed())
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.package("Projects/app", git: git)
+    try sandbox.file("\(build)/notes.txt")
+    try sandbox.file("Projects/app/build/release.dmg")
+
+    for folder in [build, "Projects/app/build"] {
+      for method in [CleanMethod.trash, .deletePermanently] {
+        let outcome = await cleaner(sandbox, git: git)
+          .clean(CleanItem(folder: sandbox.folder(folder), method: method, offeredAs: offeredAs))
+        #expect(outcome.refusal == (offeredAs == .canSweep ? .changedSinceReview : .repository))
+      }
+    }
+    #expect(sandbox.exists("\(build)/notes.txt"))
+    #expect(sandbox.exists("Projects/app/build/release.dmg"))
+  }
+
+  @Test func neverDeletesItWhileABuildIsRunning() async throws {
+    let git = try #require(Git.installed())
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.package("Projects/app", git: git)
+    var cleaner = cleaner(sandbox, git: git)
+    cleaner.apps = RunningApps { $0 == "swiftpm.build-folder" ? "Swift Package Manager" : nil }
+
+    let outcome = await cleaner.clean(CleanItem(folder: sandbox.folder(build), offeredAs: .canSweep))
+
+    #expect(outcome.refusal == .appRunning("Swift Package Manager"))
+    #expect(sandbox.exists("\(build)/workspace-state.json"))
+  }
+
+  @Test(arguments: [
+    "/usr/bin/swift-build -c release", "swift-test", "/Applications/Xcode.app/usr/bin/swift build",
+  ])
+  func aSwiftBuildHoldsBackItsFolder(command: String) {
+    let processes = ProcessList(entries: { [.init(userID: getuid(), name: "swift", command: command)] })
+    let apps = RunningApps.live(processes: processes)
+
+    #expect(apps.owner("swiftpm.build-folder") == "Swift Package Manager")
+    #expect(apps.owner("node_modules") == nil)
+  }
+}

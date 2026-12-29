@@ -43,6 +43,48 @@
         }
       }
     },
+    "rules.buildFolder.explanation" : {
+      "comment" : "Explanation of a build folder inside a project. Argument: the reason sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build-Ausgabe dieses Projekts. Ein neuer Build erzeugt sie wieder, außer alten Protokollen und Testergebnissen. %(reason)@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build output of this project. Building again recreates it, except old logs and test results. %(reason)@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados de compilación de este proyecto. Al compilar de nuevo se vuelven a crear, salvo los registros y resultados de pruebas antiguos. %(reason)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produits de compilation de ce projet. Une nouvelle compilation les recrée, sauf les anciens journaux et résultats de tests. %(reason)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このプロジェクトのビルド生成物です。再ビルドすると作り直されますが、過去のログとテスト結果は戻りません。%(reason)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultado de compilação deste projeto. Compilar de novo o recria, exceto logs e resultados de testes antigos. %(reason)@"
+          }
+        }
+      }
+    },
     "rules.cocoapods.cache.explanation" : {
       "comment" : "Why the folders of the rule cocoapods.cache are there, shown under the folder.",
       "extractionState" : "manual",

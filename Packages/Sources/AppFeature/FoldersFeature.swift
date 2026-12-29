@@ -17,6 +17,7 @@ public struct FoldersFeature {
     public var lastUsed: Date?
     public var verdict: FolderVerdict
     public var project: NodeProject?
+    public var buildProject: BuildProject?
     public var isExpandable: Bool
     public var isExpanded: Bool
     /// Set for the short time a row takes to come or go.
@@ -56,6 +57,8 @@ public struct FoldersFeature {
     public var revealed: Set<Path> = []
     /// What was learned about the project behind each `node_modules`.
     public var projects: [Path: NodeProject] = [:]
+    /// The same, for each build folder inside a project.
+    public var buildProjects: [Path: BuildProject] = [:]
     public var isInspectingProjects = false
     /// What the list shows, after expansion and filters.
     public var rows: [Row] = []
@@ -90,6 +93,7 @@ public struct FoldersFeature {
     case childrenLoaded(Path, [IndexedFolder])
     case sweepableFound([FoundFolder])
     case projectInspected(FoundFolder, NodeProject)
+    case buildInspected(FoundFolder, BuildProject)
     case projectsInspected
     case filtersTurnedOff
     case disclosureTapped(Path)
@@ -110,6 +114,7 @@ public struct FoldersFeature {
   @Dependency(\.scanIndex) var scanIndex
   @Dependency(\.rules) var rules
   @Dependency(\.nodeProjects) var nodeProjects
+  @Dependency(\.buildFolders) var buildFolders
   @Dependency(\.volume) var volume
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
@@ -131,7 +136,10 @@ public struct FoldersFeature {
         // A project may have changed since: forget until it is read again.
         let inspected = state.projects
         state.sweepable?.removeAll { inspected[$0.path] != nil }
+        let builds = state.buildProjects
+        state.sweepable?.removeAll { builds[$0.path] != nil }
         state.projects = [:]
+        state.buildProjects = [:]
         state.isInspectingProjects = true
         rebuild(&state)
         return .merge(
@@ -158,6 +166,13 @@ public struct FoldersFeature {
       case let .projectInspected(folder, project):
         state.projects[folder.path] = project
         if project.verdict(now: date.now).status == .canSweep {
+          state.sweepable = (state.sweepable ?? []) + [folder]
+        }
+        return reveal(&state)
+
+      case let .buildInspected(folder, build):
+        state.buildProjects[folder.path] = build
+        if build.verdict(now: date.now).status == .canSweep {
           state.sweepable = (state.sweepable ?? []) + [folder]
         }
         return reveal(&state)
@@ -250,46 +265,6 @@ public struct FoldersFeature {
     return GuessFeature.Target(path: row.path, url: row.url, sizeInBytes: row.sizeInBytes, lastUsed: row.lastUsed)
   }
 
-  /// Looks through the whole scan for what can be swept: first what the rules
-  /// know, then each project that owns a `node_modules`.
-  private func search(_ root: URL) -> Effect<Action> {
-    .run { [scanIndex, rules, nodeProjects] send in
-      let found = try await scanIndex.find { path in
-        let verdict = rules.verdict(Self.url(of: path, in: root))
-        switch verdict.status {
-        case .canSweep: return .take
-        // Nothing inside a protected folder is ever offered.
-        case .protected: return .skip
-        case .review: return Self.isProjectPackages(path, verdict) ? .take : .descend
-        }
-      }
-      let packages = found.filter { Self.isProjectPackages($0.path, rules.verdict(Self.url(of: $0.path, in: root))) }
-      await send(.sweepableFound(found.filter { !packages.contains($0) }))
-      // Largest first, one at a time, so results arrive where they matter.
-      for folder in packages.sorted(by: { $0.totalBytes > $1.totalBytes }) {
-        try Task.checkCancellation()
-        if let project = await nodeProjects.inspect(Self.url(of: folder.path, in: root)) {
-          await send(.projectInspected(folder, project))
-        }
-      }
-      await send(.projectsInspected)
-    } catch: { error, send in
-      guard !(error is CancellationError) else { return }
-      await send(.sweepableFound([]))
-      await send(.projectsInspected)
-    }
-    .cancellable(id: CancelID.search, cancelInFlight: true)
-  }
-
-  /// A `node_modules` that no rule speaks for.
-  private static func isProjectPackages(_ path: Path, _ verdict: FolderVerdict) -> Bool {
-    path.last == "node_modules" && verdict.ruleID == nil
-  }
-
-  private static func url(of path: Path, in root: URL) -> URL {
-    path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
-  }
-
   /// With "Only sweepable" on, opens the way to every match.
   private func reveal(_ state: inout State) -> Effect<Action> {
     var wanted: Set<Path> = []
@@ -309,6 +284,7 @@ public struct FoldersFeature {
   /// For project packages only the project's activity counts.
   private func lastUsed(_ folder: FoundFolder, _ state: State) -> Date? {
     if let project = state.projects[folder.path] { return project.lastActive }
+    if let build = state.buildProjects[folder.path] { return build.lastActive }
     return [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
   }
 
@@ -353,6 +329,11 @@ public struct FoldersFeature {
         verdict = project.verdict(now: now)
         lastUsed = project.lastActive
       }
+      let build = verdict.status == .protected ? nil : state.buildProjects[path]
+      if let build {
+        verdict = build.verdict(now: now)
+        lastUsed = build.lastActive
+      }
       let row = Row(
         path: path,
         url: folderURL,
@@ -360,6 +341,7 @@ public struct FoldersFeature {
         lastUsed: lastUsed,
         verdict: verdict,
         project: project,
+        buildProject: build,
         isExpandable: folder.childCount > 0,
         isExpanded: isExpanded,
         motion: motion(of: path, state),
@@ -369,6 +351,56 @@ public struct FoldersFeature {
         && (!state.onlyOld || isOld(row.lastUsed, now: now))
       return passes || !inside.isEmpty ? [row] + inside : []
     }
+  }
+}
+
+/// Looking for what can be swept.
+extension FoldersFeature {
+  /// Looks through the whole scan for what can be swept: first what the rules
+  /// know, then each project that owns a `node_modules` or a build folder.
+  private func search(_ root: URL) -> Effect<Action> {
+    .run { [scanIndex, rules, nodeProjects, buildFolders] send in
+      let found = try await scanIndex.find { path in
+        let verdict = rules.verdict(Self.url(of: path, in: root))
+        switch verdict.status {
+        case .canSweep: return .take
+        // Nothing inside a protected folder is ever offered.
+        case .protected: return .skip
+        case .review:
+          if Self.isProjectPackages(path, verdict) { return .take }
+          let isBuild = verdict.ruleID == nil && buildFolders.recognize(Self.url(of: path, in: root)) != nil
+          return isBuild ? .take : .descend
+        }
+      }
+      // What no rule speaks for was taken to look at its project.
+      let packages = found.filter { rules.verdict(Self.url(of: $0.path, in: root)).status == .review }
+      await send(.sweepableFound(found.filter { !packages.contains($0) }))
+      // Largest first, one at a time, so results arrive where they matter.
+      for folder in packages.sorted(by: { $0.totalBytes > $1.totalBytes }) {
+        try Task.checkCancellation()
+        let url = Self.url(of: folder.path, in: root)
+        if folder.path.last == "node_modules", let project = await nodeProjects.inspect(url) {
+          await send(.projectInspected(folder, project))
+        } else if let build = await buildFolders.inspect(url) {
+          await send(.buildInspected(folder, build))
+        }
+      }
+      await send(.projectsInspected)
+    } catch: { error, send in
+      guard !(error is CancellationError) else { return }
+      await send(.sweepableFound([]))
+      await send(.projectsInspected)
+    }
+    .cancellable(id: CancelID.search, cancelInFlight: true)
+  }
+
+  /// A `node_modules` that no rule speaks for.
+  private static func isProjectPackages(_ path: Path, _ verdict: FolderVerdict) -> Bool {
+    path.last == "node_modules" && verdict.ruleID == nil
+  }
+
+  private static func url(of path: Path, in root: URL) -> URL {
+    path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
   }
 }
 

@@ -10,6 +10,7 @@ struct Cleaner: Sendable {
   var commands: CommandRunner
   var verdict: @Sendable (URL) -> FolderVerdict
   var project: @Sendable (_ nodeModules: URL) async -> NodeProject?
+  var builds: BuildFolderClient = .previewValue
   var moveToTrash: @Sendable (URL) throws -> Void
   var delete: @Sendable (URL) throws -> Void
   var now: @Sendable () -> Date
@@ -42,17 +43,27 @@ struct Cleaner: Sendable {
     case .officialCommand:
       try run(item, found, &outcome)
     case .trash, .deletePermanently:
-      try remove(item, found, &outcome)
+      try await remove(item, found, &outcome)
     }
   }
 
   /// The folder must still deserve what it was offered as.
   private func confirm(_ item: CleanItem, _ found: FolderVerdict) async throws(CleanRefusal) {
     guard item.offeredAs == .canSweep, found.status != .canSweep else { return }
-    // Project packages are offered by looking at the project, so look again.
-    guard isProjectPackages(item.folder, found),
-      await project(item.folder)?.verdict(now: now()).status == .canSweep
-    else { throw .changedSinceReview }
+    // Project packages and build folders are offered by looking at the project,
+    // so look again.
+    let looked =
+      if isProjectPackages(item.folder, found) {
+        await project(item.folder)?.verdict(now: now())
+      } else {
+        await buildProject(item.folder, found)?.verdict(now: now())
+      }
+    guard looked?.status == .canSweep else { throw .changedSinceReview }
+  }
+
+  /// A build folder of the project it is in, when no rule speaks for it.
+  private func buildProject(_ folder: URL, _ verdict: FolderVerdict) async -> BuildProject? {
+    verdict.ruleID == nil ? await builds.inspect(folder) : nil
   }
 
   private func run(
@@ -69,15 +80,19 @@ struct Cleaner: Sendable {
 
   private func remove(
     _ item: CleanItem, _ found: FolderVerdict, _ outcome: inout CleanOutcome
-  ) throws(CleanRefusal) {
+  ) async throws(CleanRefusal) {
     guard !found.isUserData else { throw .userData }
     try protection.check(item.folder)
+    let build = await buildProject(item.folder, found)
     // Nobody knows this folder, so work in a repository could be lost.
-    if found.ruleID == nil, !isProjectPackages(item.folder, found),
+    if found.ruleID == nil, !isProjectPackages(item.folder, found), build == nil,
       protection.isInsideRepository(item.folder) || Self.containsRepository(item.folder) {
       throw .repository
     }
-    if let app = apps.owner(found.ruleID ?? "") { throw .appRunning(app) }
+    // What holds a build folder back is told by its contents, even when the
+    // project around it can't be read.
+    let ruleID = found.ruleID ?? builds.recognize(item.folder)?.ruleID ?? ""
+    if let app = apps.owner(ruleID) { throw .appRunning(app) }
 
     let size = Self.size(of: item.folder)
     // Once more, in case the folder was swapped for a link meanwhile.
