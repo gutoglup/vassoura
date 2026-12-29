@@ -1,6 +1,6 @@
 ---
-name: nova-task
-description: Take a Vassoura GitHub issue from reading it to an open pull request. Use as /nova-task <issue number>.
+name: new-task
+description: Take a Vassoura GitHub issue from reading it to an open pull request. Use as /new-task <issue number>.
 argument-hint: <issue number>
 disable-model-invocation: true
 ---
