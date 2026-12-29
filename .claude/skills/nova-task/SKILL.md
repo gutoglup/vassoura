@@ -46,7 +46,7 @@ xcodebuild test -workspace Vassoura.xcworkspace -scheme Vassoura \
 
 ## 6. CI
 - Watch the run with one background command (`gh run watch <id> --exit-status > /dev/null`). Don't poll with `sleep`: each check rereads the whole session.
-- `The job was not acquired by Runner` means no macOS runner was available: nothing was tested. Rerun the failed job (`gh run rerun <id> --failed`), and do not call it a code failure.
+- `The job was not acquired by Runner` means no macOS runner was available: nothing was tested. Do not call it a code failure. The `Rerun CI` workflow reruns it, up to 8 attempts; only after those, rerun it yourself (`gh run rerun <id> --failed`).
 - CI uses the `xcode-27` runner with the Xcode version set in `.github/workflows/ci.yml`.
 
 ## 7. After the merge

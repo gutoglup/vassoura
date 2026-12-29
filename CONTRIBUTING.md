@@ -39,6 +39,19 @@ sentences in
 - Nothing may delete files without the person's explicit review. Changes to
   cleanup code need a "never deletes" test.
 
+### When no macOS runner takes the job
+
+`Build and test` can be cancelled after 15 minutes with `The job was not
+acquired by Runner`. GitHub had no free macOS runner, and nothing was tested;
+its own note on such jobs blames capacity constraints on macOS arm64. It is not
+caused by parallel pull requests: it also happens with no other macOS job of
+this account running.
+
+[`rerun.yml`](.github/workflows/rerun.yml) reruns those jobs, up to 8 attempts
+in all. Each lost attempt takes 15 minutes, so a pull request may wait a long
+time. After the last attempt, rerun it later with
+`gh run rerun <id> --failed`.
+
 ## Localization
 
 Every string the app shows has an English, a Portuguese (`pt-BR`), a Spanish

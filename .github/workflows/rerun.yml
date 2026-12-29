@@ -1,0 +1,77 @@
+name: Rerun CI
+
+# GitHub sometimes has no free macOS runner and cancels the job after 15 minutes
+# with "The job was not acquired by Runner". Nothing was tested, so this reruns it.
+# It only runs from the copy of this file on main.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+# One watcher for each CI run.
+concurrency:
+  group: rerun-ci-${{ github.event.workflow_run.id }}
+  cancel-in-progress: true
+
+jobs:
+  rerun:
+    name: Rerun jobs no runner took
+    if: >-
+      github.event.workflow_run.conclusion == 'cancelled' ||
+      github.event.workflow_run.conclusion == 'failure'
+    # This job checks out nothing: it only calls the GitHub API.
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      EVENT: ${{ github.event.workflow_run.event }}
+      HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+      # The first run included. A run has needed five.
+      MAX_ATTEMPTS: 8
+    steps:
+      - name: Rerun while no runner takes the job
+        run: |
+          attempt=$ATTEMPT
+          while true; do
+            jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$attempt/jobs?per_page=100" \
+              --jq '.jobs[] | select(.conclusion == "cancelled" or .conclusion == "failure") | .id')
+            lost=false
+            for job in $jobs; do
+              messages=$(gh api "repos/$GH_REPO/check-runs/$job/annotations" --jq '.[].message')
+              if grep -qF 'was not acquired by Runner' <<< "$messages"; then lost=true; fi
+            done
+            if [ "$lost" = false ]; then
+              echo "Attempt $attempt: every job found a runner. Nothing to do."
+              exit 0
+            fi
+
+            # Rerunning an old commit would cancel the run of a newer one.
+            latest=$(gh api -X GET "repos/$GH_REPO/actions/workflows/$WORKFLOW_ID/runs" \
+              -f branch="$BRANCH" -f event="$EVENT" -f per_page=100 \
+              --jq '[.workflow_runs[] | select(.head_repository.full_name == env.HEAD_REPO)][0].id')
+            if [ "$latest" != "$RUN_ID" ]; then
+              echo "A newer run exists for $BRANCH. Nothing to do."
+              exit 0
+            fi
+            if [ "$attempt" -ge "$MAX_ATTEMPTS" ]; then
+              echo "::error::No runner after $attempt attempts. Rerun later: gh run rerun $RUN_ID --failed"
+              exit 1
+            fi
+
+            echo "Attempt $attempt: no runner took a job. Rerunning."
+            gh run rerun "$RUN_ID" --failed
+            attempt=$((attempt + 1))
+            # A failed request here is tried again in a minute.
+            until [ "$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$attempt" --jq .status)" = completed ]; do
+              sleep 60
+            done
+          done
