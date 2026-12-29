@@ -14791,6 +14791,48 @@
         }
       }
     },
+    "sweep.cleaning.elapsed" : {
+      "comment" : "For how long the current item has been cleaning. The argument is a time, as 1:05.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(time)@ bei diesem Objekt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(time)@ on this item"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(time)@ en este elemento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(time)@ sur cet élément"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この項目の経過時間：%(time)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(time)@ neste item"
+          }
+        }
+      }
+    },
     "sweep.cleaning.item" : {
       "comment" : "Arguments: the item's name, then its size.",
       "extractionState" : "manual",

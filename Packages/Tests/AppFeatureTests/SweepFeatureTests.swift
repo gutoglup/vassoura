@@ -181,6 +181,32 @@ struct SweepFeatureTests {
     #expect(run.notStarted == 1)
   }
 
+  @Test func timesEachItemFromWhenItStarts() async {
+    let outcomes = AsyncStream.makeStream(of: CleanOutcome.self)
+    let asked = LockIsolated<[CleanItem]>([])
+    let store = await store(usual)
+    store.dependencies.cleaner.clean = { items in
+      asked.withValue { $0 += items }
+      return outcomes.stream
+    }
+    func started() -> Date? {
+      guard case let .cleaning(run) = store.state.phase else { return nil }
+      return run.currentStarted
+    }
+
+    await store.send(.reviewTapped)
+    await store.send(.confirmTapped)
+    #expect(started() == now)
+
+    store.dependencies.date = .constant(now + 90)
+    outcomes.continuation.yield(CleanOutcome(item: asked.value[0]))
+    await store.receive(\.itemCleaned)
+    #expect(started() == now + 90)
+
+    outcomes.continuation.finish()
+    await store.finish()
+  }
+
   @Test func offersToTryAgainWhatFailed() async {
     let asked = LockIsolated<[CleanItem]>([])
     let store = await store(usual)
