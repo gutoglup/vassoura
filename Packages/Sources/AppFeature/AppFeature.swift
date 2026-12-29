@@ -59,6 +59,30 @@ public struct AppFeature: Sendable {
       return sweep.isSearching || isDue ? .searching : nil
     }
 
+    /// Another section would take away the sheet or alert that waits for an answer.
+    public var canSwitchSection: Bool { !isAwaitingAnswer }
+
+    /// False before the first scan, which is asked for on screen, and while
+    /// the folders are being read or cleaned.
+    public var canScanAgain: Bool {
+      if case .cleaning = sweep.phase { return false }
+      return lastScan != nil && !isScanning && refresh == nil && !isAwaitingAnswer
+    }
+
+    /// True while a sheet or an alert is on screen. Only the section on screen
+    /// counts: what another one holds isn't shown.
+    private var isAwaitingAnswer: Bool {
+      if folderAccess != nil || aiSetup != nil || isShowingAccessGuide { return true }
+      switch section {
+      case .folders:
+        return folders.confirmation != nil || folders.guess.confirmation != nil || folders.trashFailure != nil
+      case .sweep:
+        return sweep.review != nil
+      case .history:
+        return history.export != nil
+      }
+    }
+
     /// True when the app should explain that some folders can't be read.
     public var isLimitedMode: Bool { diskAccess == .limited && !isSandboxed }
   }
