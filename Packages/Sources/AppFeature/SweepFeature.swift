@@ -293,7 +293,9 @@ public struct SweepFeature {
         guard case var .cleaning(run) = state.phase else { return .none }
         run.isStopping = true
         state.phase = .cleaning(run)
-        return .none
+        // A command can hang for minutes, so Stop ends it. Anything else finishes.
+        guard run.current?.method == .officialCommand else { return .none }
+        return .run { [cleaner] _ in cleaner.stopCommand() }
 
       case let .itemCleaned(outcome):
         return finish(outcome, &state)
@@ -322,7 +324,7 @@ public struct SweepFeature {
     return run.current.map(clean) ?? .none
   }
 
-  /// One item at a time, so that Stop lets the current one finish and report.
+  /// One item at a time, so that Stop starts no other and the current one reports.
   private func clean(_ planned: Planned) -> Effect<Action> {
     .run { [cleaner] send in
       for await outcome in cleaner.clean([planned.cleanItem]) {

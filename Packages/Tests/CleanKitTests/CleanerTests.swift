@@ -40,7 +40,7 @@ struct Sandbox {
       protection: Protection(home: home, userDataFolders: UserData.folders(home: home)),
       history: history,
       apps: RunningApps { _ in running },
-      commands: CommandRunner { command in ran.append(command.name) },
+      commands: CommandRunner { command, _ in ran.append(command.name) },
       verdict: { engine.verdict(for: $0) },
       project: { _ in project },
       moveToTrash: { try FileManager.default.moveItem(at: $0, to: trash.appending(path: UUID().uuidString)) },

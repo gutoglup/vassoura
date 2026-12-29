@@ -12,6 +12,9 @@ public struct CleanClient: Sendable {
   public var clean: @Sendable (_ items: [CleanItem]) -> AsyncStream<CleanOutcome> = { _ in
     AsyncStream { $0.finish() }
   }
+  /// Ends the official command that `clean` is running now, if any. Its folder
+  /// may be left partly cleaned. Moving to the Trash and deleting are not cut short.
+  public var stopCommand: @Sendable () -> Void = {}
   /// The running app or job that keeps this folder from being cleaned, if any.
   public var blockingApp: @Sendable (_ folder: URL) async -> String? = { _ in nil }
   /// Whether the app can run an official command: its tool is installed where it
@@ -61,8 +64,10 @@ extension CleanClient: DependencyKey {
       isRoot: { geteuid() == 0 },
       granted: { [folderAccess] in folderAccess.isSandboxed() ? folderAccess.open() : nil }
     )
+    let commandStop = CommandStop()
     return Self(
-      clean: { Self.stream($0, with: cleaner) },
+      clean: { Self.stream($0, with: cleaner, commandStop) },
+      stopCommand: { commandStop.stop() },
       blockingApp: { [rules, buildFolders] folder in
         RunningApps.live.owner(rules.verdict(folder).ruleID ?? buildFolders.recognize(folder)?.ruleID ?? "")
       },
@@ -84,8 +89,13 @@ extension CleanClient: DependencyKey {
 
   public static let testValue = Self()
 
-  static func stream(_ items: [CleanItem], with cleaner: Cleaner) -> AsyncStream<CleanOutcome> {
-    AsyncStream { continuation in
+  static func stream(
+    _ items: [CleanItem], with cleaner: Cleaner, _ commandStop: CommandStop
+  ) -> AsyncStream<CleanOutcome> {
+    var cleaner = cleaner
+    // Watched from now, so a Stop before the command starts counts too.
+    cleaner.isStopRequested = commandStop.watch()
+    return AsyncStream { [cleaner] continuation in
       let task = Task.detached(priority: .userInitiated) {
         for item in items {
           if Task.isCancelled { break }
