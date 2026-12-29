@@ -35,6 +35,8 @@ sentences in
   (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`, `ci:`).
 - Every pull request must pass CI: SwiftLint (`--strict`), the package
   tests, the app build and the secret scan.
+- `scripts/verify.sh` runs the lint, the tests and the localization check that
+  CI runs. Add module names (`scripts/verify.sh CleanKit`) to test only those.
 - Features depend on kits; kits never depend on features or SwiftUI.
 - Nothing may delete files without the person's explicit review. Changes to
   cleanup code need a "never deletes" test.
