@@ -12,6 +12,9 @@ public struct CleanClient: Sendable {
   public var clean: @Sendable (_ items: [CleanItem]) -> AsyncStream<CleanOutcome> = { _ in
     AsyncStream { $0.finish() }
   }
+  /// Ends the official command that `clean` is running now, if any. Its folder
+  /// may be left partly cleaned. Moving to the Trash and deleting are not cut short.
+  public var stopCommand: @Sendable () -> Void = {}
   /// Starts one check of what is running, then tells for each folder the app or
   /// job that keeps it from being cleaned, if any. The processes are listed once,
   /// so start a new check to see what changed. `clean` checks again by itself.
@@ -63,8 +66,10 @@ extension CleanClient: DependencyKey {
       isRoot: { geteuid() == 0 },
       granted: { [folderAccess] in folderAccess.isSandboxed() ? folderAccess.open() : nil }
     )
+    let commandStop = CommandStop()
     return Self(
-      clean: { Self.stream($0, with: cleaner) },
+      clean: { Self.stream($0, with: cleaner, commandStop) },
+      stopCommand: { commandStop.stop() },
       appCheck: { [rules, buildFolders] in
         let apps = RunningApps.live(processes: ProcessList.live.snapshot())
         return { folder in
@@ -89,8 +94,13 @@ extension CleanClient: DependencyKey {
 
   public static let testValue = Self()
 
-  static func stream(_ items: [CleanItem], with cleaner: Cleaner) -> AsyncStream<CleanOutcome> {
-    AsyncStream { continuation in
+  static func stream(
+    _ items: [CleanItem], with cleaner: Cleaner, _ commandStop: CommandStop
+  ) -> AsyncStream<CleanOutcome> {
+    var cleaner = cleaner
+    // Watched from now, so a Stop before the command starts counts too.
+    cleaner.isStopRequested = commandStop.watch()
+    return AsyncStream { [cleaner] continuation in
       let task = Task.detached(priority: .userInitiated) {
         for item in items {
           if Task.isCancelled { break }

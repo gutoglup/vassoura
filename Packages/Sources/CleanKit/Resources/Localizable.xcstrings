@@ -211,6 +211,90 @@
         }
       }
     },
+    "clean.refusal.commandStopped" : {
+      "comment" : "Why a folder was not cleaned: the person pressed Stop while the command ran. The argument is the name of a command line tool.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Befehl „%(command)@“ wurde vor dem Abschluss gestoppt. Der Ordner ist möglicherweise nur teilweise bereinigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %(command)@ command was stopped before it finished. The folder may be only partly cleaned."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El comando %(command)@ se detuvo antes de terminar. Es posible que la carpeta se haya limpiado solo en parte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La commande %(command)@ a été arrêtée avant la fin. Le dossier n’est peut-être nettoyé qu’en partie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(command)@コマンドは完了前に停止しました。フォルダは一部しかクリーンアップされていない可能性があります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O comando %(command)@ foi interrompido antes de terminar. A pasta pode ter sido limpa só em parte."
+          }
+        }
+      }
+    },
+    "clean.refusal.commandTimedOut" : {
+      "comment" : "Why a folder was not cleaned: the command took too long and the app ended it. The argument is the name of a command line tool.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Befehl „%(command)@“ wurde nicht rechtzeitig fertig und wurde gestoppt. Der Ordner ist möglicherweise nur teilweise bereinigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %(command)@ command didn't finish in time and was stopped. The folder may be only partly cleaned."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El comando %(command)@ no terminó a tiempo y se detuvo. Es posible que la carpeta se haya limpiado solo en parte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La commande %(command)@ n’a pas terminé à temps et a été arrêtée. Le dossier n’est peut-être nettoyé qu’en partie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(command)@コマンドは時間内に完了しなかったため停止しました。フォルダは一部しかクリーンアップされていない可能性があります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O comando %(command)@ não terminou a tempo e foi interrompido. A pasta pode ter sido limpa só em parte."
+          }
+        }
+      }
+    },
     "clean.refusal.containsProtected" : {
       "comment" : "Why a folder cannot be moved to the Trash: something inside it must be kept.",
       "extractionState" : "manual",

@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// The cleanup commands Vassoura knows how to run. The list is fixed in code:
 /// text from a rules file is shown to the person, never executed.
@@ -34,7 +35,9 @@ public struct OfficialCommand: Equatable, Sendable {
 
 /// Runs an official command as the person, never as root.
 struct CommandRunner: Sendable {
-  var run: @Sendable (_ command: OfficialCommand) throws(CleanRefusal) -> Void
+  /// Returns when the command has ended. It is ended early when it takes too
+  /// long, or when `isStopRequested` answers yes.
+  var run: @Sendable (_ command: OfficialCommand, _ isStopRequested: @Sendable () -> Bool) throws(CleanRefusal) -> Void
 
   static let searchPath = ["/usr/bin", "/opt/homebrew/bin", "/usr/local/bin", "/bin"]
 
@@ -58,10 +61,16 @@ struct CommandRunner: Sendable {
     ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil
   }
 
-  static func live(home: URL) -> Self {
-    Self { command throws(CleanRefusal) in
-      let found = isSandboxed ? nil : executable(for: command)
+  /// Long enough for a large prune, short enough that a hung tool is noticed.
+  static let timeLimit = Duration.seconds(10 * 60)
+
+  static func live(
+    home: URL, folders: [String] = searchPath, timeLimit: Duration = timeLimit, grace: Duration = .seconds(3)
+  ) -> Self {
+    Self { command, isStopRequested throws(CleanRefusal) in
+      let found = isSandboxed ? nil : executable(for: command, in: folders)
       guard let found else { throw .commandNotFound(command.name) }
+      guard !isStopRequested() else { throw .commandStopped(command.name) }
 
       let process = Process()
       process.executableURL = URL(filePath: found)
@@ -73,14 +82,62 @@ struct CommandRunner: Sendable {
       ]
       process.standardInput = FileHandle.nullDevice
       process.standardOutput = FileHandle.nullDevice
-      process.standardError = FileHandle.nullDevice
+      let errors = Pipe()
+      process.standardError = errors
+      let tail = ErrorTail(errors.fileHandleForReading)
       do {
         try process.run()
       } catch {
         throw .commandFailed(command.name)
       }
-      process.waitUntilExit()
-      guard process.terminationStatus == 0 else { throw .commandFailed(command.name) }
+
+      // `SuspendingClock`: time the Mac spends asleep doesn't count.
+      let deadline = SuspendingClock.now + timeLimit
+      while process.isRunning {
+        tail.read()
+        let isStopped = isStopRequested()
+        if isStopped || SuspendingClock.now >= deadline {
+          end(process, grace: grace, reading: tail)
+          if isStopped { throw .commandStopped(command.name) }
+          throw .commandTimedOut(command.name, output: tail.lines(home: home))
+        }
+        Thread.sleep(forTimeInterval: 0.05)
+      }
+      tail.read()
+      guard process.terminationReason == .exit, process.terminationStatus == 0 else {
+        throw .commandFailed(command.name, output: tail.lines(home: home))
+      }
     }
+  }
+
+  /// Asks the command and what it started to quit, then makes them. `brew` and
+  /// `npm` work through child processes, which would otherwise go on removing.
+  private static func end(_ process: Process, grace: Duration, reading tail: ErrorTail) {
+    let id = process.processIdentifier
+    // `Process` gives the child a group of its own. Without one, a negative
+    // number would not mean the command.
+    let target = getpgid(id) == id ? -id : id
+    kill(target, SIGTERM)
+    let deadline = SuspendingClock.now + grace
+    while kill(target, 0) == 0, SuspendingClock.now < deadline {
+      tail.read()
+      Thread.sleep(forTimeInterval: 0.05)
+    }
+    kill(target, SIGKILL)
+    tail.read()
+  }
+}
+
+/// Ends the official command in progress. Items that run no command are not
+/// affected: they are left to finish.
+final class CommandStop: Sendable {
+  private let count = Mutex(0)
+
+  func stop() { count.withLock { $0 += 1 } }
+
+  /// Answers yes once `stop` is called after this.
+  func watch() -> @Sendable () -> Bool {
+    let start = count.withLock { $0 }
+    return { self.count.withLock { $0 } != start }
   }
 }

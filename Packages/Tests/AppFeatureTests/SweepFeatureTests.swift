@@ -181,6 +181,32 @@ struct SweepFeatureTests {
     #expect(run.notStarted == 1)
   }
 
+  @Test func stopEndsTheCommandInProgress() async {
+    let asked = LockIsolated<[CleanItem]>([])
+    let stops = LockIsolated(0)
+    let current = AsyncStream.makeStream(of: CleanOutcome.self)
+    let store = await store(usual)
+    store.dependencies.cleaner.clean = { items in
+      asked.withValue { $0 += items }
+      return current.stream
+    }
+    store.dependencies.cleaner.stopCommand = { stops.withValue { $0 += 1 } }
+
+    await store.send(.methodChosen(derived, .deletePermanently))
+    await store.send(.itemToggled(derived, false))
+    await store.send(.reviewTapped)
+    await store.send(.confirmTapped)
+    #expect(store.state.phase != .list)
+    await store.send(.stopTapped)
+    current.continuation.yield(CleanOutcome(item: asked.value[0], refusal: .commandStopped("brew")))
+    current.continuation.finish()
+    await store.receive(\.itemCleaned)
+    await store.finish()
+
+    #expect(asked.value.map(\.method) == [.officialCommand])
+    #expect(stops.value == 1)
+  }
+
   @Test func timesEachItemFromWhenItStarts() async {
     let outcomes = AsyncStream.makeStream(of: CleanOutcome.self)
     let asked = LockIsolated<[CleanItem]>([])

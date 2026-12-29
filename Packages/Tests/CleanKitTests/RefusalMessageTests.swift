@@ -14,7 +14,8 @@ struct RefusalMessageTests {
   }
 
   @Test(arguments: [
-    CleanRefusal.appRunning("Sample"), .commandNotFound("Sample"), .commandFailed("Sample"), .failed("Sample"),
+    CleanRefusal.appRunning("Sample"), .commandNotFound("Sample"), .commandFailed("Sample"), .commandTimedOut("Sample"),
+    .commandStopped("Sample"), .failed("Sample"),
   ])
   func messageKeepsTheArgumentInsideASentence(_ refusal: CleanRefusal) {
     #expect(refusal.message.contains("Sample"))

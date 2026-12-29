@@ -29,7 +29,7 @@ struct SweepCleaningView: View {
       Text(.sweepCleaningTotals(freed: size(run.freedBytes), trashed: size(run.trashedBytes)))
       Button(run.isStopping ? .sweepCleaningStopping : .sweepCleaningStopButton) { store.send(.stopTapped) }
         .disabled(run.isStopping)
-      Text(.sweepCleaningStopDetail)
+      Text(run.current?.method == .officialCommand ? .sweepCleaningStopCommandDetail : .sweepCleaningStopDetail)
         .detailStyle()
     }
     .padding(Spacing.xLarge)

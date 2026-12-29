@@ -46,7 +46,11 @@ public enum CleanRefusal: Error, Equatable, Sendable {
   case appRunning(String)
   case noOfficialCommand
   case commandNotFound(String)
-  case commandFailed(String)
+  /// With the last lines the command wrote about it, when it wrote any.
+  case commandFailed(String, output: String = "")
+  case commandTimedOut(String, output: String = "")
+  /// The person pressed Stop while it ran.
+  case commandStopped(String)
   case historyUnavailable
   case failed(String)
 
@@ -69,10 +73,18 @@ public enum CleanRefusal: Error, Equatable, Sendable {
     case .appRunning(let app): String(localized: .cleanRefusalAppRunning(app: app))
     case .noOfficialCommand: String(localized: .cleanRefusalNoOfficialCommand)
     case .commandNotFound(let name): String(localized: .cleanRefusalCommandNotFound(command: name))
-    case .commandFailed(let name): String(localized: .cleanRefusalCommandFailed(command: name))
+    case let .commandFailed(name, output):
+      Self.quoting(output, after: String(localized: .cleanRefusalCommandFailed(command: name)))
+    case let .commandTimedOut(name, output):
+      Self.quoting(output, after: String(localized: .cleanRefusalCommandTimedOut(command: name)))
+    case .commandStopped(let name): String(localized: .cleanRefusalCommandStopped(command: name))
     case .historyUnavailable: String(localized: .cleanRefusalHistoryUnavailable)
     case .failed(let reason): String(localized: .cleanRefusalFailed(reason: reason))
     }
+  }
+
+  private static func quoting(_ output: String, after message: String) -> String {
+    output.isEmpty ? message : "\(message)\n\(output)"
   }
 }
 

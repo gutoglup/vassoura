@@ -8,6 +8,8 @@ struct Cleaner: Sendable {
   var history: CleanHistory
   var apps: RunningApps
   var commands: CommandRunner
+  /// Whether the person asked to end the command in progress.
+  var isStopRequested: @Sendable () -> Bool = { false }
   var verdict: @Sendable (URL) -> FolderVerdict
   var project: @Sendable (_ nodeModules: URL) async -> NodeProject?
   var builds: BuildFolderClient = .previewValue
@@ -78,7 +80,7 @@ struct Cleaner: Sendable {
     }
     if let app = apps.owner(ruleID) { throw .appRunning(app) }
     let before = Self.size(of: item.folder)
-    try commands.run(command)
+    try commands.run(command, isStopRequested)
     outcome.freedBytes = max(0, before - Self.size(of: item.folder))
   }
 

@@ -142,7 +142,7 @@ private struct FakeTree {
   /// The whole cleanup, the way the app runs it.
   func clean(_ items: [CleanItem]) async -> [CleanOutcome] {
     var outcomes: [CleanOutcome] = []
-    for await outcome in CleanClient.stream(items, with: cleaner) { outcomes.append(outcome) }
+    for await outcome in CleanClient.stream(items, with: cleaner, CommandStop()) { outcomes.append(outcome) }
     return outcomes
   }
 }
