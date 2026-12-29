@@ -157,7 +157,7 @@ let package = Package(
       ],
       resources: [.process("Resources")]
     ),
-    .testTarget(name: "CleanKitTests", dependencies: ["CleanKit", "RulesKit"]),
+    .testTarget(name: "CleanKitTests", dependencies: ["CleanKit", "RulesKit", "ScanKit"]),
     .target(
       name: "AutomationKit",
       dependencies: [
