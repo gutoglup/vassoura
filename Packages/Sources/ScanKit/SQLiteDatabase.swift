@@ -1,8 +1,11 @@
 import Foundation
 import SQLite3
 
-struct SQLiteError: Error, Equatable {
+struct SQLiteError: Error, Equatable, CustomNSError {
   let code: Int32
+
+  /// What the log shows.
+  var errorCode: Int { Int(code) }
 
   var isDamagedFile: Bool {
     code == SQLITE_NOTADB || code == SQLITE_CORRUPT

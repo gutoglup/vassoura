@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import LogKit
 
 /// Remembers answers, so the same folder is not sent twice.
 ///
@@ -43,7 +44,12 @@ public actor ClassificationCache {
       at: file.deletingLastPathComponent(), withIntermediateDirectories: true,
       attributes: [.posixPermissions: 0o700]
     )
-    guard (try? data.write(to: file, options: .atomic)) != nil else { return }
+    do {
+      try data.write(to: file, options: .atomic)
+    } catch {
+      ModuleLog.classifier.failure("The answers couldn't be saved", error)
+      return
+    }
     try? manager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path(percentEncoded: false))
   }
 }

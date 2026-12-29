@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import LogKit
 import RulesKit
 import ScanKit
 
@@ -58,6 +59,7 @@ extension FoldersFeature {
       await send(.nameSearched(NameSearch(query: query, matches: matches)))
     } catch: { error, send in
       guard !(error is CancellationError) else { return }
+      ModuleLog.app.failure("The search by name failed", error)
       await send(.nameSearched(NameSearch(query: query, matches: [])))
     }
     .cancellable(id: CancelID.nameSearch, cancelInFlight: true)

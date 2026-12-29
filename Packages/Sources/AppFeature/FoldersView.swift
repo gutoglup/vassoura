@@ -345,6 +345,18 @@ private struct TreeRow: View {
           summary: row.isUnreadable ? unreadableSummary : projectSummary
         )
       }
+      if row.loadFailed {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
+          Text(.foldersRowChildrenFailed)
+            .foregroundStyle(.secondary)
+          Button(.foldersScanRetryButton) { store.send(.retryLoadTapped(row.path)) }
+            .buttonStyle(.link)
+        }
+        .font(.callout)
+        // Under the name, past the arrow.
+        .padding(.leading, Spacing.large + Spacing.xSmall)
+        .padding(.top, Spacing.xSmall)
+      }
       Reveal(isOpen: isSelected, animation: motion) {
         FolderDetail(store: store, row: row, isSelected: isSelected)
           .padding(.top, Spacing.small)

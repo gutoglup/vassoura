@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import LogKit
 import ScanKit
 
 /// Bringing the stored scan up to date without reading everything.
@@ -37,6 +38,7 @@ extension AppFeature {
       await send(.refreshFinished)
     } catch: { error, send in
       guard !(error is CancellationError) else { return }
+      ModuleLog.app.failure("The cleaned folders couldn't be read again", error)
       await send(.fullScanNeeded)
       await send(.refreshFinished)
     }

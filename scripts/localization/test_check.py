@@ -189,6 +189,12 @@ class CheckTests(unittest.TestCase):
         )
         self.assertEqual(self.run_check(swift, [("app.kept", 4, 6)], ["app.kept"]), [])
 
+    def test_ignores_the_text_of_a_log_message_only(self):
+        swift = 'Text("app.kept")\nModuleLog.app.failure("The scan failed", error)\nshow("The scan failed")\n'
+        problems = self.run_check(swift, [("app.kept", 1, 6)], ["app.kept"])
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("View.swift:3: shown as written", problems[0])
+
     def test_reports_an_entry_no_code_uses(self):
         problems = self.run_check('Text("app.kept")\n', [("app.kept", 1, 6)], ["app.kept", "app.old"])
         self.assertEqual(problems, ["App/Localizable.xcstrings: no code uses the entry 'app.old'"])

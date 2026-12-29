@@ -1,6 +1,7 @@
 import CleanKit
 import FolderAccessKit
 import Foundation
+import LogKit
 import RulesKit
 import ScanKit
 
@@ -38,7 +39,7 @@ public struct NightlyRun: Sendable {
     try store.save(saved)
     guard !cleaner.runnerJob() else {
       // The report is extra: failing to write it changes nothing else.
-      try? record(AutomationRun(date: started, skippedForRunner: true))
+      keep(AutomationRun(date: started, skippedForRunner: true))
       return .runnerBusy
     }
 
@@ -62,7 +63,7 @@ public struct NightlyRun: Sendable {
       }
       for await outcome in cleaner.clean(items) { outcomes.append(outcome) }
     }
-    try? record(await report(of: outcomes, at: started))
+    keep(await report(of: outcomes, at: started))
     return .finished(outcomes)
   }
 
@@ -80,16 +81,34 @@ public struct NightlyRun: Sendable {
         freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes
       )
     }
-    let left = (try? await candidates()) ?? []
+    var left: [Candidate] = []
+    do {
+      left = try await candidates()
+    } catch {
+      ModuleLog.automation.failure("What is left to sweep couldn't be read", error)
+    }
     var used: [String: Int64] = [:]
     for category in AutomationPolicy.Category.allCases {
       used[category.rawValue] = left.filter { category.ruleIDs.contains($0.ruleID) }.reduce(0) { $0 + size($1.url) }
     }
-    let simulators = (try? await folders { $0.hasPrefix("simulators.") }) ?? []
+    var simulators: [Candidate] = []
+    do {
+      simulators = try await folders { $0.hasPrefix("simulators.") }
+    } catch {
+      ModuleLog.automation.failure("The simulators couldn't be read", error)
+    }
     return AutomationRun(
       date: date, removals: removals, used: used,
       simulatorBytes: simulators.reduce(0) { $0 + size($1.url) }
     )
+  }
+
+  private func keep(_ run: AutomationRun) {
+    do {
+      try record(run)
+    } catch {
+      ModuleLog.automation.failure("The report of a scheduled run couldn't be saved", error)
+    }
   }
 
   private struct Candidate {

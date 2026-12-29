@@ -52,6 +52,26 @@ in all. Each lost attempt takes 15 minutes, so a pull request may wait a long
 time. After the last attempt, rerun it later with
 `gh run rerun <id> --failed`.
 
+## Logging
+
+A failure that changes what the person sees, or what the app keeps, is handled
+or logged: no `try?` or empty `catch` that leaves no trace, and a failed load is
+never shown as an empty result.
+
+Log with `ModuleLog` from `LogKit` (`os.Logger`, one category per module):
+`ModuleLog.scan.failure("The scan failed", error)`.
+
+**Never log keys, folder names or personal paths.** `ModuleLog` takes a fixed
+text and keeps only the type and code of an error, because descriptions often
+name files. Don't add an API that takes a string built at run time, and don't
+use `print` or your own `Logger`.
+
+Write the text as a literal on the line of the call: that is how the
+localization check knows it is never shown.
+
+To read the log:
+`log show --predicate 'subsystem == "io.github.gutoglup.Vassoura"' --last 1h`.
+
 ## Localization
 
 Every string the app shows has an English, a Portuguese (`pt-BR`), a Spanish

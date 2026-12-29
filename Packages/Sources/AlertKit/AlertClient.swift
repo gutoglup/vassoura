@@ -1,6 +1,7 @@
 import Dependencies
 import DependenciesMacros
 import Foundation
+import LogKit
 import UserNotifications
 
 /// What the person did with the alert.
@@ -98,24 +99,44 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
         intentIdentifiers: []
       ),
     ])
-    guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
+    guard await isAllowed(center) else { return false }
     let content = UNMutableNotificationContent()
     content.title = LowSpaceAlert.title
     content.body = alert.body
     content.categoryIdentifier = Self.category
     let request = UNNotificationRequest(identifier: Self.category, content: content, trigger: nil)
-    return (try? await center.add(request)) != nil
+    return await add(request, to: center)
   }
 
   func postReport(_ body: String) async -> Bool {
     let center = UNUserNotificationCenter.current()
     center.delegate = self
-    guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
+    guard await isAllowed(center) else { return false }
     let content = UNMutableNotificationContent()
     content.title = String(localized: .alertWeeklyReportTitle)
     content.body = body
     let request = UNNotificationRequest(identifier: Self.report, content: content, trigger: nil)
-    return (try? await center.add(request)) != nil
+    return await add(request, to: center)
+  }
+
+  /// False when the person said no, or the system couldn't ask.
+  private func isAllowed(_ center: UNUserNotificationCenter) async -> Bool {
+    do {
+      return try await center.requestAuthorization(options: [.alert, .sound])
+    } catch {
+      ModuleLog.alerts.failure("Permission for notifications couldn't be asked", error)
+      return false
+    }
+  }
+
+  private func add(_ request: UNNotificationRequest, to center: UNUserNotificationCenter) async -> Bool {
+    do {
+      try await center.add(request)
+      return true
+    } catch {
+      ModuleLog.alerts.failure("A notification couldn't be posted", error)
+      return false
+    }
   }
 
   /// What an action of the notification means. Dismissing it means nothing.

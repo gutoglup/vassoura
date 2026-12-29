@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import LogKit
 import RulesKit
 import ScanKit
 
@@ -45,6 +46,7 @@ extension SweepFeature {
       await send(.searchFinished)
     } catch: { error, send in
       guard !(error is CancellationError) else { return }
+      ModuleLog.app.failure("The search for suggestions failed", error)
       await send(.found([]))
       await send(.searchFinished)
     }

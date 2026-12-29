@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import LogKit
 import ScanKit
 
 /// A folder of a scanned disk, with its largest subfolders.
@@ -144,7 +145,8 @@ public struct DisksFeature {
           )))
         }
       }
-    } catch: { _, send in
+    } catch: { error, send in
+      ModuleLog.app.failure("The disk scan failed", error)
       await send(.scanFailed)
     }
     .cancellable(id: CancelID.scan, cancelInFlight: true)

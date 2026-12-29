@@ -2,6 +2,7 @@ import AutomationKit
 import ComposableArchitecture
 import FolderAccessKit
 import Foundation
+import LogKit
 
 /// The settings of the scheduled cleanup. Saving them is all it does: the
 /// cleanup itself runs in the launch agent.
@@ -86,6 +87,7 @@ public struct AutomationFeature {
       try automation.save(state.policy)
       return true
     } catch {
+      ModuleLog.app.failure("The automation settings couldn't be saved", error)
       state.problem = String(localized: .automationSettingsErrorNotSaved)
       state.policy = automation.policy()
       return false
@@ -95,7 +97,8 @@ public struct AutomationFeature {
   private func setAgent(_ isOn: Bool) -> Effect<Action> {
     .run { [automation] send in
       await send(.agentChanged(try await automation.setAgent(isOn)))
-    } catch: { _, send in
+    } catch: { error, send in
+      ModuleLog.app.failure("The scheduled cleanup couldn't be turned on or off", error)
       // Turning it off can fail too; the saved policy already stops any run.
       if isOn { await send(.agentFailed) }
     }

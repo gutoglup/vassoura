@@ -19,6 +19,7 @@ Features depend on kits; kits never depend on features or SwiftUI.
 | `ClassifierKit`, `SecretsKit` | AI providers, keys |
 | `AutomationKit`, `AlertKit`, `RunnerKit` | Scheduled cleanup, notifications, CI runner |
 | `CommandKit`, `VassouraCLI` | Command line and MCP server |
+| `LogKit` | Logging by module; never keys, names or paths |
 
 ## Keep the context small
 

@@ -2,6 +2,7 @@ import CleanKit
 import ComposableArchitecture
 import DesignSystem
 import Foundation
+import LogKit
 import RulesKit
 import ScanKit
 
@@ -24,6 +25,8 @@ public struct FoldersFeature {
     /// Set for the short time a row takes to come or go.
     public var motion: RowMotion?
     public var isUnreadable = false
+    /// Its contents couldn't be loaded, which is not the same as having none.
+    public var loadFailed = false
 
     public var id: Path { path }
     public var name: String { path.last ?? "" }
@@ -45,6 +48,8 @@ public struct FoldersFeature {
     public var isAnimated = false
     /// Folders just opened by hand, whose rows are still growing in.
     public var opening: Set<Path> = []
+    /// Folders whose contents couldn't be loaded.
+    public var loadFailed: Set<Path> = []
     /// Folders just closed by hand, whose rows stay until they have shrunk.
     public var closing: Set<Path> = []
     public var selection: Path?
@@ -93,7 +98,7 @@ public struct FoldersFeature {
 
     /// True while "Only sweepable" is still looking, or reading what it found.
     public var isSearching: Bool {
-      let isLoading = revealed.contains { children[$0] == nil }
+      let isLoading = revealed.contains { children[$0] == nil && !loadFailed.contains($0) }
       if !searchTerm.isEmpty, nameSearch?.query != searchTerm || isLoading { return true }
       return onlySweepable && (sweepable == nil || isInspectingProjects || isLoading)
     }
@@ -110,6 +115,8 @@ public struct FoldersFeature {
     case scanChanged
     case freeSpaceLoaded(Int64?)
     case childrenLoaded(Path, [IndexedFolder])
+    case childrenFailed(Path)
+    case retryLoadTapped(Path)
     case sweepableFound([FoundFolder])
     case projectInspected(FoundFolder, NodeProject)
     case buildInspected(FoundFolder, BuildProject)
@@ -200,8 +207,20 @@ public struct FoldersFeature {
 
       case let .childrenLoaded(path, folders):
         state.children[path] = folders
+        state.loadFailed.remove(path)
         rebuild(&state)
         return state.opening.contains(path) ? settle(path, opening: true) : .none
+
+      // Rows read before stay: they are better than nothing.
+      case let .childrenFailed(path):
+        state.loadFailed.insert(path)
+        rebuild(&state)
+        return state.opening.contains(path) ? settle(path, opening: true) : .none
+
+      case let .retryLoadTapped(path):
+        state.loadFailed.remove(path)
+        rebuild(&state)
+        return load(path)
 
       case let .sweepableFound(found):
         state.sweepable = found
@@ -247,6 +266,7 @@ public struct FoldersFeature {
           return .merge(select, settle(path, opening: false))
         }
         state.expanded.insert(path)
+        state.loadFailed.remove(path)
         if state.isAnimated { state.opening.insert(path) }
         rebuild(&state)
         // Rows already read appear now. Others start their time when they arrive.
@@ -331,7 +351,12 @@ public struct FoldersFeature {
 
   private func load(_ path: Path) -> Effect<Action> {
     .run { [scanIndex] send in
-      await send(.childrenLoaded(path, (try? await scanIndex.children(path)) ?? []))
+      do {
+        await send(.childrenLoaded(path, try await scanIndex.children(path)))
+      } catch {
+        ModuleLog.app.failure("The contents of a folder couldn't be loaded", error)
+        await send(.childrenFailed(path))
+      }
     }
   }
 }
@@ -398,6 +423,7 @@ extension FoldersFeature {
       await send(.projectsInspected)
     } catch: { error, send in
       guard !(error is CancellationError) else { return }
+      ModuleLog.app.failure("The search for what can be swept failed", error)
       await send(.sweepableFound([]))
       await send(.projectsInspected)
     }

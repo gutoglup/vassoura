@@ -1,4 +1,5 @@
 import Foundation
+import LogKit
 
 /// One request: what was sent, where, and what came back.
 public struct SentRecord: Codable, Equatable, Identifiable, Sendable {
@@ -41,8 +42,12 @@ actor SentLog {
 
   /// Oldest first.
   func records() -> [SentRecord] {
-    guard let data = try? Data(contentsOf: file) else { return [] }
-    return (try? JSONDecoder().decode([SentRecord].self, from: data)) ?? []
+    do {
+      return try JSONDecoder().decode([SentRecord].self, from: Data(contentsOf: file))
+    } catch {
+      ModuleLog.classifier.readFailure("The log of what was sent couldn't be read", error)
+      return []
+    }
   }
 
   /// Adds the record, or replaces the one with its id.

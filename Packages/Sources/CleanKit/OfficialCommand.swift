@@ -1,4 +1,5 @@
 import Foundation
+import LogKit
 import Synchronization
 
 /// The cleanup commands Vassoura knows how to run. The list is fixed in code:
@@ -88,6 +89,7 @@ struct CommandRunner: Sendable {
       do {
         try process.run()
       } catch {
+        ModuleLog.cleanup.failure("An official command couldn't be started", error)
         throw .commandFailed(command.name)
       }
 
@@ -99,12 +101,14 @@ struct CommandRunner: Sendable {
         if isStopped || SuspendingClock.now >= deadline {
           end(process, grace: grace, reading: tail)
           if isStopped { throw .commandStopped(command.name) }
+          ModuleLog.cleanup.failure("An official command ran out of time")
           throw .commandTimedOut(command.name, output: tail.lines(home: home))
         }
         Thread.sleep(forTimeInterval: 0.05)
       }
       tail.read()
       guard process.terminationReason == .exit, process.terminationStatus == 0 else {
+        ModuleLog.cleanup.failure("An official command failed", code: process.terminationStatus)
         throw .commandFailed(command.name, output: tail.lines(home: home))
       }
     }

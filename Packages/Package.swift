@@ -38,6 +38,7 @@ let package = Package(
     .target(
       name: "AppFeature",
       dependencies: [
+        "LogKit",
         "AlertKit",
         "AutomationKit",
         "ClassifierKit",
@@ -67,9 +68,13 @@ let package = Package(
       ]
     ),
 
+    .target(name: "LogKit"),
+    .testTarget(name: "LogKitTests", dependencies: ["LogKit"]),
+
     .target(
       name: "AlertKit",
       dependencies: [
+        "LogKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
       ],
@@ -99,6 +104,7 @@ let package = Package(
     .target(
       name: "FolderAccessKit",
       dependencies: [
+        "LogKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
       ],
@@ -110,6 +116,7 @@ let package = Package(
     .target(
       name: "ScanKit",
       dependencies: [
+        "LogKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
       ]
@@ -118,6 +125,7 @@ let package = Package(
     .target(
       name: "RulesKit",
       dependencies: [
+        "LogKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
       ],
@@ -127,6 +135,7 @@ let package = Package(
     .target(
       name: "ClassifierKit",
       dependencies: [
+        "LogKit",
         "SecretsKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
@@ -150,6 +159,7 @@ let package = Package(
     .target(
       name: "CleanKit",
       dependencies: [
+        "LogKit",
         "FolderAccessKit",
         "RulesKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
@@ -161,6 +171,7 @@ let package = Package(
     .target(
       name: "AutomationKit",
       dependencies: [
+        "LogKit",
         "CleanKit",
         "FolderAccessKit",
         "RulesKit",
@@ -188,6 +199,7 @@ let package = Package(
     .target(
       name: "CommandKit",
       dependencies: [
+        "LogKit",
         "CleanKit",
         "RulesKit",
         "ScanKit",
