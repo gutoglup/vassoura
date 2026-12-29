@@ -5,6 +5,12 @@
       "comment" : "Opens the picker to give access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlauben …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -29,6 +35,12 @@
       "comment" : "The permission could not be stored.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Zugriff konnte nicht gesichert werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -53,6 +65,12 @@
       "comment" : "The person picked a different folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist ein anderer Ordner. Wähle den angezeigten, damit nichts anderes geöffnet wird."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -77,6 +95,12 @@
       "comment" : "Removes access to the folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff entfernen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -101,6 +125,12 @@
       "comment" : "The app may read the folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaubt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -125,6 +155,12 @@
       "comment" : "Access stopped working.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Zugriff ging verloren. Erlaube diesen Ordner erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -149,6 +185,12 @@
       "comment" : "The folder does not exist on this Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht auf diesem Mac"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -173,6 +215,12 @@
       "comment" : "The app may not read the folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erlaubt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -197,6 +245,12 @@
       "comment" : "Explains why folders are asked for.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Ordner werden gelesen, um sie zu messen. Ohne deine Prüfung wird nichts entfernt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -221,6 +275,12 @@
       "comment" : "Closes the screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -245,6 +305,12 @@
       "comment" : "Closes the screen without giving access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt nicht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -269,6 +335,12 @@
       "comment" : "Choice of giving access to one folder at a time.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner für Ordner"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -293,6 +365,12 @@
       "comment" : "Choice of giving access to the whole home folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzerordner"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -317,6 +395,12 @@
       "comment" : "Warns about other macOS prompts.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS fragt auch nach „Dokumente“, „Schreibtisch“ und „Downloads“. Du kannst ablehnen: Vassoura entfernt sie nie."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -341,6 +425,12 @@
       "comment" : "Title of the list of folders.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -365,6 +455,12 @@
       "comment" : "Title of the screen where folders are chosen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle, was Vassoura lesen darf"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -389,6 +485,12 @@
       "comment" : "Opens the guide to Full Disk Access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So aktivierst du den Zugriff"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +515,12 @@
       "comment" : "Warns that the scan is incomplete without Full Disk Access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Festplattenvollzugriff werden manche Ordner übersprungen und ihre Größen fehlen. Ohne deine Prüfung wird nie etwas entfernt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -437,6 +545,12 @@
       "comment" : "Opens System Settings. Use the name macOS uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -461,6 +575,12 @@
       "comment" : "Title of the warning about Full Disk Access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura sieht noch nicht die ganze Festplatte"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -485,6 +605,12 @@
       "comment" : "Button that opens the other disks.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufwerke"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -509,6 +635,12 @@
       "comment" : "Explains the disks button.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere an diesen Mac angeschlossene Laufwerke"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -533,6 +665,12 @@
       "comment" : "Name of a screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -557,6 +695,12 @@
       "comment" : "Name of a screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -581,6 +725,12 @@
       "comment" : "Accessibility label of the picker between the screens.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereich"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -605,6 +755,12 @@
       "comment" : "Name of the screen where folders are cleaned.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufräumen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -629,6 +785,12 @@
       "comment" : "macOS refused to schedule the automatic cleanup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS hat die geplante Bereinigung nicht akzeptiert, deshalb ist sie aus."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -653,6 +815,12 @@
       "comment" : "The automatic cleanup settings could not be stored.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Einstellungen konnten nicht gesichert werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -677,6 +845,12 @@
       "comment" : "Returns to the History screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück zum Verlauf"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -701,6 +875,12 @@
       "comment" : "The argument is the folder's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ ist am stärksten gewachsen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -725,6 +905,12 @@
       "comment" : "No folder changed much.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Ordner hat sich um 0,1 GB oder mehr geändert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -749,6 +935,12 @@
       "comment" : "Small changes are not listed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner mit weniger als 0,1 GB Änderung werden nicht aufgeführt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -773,6 +965,12 @@
       "comment" : "Label of the older scan to compare.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -797,6 +995,12 @@
       "comment" : "Label of the newer scan to compare.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -821,6 +1025,12 @@
       "comment" : "Arguments: the size before, then after.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "von %(before)@ auf %(after)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -845,6 +1055,12 @@
       "comment" : "Title of the folders that got bigger.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewachsen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -869,6 +1085,12 @@
       "comment" : "Title of the folders that got smaller.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschrumpft"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -893,6 +1115,12 @@
       "comment" : "Arguments: the size then, the size later, then the later date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorher %(before)@, nachher %(after)@ (%(date)@)."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -917,6 +1145,12 @@
       "comment" : "Arguments: a size, then a date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ weniger als am %(date)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -941,6 +1175,12 @@
       "comment" : "Arguments: a size, then a date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ mehr als am %(date)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -965,6 +1205,12 @@
       "comment" : "Warns that a change may come from missing access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manche Ordner konnten nicht gelesen werden. Eine Änderung kann daher an fehlendem Zugriff liegen statt an echtem Wachstum."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -989,6 +1235,12 @@
       "comment" : "Asks to pick a disk.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein Laufwerk zum Scannen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1013,6 +1265,12 @@
       "comment" : "Where the startup disk is shown.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Startvolume findest du im Hauptfenster."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1037,6 +1295,12 @@
       "comment" : "No other disk is connected.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein anderes Laufwerk angeschlossen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1061,6 +1325,12 @@
       "comment" : "The app removes nothing from other disks.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura liest andere Laufwerke nur. Entferne Dateien im Finder."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1085,6 +1355,12 @@
       "comment" : "Looks for disks again.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut suchen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1109,6 +1385,12 @@
       "comment" : "Arguments: free space, then the size of the disk.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(free)@ von %(total)@ frei"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1133,6 +1415,12 @@
       "comment" : "Shows the folder in Finder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Finder anzeigen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1157,6 +1445,12 @@
       "comment" : "Stops the scan of the disk.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1181,6 +1475,12 @@
       "comment" : "The disk could not be read.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Laufwerk konnte nicht gelesen werden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1205,6 +1505,30 @@
       "comment" : "Arguments: folders read so far, then their size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner, %(size)@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner, %(size)@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner, %(size)@"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -1283,6 +1607,30 @@
       "comment" : "The argument is a number of folders.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner konnte nicht gelesen werden, daher sind die Größen unvollständig."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner konnten nicht gelesen werden, daher sind die Größen unvollständig."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner konnten nicht gelesen werden, daher sind die Größen unvollständig."
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -1361,6 +1709,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ belegt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1385,6 +1739,12 @@
       "comment" : "Why to turn on Full Disk Access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So kann Vassoura jeden Ordner messen. Ohne deine Prüfung wird weiterhin nichts entfernt, und du kannst den Zugriff jederzeit ausschalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1409,6 +1769,12 @@
       "comment" : "Closes the guide without turning on access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt nicht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1433,6 +1799,12 @@
       "comment" : "Opens System Settings. Use the name macOS uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemeinstellungen öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1457,6 +1829,12 @@
       "comment" : "What macOS asks next.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS fragt nach deinem Passwort oder Touch ID."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1481,6 +1859,12 @@
       "comment" : "Second step of the guide.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Vassoura aktivieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1505,6 +1889,12 @@
       "comment" : "How to add the app to the list.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf +, wähle Vassoura unter „Programme“ und aktiviere dann den Schalter."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1529,6 +1919,12 @@
       "comment" : "When the app is not listed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht in der Liste?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1553,6 +1949,12 @@
       "comment" : "Opens the Full Disk Access pane. Use the name macOS uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festplattenvollzugriff"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1577,6 +1979,12 @@
       "comment" : "Use the names macOS uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle unter „Datenschutz & Sicherheit“ den „Festplattenvollzugriff“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1601,6 +2009,12 @@
       "comment" : "First step of the guide.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Einstellung öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1625,6 +2039,12 @@
       "comment" : "macOS may restart the app.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS bittet eventuell, Vassoura zu beenden und neu zu öffnen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1649,6 +2069,12 @@
       "comment" : "Title of the Full Disk Access guide.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festplattenvollzugriff aktivieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1673,6 +2099,12 @@
       "comment" : "Finishes the AI setup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1697,6 +2129,12 @@
       "comment" : "Says AI can be set up later.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst das später unter „Einstellungen“, „KI“ ändern."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1721,6 +2159,12 @@
       "comment" : "Skips the AI setup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorerst überspringen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1745,6 +2189,12 @@
       "comment" : "Says the scan takes a while.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das kann ein paar Minuten dauern. Du kannst deinen Mac weiter benutzen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1769,6 +2219,30 @@
       "comment" : "The argument is a number of folders.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner gelesen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner gelesen"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Ordner gelesen"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -1847,6 +2321,12 @@
       "comment" : "Title while the first scan runs.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzerordner wird gescannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1871,6 +2351,12 @@
       "comment" : "macOS may ask for permission.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS fragt nach dem Start eventuell nach Zugriff auf einige Ordner."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1895,6 +2381,12 @@
       "comment" : "Opens the AI setup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI einrichten (optional)"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1919,6 +2411,12 @@
       "comment" : "Nothing is removed without the person.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne deine Prüfung wird nichts entfernt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1943,6 +2441,12 @@
       "comment" : "A thing the app does.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überlässt dir die Entscheidung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1967,6 +2471,12 @@
       "comment" : "Explains finding big folders.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liest deinen Benutzerordner und sortiert ihn nach Größe."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1991,6 +2501,12 @@
       "comment" : "A thing the app does.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Findet die größten Ordner"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2015,6 +2531,12 @@
       "comment" : "The first scan failed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Scan konnte nicht abgeschlossen werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2039,6 +2561,12 @@
       "comment" : "What can be removed. node_modules is a folder name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches, Build-Ordner, alte node_modules."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2063,6 +2591,12 @@
       "comment" : "A thing the app does.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt, was sich aufräumen lässt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2087,6 +2621,12 @@
       "comment" : "Title of the welcome screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh, was auf deinem Mac Platz belegt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2111,6 +2651,12 @@
       "comment" : "Label before a Terminal command that cleans the folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offizieller Befehl"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2135,6 +2681,12 @@
       "comment" : "Under a command that has a placeholder to replace.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersetze vor dem Ausführen den Teil in spitzen Klammern."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2159,6 +2711,12 @@
       "comment" : "Button that copies the folder's path.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfad kopieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2183,6 +2741,12 @@
       "comment" : "Why media libraries are not measured on their own.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura lässt Mediatheken in Ruhe, solange du nichts anderes verlangst. macOS fragt eventuell nach deiner Erlaubnis."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2207,6 +2771,12 @@
       "comment" : "Button that measures the media libraries.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediatheken messen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2231,6 +2801,12 @@
       "comment" : "Button that shows the folder in Finder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Finder anzeigen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2255,6 +2831,12 @@
       "comment" : "Menu with the filters of the list.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2279,6 +2861,12 @@
       "comment" : "The age filter is on and nothing matches.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Ordner hier ist älter als 30 Tage."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2303,6 +2891,12 @@
       "comment" : "The 'only sweepable' filter is on and nothing matches.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts in diesem Scan lässt sich aufräumen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2327,6 +2921,12 @@
       "comment" : "Both filters are on and nothing matches.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts Aufräumbares ist älter als 30 Tage."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2351,6 +2951,12 @@
       "comment" : "Shown when no folder passes the filters.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Treffer"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2375,6 +2981,12 @@
       "comment" : "Button that removes the filters.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter ausschalten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2399,6 +3011,12 @@
       "comment" : "Filter that shows only folders not used for 30 days.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Älter als 30 Tage"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2423,6 +3041,12 @@
       "comment" : "Accessibility value: the filters are off.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2447,6 +3071,12 @@
       "comment" : "Accessibility value: the filters are on.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2471,6 +3101,12 @@
       "comment" : "Filter that shows only folders that can be removed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Aufräumbares"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2495,6 +3131,12 @@
       "comment" : "Label of the free disk space figure.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frei"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2519,6 +3161,12 @@
       "comment" : "Label of the figure of space the scan measured.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gescannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2543,6 +3191,12 @@
       "comment" : "Label of the figure of space that can be removed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufräumbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2567,6 +3221,12 @@
       "comment" : "Accessibility label of the button that closes a folder. The argument is the folder's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ zuklappen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2591,6 +3251,12 @@
       "comment" : "Accessibility label of the button that opens a folder. The argument is the folder's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@ aufklappen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2615,6 +3281,12 @@
       "comment" : "Shown when no app is known to own a folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannte Herkunft"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2639,6 +3311,12 @@
       "comment" : "About a Node.js project: when it was last worked on. The argument is a relative date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projekt %(date)@ aktiv"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2663,6 +3341,12 @@
       "comment" : "About a project under git: nothing is waiting to be committed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alles committet"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2687,6 +3371,12 @@
       "comment" : "About a project under git: there are changes to commit.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht committete Änderungen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2711,6 +3401,12 @@
       "comment" : "About a project that git does not track.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht in Git"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2735,6 +3431,12 @@
       "comment" : "About a project whose git state could not be read.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen nicht geprüft"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2759,6 +3461,12 @@
       "comment" : "Shown in place of a size that was not measured.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gemessen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2783,6 +3491,12 @@
       "comment" : "Under a folder name: its owner, then why it was skipped.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(owner)@ · übersprungen, braucht Festplattenvollzugriff"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2807,6 +3521,12 @@
       "comment" : "Under a folder name: its owner, then why it was skipped.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(owner)@ · nicht lesbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2831,6 +3551,12 @@
       "comment" : "Button that scans the disk again.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut scannen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2855,6 +3581,12 @@
       "comment" : "Says how old the results on screen are. The argument is a date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies sind die Ergebnisse vom %(date)@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2879,6 +3611,12 @@
       "comment" : "The update of the scan stopped before the end.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die letzte Aktualisierung wurde nicht abgeschlossen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2903,6 +3641,12 @@
       "comment" : "Shown while the scan is being updated.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisieren …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2927,6 +3671,12 @@
       "comment" : "Button that tries the scan again.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2951,6 +3701,12 @@
       "comment" : "Line on the Folders screen while sizes are still being read.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse wird aktualisiert …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2975,6 +3731,12 @@
       "comment" : "Reason: the folders need Full Disk Access.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Braucht Festplattenvollzugriff"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2999,6 +3761,12 @@
       "comment" : "Reason: the folders could not be read.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner nicht lesbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3023,6 +3791,12 @@
       "comment" : "Title of the list of folders the scan skipped.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersprungene Ordner"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3047,6 +3821,12 @@
       "comment" : "Progress text while the app looks for folders that can be removed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufräumbares wird gesucht …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3071,6 +3851,12 @@
       "comment" : "Button that asks the AI about a folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI fragen …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3095,6 +3881,12 @@
       "comment" : "Shown while waiting for the AI's answer.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gefragt …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3119,6 +3911,12 @@
       "comment" : "The limit of AI requests per scan was reached.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine weiteren KI-Fragen für diesen Scan. Das Limit steht in den Einstellungen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3143,6 +3941,12 @@
       "comment" : "Button that asks the AI again after a failure.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3167,6 +3971,12 @@
       "comment" : "Accessibility label of how sure the AI is.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherheit der Vermutung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3191,6 +4001,12 @@
       "comment" : "Label of the app the AI thinks created the folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstellt von"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3215,6 +4031,12 @@
       "comment" : "The AI could not tell which app created the folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erkannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3239,6 +4061,12 @@
       "comment" : "Button that opens the log of what was sent.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was gesendet wurde …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3263,6 +4091,12 @@
       "comment" : "Who made the guess and when. Arguments: the provider, then a relative date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von %(provider)@, %(date)@. Kann falsch sein."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3287,6 +4121,12 @@
       "comment" : "Says a guess never selects a folder. Review is the name of a status.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Ordner bleibt als „Prüfen“ markiert und wird nie für dich ausgewählt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3311,6 +4151,12 @@
       "comment" : "Marks text that is a guess made by AI.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Vermutung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3335,6 +4181,12 @@
       "comment" : "How sure the AI is of its guess.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hoch"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3359,6 +4211,12 @@
       "comment" : "How sure the AI is of its guess.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "niedrig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3383,6 +4241,12 @@
       "comment" : "How sure the AI is of its guess.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mittel"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3407,6 +4271,12 @@
       "comment" : "Button that does not send the request.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht senden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3431,6 +4301,30 @@
       "comment" : "What happens after this confirmation. What Was Sent is the name of a window.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Danach geht bis zu %(limit)lld Anfrage pro Scan ohne Rückfrage an diese Adresse, eine für jeden nicht erkannten Ordner, den du auswählst. Wenn du den Anbieter oder seine Adresse änderst, fragt Vassoura erneut. Jede Anfrage wird unter „Was gesendet wurde“ aufbewahrt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Danach gehen bis zu %(limit)lld Anfragen pro Scan ohne Rückfrage an diese Adresse, eine für jeden nicht erkannten Ordner, den du auswählst. Wenn du den Anbieter oder seine Adresse änderst, fragt Vassoura erneut. Jede Anfrage wird unter „Was gesendet wurde“ aufbewahrt."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Danach gehen bis zu %(limit)lld Anfragen pro Scan ohne Rückfrage an diese Adresse, eine für jeden nicht erkannten Ordner, den du auswählst. Wenn du den Anbieter oder seine Adresse änderst, fragt Vassoura erneut. Jede Anfrage wird unter „Was gesendet wurde“ aufbewahrt."
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -3509,6 +4403,12 @@
       "comment" : "Above the whole message that will be sent.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies ist die erste Anfrage, die deinen Mac verlässt. Unten steht die ganze Nachricht, Wort für Wort. Nichts aus dem Inneren deiner Dateien ist enthalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3533,6 +4433,12 @@
       "comment" : "Button that sends the request.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3557,6 +4463,12 @@
       "comment" : "Asks to confirm the first request. The argument is the address it goes to.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies an %(destination)@ senden?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3581,6 +4493,12 @@
       "comment" : "Opens the comparison of scans.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scans vergleichen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3605,6 +4523,12 @@
       "comment" : "Explains what the history holds.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Scan und jede Bereinigung wird hier festgehalten, damit du siehst, was gewachsen ist und was entfernt wurde."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3629,6 +4553,12 @@
       "comment" : "Scans the home folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzerordner scannen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3653,6 +4583,12 @@
       "comment" : "Nothing was recorded yet.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein Verlauf"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3677,6 +4613,12 @@
       "comment" : "The history files were not changed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Dateien wurden so gelassen, wie sie sind."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3701,6 +4643,12 @@
       "comment" : "The history file cannot be read.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Verlauf kann nicht gelesen werden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3725,6 +4673,12 @@
       "comment" : "Opens the export screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bericht exportieren …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3749,6 +4703,12 @@
       "comment" : "Name of the saved file. Keep the .md extension.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura-Bericht.md"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3773,6 +4733,12 @@
       "comment" : "The report is a Markdown file.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird als Markdown-Datei gesichert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3797,6 +4763,12 @@
       "comment" : "Part of the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigungen mit allen Objekten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3821,6 +4793,12 @@
       "comment" : "Part of the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleich der letzten zwei Scans"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3845,6 +4823,12 @@
       "comment" : "Part of the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scans"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3869,6 +4853,12 @@
       "comment" : "Title of what goes in the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthalten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3893,6 +4883,12 @@
       "comment" : "Title above the preview of the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschau"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3917,6 +4913,12 @@
       "comment" : "What the report leaves out.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfade werden mit ~ geschrieben, dein Benutzername bleibt also außen vor. KI-Schlüssel sind nie enthalten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3941,6 +4943,12 @@
       "comment" : "Saves the report to a file.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3965,6 +4973,12 @@
       "comment" : "Title of the export screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bericht exportieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3989,6 +5003,12 @@
       "comment" : "Arguments: a number of scans, a number of cleanups, then a date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(scans)@ und %(cleanups)@ seit %(date)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4013,6 +5033,12 @@
       "comment" : "Title of the History screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4037,6 +5063,12 @@
       "comment" : "Part of the history could not be read.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Teil des Verlaufs kann nicht gelesen werden, daher ist diese Liste unvollständig."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4061,6 +5093,12 @@
       "comment" : "Heading in the exported report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigungen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4085,6 +5123,12 @@
       "comment" : "A section of the report with nothing in it.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts aufzulisten."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4109,6 +5153,12 @@
       "comment" : "Heading in the exported report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was gewachsen ist"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4133,6 +5183,12 @@
       "comment" : "How an item was removed, in the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Befehl"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4157,6 +5213,12 @@
       "comment" : "How an item was removed, in the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelöscht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4181,6 +5243,12 @@
       "comment" : "An item that was left alone, in the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht bereinigt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4205,6 +5273,12 @@
       "comment" : "How an item was removed, in the report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papierkorb"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4229,6 +5303,12 @@
       "comment" : "Heading in the exported report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was geschrumpft ist"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4253,6 +5333,12 @@
       "comment" : "Title inside the exported report. The argument is a date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura-Bericht, %(date)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4277,6 +5363,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ freigegeben"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4301,6 +5393,12 @@
       "comment" : "Nothing was moved to the Trash.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts kam in den Papierkorb"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4325,6 +5423,12 @@
       "comment" : "Arguments: items cleaned, then items chosen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigung, Objekte: %(cleaned)lld von %(total)lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4349,6 +5453,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ in den Papierkorb gelegt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4373,6 +5483,12 @@
       "comment" : "How an item was removed: with the tool's own command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offizieller Befehl"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4397,6 +5513,12 @@
       "comment" : "How an item was removed: for good.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endgültig gelöscht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4421,6 +5543,12 @@
       "comment" : "How an item was removed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Papierkorb gelegt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4445,6 +5573,12 @@
       "comment" : "The first scan recorded.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erster Scan"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4469,6 +5603,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ weniger"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4493,6 +5633,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ mehr"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4517,6 +5663,12 @@
       "comment" : "Nothing to compare with.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt keinen früheren Scan zum Vergleichen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4541,6 +5693,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ gescannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4565,6 +5723,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ aufräumbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4589,6 +5753,12 @@
       "comment" : "A scan in the history.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4613,6 +5783,12 @@
       "comment" : "No folder changed much.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Ordner hat sich um 0,1 GB oder mehr geändert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4637,6 +5813,12 @@
       "comment" : "The scan could not read some folders.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "einige Ordner nicht lesbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4661,6 +5843,12 @@
       "comment" : "Accessibility label when free space is low.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unter deinem Limit"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4685,6 +5873,12 @@
       "comment" : "Accessibility label of the menu bar icon. The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ frei"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4709,6 +5903,12 @@
       "comment" : "Body of the weekly notification. The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche wurden %(size)@ automatisch freigegeben."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4733,6 +5933,12 @@
       "comment" : "The argument is a date and time.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Bereinigung: %(date)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4757,6 +5963,12 @@
       "comment" : "The automatic cleanup is off.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatische Bereinigung ist aus"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4781,6 +5993,12 @@
       "comment" : "The argument is a number of gigabytes.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter deinem Limit von %(limit)lld GB"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4805,6 +6023,12 @@
       "comment" : "The free space could not be read.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freier Speicher unbekannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4829,6 +6053,12 @@
       "comment" : "Opens the main window.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4853,6 +6083,12 @@
       "comment" : "Quits the app.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura beenden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4877,6 +6113,12 @@
       "comment" : "The argument is a date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(date)@ gescannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4901,6 +6143,12 @@
       "comment" : "A scan is running.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gescannt …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4925,6 +6173,12 @@
       "comment" : "No scan was made yet.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht gescannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4949,6 +6203,12 @@
       "comment" : "Opens Settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4973,6 +6233,12 @@
       "comment" : "Label of the space that can be removed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufräumbar"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4997,6 +6263,12 @@
       "comment" : "The space is still being worked out.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gesucht …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5021,6 +6293,12 @@
       "comment" : "Opens the automation settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automationseinstellungen …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5045,6 +6323,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ automatisch freigegeben"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5069,6 +6353,12 @@
       "comment" : "The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere %(size)@ liegen im Papierkorb."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5093,6 +6383,12 @@
       "comment" : "A night the cleanup did not run.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersprungen. Ein Runner-Job lief gerade."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5117,6 +6413,12 @@
       "comment" : "Opens the History screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5141,6 +6443,12 @@
       "comment" : "Nothing was removed automatically.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Woche wurde nichts automatisch entfernt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5165,6 +6473,12 @@
       "comment" : "Title of what was removed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was entfernt wurde"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5189,6 +6503,12 @@
       "comment" : "Simulators are never cleaned automatically.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulatoren, nie automatisiert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5213,6 +6533,12 @@
       "comment" : "Arguments: a size, then the limit in gigabytes.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(used)@ von %(limit)lld GB"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5237,6 +6563,12 @@
       "comment" : "The size is measured later.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird bei der nächsten geplanten Bereinigung gemessen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5261,6 +6593,12 @@
       "comment" : "Title of space used against the limits.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegter Speicher im Vergleich zu deinen Limits"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5285,6 +6623,12 @@
       "comment" : "No runner was found on this Mac.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Runner gefunden. Ein laufender wird von selbst gefunden; sonst wähle seinen Ordner."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5309,6 +6653,12 @@
       "comment" : "Opens the folder picker.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner-Ordner wählen …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5333,6 +6683,12 @@
       "comment" : "The chosen folder is not a runner.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In diesem Ordner ist kein Runner konfiguriert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5357,6 +6713,12 @@
       "comment" : "Forgets the chosen folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner vergessen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5381,6 +6743,12 @@
       "comment" : "The app needs the home folder to read the notes.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube in den Einstellungen deinen Benutzerordner, damit Vassoura die Job-Notizen lesen kann."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5405,6 +6773,12 @@
       "comment" : "Creates the scripts.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skripte erstellen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5429,6 +6803,12 @@
       "comment" : "Creates the scripts again.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skripte neu erstellen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5453,6 +6833,12 @@
       "comment" : "Explains what the hook scripts do.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Runner ruft vor und nach jedem Job zwei Skripte auf. Sie hinterlassen nur eine Notiz für den Job-Verlauf. Sie bereinigen nichts und lassen keine Jobs scheitern."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5477,6 +6863,12 @@
       "comment" : "The scripts could not be written.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Skripte konnten nicht erstellt werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5501,6 +6893,12 @@
       "comment" : "First step, when the person runs the command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Skripte erstellen: Führe dies im Terminal aus"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5525,6 +6923,12 @@
       "comment" : "First step, when the app creates the scripts.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Skripte erstellen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5549,6 +6953,12 @@
       "comment" : "Second step. .env is a file name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Füge diese Zeilen in die Datei .env des Runners ein"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5573,6 +6983,12 @@
       "comment" : "Third step.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Starte den Runner in seinem Ordner neu"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5597,6 +7013,12 @@
       "comment" : "Hooks are scripts the runner calls.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Job-Hooks"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5621,6 +7043,12 @@
       "comment" : "Arguments: the number of jobs, then when the last one started.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld · %(date)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5645,6 +7073,12 @@
       "comment" : "Title of the job history.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jobs nach Repository"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5669,6 +7103,12 @@
       "comment" : "No job was recorded yet.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf den ersten Job. Führe zur Bestätigung einen aus."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5693,6 +7133,12 @@
       "comment" : "A part of what the runner takes up.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protokolle"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5717,6 +7163,12 @@
       "comment" : "The size is still being worked out.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gemessen …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5741,6 +7193,12 @@
       "comment" : "A part of what the runner takes up.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installierte Werkzeuge"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5765,6 +7223,12 @@
       "comment" : "A part of what the runner takes up.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checkouts und Build-Ergebnisse"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5789,6 +7253,12 @@
       "comment" : "The runner is running a job.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Führt einen Job aus"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5813,6 +7283,12 @@
       "comment" : "Cleanups wait while a job runs.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während ein Job läuft, wird nichts bereinigt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5837,6 +7313,12 @@
       "comment" : "The runner is waiting.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untätig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5861,6 +7343,12 @@
       "comment" : "Title of the runner screen. Runner is the GitHub Actions program.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5885,6 +7373,12 @@
       "comment" : "No answer was recorded.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Antwort."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5909,6 +7403,12 @@
       "comment" : "Title above the answer received.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was zurückkam"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5933,6 +7433,12 @@
       "comment" : "Label of when a request was sent.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitpunkt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5957,6 +7463,12 @@
       "comment" : "Label of where a request went.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5981,6 +7493,12 @@
       "comment" : "Title above the message that was sent.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles, was gesendet wurde"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6005,6 +7523,12 @@
       "comment" : "Explains the log when it is empty.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Anfrage an einen KI-Anbieter wird hier Wort für Wort aufgeführt."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6029,6 +7553,12 @@
       "comment" : "Title of the log when it is empty.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde nichts gesendet"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6053,6 +7583,12 @@
       "comment" : "A provider's name, then an address or date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(first)@, %(second)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6077,6 +7613,12 @@
       "comment" : "Accessibility label of the button that hides the key.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel ausblenden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6101,6 +7643,12 @@
       "comment" : "Label of the key field.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6125,6 +7673,12 @@
       "comment" : "Label of the key field when the key is optional.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel, optional"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6149,6 +7703,12 @@
       "comment" : "Placeholder of the optional key field.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die meisten lokalen Server brauchen keinen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6173,6 +7733,12 @@
       "comment" : "Why the saved key is not used.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der gesicherte Schlüssel wurde für eine andere Adresse eingegeben und wird nicht gesendet. Gib einen Schlüssel für diese ein."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6197,6 +7763,12 @@
       "comment" : "Placeholder of the key field.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel einsetzen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6221,6 +7793,12 @@
       "comment" : "Removes the saved API key.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel entfernen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6245,6 +7823,12 @@
       "comment" : "Says where the key is removed from. Keychain is the macOS password store.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er wird aus deinem Schlüsselbund gelöscht."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6269,6 +7853,12 @@
       "comment" : "Asks to confirm removing the API key.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesicherten Schlüssel entfernen?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6293,6 +7883,12 @@
       "comment" : "Saves the typed API key.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel sichern"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6317,6 +7913,12 @@
       "comment" : "Placeholder when a key is already saved.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In deinem Schlüsselbund gesichert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6341,6 +7943,12 @@
       "comment" : "Accessibility label of the button that shows the key.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel einblenden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6365,6 +7973,12 @@
       "comment" : "The typed key was not saved yet.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht gesichert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6389,6 +8003,12 @@
       "comment" : "Asks for the server address and the model.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Adresse bis zur Version ein, z. B. http://localhost:11434/v1, und ein Modell."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6413,6 +8033,12 @@
       "comment" : "Note under the server address when it is remote.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Adresse ist nicht auf diesem Mac, Anfragen verlassen ihn also."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6437,6 +8063,12 @@
       "comment" : "Note under the server address when it is local.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Adresse ist auf diesem Mac, es verlässt ihn also nichts."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6461,6 +8093,12 @@
       "comment" : "Field with the server address.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basis-URL"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6485,6 +8123,12 @@
       "comment" : "Menu that lists the server's models.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wählen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6509,6 +8153,12 @@
       "comment" : "Field with the name of the AI model.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modell"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6533,6 +8183,12 @@
       "comment" : "Choice of a server not in the list.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigener"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6557,6 +8213,12 @@
       "comment" : "Picker of the server program or service.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienst"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6581,6 +8243,12 @@
       "comment" : "Button that tests the connection to the provider.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung testen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6605,6 +8273,12 @@
       "comment" : "Says the test is free and private.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nichts über deine Ordner und kostet nichts."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6629,6 +8303,12 @@
       "comment" : "Result of a successful connection test.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es funktioniert. Der Server hat geantwortet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6653,6 +8333,12 @@
       "comment" : "Section about how to reach the AI provider.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6677,6 +8363,12 @@
       "comment" : "Under the heading of the AI settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Die KI vermutet nur, wem ein Ordner gehört und wozu er dient. Sie wählt nie etwas aus und entfernt nichts."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6701,6 +8393,12 @@
       "comment" : "Heading of the AI settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner erklären, die keine Regel erkennt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6725,6 +8423,12 @@
       "comment" : "Follows the bold label 'What a request holds:'.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "den Pfad des Ordners mit ~, die Namen seiner größten Unterordner, die Dateianzahl, häufige Dateiendungen, Größe und Datumsangaben. Nie den Inhalt deiner Dateien. Geschützte Ordner sind nie dabei."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6749,6 +8453,12 @@
       "comment" : "Bold label before the list of what is sent to the AI.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Anfrage enthält:"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6773,6 +8483,12 @@
       "comment" : "Button that opens the log of what was sent.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was gesendet wurde …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6797,6 +8513,12 @@
       "comment" : "Section title.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6821,6 +8543,12 @@
       "comment" : "Describes the Anthropic choice. Claude is a product name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude, mit deinem eigenen API-Schlüssel."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6845,6 +8573,12 @@
       "comment" : "Where data goes with Anthropic.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlässt diesen Mac"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6869,6 +8603,12 @@
       "comment" : "Describes Apple's on-device model.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In macOS integriert. Funktioniert offline, ohne Account."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6893,6 +8633,12 @@
       "comment" : "Where data goes with Apple's model.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleibt auf diesem Mac"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6917,6 +8663,12 @@
       "comment" : "Describes the choice of using no AI. Review is the name of a status.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erkannte Ordner bleiben als „Prüfen“ markiert."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6941,6 +8693,12 @@
       "comment" : "What leaves the Mac when no AI is used.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts wird gesendet"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6965,6 +8723,12 @@
       "comment" : "Describes the OpenAI-compatible choice. Product names stay as they are.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ollama oder LM Studio auf diesem Mac, OpenAI oder dein eigener."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6989,6 +8753,12 @@
       "comment" : "Where data goes with that choice.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hängt vom Server ab"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7013,6 +8783,12 @@
       "comment" : "Section and picker of who explains unknown folders.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbieter"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7037,6 +8813,12 @@
       "comment" : "Settings tab about AI explanations.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7061,6 +8843,12 @@
       "comment" : "Who pays for requests. Anthropic is a company.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Anfrage wird deinem Anthropic-Account berechnet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7085,6 +8873,12 @@
       "comment" : "Who pays for requests to another paid service.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein kostenpflichtiger Dienst berechnet jede Anfrage deinem Account."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7109,6 +8903,12 @@
       "comment" : "Explains the request limit.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach so vielen Ordnern in einem Scan fragt Vassoura nicht mehr."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7133,6 +8933,12 @@
       "comment" : "Stepper with the limit of AI requests per scan.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anfragen pro Scan: %(count)lld"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7157,6 +8963,12 @@
       "comment" : "Section about how much the AI is used.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7181,6 +8993,12 @@
       "comment" : "Opens the Login Items pane of System Settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldeobjekte öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7205,6 +9023,12 @@
       "comment" : "How to allow the app to run at night. Use the names macOS uses.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube Vassoura unter „Systemeinstellungen“, „Allgemein“, „Anmeldeobjekte & Erweiterungen“, damit es nachts laufen kann."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7229,6 +9053,12 @@
       "comment" : "What the automatic cleanup never does. Review is the name of a status.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulatoren, Archive, node_modules und alles mit „Prüfen“ lassen sich nicht automatisieren."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7253,6 +9083,12 @@
       "comment" : "Picker of the size above which a group is cleaned.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7277,6 +9113,12 @@
       "comment" : "Choice of size, in gigabytes.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über %(limit)lld GB"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7301,6 +9143,12 @@
       "comment" : "Title of the list of what the cleanup may remove.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was bereinigt werden darf"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7325,6 +9173,12 @@
       "comment" : "Section title.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatische Bereinigung"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7349,6 +9203,12 @@
       "comment" : "Turns the automatic cleanup on.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch bereinigen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7373,6 +9233,12 @@
       "comment" : "Under the toggle of the automatic cleanup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur risikoarme Regeln. Aus, bis du es einschaltest."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7397,6 +9263,12 @@
       "comment" : "Picker of which nights the cleanup runs.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tage"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7421,6 +9293,12 @@
       "comment" : "Picker of the hour the cleanup runs.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uhrzeit"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7445,6 +9323,12 @@
       "comment" : "Section title.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplan"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7469,6 +9353,12 @@
       "comment" : "Label of the state of the automatic cleanup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7493,6 +9383,12 @@
       "comment" : "State: the automatic cleanup is off.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7517,6 +9413,12 @@
       "comment" : "State: the automatic cleanup is on.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7541,6 +9443,12 @@
       "comment" : "State: the person has not allowed it in System Settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet auf deine Erlaubnis"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7565,6 +9473,12 @@
       "comment" : "Settings tab about the automatic cleanup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automation"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7589,6 +9503,12 @@
       "comment" : "Name of the build, shown in Settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Store-Version"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7613,6 +9533,12 @@
       "comment" : "Name of the build, shown in Settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entwicklungsversion"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7637,6 +9563,12 @@
       "comment" : "Name of the build, shown in Settings.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version zum Direktdownload"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7661,6 +9593,12 @@
       "comment" : "Button that opens the GitHub Actions runner window.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub Actions Runner …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7685,6 +9623,12 @@
       "comment" : "Explains the GitHub Actions runner button.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für einen Mac, der GitHub-Actions-Jobs ausführt: was der Runner belegt und ein Verlauf der Jobs."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7709,6 +9653,12 @@
       "comment" : "Title of a section few people need.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erweitert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7733,6 +9683,12 @@
       "comment" : "Shown when macOS notifications are off for the app.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind für Vassoura aus. Erlaube sie unter „Systemeinstellungen“, „Mitteilungen“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7757,6 +9713,12 @@
       "comment" : "Choice of the free space limit, in gigabytes.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter %(limit)lld GB"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7781,6 +9743,12 @@
       "comment" : "Explains the low space warning.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter dem Limit zeigt die Menüleiste eine Warnung und es wird eine Mitteilung gesendet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7805,6 +9773,12 @@
       "comment" : "Picker of the free space limit that triggers a warning.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenig Speicherplatz"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7829,6 +9803,12 @@
       "comment" : "Choice that turns the low space warning off.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7853,6 +9833,12 @@
       "comment" : "Section title.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7877,6 +9863,12 @@
       "comment" : "Button that opens the weekly report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bericht anzeigen …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7901,6 +9893,12 @@
       "comment" : "Toggle for the weekly notification.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmal pro Woche mitteilen, was automatisch bereinigt wurde"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7925,6 +9923,12 @@
       "comment" : "Settings tab with general options.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allgemein"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7949,6 +9953,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build-Ergebnisse"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7973,6 +9983,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abhängigkeiten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7997,6 +10013,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräte und Caches"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8021,6 +10043,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladene Pakete"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8045,6 +10073,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Images und Container"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8069,6 +10103,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Job-Dateien"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8093,6 +10133,12 @@
       "comment" : "Name of a group of folders to clean. node_modules is a folder name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte node_modules"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8117,6 +10163,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paketmanager"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8141,6 +10193,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toolchains und Caches"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8165,6 +10223,12 @@
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtuelle Geräte"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8189,6 +10253,12 @@
       "comment" : "Arguments: the item's name, then its size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@, %(size)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8213,6 +10283,12 @@
       "comment" : "Which item is being cleaned, out of how many.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(current)lld von %(total)lld wird bereinigt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8237,6 +10313,12 @@
       "comment" : "The argument is a command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(command)@ wird ausgeführt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8261,6 +10343,12 @@
       "comment" : "Stops the cleanup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8285,6 +10373,12 @@
       "comment" : "About what Stop does.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Stoppen wird das aktuelle Objekt noch beendet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8309,6 +10403,12 @@
       "comment" : "Shown after Stop.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gestoppt …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8333,6 +10433,12 @@
       "comment" : "Arguments: space freed, then space in the Trash.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ freigegeben · %(trashed)@ im Papierkorb"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8357,6 +10463,12 @@
       "comment" : "Explains the screen before the first scan.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschläge erscheinen hier nach einem Scan."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8381,6 +10493,12 @@
       "comment" : "Scans the home folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzerordner scannen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8405,6 +10523,12 @@
       "comment" : "Shown before the first scan.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts aufzuräumen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8429,6 +10553,12 @@
       "comment" : "Folders is the name of a screen.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der letzte Scan hat nichts vorzuschlagen. Andere Ordner findest du unter „Ordner“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8453,6 +10583,12 @@
       "comment" : "Scans again.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut scannen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8477,6 +10613,12 @@
       "comment" : "The scan found nothing to clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts aufzuräumen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8501,6 +10643,12 @@
       "comment" : "The argument is the group's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle in „%(group)@“ auswählen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8525,6 +10673,12 @@
       "comment" : "Arguments: the group's size, the number selected, the number of items.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ · %(selected)lld von %(total)lld ausgewählt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8549,6 +10703,30 @@
       "comment" : "A number of items in a cleanup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Objekt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Objekte"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Objekte"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -8627,6 +10805,12 @@
       "comment" : "Why the person has to run the command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Führe ihn im Terminal aus. Vassoura kann das nicht, und der Papierkorb würde deine Daten mitnehmen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8651,6 +10835,12 @@
       "comment" : "Title of the group only a command can clean.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur ihr eigener Befehl bereinigt diese"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8675,6 +10865,12 @@
       "comment" : "Says nothing happens before the review.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts wird entfernt, bevor du die Prüfung bestätigst."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8699,6 +10895,12 @@
       "comment" : "Explains which items start selected. Review is the name of a status.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere Objekte sind vorausgewählt. Alles mit „Prüfen“ wartet auf dich."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8723,6 +10925,12 @@
       "comment" : "Arguments: a number of items, then their size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgewählt: %(items)@ · %(size)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8747,6 +10955,12 @@
       "comment" : "Shows what a cleanup would do.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8771,6 +10985,12 @@
       "comment" : "How an item is removed: for good.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endgültig löschen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8795,6 +11015,12 @@
       "comment" : "How an item is removed: with the tool's own command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offizieller Befehl"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8819,6 +11045,12 @@
       "comment" : "How an item is removed.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Papierkorb"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8843,6 +11075,12 @@
       "comment" : "Follows a number of items: '3 items cleaned by official commands'.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "durch offizielle Befehle bereinigt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8867,6 +11105,12 @@
       "comment" : "Follows a number of items: '3 items deleted permanently'.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "endgültig gelöscht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8891,6 +11135,12 @@
       "comment" : "Closes the result.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8915,6 +11165,12 @@
       "comment" : "One item was not cleaned. Arguments: the item's name, then its size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ wurde nicht bereinigt, %(size)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8939,6 +11195,12 @@
       "comment" : "Space freed. The argument is a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ freigegeben."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8963,6 +11225,12 @@
       "comment" : "Arguments: the sentence about space freed, then a size.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ Das Entleeren des Papierkorbs gibt weitere %(size)@ frei."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8987,6 +11255,12 @@
       "comment" : "Opens the Trash.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papierkorb öffnen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9011,6 +11285,12 @@
       "comment" : "Tries to clean the item again.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9035,6 +11315,12 @@
       "comment" : "The person stopped the cleanup. The argument is a number of items.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestoppt. Unverändert geblieben: %(items)@."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9059,6 +11345,12 @@
       "comment" : "How many items were cleaned. Arguments: the number cleaned, then a number of items.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(cleaned)lld bereinigt, insgesamt %(items)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9083,6 +11375,12 @@
       "comment" : "Follows a number of items: '3 items moved to the Trash'.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in den Papierkorb gelegt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9107,6 +11405,12 @@
       "comment" : "Closes the review without cleaning.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9131,6 +11435,12 @@
       "comment" : "About items cleaned by a command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie nutzen den Papierkorb nicht und geben eventuell weniger frei, als der Ordner groß ist."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9155,6 +11465,12 @@
       "comment" : "Commands that will run.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offizielle Befehle zum Ausführen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9179,6 +11495,12 @@
       "comment" : "Starts the cleanup. The argument is a number of items, such as '3 items'.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@ bereinigen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9203,6 +11525,12 @@
       "comment" : "Starts a cleanup that deletes some items for good.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereinigen und endgültig löschen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9227,6 +11555,12 @@
       "comment" : "Warns about permanent deletion.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umgeht den Papierkorb. Das kann nicht widerrufen werden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9251,6 +11585,12 @@
       "comment" : "Items that will be deleted for good.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird endgültig gelöscht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9275,6 +11615,12 @@
       "comment" : "Says the Return key cancels.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return bricht ab."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9299,6 +11645,12 @@
       "comment" : "The argument is a size, such as '2 GB'.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insgesamt %(size)@. Prüfe die Liste, bevor du fortfährst."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9323,6 +11675,12 @@
       "comment" : "Asks to confirm the cleanup. The argument is a number of items, such as '3 items'.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@ bereinigen?"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9347,6 +11705,12 @@
       "comment" : "About items that will go to the Trash.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst sie zurücklegen. Der Speicher wird frei, wenn du den Papierkorb entleerst."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9371,6 +11735,12 @@
       "comment" : "Items that will go to the Trash.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommt in den Papierkorb"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9395,6 +11765,12 @@
       "comment" : "The argument is a command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder führe „%(command)@“ im Terminal aus."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9419,6 +11795,12 @@
       "comment" : "Copies the command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Befehl kopieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9443,6 +11825,12 @@
       "comment" : "Arguments: a sentence about the item, then the command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(detail)@ Führt „%(command)@“ aus."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9467,6 +11855,12 @@
       "comment" : "Accessibility label of the picker of how to remove. The argument is the item's name.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Methode für %(name)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9491,6 +11885,12 @@
       "comment" : "The argument is a relative date.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projekt zuletzt %(date)@ aktiv, alles committet."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9515,6 +11915,12 @@
       "comment" : "Progress text while looking for projects.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Projekte werden durchsucht … macOS fragt eventuell nach Zugriff auf einen Ordner."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9539,6 +11945,12 @@
       "comment" : "Progress text while scanning.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird gescannt … macOS fragt eventuell nach Zugriff auf einige Ordner."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9563,6 +11975,12 @@
       "comment" : "Progress text on the Sweep screen while cleaned folders are read again.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse wird aktualisiert …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9587,6 +12005,12 @@
       "comment" : "Returns to the list.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück zur Liste"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9611,6 +12035,12 @@
       "comment" : "About items cleaned by a command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Papierkorb. Sie geben eventuell weniger frei, als der Ordner groß ist."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9635,6 +12065,12 @@
       "comment" : "Items cleaned by the tool's own command.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Würde offizielle Befehle ausführen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9659,6 +12095,12 @@
       "comment" : "About items that would be deleted for good.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese ließen sich nicht zurückholen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9683,6 +12125,12 @@
       "comment" : "Items the cleanup would delete for good.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Würde endgültig gelöscht"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9707,6 +12155,12 @@
       "comment" : "Says the simulation changed nothing.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf deinem Mac wurde nichts geändert. Das würde eine echte Bereinigung tun."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9731,6 +12185,12 @@
       "comment" : "Free disk space right after the cleanup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direkt danach frei"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9755,6 +12215,12 @@
       "comment" : "Free disk space after the Trash is emptied.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Entleeren des Papierkorbs frei"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9779,6 +12245,12 @@
       "comment" : "Free disk space today.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt frei"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9803,6 +12275,12 @@
       "comment" : "The free space could not be read.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9827,6 +12305,12 @@
       "comment" : "Opens the review. The argument is a number of items, such as '3 items'.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@ prüfen …"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9851,6 +12335,12 @@
       "comment" : "Title of the simulated cleanup.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulation"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9875,6 +12365,12 @@
       "comment" : "About items that would go to the Trash.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du könntest sie zurücklegen."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9899,6 +12395,12 @@
       "comment" : "Items the cleanup would move to the Trash.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Würde in den Papierkorb gelegt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9923,6 +12425,30 @@
       "comment" : "A cleanup in the history, with the number of items.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bereinigung, %(count)lld Objekt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bereinigung, %(count)lld Objekte"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bereinigung, %(count)lld Objekte"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -10001,6 +12527,30 @@
       "comment" : "A number of scans.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Scan"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Scans"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Scans"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -10079,6 +12629,30 @@
       "comment" : "A number of cleanups.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Bereinigung"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Bereinigungen"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Bereinigungen"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -10157,6 +12731,30 @@
       "comment" : "How many nights the cleanup did not run.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Eine Nacht wurde übersprungen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Nächte wurden übersprungen."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld Nächte wurden übersprungen."
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -10235,6 +12833,12 @@
       "comment" : "Stops the first scan.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10259,6 +12863,12 @@
       "comment" : "Closes the export sheet without saving.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10283,6 +12893,12 @@
       "comment" : "Looks for the runner again.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut suchen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10307,6 +12923,12 @@
       "comment" : "Scans the home folder.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzerordner scannen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10331,6 +12953,12 @@
       "comment" : "The week the report covers. Arguments: the first day, then the last.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(start)@ bis %(end)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10355,6 +12983,12 @@
       "comment" : "Heading of the scans in the exported report.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scans"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10379,6 +13013,12 @@
       "comment" : "Marks an item that was left in place.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht bereinigt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10403,6 +13043,12 @@
       "comment" : "Marks a removal of the week that went to the Trash.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Papierkorb gelegt"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10427,6 +13073,12 @@
       "comment" : "A line of the result. Arguments: a number of items, then what was done with them.",
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@ %(action)@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",

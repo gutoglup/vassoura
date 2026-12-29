@@ -21,7 +21,7 @@ Open an issue with the "Suggest a rule" form.
 Rules live in `Packages/Sources/RulesKit/Resources/rules-*.json`. Each file has a
 format `version`, and each rule carries its own `examples`: paths it must match
 (`matching`) and look-alikes it must not (`other`). Its `explanation` is a key,
-`rules.<rule id>.explanation`, with the English, Portuguese and Spanish sentences in
+`rules.<rule id>.explanation`, with the English, Portuguese, Spanish and German sentences in
 `Packages/Sources/RulesKit/Resources/Localizable.xcstrings`.
 
 ## Working on the code
@@ -40,8 +40,9 @@ format `version`, and each rule carries its own `examples`: paths it must match
 
 ## Localization
 
-Every string the app shows has an English, a Portuguese (`pt-BR`) and a Spanish
-(`es`, neutral wording) value in a string catalog, under a **semantic key**:
+Every string the app shows has an English, a Portuguese (`pt-BR`), a Spanish
+(`es`, neutral wording) and a German (`de`) value in a string catalog, under a
+**semantic key**:
 `<feature>.<screen or component>.<element>[.<state>]`.
 
 - Each segment is in lowerCamelCase, with letters and digits only:

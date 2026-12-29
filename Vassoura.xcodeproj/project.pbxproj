@@ -129,6 +129,7 @@
 			knownRegions = (
 				en,
 				Base,
+				de,
 				es,
 				"pt-BR",
 			);
