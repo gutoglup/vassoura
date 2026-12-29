@@ -5,7 +5,7 @@ import RulesKit
 import ScanKit
 import SwiftUI
 
-/// The last scan as a tree sorted by size.
+/// The last scan as a tree, in the order the person chose.
 struct FoldersView: View {
   let store: StoreOf<AppFeature>
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -78,7 +78,13 @@ struct FoldersView: View {
         if store.scanFailed, !store.isScanning { failedRefresh(scan) }
         list
           .frame(maxWidth: .infinity, maxHeight: .infinity)
+        if folders.hiddenMatches > 0, !folders.rows.isEmpty { limitedMatches }
       }
+      .searchable(
+        text: Binding(get: { folders.query }, set: { folders.send(.queryChanged($0)) }),
+        placement: .toolbar,
+        prompt: Text(.foldersSearchPrompt)
+      )
     } else if store.isScanning {
       FirstScanView(folders: store.progress?.foldersScanned ?? 0) {
         store.send(.cancelScanTapped)
@@ -95,13 +101,15 @@ struct FoldersView: View {
   private var list: some View {
     if folders.rows.isEmpty, folders.isSearching {
       ProgressView(.foldersSweepableSearching)
-    } else if folders.rows.isEmpty, folders.isFiltering {
+    } else if folders.rows.isEmpty, folders.isFiltering || folders.nameSearch != nil {
       ContentUnavailableView {
         BroomLabel(Text(.foldersFilterNoMatchTitle))
       } description: {
         Text(noMatch)
       } actions: {
-        Button(.foldersFilterNoMatchTurnOffButton) { folders.send(.filtersTurnedOff) }
+        if folders.isFiltering {
+          Button(.foldersFilterNoMatchTurnOffButton) { folders.send(.filtersTurnedOff) }
+        }
       }
     } else {
       List(selection: Binding(get: { folders.selection }, set: { folders.send(.rowSelected($0)) })) {
@@ -139,8 +147,21 @@ struct FoldersView: View {
     return .handled
   }
 
+  private var limitedMatches: some View {
+    Text(.foldersSearchLimited(count: FoldersFeature.matchLimit))
+      .font(Typography.rowDetail)
+      .foregroundStyle(Palette.secondaryText)
+      .frame(maxWidth: .infinity)
+      .padding(Spacing.small)
+  }
+
   private var noMatch: String {
-    switch (folders.onlySweepable, folders.onlyOld) {
+    if let query = folders.nameSearch?.query {
+      return folders.isFiltering
+        ? String(localized: .foldersSearchNoMatchFiltered(query: query))
+        : String(localized: .foldersSearchNoMatchDetail(query: query))
+    }
+    return switch (folders.onlySweepable, folders.onlyOld) {
     case (true, true): String(localized: .foldersFilterNoMatchSweepableAndOld)
     case (true, false): String(localized: .foldersFilterNoMatchSweepable)
     default: String(localized: .foldersFilterNoMatchOld)
@@ -172,6 +193,23 @@ struct FoldersView: View {
   /// In the window's toolbar, so that the list keeps the room.
   @ToolbarContentBuilder
   private var tools: some ToolbarContent {
+    ToolbarItem(placement: .primaryAction) {
+      Menu {
+        Picker(
+          .foldersSortMenu,
+          selection: Binding(get: { folders.order }, set: { folders.send(.orderSelected($0)) })
+        ) {
+          Text(.foldersSortSize).tag(FoldersFeature.Order.size)
+          Text(.foldersSortName).tag(FoldersFeature.Order.name)
+          Text(.foldersSortLastUsed).tag(FoldersFeature.Order.lastUsed)
+        }
+        .pickerStyle(.inline)
+      } label: {
+        Label(.foldersSortMenu, systemImage: "arrow.up.arrow.down")
+      }
+      .help(.foldersSortMenu)
+      .disabled(store.lastScan == nil)
+    }
     ToolbarItem(placement: .primaryAction) {
       Menu {
         Toggle(

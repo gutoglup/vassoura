@@ -5,7 +5,7 @@ import Foundation
 import RulesKit
 import ScanKit
 
-/// The folder tree of the last scan, largest first, loaded one level at a time.
+/// The folder tree of the last scan, loaded one level at a time.
 @Reducer
 public struct FoldersFeature {
   /// Folder names from the scan root. Stable across rescans, unlike index ids.
@@ -50,10 +50,18 @@ public struct FoldersFeature {
     public var selection: Path?
     public var onlySweepable = false
     public var onlyOld = false
+    /// How folders at the same level are ordered.
+    public var order = Order.size
+    /// What is typed in the search field.
+    public var query = ""
+    /// What the last search by name found. Its query may trail `query` while typing.
+    public var nameSearch: NameSearch?
+    /// How many matches the list leaves out, so that it stays usable.
+    public var hiddenMatches = 0
     public var freeBytes: Int64?
     /// Every folder of the scan that can be swept, found anywhere in the tree.
     public var sweepable: [FoundFolder]?
-    /// Folders opened by the filter to show what it found. Kept apart from
+    /// Folders opened by the filter or the search to show what it found. Kept apart from
     /// `expanded`, so turning the filter off restores the person's tree.
     public var revealed: Set<Path> = []
     /// What was learned about the project behind each `node_modules`.
@@ -85,12 +93,16 @@ public struct FoldersFeature {
 
     /// True while "Only sweepable" is still looking, or reading what it found.
     public var isSearching: Bool {
-      onlySweepable
-        && (sweepable == nil || isInspectingProjects || revealed.contains { children[$0] == nil })
+      let isLoading = revealed.contains { children[$0] == nil }
+      if !searchTerm.isEmpty, nameSearch?.query != searchTerm || isLoading { return true }
+      return onlySweepable && (sweepable == nil || isInspectingProjects || isLoading)
     }
 
+    /// The query without the spaces around it. Empty when not searching.
+    public var searchTerm: String { query.trimmingCharacters(in: .whitespaces) }
+
     func isOpen(_ path: Path) -> Bool {
-      expanded.contains(path) || (onlySweepable && revealed.contains(path))
+      expanded.contains(path) || ((onlySweepable || nameSearch != nil) && revealed.contains(path))
     }
   }
 
@@ -110,6 +122,9 @@ public struct FoldersFeature {
     case rowSelected(Path?)
     case onlySweepableToggled(Bool)
     case onlyOldToggled(Bool)
+    case orderSelected(Order)
+    case queryChanged(String)
+    case nameSearched(NameSearch)
     case revealTapped(URL)
     case copyPathTapped(URL)
     /// Handled by the app, which scans again.
@@ -143,7 +158,7 @@ public struct FoldersFeature {
   @Dependency(\.continuousClock) var clock
   @Dependency(\.cleaner) var cleaner
 
-  private enum CancelID { case search }
+  enum CancelID { case search, nameSearch }
 
   public init() {}
 
@@ -164,6 +179,9 @@ public struct FoldersFeature {
         state.projects = [:]
         state.buildProjects = [:]
         state.isInspectingProjects = true
+        // What is closed now may have changed by the time it is opened again.
+        let open = state.expanded.union(state.revealed)
+        state.children = state.children.filter { open.contains($0.key) }
         rebuild(&state)
         return .merge(
           .send(.guess(.scanChanged(scan.finishedAt))),
@@ -171,6 +189,7 @@ public struct FoldersFeature {
           // Open folders stay open: read their new contents.
           .merge(state.expanded.union(state.revealed).map(load)),
           search(root),
+          searchByName(state),
           // The selected folder may have changed, or its app may have quit.
           state.removal?.status == .reviewing ? .none : checkRemoval(&state)
         )
@@ -209,9 +228,7 @@ public struct FoldersFeature {
       case .filtersTurnedOff:
         state.onlySweepable = false
         state.onlyOld = false
-        state.revealed = []
-        rebuild(&state)
-        return .none
+        return reveal(&state)
 
       case let .disclosureTapped(path):
         // Tapped again while closing: it grows back from where it is.
@@ -274,6 +291,18 @@ public struct FoldersFeature {
         state.onlyOld = isOn
         return reveal(&state)
 
+      case let .orderSelected(order):
+        state.order = order
+        return reveal(&state)
+
+      case let .queryChanged(query):
+        return changeQuery(query, &state)
+
+      case let .nameSearched(found):
+        guard found.query == state.searchTerm else { return .none }
+        state.nameSearch = found
+        return reveal(&state)
+
       case let .revealTapped(url):
         return .run { [fileActions] _ in await fileActions.reveal(url) }
 
@@ -305,67 +334,12 @@ public struct FoldersFeature {
       await send(.childrenLoaded(path, (try? await scanIndex.children(path)) ?? []))
     }
   }
-
-  func rebuild(_ state: inout State) {
-    guard let scan = state.scan else {
-      state.rows = []
-      return
-    }
-    state.rows = rows(of: scan.folders, under: [], at: scan.root, state: state, now: date.now)
-  }
-
-  /// Depth first. A filtered-out folder still shows when something open
-  /// inside it passes, so the match keeps its place in the tree.
-  private func rows(
-    of folders: [IndexedFolder], under parent: Path, at url: URL, state: State, now: Date
-  ) -> [Row] {
-    folders.flatMap { folder -> [Row] in
-      let path = parent + [folder.name]
-      let folderURL = url.appending(path: folder.name, directoryHint: .isDirectory)
-      let isOpen = state.isOpen(path)
-      // A closing folder already shows as closed, with its rows still there.
-      let isExpanded = isOpen && !state.closing.contains(path)
-      let inside = isOpen
-        ? rows(of: state.children[path] ?? [], under: path, at: folderURL, state: state, now: now)
-        : []
-      var verdict = rules.verdict(folderURL)
-      var lastUsed = [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
-      // The dates of installed packages say nothing about use.
-      if Self.isProjectPackages(path, verdict) { lastUsed = nil }
-      let project = verdict.status == .protected ? nil : state.projects[path]
-      if let project {
-        verdict = project.verdict(now: now)
-        lastUsed = project.lastActive
-      }
-      let build = verdict.status == .protected ? nil : state.buildProjects[path]
-      if let build {
-        verdict = build.verdict(now: now)
-        lastUsed = build.lastActive
-      }
-      let row = Row(
-        path: path,
-        url: folderURL,
-        sizeInBytes: folder.totalBytes,
-        lastUsed: lastUsed,
-        verdict: verdict,
-        project: project,
-        buildProject: build,
-        isExpandable: folder.childCount > 0,
-        isExpanded: isExpanded,
-        motion: motion(of: path, state),
-        isUnreadable: folder.isUnreadable
-      )
-      let passes = (!state.onlySweepable || row.verdict.status == .canSweep)
-        && (!state.onlyOld || isOld(row.lastUsed, now: now))
-      return passes || !inside.isEmpty ? [row] + inside : []
-    }
-  }
 }
 
 /// Looking for what can be swept.
 extension FoldersFeature {
-  /// With "Only sweepable" on, opens the way to every match.
-  private func reveal(_ state: inout State) -> Effect<Action> {
+  /// With "Only sweepable" on or a name searched, opens the way to every match.
+  func reveal(_ state: inout State) -> Effect<Action> {
     var wanted: Set<Path> = []
     if state.onlySweepable {
       let now = date.now
@@ -375,19 +349,20 @@ extension FoldersFeature {
         }
       }
     }
+    wanted.formUnion(revealMatches(&state))
     state.revealed = wanted
     rebuild(&state)
     return .merge(wanted.filter { state.children[$0] == nil }.map(load))
   }
 
   /// For project packages only the project's activity counts.
-  private func lastUsed(_ folder: FoundFolder, _ state: State) -> Date? {
+  func lastUsed(_ folder: FoundFolder, _ state: State) -> Date? {
     if let project = state.projects[folder.path] { return project.lastActive }
     if let build = state.buildProjects[folder.path] { return build.lastActive }
     return [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
   }
 
-  private func isOld(_ lastUsed: Date?, now: Date) -> Bool {
+  func isOld(_ lastUsed: Date?, now: Date) -> Bool {
     lastUsed.map { now.timeIntervalSince($0) > Self.oldAfter } ?? false
   }
 
@@ -430,11 +405,11 @@ extension FoldersFeature {
   }
 
   /// A `node_modules` that no rule speaks for.
-  private static func isProjectPackages(_ path: Path, _ verdict: FolderVerdict) -> Bool {
+  static func isProjectPackages(_ path: Path, _ verdict: FolderVerdict) -> Bool {
     path.last == "node_modules" && verdict.ruleID == nil
   }
 
-  private static func url(of path: Path, in root: URL) -> URL {
+  static func url(of path: Path, in root: URL) -> URL {
     path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
   }
 }
@@ -460,7 +435,7 @@ extension FoldersFeature {
     .cancellable(id: Motion(path: path), cancelInFlight: true)
   }
 
-  private func motion(of path: Path, _ state: State) -> RowMotion? {
+  func motion(of path: Path, _ state: State) -> RowMotion? {
     let ancestors = (1..<path.count).map { Array(path.prefix($0)) }
     if ancestors.contains(where: state.closing.contains) { return .leaving }
     return ancestors.contains(where: state.opening.contains) ? .entering : nil
