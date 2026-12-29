@@ -36,6 +36,13 @@ public enum CleanRefusal: Error, Equatable, Sendable {
   case userData
   case repository
   case changedSinceReview
+  /// The home folder, the scanned folder, or one that contains them.
+  case wholeFolder
+  case containsProtected
+  case inTrash
+  case otherVolume
+  case notGranted
+  case unreadable
   case appRunning(String)
   case noOfficialCommand
   case commandNotFound(String)
@@ -53,6 +60,12 @@ public enum CleanRefusal: Error, Equatable, Sendable {
     case .userData: String(localized: .cleanRefusalUserData)
     case .repository: String(localized: .cleanRefusalRepository)
     case .changedSinceReview: String(localized: .cleanRefusalChangedSinceReview)
+    case .wholeFolder: String(localized: .cleanRefusalWholeFolder)
+    case .containsProtected: String(localized: .cleanRefusalContainsProtected)
+    case .inTrash: String(localized: .cleanRefusalInTrash)
+    case .otherVolume: String(localized: .cleanRefusalOtherVolume)
+    case .notGranted: String(localized: .cleanRefusalNotGranted)
+    case .unreadable: String(localized: .cleanRefusalUnreadable)
     case .appRunning(let app): String(localized: .cleanRefusalAppRunning(app: app))
     case .noOfficialCommand: String(localized: .cleanRefusalNoOfficialCommand)
     case .commandNotFound(let name): String(localized: .cleanRefusalCommandNotFound(command: name))

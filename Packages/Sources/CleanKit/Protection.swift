@@ -4,6 +4,7 @@ import RulesKit
 /// The folders that are never removed, whatever the screen or the rules say.
 struct Protection: Sendable {
   private let home: [String]
+  let homeFolder: URL
   /// The home folder as it was given, which may itself go through a link.
   private let homeAsGiven: [String]
   /// Nothing inside these, and nothing that contains one of them.
@@ -17,6 +18,8 @@ struct Protection: Sendable {
     "Documents", "Desktop", "Pictures", "Movies", "Music", ".ssh", ".gnupg", ".vassoura",
     "Library/Mail", "Library/Messages", "Library/Keychains", "Library/Mobile Documents",
     "Library/CloudStorage", "Library/Photos", "Library/Application Support/Vassoura",
+    // The app's own data in the sandboxed edition, history included.
+    "Library/Containers/io.github.gutoglup.Vassoura",
   ]
 
   private static let whole = [
@@ -26,6 +29,7 @@ struct Protection: Sendable {
 
   init(home: URL, userDataFolders: [URL]) {
     let homeFolder = Self.resolved(home)
+    self.homeFolder = homeFolder
     self.home = Self.components(homeFolder)
     homeAsGiven = Self.components(home)
     // A protected folder may be a link: guard the name and where it leads.
@@ -52,6 +56,32 @@ struct Protection: Sendable {
     let below = real.dropFirst(home.count)
     let written = Self.components(folder)
     guard written == home + below || written == homeAsGiven + below else { throw .symbolicLink }
+  }
+
+  /// Whether a protected folder, or one of the person's data, is somewhere inside.
+  func holdsProtected(_ folder: URL) -> Bool {
+    let paths = [Self.components(folder.standardizedFileURL), Self.components(Self.resolved(folder))]
+    return (protected + userData).contains { guarded in
+      paths.contains { guarded.count > $0.count && guarded.starts(with: $0) }
+    }
+  }
+
+  /// Whether this is the home folder, or contains it.
+  func isWholeHome(_ folder: URL) -> Bool {
+    let paths = [Self.components(folder.standardizedFileURL), Self.components(Self.resolved(folder))]
+    return paths.contains { home.starts(with: $0) || homeAsGiven.starts(with: $0) }
+  }
+
+  /// Whether the folder really is in the Trash of the home folder.
+  func isInTrash(_ folder: URL) -> Bool {
+    Self.components(Self.resolved(folder)).starts(with: home + [".trash"])
+  }
+
+  /// Whether the folder really is below `container`, and is not `container` itself.
+  static func isStrictlyInside(_ folder: URL, _ container: URL) -> Bool {
+    let inner = components(resolved(folder))
+    let outer = components(resolved(container))
+    return inner.count > outer.count && inner.starts(with: outer)
   }
 
   /// Whether a folder between this one and the home folder is a git repository.

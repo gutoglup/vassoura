@@ -30,6 +30,32 @@ struct FoldersView: View {
           dontSend: { folders.send(.guess(.dontSendTapped)) }
         )
       }
+      .background {
+        // On a view of its own: two sheets on one view don't both show.
+        Color.clear.sheet(item: trashConfirmation) { confirmation in
+          TrashConfirmationView(
+            confirmation: confirmation,
+            cancel: { folders.send(.trashCancelled) },
+            confirm: { folders.send(.trashConfirmed) }
+          )
+        }
+      }
+      .alert(.foldersTrashFailedTitle, isPresented: isShowingTrashFailure, presenting: folders.trashFailure) { _ in
+      } message: { refusal in
+        Text(refusal.message)
+      }
+  }
+
+  /// Closing the sheet any other way moves nothing.
+  private var trashConfirmation: Binding<FoldersFeature.Confirmation?> {
+    Binding(
+      get: { folders.confirmation },
+      set: { if $0 == nil, folders.confirmation != nil { folders.send(.trashCancelled) } }
+    )
+  }
+
+  private var isShowingTrashFailure: Binding<Bool> {
+    Binding(get: { folders.trashFailure != nil }, set: { if !$0 { folders.send(.trashFailureDismissed) } })
   }
 
   /// Closing the sheet any other way sends nothing.
@@ -351,6 +377,14 @@ private struct FolderDetail: View {
       HStack {
         Button(.foldersDetailRevealButton) { store.send(.revealTapped(row.url)) }
         Button(.foldersDetailCopyPathButton) { store.send(.copyPathTapped(row.url)) }
+      }
+      if isSelected {
+        RemovalSection(
+          removal: store.removal?.path == row.path ? store.removal : nil,
+          isMoving: store.trashing != nil,
+          trash: { store.send(.trashTapped) },
+          checkAgain: { store.send(.checkAgainTapped) }
+        )
       }
     }
     .padding(.leading, Spacing.xLarge)

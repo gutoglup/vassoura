@@ -1,5 +1,6 @@
 import Dependencies
 import DependenciesMacros
+import FolderAccessKit
 import Foundation
 import RulesKit
 
@@ -20,6 +21,20 @@ public struct CleanClient: Sendable {
   public var isInstalled: @Sendable (_ command: OfficialCommand) -> Bool = { _ in false }
   /// Whether a CI runner job is in progress. Counts as yes when in doubt.
   public var runnerJob: @Sendable () -> Bool = { true }
+  /// Why a folder picked by hand can't be moved to the Trash, as far as its path
+  /// tells: quick enough to ask on every selection. `review` looks inside too.
+  public var refusalToTrash: @Sendable (_ folder: URL, _ scanRoot: URL) async -> CleanRefusal? = { _, _ in
+    .protected
+  }
+  /// Looks over a folder picked by hand, inside and out, for the person to confirm.
+  public var review:
+    @Sendable (_ folder: URL, _ scanRoot: URL, _ offeredAs: FolderVerdict.Status) async
+      -> Result<FolderReview, CleanRefusal> = { _, _, _ in .failure(.protected) }
+  /// Moves a confirmed folder to the Trash, after checking all of it again. It
+  /// never deletes.
+  public var trash: @Sendable (_ review: FolderReview) async -> CleanOutcome = { review in
+    CleanOutcome(item: review.item, refusal: .protected)
+  }
   /// Newest first.
   public var history: @Sendable () async throws -> [CleanRecord]
 }
@@ -28,6 +43,7 @@ extension CleanClient: DependencyKey {
   public static var liveValue: Self {
     @Dependency(\.rules) var rules
     @Dependency(\.nodeProjects) var nodeProjects
+    @Dependency(\.folderAccess) var folderAccess
     let home = HomeFolder.real
     let history = CleanHistory(file: CleanHistory.defaultFile)
     let cleaner = Cleaner(
@@ -40,7 +56,8 @@ extension CleanClient: DependencyKey {
       moveToTrash: { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) },
       delete: { try FileManager.default.removeItem(at: $0) },
       now: { Date() },
-      isRoot: { geteuid() == 0 }
+      isRoot: { geteuid() == 0 },
+      granted: { [folderAccess] in folderAccess.isSandboxed() ? folderAccess.open() : nil }
     )
     return Self(
       clean: { Self.stream($0, with: cleaner) },
@@ -48,6 +65,15 @@ extension CleanClient: DependencyKey {
       canRun: { !CommandRunner.isSandboxed && CommandRunner.executable(for: $0) != nil },
       isInstalled: { CommandRunner.isInstalled($0) },
       runnerJob: { RunningApps.live.owner("runner.work") != nil },
+      refusalToTrash: { cleaner.refusalToTrash($0, scanRoot: $1) },
+      review: { folder, scanRoot, offeredAs in
+        do throws(CleanRefusal) {
+          return .success(try await cleaner.review(folder, scanRoot: scanRoot, offeredAs: offeredAs))
+        } catch {
+          return .failure(error)
+        }
+      },
+      trash: { await cleaner.trash($0) },
       history: { try history.records() }
     )
   }
