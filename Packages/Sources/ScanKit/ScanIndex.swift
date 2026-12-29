@@ -303,8 +303,7 @@ actor ScanIndex {
   /// What a scan found besides sizes, for folders stored from `firstID` on.
   static func markUnreadableAndLinks(of result: ScanResult, firstID: Int, in database: SQLiteDatabase) throws {
     for folder in result.unreadable {
-      guard let node = result.folders.first(where: { $0.url == folder.url }) else { continue }
-      try database.run("UPDATE folder SET unreadable = 1 WHERE id = ?", [.integer(Int64(firstID + node.id))])
+      try database.run("UPDATE folder SET unreadable = 1 WHERE id = ?", [.integer(Int64(firstID + folder.folderID))])
     }
     for link in result.links {
       try insertLink(link.file, folder: Int64(firstID + link.folderID), in: database)
