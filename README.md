@@ -35,8 +35,8 @@ explains each folder in plain words and lets you sweep what you choose.
   last worked on the project, not by the folder's own dates.
 - **Friendly to CI.** Shows what a GitHub Actions runner takes up, and cleans
   nothing while a job runs.
-- **Native and private.** SwiftUI, a menu bar item, English and Brazilian
-  Portuguese, and no analytics or telemetry.
+- **Native and private.** SwiftUI, a menu bar item, English, Brazilian
+  Portuguese, Spanish and German, and no analytics or telemetry.
 
 ## Get Vassoura
 

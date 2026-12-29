@@ -74,7 +74,7 @@ struct LocalizationTests {
         #expect(Self.isSemantic(key), "\(path): \(key)")
         #expect(entry.comment?.isEmpty == false, "\(key)")
         var taken: [[String: String]] = []
-        for language in ["en", "es", "pt-BR"] {
+        for language in ["de", "en", "es", "pt-BR"] {
           let units = entry.localizations[language]?.units ?? []
           #expect(!units.isEmpty, "\(language): \(key)")
           #expect(units.allSatisfy { $0.state == "translated" && !$0.value.isEmpty }, "\(language): \(key)")
@@ -82,6 +82,20 @@ struct LocalizationTests {
           taken.append(units.reduce(into: [:]) { $0.merge(Self.arguments($1.value)) { first, _ in first } })
         }
         #expect(taken.allSatisfy { $0 == taken.first }, "\(key)")
+      }
+    }
+  }
+
+  /// Xcode drops the names when it builds the catalog, so the values go in the order of the English.
+  @Test func argumentsKeepTheOrderOfEnglish() throws {
+    for path in try ["App/Localizable.xcstrings"] + Self.moduleCatalogs() {
+      for (key, entry) in try Self.load(Catalog.self, path).strings {
+        let names = entry.localizations.compactMapValues { localization in
+          localization.stringUnit.map { $0.value.matches(of: /%\((\w+)\)/).map { String($0.1) } }
+        }
+        for (language, order) in names {
+          #expect(order == names["en"], "\(language): \(key)")
+        }
       }
     }
   }

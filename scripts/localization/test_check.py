@@ -33,8 +33,10 @@ class CheckTests(unittest.TestCase):
         self.write("App/Localizable.xcstrings", json.dumps({"strings": strings}))
         return check.check(self.derived, self.repository)
 
-    def entry(self, english="Words", portuguese="Palavras", spanish="Palabras", comment="Where it shows."):
-        values = {"en": english, "es": spanish, "pt-BR": portuguese}
+    def entry(
+        self, english="Words", portuguese="Palavras", spanish="Palabras", german="Wörter", comment="Where it shows."
+    ):
+        values = {"de": german, "en": english, "es": spanish, "pt-BR": portuguese}
         localizations = {
             language: {"stringUnit": {"state": "translated", "value": value}}
             for language, value in values.items()
@@ -62,7 +64,12 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(result, [])
 
     def test_requires_every_language_for_a_semantic_key(self):
-        missing = [("en", {"english": None}), ("es", {"spanish": None}), ("pt-BR", {"portuguese": None})]
+        missing = [
+            ("de", {"german": None}),
+            ("en", {"english": None}),
+            ("es", {"spanish": None}),
+            ("pt-BR", {"portuguese": None}),
+        ]
         for language, values in missing:
             entry = self.entry(**values)
             with self.subTest(language):
@@ -79,7 +86,7 @@ class CheckTests(unittest.TestCase):
         self.assertIn("no code uses", problems[1])
 
     def test_finds_the_use_of_a_symbol_in_its_module(self):
-        module = {"clean.refusal.appRunning": self.entry("%(app)@ is open", "%(app)@ está aberto", "%(app)@ está abierto")}
+        module = {"clean.refusal.appRunning": self.entry("%(app)@ is open", "%(app)@ está aberto", "%(app)@ está abierto", "%(app)@ läuft")}
         swift = "String(localized: .cleanRefusalAppRunning(app: app))\n"
         self.assertEqual(self.run_semantic(module=module, swift=swift), [])
 
@@ -108,7 +115,7 @@ class CheckTests(unittest.TestCase):
         self.assertIn("not a semantic key", problems[0])
 
     def test_requires_the_same_arguments_and_a_comment(self):
-        entry = self.entry("%(app)@ is open", "Está aberto", "%(app)@ está abierto", comment="")
+        entry = self.entry("%(app)@ is open", "Está aberto", "%(app)@ está abierto", "%(app)@ läuft", comment="")
         problems = self.run_semantic(module={"clean.open": entry}, swift=".cleanOpen(app: app)")
         self.assertEqual(len(problems), 2)
         self.assertIn("no comment", problems[0])
@@ -122,6 +129,7 @@ class CheckTests(unittest.TestCase):
         entry = {
             "comment": "Folders found.",
             "localizations": {
+                "de": forms("Ein Ordner", "%lld Ordner"),
                 "en": forms("One folder", "%lld folders"),
                 "es": forms("Una carpeta", "%lld carpetas"),
                 "pt-BR": forms("Uma pasta", "%lld pastas"),
