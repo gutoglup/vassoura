@@ -34,9 +34,9 @@ class CheckTests(unittest.TestCase):
         return check.check(self.derived, self.repository)
 
     def entry(
-        self, english="Words", portuguese="Palavras", spanish="Palabras", german="Wörter", japanese="言葉", comment="Where it shows."
+        self, english="Words", portuguese="Palavras", spanish="Palabras", german="Wörter", japanese="言葉", french="Mots", comment="Where it shows."
     ):
-        values = {"de": german, "en": english, "es": spanish, "ja": japanese, "pt-BR": portuguese}
+        values = {"de": german, "en": english, "es": spanish, "fr": french, "ja": japanese, "pt-BR": portuguese}
         localizations = {
             language: {"stringUnit": {"state": "translated", "value": value}}
             for language, value in values.items()
@@ -68,6 +68,7 @@ class CheckTests(unittest.TestCase):
             ("de", {"german": None}),
             ("en", {"english": None}),
             ("es", {"spanish": None}),
+            ("fr", {"french": None}),
             ("ja", {"japanese": None}),
             ("pt-BR", {"portuguese": None}),
         ]
@@ -87,7 +88,7 @@ class CheckTests(unittest.TestCase):
         self.assertIn("no code uses", problems[1])
 
     def test_finds_the_use_of_a_symbol_in_its_module(self):
-        module = {"clean.refusal.appRunning": self.entry("%(app)@ is open", "%(app)@ está aberto", "%(app)@ está abierto", "%(app)@ läuft", "%(app)@が実行中")}
+        module = {"clean.refusal.appRunning": self.entry("%(app)@ is open", "%(app)@ está aberto", "%(app)@ está abierto", "%(app)@ läuft", "%(app)@が実行中", "%(app)@ est ouvert")}
         swift = "String(localized: .cleanRefusalAppRunning(app: app))\n"
         self.assertEqual(self.run_semantic(module=module, swift=swift), [])
 
@@ -116,7 +117,7 @@ class CheckTests(unittest.TestCase):
         self.assertIn("not a semantic key", problems[0])
 
     def test_requires_the_same_arguments_and_a_comment(self):
-        entry = self.entry("%(app)@ is open", "Está aberto", "%(app)@ está abierto", "%(app)@ läuft", "%(app)@が実行中", comment="")
+        entry = self.entry("%(app)@ is open", "Está aberto", "%(app)@ está abierto", "%(app)@ läuft", "%(app)@が実行中", "%(app)@ est ouvert", comment="")
         problems = self.run_semantic(module={"clean.open": entry}, swift=".cleanOpen(app: app)")
         self.assertEqual(len(problems), 2)
         self.assertIn("no comment", problems[0])
@@ -133,6 +134,7 @@ class CheckTests(unittest.TestCase):
                 "de": forms("Ein Ordner", "%lld Ordner"),
                 "en": forms("One folder", "%lld folders"),
                 "es": forms("Una carpeta", "%lld carpetas"),
+                "fr": forms("Un dossier", "%lld dossiers"),
                 "ja": forms("%lld個のフォルダ", "%lld個のフォルダ"),
                 "pt-BR": forms("Uma pasta", "%lld pastas"),
             },

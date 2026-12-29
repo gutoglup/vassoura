@@ -23,6 +23,12 @@
             "value" : "El proveedor rechazó esta clave. Comprueba que esté completa y siga activa."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fournisseur a refusé cette clé. Vérifiez qu’elle est complète et toujours active."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57,6 +63,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El servidor respondió con un error (%(status)lld). Inténtalo más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur a répondu par une erreur (%(status)lld). Réessayez plus tard."
           }
         },
         "ja" : {
@@ -95,6 +107,12 @@
             "value" : "El servidor no tiene ningún modelo con este nombre. Elige uno de la lista."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur n’a pas de modèle portant ce nom. Choisissez-en un dans la liste."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -131,6 +149,12 @@
             "value" : "El servidor no respondió. Comprueba la dirección y que el servidor esté en marcha."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur n’a pas répondu. Vérifiez l’adresse et que le serveur est en marche."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -165,6 +189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo usar el Llavero (error %(status)d)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’utiliser le trousseau (erreur %(status)d)."
           }
         },
         "ja" : {

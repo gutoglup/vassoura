@@ -23,6 +23,12 @@
             "value" : "A ningún lugar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nulle part"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57,6 +63,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En este Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur ce Mac"
           }
         },
         "ja" : {
@@ -95,6 +107,12 @@
             "value" : "Una clave solo se envía a otro equipo mediante https."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une clé n’est envoyée à un autre ordinateur qu’en https."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -129,6 +147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primero guarda una clave de API."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez d’abord une clé d’API."
           }
         },
         "ja" : {
@@ -167,6 +191,12 @@
             "value" : "El proveedor no respondió sobre esta carpeta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fournisseur n’a donné aucune réponse pour ce dossier."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -201,6 +231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se ha elegido ningún proveedor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun fournisseur n’est choisi."
           }
         },
         "ja" : {
@@ -239,6 +275,12 @@
             "value" : "No hay respuesta para esta carpeta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a pas de réponse pour ce dossier."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El proveedor no está listo. Comprueba la dirección, el modelo y los ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fournisseur n’est pas prêt. Vérifiez l’adresse, le modèle et les réglages."
           }
         },
         "ja" : {
@@ -311,6 +359,12 @@
             "value" : "No se pudo completar la solicitud."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La demande n’a pas pu aboutir."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -345,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este análisis ya hizo todas las solicitudes que permites."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette analyse a déjà fait toutes les demandes que vous autorisez."
           }
         },
         "ja" : {
@@ -383,6 +443,12 @@
             "value" : "Modelo de Apple en el dispositivo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle Apple sur l’appareil"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -419,6 +485,12 @@
             "value" : "Ninguno"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -453,6 +525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Servidor compatible con OpenAI"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur compatible OpenAI"
           }
         },
         "ja" : {

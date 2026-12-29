@@ -23,6 +23,12 @@
             "value" : "Permitir…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57,6 +63,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo guardar el acceso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès n’a pas pu être enregistré."
           }
         },
         "ja" : {
@@ -95,6 +107,12 @@
             "value" : "Esa es otra carpeta. Elige la que se muestra, para que no se abra nada más."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il s’agit d’un autre dossier. Choisissez celui qui est affiché, pour ne rien ouvrir d’autre."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -129,6 +147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quitar acceso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer l’accès"
           }
         },
         "ja" : {
@@ -167,6 +191,12 @@
             "value" : "Permitido"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -201,6 +231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se perdió el acceso. Vuelve a permitir esta carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès a été perdu. Autorisez de nouveau ce dossier."
           }
         },
         "ja" : {
@@ -239,6 +275,12 @@
             "value" : "No está en este Mac"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absent de ce Mac"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin permiso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non autorisé"
           }
         },
         "ja" : {
@@ -311,6 +359,12 @@
             "value" : "Lee estas carpetas para medirlas. No se elimina nada sin tu revisión."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces dossiers sont lus pour être mesurés. Rien n’est supprimé sans votre vérification."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -345,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
           }
         },
         "ja" : {
@@ -383,6 +443,12 @@
             "value" : "Ahora no"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -417,6 +483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carpeta por carpeta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossier par dossier"
           }
         },
         "ja" : {
@@ -455,6 +527,12 @@
             "value" : "Carpeta de inicio"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossier de départ"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -489,6 +567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS también pregunta por Documentos, Escritorio y Descargas. Puedes negarte: Vassoura nunca elimina esos archivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS demande aussi l’accès à Documents, Bureau et Téléchargements. Vous pouvez refuser : Vassoura ne les supprime jamais."
           }
         },
         "ja" : {
@@ -527,6 +611,12 @@
             "value" : "Acceso"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -561,6 +651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige qué puede leer Vassoura"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez ce que Vassoura peut lire"
           }
         },
         "ja" : {
@@ -599,6 +695,12 @@
             "value" : "Cómo activar el acceso"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment activer l’accès"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -633,6 +735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin Acceso total al disco, algunas carpetas se omiten y faltan sus tamaños. Nunca se elimina nada sin tu revisión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans l’accès complet au disque, certains dossiers sont ignorés et leur taille manque. Rien n’est jamais supprimé sans votre vérification."
           }
         },
         "ja" : {
@@ -671,6 +779,12 @@
             "value" : "Abrir Ajustes del Sistema"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Réglages Système"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vassoura todavía no puede ver todo el disco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura ne voit pas encore tout le disque"
           }
         },
         "ja" : {
@@ -743,6 +863,12 @@
             "value" : "Discos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disques"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -777,6 +903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otros discos conectados a este Mac"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les autres disques connectés à ce Mac"
           }
         },
         "ja" : {
@@ -815,6 +947,12 @@
             "value" : "Carpetas"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossiers"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -849,6 +987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historique"
           }
         },
         "ja" : {
@@ -887,6 +1031,12 @@
             "value" : "Sección"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Section"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -921,6 +1071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpieza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyage"
           }
         },
         "ja" : {
@@ -959,6 +1115,12 @@
             "value" : "macOS no aceptó la limpieza programada, así que está desactivada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS n’a pas accepté le nettoyage programmé, il est donc désactivé."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -993,6 +1155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron guardar los ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les réglages n’ont pas pu être enregistrés."
           }
         },
         "ja" : {
@@ -1031,6 +1199,12 @@
             "value" : "Volver al historial"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour à l’historique"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1065,6 +1239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(name)@ fue lo que más creció."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est %(name)@ qui a le plus grossi."
           }
         },
         "ja" : {
@@ -1103,6 +1283,12 @@
             "value" : "Ninguna carpeta cambió 0,1 GB o más"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun dossier n’a changé de 0,1 Go ou plus"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1137,6 +1323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se muestran las carpetas que cambiaron menos de 0,1 GB."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les dossiers ayant changé de moins de 0,1 Go ne sont pas listés."
           }
         },
         "ja" : {
@@ -1175,6 +1367,12 @@
             "value" : "Desde"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1209,6 +1407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hasta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À"
           }
         },
         "ja" : {
@@ -1247,6 +1451,12 @@
             "value" : "de %(before)@ a %(after)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(before)@ à %(after)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1281,6 +1491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Creció"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En hausse"
           }
         },
         "ja" : {
@@ -1319,6 +1535,12 @@
             "value" : "Se redujo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En baisse"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1353,6 +1575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(before)@ antes, %(after)@ el %(date)@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(before)@ auparavant, %(after)@ le %(date)@."
           }
         },
         "ja" : {
@@ -1391,6 +1619,12 @@
             "value" : "%(size)@ menos que el %(date)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ de moins que le %(date)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1425,6 +1659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ más que el %(date)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ de plus que le %(date)@"
           }
         },
         "ja" : {
@@ -1463,6 +1703,12 @@
             "value" : "No se pudieron leer algunas carpetas, así que un cambio puede deberse a falta de acceso y no a un crecimiento real."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certains dossiers n’ont pas pu être lus : un changement peut venir d’un accès manquant plutôt que d’une vraie hausse."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1497,6 +1743,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige un disco para analizarlo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un disque à analyser"
           }
         },
         "ja" : {
@@ -1535,6 +1787,12 @@
             "value" : "El disco de arranque está en la ventana principal."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le disque de démarrage est dans la fenêtre principale."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1569,6 +1827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay ningún otro disco conectado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun autre disque connecté"
           }
         },
         "ja" : {
@@ -1607,6 +1871,12 @@
             "value" : "Vassoura solo lee los otros discos. Elimina archivos desde el Finder."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura ne fait que lire les autres disques. Supprimez les fichiers dans le Finder."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1641,6 +1911,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comprobar de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier à nouveau"
           }
         },
         "ja" : {
@@ -1679,6 +1955,12 @@
             "value" : "%(free)@ libres de %(total)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(free)@ libres sur %(total)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1713,6 +1995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar en el Finder"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans le Finder"
           }
         },
         "ja" : {
@@ -1751,6 +2039,12 @@
             "value" : "Cancelar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1785,6 +2079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo leer el disco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire le disque"
           }
         },
         "ja" : {
@@ -1872,6 +2172,30 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%(count)lld carpetas, %(size)@"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossier, %(size)@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossiers, %(size)@"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossier, %(size)@"
                 }
               }
             }
@@ -1991,6 +2315,30 @@
             }
           }
         },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossier n’a pas pu être lu, les tailles sont donc incomplètes."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossiers n’ont pas pu être lus, les tailles sont donc incomplètes."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossier n’a pas pu être lu, les tailles sont donc incomplètes."
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "variations" : {
             "plural" : {
@@ -2051,6 +2399,12 @@
             "value" : "%(size)@ en uso"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ utilisés"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2085,6 +2439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Así Vassoura puede medir todas las carpetas. Sigue sin eliminar nada sin tu revisión, y puedes desactivarlo cuando quieras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura peut ainsi mesurer tous les dossiers. Rien n’est supprimé sans votre vérification, et vous pouvez désactiver cet accès à tout moment."
           }
         },
         "ja" : {
@@ -2123,6 +2483,12 @@
             "value" : "Ahora no"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2157,6 +2523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Ajustes del Sistema"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Réglages Système"
           }
         },
         "ja" : {
@@ -2195,6 +2567,12 @@
             "value" : "macOS te pide tu contraseña o Touch ID."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS demande votre mot de passe ou Touch ID."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2229,6 +2607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2. Activa Vassoura"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Activez Vassoura"
           }
         },
         "ja" : {
@@ -2267,6 +2651,12 @@
             "value" : "Haz clic en +, elige Vassoura en Aplicaciones y actívalo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur +, choisissez Vassoura dans Applications, puis activez-le."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2301,6 +2691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿No está en la lista?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absent de la liste ?"
           }
         },
         "ja" : {
@@ -2339,6 +2735,12 @@
             "value" : "Acceso total al disco"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès complet au disque"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2373,6 +2775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En Privacidad y seguridad, elige Acceso total al disco."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans Confidentialité et sécurité, choisissez Accès complet au disque."
           }
         },
         "ja" : {
@@ -2411,6 +2819,12 @@
             "value" : "1. Abre el ajuste"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Ouvrez le réglage"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2445,6 +2859,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puede que macOS te pida cerrar y volver a abrir Vassoura."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS peut vous demander de quitter puis rouvrir Vassoura."
           }
         },
         "ja" : {
@@ -2483,6 +2903,12 @@
             "value" : "Activa el Acceso total al disco"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez l’accès complet au disque"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2517,6 +2943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
           }
         },
         "ja" : {
@@ -2555,6 +2987,12 @@
             "value" : "Puedes cambiarlo más tarde en Ajustes, IA."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pourrez changer cela plus tard dans Réglages, IA."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2591,6 +3029,12 @@
             "value" : "Omitir por ahora"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorer pour l’instant"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2625,6 +3069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esto puede tardar unos minutos. Puedes seguir usando tu Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela peut prendre quelques minutes. Vous pouvez continuer à utiliser votre Mac."
           }
         },
         "ja" : {
@@ -2717,6 +3167,30 @@
             }
           }
         },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossier lu"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossiers lus"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld dossier lu"
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "variations" : {
             "plural" : {
@@ -2777,6 +3251,12 @@
             "value" : "Analizando tu carpeta de inicio"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse de votre dossier de départ"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2811,6 +3291,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puede que macOS te pida acceso a algunas carpetas después de empezar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS peut demander l’accès à certains dossiers après le démarrage."
           }
         },
         "ja" : {
@@ -2849,6 +3335,12 @@
             "value" : "Configurar IA (opcional)"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurer l’IA (facultatif)"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2883,6 +3375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se elimina nada sin tu revisión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est supprimé sans votre vérification."
           }
         },
         "ja" : {
@@ -2921,6 +3419,12 @@
             "value" : "Deja la decisión en tus manos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous laisse décider"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2955,6 +3459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lee tu carpeta de inicio y la ordena por tamaño."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lit votre dossier de départ et le trie par taille."
           }
         },
         "ja" : {
@@ -2993,6 +3503,12 @@
             "value" : "Encuentra las carpetas más grandes"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouve les plus gros dossiers"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3027,6 +3543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo completar el análisis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’analyse n’a pas pu se terminer."
           }
         },
         "ja" : {
@@ -3065,6 +3587,12 @@
             "value" : "Cachés, carpetas de compilación, node_modules antiguos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches, dossiers de compilation, anciens node_modules."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3099,6 +3627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Señala lo que se puede limpiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signale ce qui peut être nettoyé"
           }
         },
         "ja" : {
@@ -3137,6 +3671,12 @@
             "value" : "Descubre qué ocupa espacio en tu Mac"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyez ce qui occupe l’espace de votre Mac"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3171,6 +3711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comando oficial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande officielle"
           }
         },
         "ja" : {
@@ -3209,6 +3755,12 @@
             "value" : "Sustituye la parte entre < > antes de ejecutarlo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplacez la partie entre chevrons avant de l’exécuter."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3243,6 +3795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copiar ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le chemin"
           }
         },
         "ja" : {
@@ -3281,6 +3839,12 @@
             "value" : "Vassoura no abre las fototecas y bibliotecas multimedia si no se lo pides. Puede que macOS te pida permiso."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura ne touche pas aux photothèques et autres bibliothèques multimédias sans votre demande. macOS peut vous demander l’autorisation."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3315,6 +3879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medir bibliotecas multimedia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesurer les bibliothèques multimédias"
           }
         },
         "ja" : {
@@ -3353,6 +3923,12 @@
             "value" : "Mostrar en el Finder"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher dans le Finder"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3387,6 +3963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filtros"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtres"
           }
         },
         "ja" : {
@@ -3425,6 +4007,12 @@
             "value" : "Ninguna carpeta de aquí tiene más de 30 días."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun dossier ici n’a plus de 30 jours."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3459,6 +4047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay nada que se pueda limpiar en este análisis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien dans cette analyse ne peut être nettoyé."
           }
         },
         "ja" : {
@@ -3497,6 +4091,12 @@
             "value" : "Nada de lo que se puede limpiar tiene más de 30 días."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien de nettoyable n’a plus de 30 jours."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3531,6 +4131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay coincidencias"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun résultat"
           }
         },
         "ja" : {
@@ -3569,6 +4175,12 @@
             "value" : "Desactivar filtros"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver les filtres"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3603,6 +4215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Más de 30 días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de 30 jours"
           }
         },
         "ja" : {
@@ -3641,6 +4259,12 @@
             "value" : "Desactivado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivés"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3675,6 +4299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activés"
           }
         },
         "ja" : {
@@ -3713,6 +4343,12 @@
             "value" : "Solo lo que se puede limpiar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyables seulement"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3744,6 +4380,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libre"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Libre"
@@ -3785,6 +4427,12 @@
             "value" : "Analizado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3819,6 +4467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se puede limpiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyable"
           }
         },
         "ja" : {
@@ -3857,6 +4511,12 @@
             "value" : "Contraer %(name)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replier %(name)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3891,6 +4551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expandir %(name)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplier %(name)@"
           }
         },
         "ja" : {
@@ -3929,6 +4595,12 @@
             "value" : "Origen no identificado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origine inconnue"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3963,6 +4635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "proyecto activo %(date)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "projet actif %(date)@"
           }
         },
         "ja" : {
@@ -4001,6 +4679,12 @@
             "value" : "sin cambios sin confirmar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aucune modification non validée"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4035,6 +4719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "cambios sin confirmar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "modifications non validées"
           }
         },
         "ja" : {
@@ -4073,6 +4763,12 @@
             "value" : "fuera de git"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hors de git"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4107,6 +4803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "cambios sin comprobar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "modifications non vérifiées"
           }
         },
         "ja" : {
@@ -4145,6 +4847,12 @@
             "value" : "Sin medir"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non mesuré"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4179,6 +4887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(owner)@ · omitida, requiere Acceso total al disco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(owner)@ · ignoré, accès complet au disque requis"
           }
         },
         "ja" : {
@@ -4217,6 +4931,12 @@
             "value" : "%(owner)@ · no se pudo leer"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(owner)@ · lecture impossible"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4251,6 +4971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyser à nouveau"
           }
         },
         "ja" : {
@@ -4289,6 +5015,12 @@
             "value" : "Estos son los resultados del %(date)@."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces résultats datent du %(date)@."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4323,6 +5055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La última actualización no terminó."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dernière actualisation ne s’est pas terminée."
           }
         },
         "ja" : {
@@ -4361,6 +5099,12 @@
             "value" : "Actualizando…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualisation…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4395,6 +5139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
           }
         },
         "ja" : {
@@ -4433,6 +5183,12 @@
             "value" : "Actualizando el análisis…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour de l’analyse…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4467,6 +5223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Requiere Acceso total al disco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès complet au disque requis"
           }
         },
         "ja" : {
@@ -4505,6 +5267,12 @@
             "value" : "Carpetas ilegibles"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossiers illisibles"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4539,6 +5307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carpetas omitidas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossiers ignorés"
           }
         },
         "ja" : {
@@ -4577,6 +5351,12 @@
             "value" : "Buscando lo que se puede limpiar…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche de ce qui peut être nettoyé…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4611,6 +5391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preguntar a la IA…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demander à l’IA…"
           }
         },
         "ja" : {
@@ -4649,6 +5435,12 @@
             "value" : "Preguntando…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demande en cours…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4683,6 +5475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No quedan preguntas a la IA en este análisis. El límite está en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de questions à l’IA pour cette analyse. La limite est dans Réglages."
           }
         },
         "ja" : {
@@ -4721,6 +5519,12 @@
             "value" : "Reintentar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4755,6 +5559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confianza de la suposición"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fiabilité de l’hypothèse"
           }
         },
         "ja" : {
@@ -4793,6 +5603,12 @@
             "value" : "Creada por"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créé par"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4827,6 +5643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin identificar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non identifié"
           }
         },
         "ja" : {
@@ -4865,6 +5687,12 @@
             "value" : "Lo que se envió…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données envoyées…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4899,6 +5727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De %(provider)@, %(date)@. Puede equivocarse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source : %(provider)@, %(date)@. Peut se tromper."
           }
         },
         "ja" : {
@@ -4937,6 +5771,12 @@
             "value" : "La carpeta sigue marcada como Revisar y nunca se selecciona por ti."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier reste marqué À vérifier et n’est jamais sélectionné à votre place."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4971,6 +5811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suposición de la IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hypothèse de l’IA"
           }
         },
         "ja" : {
@@ -5009,6 +5855,12 @@
             "value" : "alta"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "élevée"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5043,6 +5895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "baja"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "faible"
           }
         },
         "ja" : {
@@ -5081,6 +5939,12 @@
             "value" : "media"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "moyenne"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5115,6 +5979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No enviar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas envoyer"
           }
         },
         "ja" : {
@@ -5207,6 +6077,30 @@
             }
           }
         },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ensuite, jusqu’à %(limit)lld demande par analyse sera envoyée à cette adresse sans confirmation, une pour chaque dossier non reconnu que vous sélectionnez. Si vous changez de fournisseur ou d’adresse, Vassoura redemande. Chaque demande est conservée dans Données envoyées."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ensuite, jusqu’à %(limit)lld demandes par analyse seront envoyées à cette adresse sans confirmation, une pour chaque dossier non reconnu que vous sélectionnez. Si vous changez de fournisseur ou d’adresse, Vassoura redemande. Chaque demande est conservée dans Données envoyées."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ensuite, jusqu’à %(limit)lld demande par analyse sera envoyée à cette adresse sans confirmation, une pour chaque dossier non reconnu que vous sélectionnez. Si vous changez de fournisseur ou d’adresse, Vassoura redemande. Chaque demande est conservée dans Données envoyées."
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "variations" : {
             "plural" : {
@@ -5267,6 +6161,12 @@
             "value" : "Esta es la primera solicitud que sale de tu Mac. Abajo está el mensaje completo, palabra por palabra. No se incluye nada del contenido de tus archivos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est la première demande qui quitte votre Mac. Voici le message entier, mot pour mot. Rien de ce que contiennent vos fichiers n’y figure."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5301,6 +6201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer"
           }
         },
         "ja" : {
@@ -5339,6 +6245,12 @@
             "value" : "¿Enviar esto a %(destination)@?"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer ceci à %(destination)@ ?"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5373,6 +6285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparar análisis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer des analyses"
           }
         },
         "ja" : {
@@ -5411,6 +6329,12 @@
             "value" : "Aquí queda registrado cada análisis y cada limpieza, para que veas qué creció y qué se eliminó."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque analyse et chaque nettoyage sont consignés ici, pour voir ce qui a grossi et ce qui a été supprimé."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5445,6 +6369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar carpeta de inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyser le dossier de départ"
           }
         },
         "ja" : {
@@ -5483,6 +6413,12 @@
             "value" : "Todavía no hay historial"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun historique pour l’instant"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5517,6 +6453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los archivos se dejaron tal como estaban."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fichiers ont été laissés en l’état."
           }
         },
         "ja" : {
@@ -5555,6 +6497,12 @@
             "value" : "No se puede leer el historial"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire l’historique"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5589,6 +6537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportar informe…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter un rapport…"
           }
         },
         "ja" : {
@@ -5627,6 +6581,12 @@
             "value" : "Informe de Vassoura.md"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapport Vassoura.md"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5661,6 +6621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se guarda como archivo Markdown."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistré au format Markdown."
           }
         },
         "ja" : {
@@ -5699,6 +6665,12 @@
             "value" : "Limpiezas, con todos los elementos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nettoyages, avec chaque élément"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5733,6 +6705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparación de los dos últimos análisis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La comparaison des deux dernières analyses"
           }
         },
         "ja" : {
@@ -5771,6 +6749,12 @@
             "value" : "Análisis"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les analyses"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5805,6 +6789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incluir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclure"
           }
         },
         "ja" : {
@@ -5843,6 +6833,12 @@
             "value" : "Vista previa"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5877,6 +6873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las rutas se escriben con ~, así que tu nombre de usuario no aparece. Las claves de IA nunca se incluyen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les chemins sont écrits avec ~, pour ne pas révéler votre nom d’utilisateur. Les clés d’IA ne sont jamais incluses."
           }
         },
         "ja" : {
@@ -5915,6 +6917,12 @@
             "value" : "Exportar…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5949,6 +6957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportar informe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter un rapport"
           }
         },
         "ja" : {
@@ -5987,6 +7001,12 @@
             "value" : "%(scans)@ y %(cleanups)@ desde el %(date)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(scans)@ et %(cleanups)@ depuis le %(date)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6021,6 +7041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historique"
           }
         },
         "ja" : {
@@ -6059,6 +7085,12 @@
             "value" : "No se puede leer parte del historial, así que esta lista está incompleta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une partie de l’historique est illisible, cette liste est donc incomplète."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6093,6 +7125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpiezas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyages"
           }
         },
         "ja" : {
@@ -6131,6 +7169,12 @@
             "value" : "No hay nada que mostrar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à signaler."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6165,6 +7209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que creció"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui a grossi"
           }
         },
         "ja" : {
@@ -6203,6 +7253,12 @@
             "value" : "Comando"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6237,6 +7293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimé"
           }
         },
         "ja" : {
@@ -6275,6 +7337,12 @@
             "value" : "Sin limpiar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non nettoyé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6309,6 +7377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corbeille"
           }
         },
         "ja" : {
@@ -6347,6 +7421,12 @@
             "value" : "Lo que se redujo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui a diminué"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6381,6 +7461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Informe de Vassoura, %(date)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapport Vassoura, %(date)@"
           }
         },
         "ja" : {
@@ -6419,6 +7505,12 @@
             "value" : "%(size)@ liberados"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ libérés"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6453,6 +7545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se movió nada a la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’a été placé dans la Corbeille"
           }
         },
         "ja" : {
@@ -6491,6 +7589,12 @@
             "value" : "Limpieza, %(cleaned)lld de %(total)lld elementos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyage, %(cleaned)lld éléments sur %(total)lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6525,6 +7629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ movidos a la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ placés dans la Corbeille"
           }
         },
         "ja" : {
@@ -6563,6 +7673,12 @@
             "value" : "Comando oficial"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande officielle"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6597,6 +7713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminado definitivamente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimé définitivement"
           }
         },
         "ja" : {
@@ -6635,6 +7757,12 @@
             "value" : "Movido a la Papelera"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placé dans la Corbeille"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6671,6 +7799,12 @@
             "value" : "Primer análisis"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Première analyse"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6702,6 +7836,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(text)@, %(next)@"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(text)@, %(next)@"
@@ -6743,6 +7883,12 @@
             "value" : "%(size)@ menos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ de moins"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6777,6 +7923,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ más"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ de plus"
           }
         },
         "ja" : {
@@ -6815,6 +7967,12 @@
             "value" : "No hay un análisis anterior con el que comparar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune analyse antérieure à comparer."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6849,6 +8007,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ analizados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ analysés"
           }
         },
         "ja" : {
@@ -6887,6 +8051,12 @@
             "value" : "%(size)@ se podían limpiar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ nettoyables"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6921,6 +8091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Análisis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse"
           }
         },
         "ja" : {
@@ -6959,6 +8135,12 @@
             "value" : "Ninguna carpeta cambió 0,1 GB o más."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun dossier n’a changé de 0,1 Go ou plus."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6993,6 +8175,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "algunas carpetas ilegibles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "certains dossiers illisibles"
           }
         },
         "ja" : {
@@ -7031,6 +8219,12 @@
             "value" : "por debajo de tu límite"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sous votre limite"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7062,6 +8256,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ libres"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ libres"
@@ -7103,6 +8303,12 @@
             "value" : "%(size)@ liberados automáticamente esta semana."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ libérés automatiquement cette semaine."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7137,6 +8343,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Próxima limpieza: %(date)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prochain nettoyage : %(date)@"
           }
         },
         "ja" : {
@@ -7175,6 +8387,12 @@
             "value" : "La limpieza automática está desactivada"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyage automatique désactivé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7209,6 +8427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Por debajo de tu límite de %(limit)lld GB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous votre limite de %(limit)lld Go"
           }
         },
         "ja" : {
@@ -7247,6 +8471,12 @@
             "value" : "Espacio libre desconocido"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace libre inconnu"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7281,6 +8511,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Vassoura"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir Vassoura"
           }
         },
         "ja" : {
@@ -7319,6 +8555,12 @@
             "value" : "Salir de Vassoura"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter Vassoura"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7353,6 +8595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizado %(date)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse : %(date)@"
           }
         },
         "ja" : {
@@ -7391,6 +8639,12 @@
             "value" : "Analizando…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse en cours…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7425,6 +8679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todavía sin analizar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore analysé"
           }
         },
         "ja" : {
@@ -7463,6 +8723,12 @@
             "value" : "Ajustes…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7497,6 +8763,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se puede limpiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyable"
           }
         },
         "ja" : {
@@ -7535,6 +8807,12 @@
             "value" : "Buscando…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7569,6 +8847,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes de automatización…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages d’automatisation…"
           }
         },
         "ja" : {
@@ -7607,6 +8891,12 @@
             "value" : "%(size)@ liberados automáticamente"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ libérés automatiquement"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7641,6 +8931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otros %(size)@ están en la Papelera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ de plus sont dans la Corbeille."
           }
         },
         "ja" : {
@@ -7679,6 +8975,12 @@
             "value" : "Omitida. Había un trabajo del runner en curso."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignoré. Une tâche du runner était en cours."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7713,6 +9015,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir historial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir l’historique"
           }
         },
         "ja" : {
@@ -7751,6 +9059,12 @@
             "value" : "No se eliminó nada automáticamente esta semana."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’a été supprimé automatiquement cette semaine."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7785,6 +9099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que se eliminó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui a été supprimé"
           }
         },
         "ja" : {
@@ -7823,6 +9143,12 @@
             "value" : "Simuladores, nunca automatizados"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulateurs, jamais automatisés"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7857,6 +9183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(used)@ de %(limit)lld GB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(used)@ sur %(limit)lld Go"
           }
         },
         "ja" : {
@@ -7895,6 +9227,12 @@
             "value" : "Se medirá en la próxima limpieza programada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesuré au prochain nettoyage programmé."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7929,6 +9267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espacio usado frente a tus límites"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace utilisé, par rapport à vos limites"
           }
         },
         "ja" : {
@@ -7967,6 +9311,12 @@
             "value" : "No se encontró ningún runner. Uno en marcha se detecta solo; si no, elige su carpeta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun runner trouvé. Un runner actif est détecté tout seul ; sinon, choisissez son dossier."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8001,6 +9351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elegir carpeta del runner…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir le dossier du runner…"
           }
         },
         "ja" : {
@@ -8039,6 +9395,12 @@
             "value" : "Esa carpeta no tiene un runner configurado."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier ne contient pas de runner configuré."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8073,6 +9435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Olvidar carpeta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oublier le dossier"
           }
         },
         "ja" : {
@@ -8111,6 +9479,12 @@
             "value" : "Permite tu carpeta de inicio en Ajustes para que Vassoura pueda leer las notas de los trabajos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez votre dossier de départ dans Réglages pour que Vassoura puisse lire les notes des tâches."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8145,6 +9519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crear scripts"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer les scripts"
           }
         },
         "ja" : {
@@ -8183,6 +9563,12 @@
             "value" : "Volver a crear los scripts"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recréer les scripts"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8217,6 +9603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu runner llama a dos scripts antes y después de cada trabajo. Solo dejan una nota, para el historial de trabajos. No limpian nada ni hacen que los trabajos fallen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre runner appelle deux scripts avant et après chaque tâche. Ils laissent seulement une note, pour un historique des tâches. Ils ne nettoient rien et ne font pas échouer les tâches."
           }
         },
         "ja" : {
@@ -8255,6 +9647,12 @@
             "value" : "No se pudieron crear los scripts."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les scripts n’ont pas pu être créés."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8289,6 +9687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1. Crea los scripts: ejecuta esto en Terminal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Créez les scripts : exécutez ceci dans Terminal"
           }
         },
         "ja" : {
@@ -8327,6 +9731,12 @@
             "value" : "1. Crea los scripts"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Créez les scripts"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8361,6 +9771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2. Añade estas líneas al archivo .env del runner"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Ajoutez ces lignes au fichier .env du runner"
           }
         },
         "ja" : {
@@ -8399,6 +9815,12 @@
             "value" : "3. Reinicia el runner, en su carpeta"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Redémarrez le runner, dans son dossier"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8435,6 +9857,12 @@
             "value" : "Hooks de trabajo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hooks des tâches"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8466,6 +9894,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld · %(date)@"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(count)lld · %(date)@"
@@ -8507,6 +9941,12 @@
             "value" : "Trabajos por repositorio"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tâches par dépôt"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8541,6 +9981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esperando el primer trabajo. Ejecuta uno para confirmar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de la première tâche. Lancez-en une pour confirmer."
           }
         },
         "ja" : {
@@ -8579,6 +10025,12 @@
             "value" : "Registros"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journaux"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8613,6 +10065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Midiendo…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesure…"
           }
         },
         "ja" : {
@@ -8651,6 +10109,12 @@
             "value" : "Herramientas instaladas"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outils installés"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8685,6 +10149,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Checkouts y archivos de compilación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extractions et produits de compilation"
           }
         },
         "ja" : {
@@ -8723,6 +10193,12 @@
             "value" : "Ejecutando un trabajo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exécute une tâche"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8757,6 +10233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se limpia nada mientras hay un trabajo en curso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est nettoyé pendant l’exécution d’une tâche."
           }
         },
         "ja" : {
@@ -8795,6 +10277,12 @@
             "value" : "Inactivo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inactif"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8826,6 +10314,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runner"
@@ -8867,6 +10361,12 @@
             "value" : "Todavía sin respuesta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de réponse."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8901,6 +10401,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que se recibió"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse reçue"
           }
         },
         "ja" : {
@@ -8939,6 +10445,12 @@
             "value" : "Cuándo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8973,6 +10485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviado a"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyé à"
           }
         },
         "ja" : {
@@ -9011,6 +10529,12 @@
             "value" : "Todo lo que se envió"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ce qui a été envoyé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9045,6 +10569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aquí aparece cada solicitud a un proveedor de IA, palabra por palabra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque demande faite à un fournisseur d’IA est listée ici, mot pour mot."
           }
         },
         "ja" : {
@@ -9083,6 +10613,12 @@
             "value" : "No se ha enviado nada"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’a été envoyé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9114,6 +10650,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(first)@, %(second)@"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(first)@, %(second)@"
@@ -9155,6 +10697,12 @@
             "value" : "Ocultar la clave"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer la clé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9189,6 +10737,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clave de API"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé d’API"
           }
         },
         "ja" : {
@@ -9227,6 +10781,12 @@
             "value" : "Clave de API, opcional"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé d’API, facultative"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9261,6 +10821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La mayoría de los servidores locales no la necesitan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La plupart des serveurs locaux n’en demandent pas"
           }
         },
         "ja" : {
@@ -9299,6 +10865,12 @@
             "value" : "La clave guardada se escribió para otra dirección, así que no se envía. Escribe una para esta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clé enregistrée a été saisie pour une autre adresse, elle n’est donc pas envoyée. Saisissez une clé pour celle-ci."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9333,6 +10905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pega tu clave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collez votre clé"
           }
         },
         "ja" : {
@@ -9371,6 +10949,12 @@
             "value" : "Eliminar clave"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la clé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9405,6 +10989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se elimina de tu Llavero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle est supprimée de votre trousseau."
           }
         },
         "ja" : {
@@ -9443,6 +11033,12 @@
             "value" : "¿Eliminar la clave guardada?"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la clé enregistrée ?"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9477,6 +11073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardar clave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer la clé"
           }
         },
         "ja" : {
@@ -9515,6 +11117,12 @@
             "value" : "Guardada en tu Llavero"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrée dans votre trousseau"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9549,6 +11157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar la clave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher la clé"
           }
         },
         "ja" : {
@@ -9587,6 +11201,12 @@
             "value" : "Todavía sin guardar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore enregistrée."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9621,6 +11241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escribe la dirección hasta la versión, como http://localhost:11434/v1, y un modelo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez l’adresse jusqu’à la version, par exemple http://localhost:11434/v1, et un modèle."
           }
         },
         "ja" : {
@@ -9659,6 +11285,12 @@
             "value" : "Esta dirección no es de este Mac, así que las solicitudes salen de él."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette adresse n’est pas sur ce Mac : les demandes le quittent."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9693,6 +11325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta dirección es de este Mac, así que nada sale de él."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette adresse est sur ce Mac : rien ne le quitte."
           }
         },
         "ja" : {
@@ -9731,6 +11369,12 @@
             "value" : "URL base"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL de base"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9765,6 +11409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elegir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir"
           }
         },
         "ja" : {
@@ -9803,6 +11453,12 @@
             "value" : "Modelo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèle"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9837,6 +11493,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personalizado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnalisé"
           }
         },
         "ja" : {
@@ -9875,6 +11537,12 @@
             "value" : "Servicio"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9909,6 +11577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Probar conexión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester la connexion"
           }
         },
         "ja" : {
@@ -9947,6 +11621,12 @@
             "value" : "No envía nada sobre tus carpetas y no cuesta nada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’envoie rien sur vos dossiers et ne coûte rien."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9981,6 +11661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Funciona. El servidor respondió."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La connexion fonctionne. Le serveur a répondu."
           }
         },
         "ja" : {
@@ -10019,6 +11705,12 @@
             "value" : "Conexión"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10053,6 +11745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opcional. La IA solo supone a quién pertenece una carpeta y para qué sirve. Nunca selecciona ni elimina nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facultatif. L’IA ne fait que supposer à qui appartient un dossier et à quoi il sert. Elle ne sélectionne ni ne supprime jamais rien."
           }
         },
         "ja" : {
@@ -10091,6 +11789,12 @@
             "value" : "Explicar carpetas que ninguna regla reconoce"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expliquer les dossiers qu’aucune règle ne reconnaît"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10125,6 +11829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "la ruta de la carpeta con ~, los nombres de sus subcarpetas más grandes, el número de archivos, las extensiones habituales, el tamaño y las fechas. Nunca el contenido de tus archivos. Las carpetas protegidas nunca se incluyen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "le chemin du dossier avec ~, le nom de ses plus grands sous-dossiers, le nombre de fichiers, les extensions courantes, la taille et les dates. Jamais le contenu de vos fichiers. Les dossiers protégés ne sont jamais inclus."
           }
         },
         "ja" : {
@@ -10163,6 +11873,12 @@
             "value" : "Lo que incluye una solicitud:"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu d’une demande :"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10197,6 +11913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que se envió…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données envoyées…"
           }
         },
         "ja" : {
@@ -10235,6 +11957,12 @@
             "value" : "Privacidad"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10269,6 +11997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude, con tu propia clave de API."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude, avec votre propre clé d’API."
           }
         },
         "ja" : {
@@ -10307,6 +12041,12 @@
             "value" : "Sale de este Mac"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitte ce Mac"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10341,6 +12081,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Integrado en macOS. Funciona sin conexión y sin cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intégré à macOS. Fonctionne hors ligne, sans compte."
           }
         },
         "ja" : {
@@ -10379,6 +12125,12 @@
             "value" : "Se queda en este Mac"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reste sur ce Mac"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10413,6 +12165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las carpetas no reconocidas siguen marcadas como Revisar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les dossiers non reconnus restent marqués À vérifier."
           }
         },
         "ja" : {
@@ -10451,6 +12209,12 @@
             "value" : "No se envía nada"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est envoyé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10485,6 +12249,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ollama o LM Studio en este Mac, OpenAI o el tuyo propio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ollama ou LM Studio sur ce Mac, OpenAI, ou votre propre serveur."
           }
         },
         "ja" : {
@@ -10523,6 +12293,12 @@
             "value" : "Depende del servidor"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon le serveur"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10559,6 +12335,12 @@
             "value" : "Proveedor"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fournisseur"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10590,6 +12372,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IA"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "IA"
@@ -10631,6 +12419,12 @@
             "value" : "Cada solicitud se cobra en tu cuenta de Anthropic."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque demande est facturée sur votre compte Anthropic."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10665,6 +12459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un servicio de pago cobra cada solicitud en tu cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un service payant facture chaque demande sur votre compte."
           }
         },
         "ja" : {
@@ -10703,6 +12503,12 @@
             "value" : "Vassoura deja de preguntar después de este número de carpetas en un análisis."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura cesse de demander après ce nombre de dossiers par analyse."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10737,6 +12543,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solicitudes por análisis: %(count)lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandes par analyse : %(count)lld"
           }
         },
         "ja" : {
@@ -10775,6 +12587,12 @@
             "value" : "Uso"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisation"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10809,6 +12627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Ítems de inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les réglages d’ouverture"
           }
         },
         "ja" : {
@@ -10847,6 +12671,12 @@
             "value" : "Permite Vassoura en Ajustes del Sistema, General, Ítems de inicio, para que pueda ejecutarse por la noche."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisez Vassoura dans Réglages Système, Général, Ouverture et extensions, pour qu’il puisse s’exécuter la nuit."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10881,6 +12711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los simuladores, los archives, los node_modules y todo lo marcado como Revisar no se pueden automatizar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les simulateurs, les archives, les node_modules et tout ce qui est marqué À vérifier ne peuvent pas être automatisés."
           }
         },
         "ja" : {
@@ -10919,6 +12755,12 @@
             "value" : "Tamaño"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10953,6 +12795,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Más de %(limit)lld GB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de %(limit)lld Go"
           }
         },
         "ja" : {
@@ -10991,6 +12839,12 @@
             "value" : "Qué puede limpiar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qu’il peut nettoyer"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11025,6 +12879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpieza automática"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyage automatique"
           }
         },
         "ja" : {
@@ -11063,6 +12923,12 @@
             "value" : "Limpiar automáticamente"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyer automatiquement"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11097,6 +12963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solo reglas de bajo riesgo. Desactivado hasta que lo actives."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Règles à faible risque uniquement. Désactivé tant que vous ne l’activez pas."
           }
         },
         "ja" : {
@@ -11135,6 +13007,12 @@
             "value" : "Días"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jours"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11169,6 +13047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heure"
           }
         },
         "ja" : {
@@ -11207,6 +13091,12 @@
             "value" : "Programación"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programmation"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11241,6 +13131,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État"
           }
         },
         "ja" : {
@@ -11279,6 +13175,12 @@
             "value" : "Desactivada"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11313,6 +13215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activé"
           }
         },
         "ja" : {
@@ -11351,6 +13259,12 @@
             "value" : "Esperando tu aprobación"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente de votre autorisation"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11385,6 +13299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatización"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisation"
           }
         },
         "ja" : {
@@ -11423,6 +13343,12 @@
             "value" : "Edición de App Store"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Édition App Store"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11457,6 +13383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión de desarrollo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version de développement"
           }
         },
         "ja" : {
@@ -11495,6 +13427,12 @@
             "value" : "Edición de descarga directa"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Édition en téléchargement direct"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11529,6 +13467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runner de GitHub Actions…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner GitHub Actions…"
           }
         },
         "ja" : {
@@ -11567,6 +13511,12 @@
             "value" : "Para un Mac que ejecuta trabajos de GitHub Actions: lo que ocupa el runner y un historial de trabajos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour un Mac qui exécute des tâches GitHub Actions : ce que le runner occupe, et un historique des tâches."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11601,6 +13551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avanzado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avancé"
           }
         },
         "ja" : {
@@ -11639,6 +13595,12 @@
             "value" : "Las notificaciones de Vassoura están desactivadas. Permítelas en Ajustes del Sistema, Notificaciones."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notifications sont désactivées pour Vassoura. Autorisez-les dans Réglages Système, Notifications."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11673,6 +13635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Menos de %(limit)lld GB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous %(limit)lld Go"
           }
         },
         "ja" : {
@@ -11711,6 +13679,12 @@
             "value" : "Por debajo del límite, la barra de menús muestra un aviso y se envía una notificación."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sous cette limite, la barre des menus affiche une alerte et une notification est envoyée."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11745,6 +13719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poco espacio en disco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace disque faible"
           }
         },
         "ja" : {
@@ -11783,6 +13763,12 @@
             "value" : "Desactivado"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11817,6 +13803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notificaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
           }
         },
         "ja" : {
@@ -11855,6 +13847,12 @@
             "value" : "Mostrar informe…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le rapport…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11889,6 +13887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avisarme una vez por semana de lo que se limpió automáticamente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M’informer une fois par semaine de ce qui a été nettoyé automatiquement"
           }
         },
         "ja" : {
@@ -11927,6 +13931,12 @@
             "value" : "General"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Général"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11961,6 +13971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archivos de compilación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produits de compilation"
           }
         },
         "ja" : {
@@ -11999,6 +14015,12 @@
             "value" : "Dependencias"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dépendances"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12033,6 +14055,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos y cachés"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareils et caches"
           }
         },
         "ja" : {
@@ -12071,6 +14099,12 @@
             "value" : "Paquetes descargados"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquets téléchargés"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12105,6 +14139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imágenes y contenedores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Images et conteneurs"
           }
         },
         "ja" : {
@@ -12143,6 +14183,12 @@
             "value" : "Archivos de trabajos"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichiers des tâches"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12177,6 +14223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "node_modules antiguos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anciens node_modules"
           }
         },
         "ja" : {
@@ -12215,6 +14267,12 @@
             "value" : "Gestores de paquetes"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionnaires de paquets"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12249,6 +14307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herramientas y cachés"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaînes d’outils et caches"
           }
         },
         "ja" : {
@@ -12287,6 +14351,12 @@
             "value" : "Dispositivos virtuales"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareils virtuels"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12318,6 +14388,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@, %(size)@"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(name)@, %(size)@"
@@ -12359,6 +14435,12 @@
             "value" : "Limpiando %(current)lld de %(total)lld"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyage %(current)lld sur %(total)lld"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12393,6 +14475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ejecutando %(command)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exécution de %(command)@"
           }
         },
         "ja" : {
@@ -12431,6 +14519,12 @@
             "value" : "Detener"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12465,6 +14559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Al detener, primero termina el elemento actual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’arrêt attend d’abord la fin de l’élément en cours."
           }
         },
         "ja" : {
@@ -12503,6 +14603,12 @@
             "value" : "Deteniendo…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêt…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12537,6 +14643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(freed)@ liberados · %(trashed)@ en la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ libérés · %(trashed)@ dans la Corbeille"
           }
         },
         "ja" : {
@@ -12575,6 +14687,12 @@
             "value" : "Las sugerencias aparecen aquí después de un análisis."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les suggestions apparaissent ici après une analyse."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12609,6 +14727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar carpeta de inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyser le dossier de départ"
           }
         },
         "ja" : {
@@ -12647,6 +14771,12 @@
             "value" : "Todavía no hay nada que limpiar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à nettoyer pour l’instant"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12681,6 +14811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El último análisis no encontró nada que sugerir. Las demás carpetas siguen en Carpetas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dernière analyse n’a rien à suggérer. Les autres dossiers sont toujours dans Dossiers."
           }
         },
         "ja" : {
@@ -12719,6 +14855,12 @@
             "value" : "Analizar de nuevo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyser à nouveau"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12753,6 +14895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nada que limpiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à nettoyer"
           }
         },
         "ja" : {
@@ -12791,6 +14939,12 @@
             "value" : "Seleccionar todo en %(group)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout sélectionner dans %(group)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12825,6 +14979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ · selección: %(selected)lld de %(total)lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ · %(selected)lld sur %(total)lld sélectionnés"
           }
         },
         "ja" : {
@@ -12917,6 +15077,30 @@
             }
           }
         },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld élément"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld éléments"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld élément"
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "variations" : {
             "plural" : {
@@ -12977,6 +15161,12 @@
             "value" : "Ejecútalo en Terminal. Vassoura no puede, y la Papelera se llevaría tus datos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exécutez-la dans Terminal. Vassoura ne le peut pas, et la Corbeille emporterait vos données avec."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13011,6 +15201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solo su propio comando limpia estos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seule leur propre commande les nettoie"
           }
         },
         "ja" : {
@@ -13049,6 +15245,12 @@
             "value" : "No se elimina nada hasta que confirmes la revisión."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est supprimé tant que vous n’avez pas confirmé la vérification."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13083,6 +15285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los elementos seguros empiezan seleccionados. Lo marcado como Revisar te espera."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les éléments sûrs sont présélectionnés. Tout ce qui est marqué À vérifier attend votre décision."
           }
         },
         "ja" : {
@@ -13121,6 +15329,12 @@
             "value" : "Selección: %(items)@ · %(size)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélection : %(items)@ · %(size)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13155,6 +15369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simular"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simuler"
           }
         },
         "ja" : {
@@ -13193,6 +15413,12 @@
             "value" : "Eliminar definitivamente"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer à jamais"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13227,6 +15453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comando oficial"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commande officielle"
           }
         },
         "ja" : {
@@ -13265,6 +15497,12 @@
             "value" : "Mover a la Papelera"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la Corbeille"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13299,6 +15537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "con comandos oficiales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nettoyage par commande officielle"
           }
         },
         "ja" : {
@@ -13337,6 +15581,12 @@
             "value" : "con eliminación definitiva"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "suppression définitive"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13371,6 +15621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
           }
         },
         "ja" : {
@@ -13409,6 +15665,12 @@
             "value" : "%(folder)@ no se limpió, %(size)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ n’a pas été nettoyé, %(size)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13443,6 +15705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ liberados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ libérés."
           }
         },
         "ja" : {
@@ -13481,6 +15749,12 @@
             "value" : "%(freed)@ Al vaciar la Papelera se liberan otros %(size)@."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ Vider la Corbeille libérera %(size)@ de plus."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13515,6 +15789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir la Corbeille"
           }
         },
         "ja" : {
@@ -13553,6 +15833,12 @@
             "value" : "Reintentar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13587,6 +15873,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Detenido. Sin cambios: %(items)@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêté. Laissé en l’état : %(items)@."
           }
         },
         "ja" : {
@@ -13625,6 +15917,12 @@
             "value" : "Limpieza: %(cleaned)lld de %(items)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyage : %(cleaned)lld sur %(items)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13659,6 +15957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "a la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mise à la Corbeille"
           }
         },
         "ja" : {
@@ -13697,6 +16001,12 @@
             "value" : "Cancelar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13731,6 +16041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No usan la Papelera y pueden liberar menos que el tamaño de la carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elles n’utilisent pas la Corbeille et peuvent libérer moins que la taille du dossier."
           }
         },
         "ja" : {
@@ -13769,6 +16085,12 @@
             "value" : "Comandos oficiales que se ejecutarán"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commandes officielles à exécuter"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13803,6 +16125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpiar %(items)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyer %(items)@"
           }
         },
         "ja" : {
@@ -13841,6 +16169,12 @@
             "value" : "Limpiar y eliminar definitivamente"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyer et supprimer définitivement"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13875,6 +16209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No pasa por la Papelera. No se puede deshacer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans passer par la Corbeille. Cette action est irréversible."
           }
         },
         "ja" : {
@@ -13913,6 +16253,12 @@
             "value" : "Se eliminarán definitivamente"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimés définitivement"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13947,6 +16293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La tecla Retorno cancela."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La touche Retour annule."
           }
         },
         "ja" : {
@@ -13985,6 +16337,12 @@
             "value" : "%(size)@ en total. Comprueba la lista antes de continuar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ au total. Vérifiez la liste avant de continuer."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14019,6 +16377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Limpiar %(items)@?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyer %(items)@ ?"
           }
         },
         "ja" : {
@@ -14057,6 +16421,12 @@
             "value" : "Puedes recuperarlos. El espacio se libera cuando vacías la Papelera."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pourrez les remettre en place. L’espace est libéré quand vous videz la Corbeille."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14091,6 +16461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Van a la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placés dans la Corbeille"
           }
         },
         "ja" : {
@@ -14129,6 +16505,12 @@
             "value" : "O ejecuta %(command)@ en Terminal."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou exécutez %(command)@ dans Terminal."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14163,6 +16545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copiar comando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier la commande"
           }
         },
         "ja" : {
@@ -14201,6 +16589,12 @@
             "value" : "%(detail)@ Ejecuta %(command)@."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(detail)@ Exécute %(command)@."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14235,6 +16629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Método para %(name)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Méthode pour %(name)@"
           }
         },
         "ja" : {
@@ -14273,6 +16673,12 @@
             "value" : "Última actividad del proyecto: %(date)@, sin cambios sin confirmar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière activité du projet %(date)@, rien à valider."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14307,6 +16713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisando tus proyectos… Puede que macOS te pida acceso a una carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Examen de vos projets… macOS peut demander l’accès à un dossier."
           }
         },
         "ja" : {
@@ -14345,6 +16757,12 @@
             "value" : "Analizando… Puede que macOS te pida acceso a algunas carpetas."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse… macOS peut demander l’accès à certains dossiers."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14379,6 +16797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizando el análisis…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour de l’analyse…"
           }
         },
         "ja" : {
@@ -14417,6 +16841,12 @@
             "value" : "Volver a la lista"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour à la liste"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14451,6 +16881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin pasar por la Papelera. Pueden liberar menos que el tamaño de la carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans la Corbeille. Elles peuvent libérer moins que la taille du dossier."
           }
         },
         "ja" : {
@@ -14489,6 +16925,12 @@
             "value" : "Comandos oficiales que se ejecutarían"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commandes officielles qui seraient exécutées"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14523,6 +16965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se podrían recuperar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il serait impossible de les remettre en place."
           }
         },
         "ja" : {
@@ -14561,6 +17009,12 @@
             "value" : "Se eliminarían definitivamente"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seraient supprimés définitivement"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14595,6 +17049,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se cambió nada en tu Mac. Esto es lo que haría una limpieza real."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’a été modifié sur votre Mac. Voici ce que ferait un vrai nettoyage."
           }
         },
         "ja" : {
@@ -14633,6 +17093,12 @@
             "value" : "Libre justo después"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libre juste après"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14667,6 +17133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Libre al vaciar la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libre une fois la Corbeille vidée"
           }
         },
         "ja" : {
@@ -14705,6 +17177,12 @@
             "value" : "Libre ahora"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libre maintenant"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14739,6 +17217,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desconocido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inconnu"
           }
         },
         "ja" : {
@@ -14777,6 +17261,12 @@
             "value" : "Revisar %(items)@…"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier %(items)@…"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14811,6 +17301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simulación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulation"
           }
         },
         "ja" : {
@@ -14849,6 +17345,12 @@
             "value" : "Podrías recuperarlos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pourriez les remettre en place."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14883,6 +17385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Irían a la Papelera"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seraient placés dans la Corbeille"
           }
         },
         "ja" : {
@@ -14970,6 +17478,30 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Limpieza, %(count)lld elementos"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nettoyage, %(count)lld élément"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nettoyage, %(count)lld éléments"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nettoyage, %(count)lld élément"
                 }
               }
             }
@@ -15089,6 +17621,30 @@
             }
           }
         },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld analyse"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld analyses"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld analyse"
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "variations" : {
             "plural" : {
@@ -15198,6 +17754,30 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%(count)lld limpiezas"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld nettoyage"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld nettoyages"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld nettoyage"
                 }
               }
             }
@@ -15317,6 +17897,30 @@
             }
           }
         },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Une nuit a été ignorée."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld nuits ont été ignorées."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld nuit a été ignorée."
+                }
+              }
+            }
+          }
+        },
         "ja" : {
           "variations" : {
             "plural" : {
@@ -15377,6 +17981,12 @@
             "value" : "Cancelar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15411,6 +18021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
           }
         },
         "ja" : {
@@ -15449,6 +18065,12 @@
             "value" : "Comprobar de nuevo"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier à nouveau"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15483,6 +18105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar carpeta de inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyser le dossier de départ"
           }
         },
         "ja" : {
@@ -15521,6 +18149,12 @@
             "value" : "Del %(start)@ al %(end)@"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du %(start)@ au %(end)@"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15555,6 +18189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Análisis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyses"
           }
         },
         "ja" : {
@@ -15593,6 +18233,12 @@
             "value" : "Sin limpiar"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non nettoyé"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15629,6 +18275,12 @@
             "value" : "Movido a la Papelera"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placé dans la Corbeille"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15663,6 +18315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(items)@ %(action)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@ : %(action)@"
           }
         },
         "ja" : {

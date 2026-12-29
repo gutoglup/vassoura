@@ -32,6 +32,9 @@ struct AccessGuideView: View {
           Text(.firstRunAccessStepOpenButton)
             .font(Typography.rowDetail.bold())
             .foregroundStyle(.white)
+            // The setting's name is longer in some languages.
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .padding(.horizontal, Spacing.small)
             .frame(maxWidth: .infinity, minHeight: Spacing.xLarge, alignment: .leading)
             .background(.blue, in: RoundedRectangle(cornerRadius: Spacing.xSmall))

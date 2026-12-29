@@ -23,6 +23,12 @@
             "value" : "Los emuladores y los datos que contienen."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les émulateurs et les données qu’ils contiennent."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57,6 +63,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos virtuales de Android"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareils virtuels Android"
           }
         },
         "ja" : {
@@ -95,6 +107,12 @@
             "value" : "Descargas de Homebrew, CocoaPods y Yarn, entre otras."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre autres, les téléchargements de Homebrew, CocoaPods et Yarn."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -129,6 +147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cachés de apps y paquetes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches des apps et des paquets"
           }
         },
         "ja" : {
@@ -167,6 +191,12 @@
             "value" : "Archivos de compilación, símbolos de dispositivos, archives y datos de simuladores."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produits de compilation, symboles d’appareils, archives et données des simulateurs."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -201,6 +231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xcode y simuladores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode et simulateurs"
           }
         },
         "ja" : {
@@ -239,6 +275,12 @@
             "value" : "Dependencias y versiones de Gradle descargadas."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dépendances téléchargées et versions de Gradle."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -270,6 +312,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradle"
+          }
+        },
+        "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gradle"
@@ -311,6 +359,12 @@
             "value" : "Muestra todo lo que ocupa espacio e incluye los elementos de abajo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montre tout ce qui occupe de l’espace et couvre tous les éléments ci-dessous."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -345,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carpeta de inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dossier de départ"
           }
         },
         "ja" : {
@@ -383,6 +443,12 @@
             "value" : "Paquetes que npm vuelve a descargar cuando los necesita."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des paquets que npm retélécharge au besoin."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -417,6 +483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descargas de npm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargements npm"
           }
         },
         "ja" : {
@@ -455,6 +527,12 @@
             "value" : "Paquetes compartidos entre tus proyectos."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des paquets partagés entre vos projets."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -489,6 +567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Almacén de pnpm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magasin pnpm"
           }
         },
         "ja" : {
@@ -527,6 +611,12 @@
             "value" : "Versiones instaladas de iOS, watchOS y tvOS."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les versions installées d’iOS, watchOS et tvOS."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -561,6 +651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runtimes de simulador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtimes des simulateurs"
           }
         },
         "ja" : {
@@ -599,6 +695,12 @@
             "value" : "Permitir"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -633,6 +735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige la carpeta que se muestra y permite el acceso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez le dossier affiché, puis autorisez l’accès."
           }
         },
         "ja" : {
