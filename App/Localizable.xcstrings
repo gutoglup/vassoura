@@ -23,6 +23,12 @@
             "value" : "Vassoura"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57,6 +63,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que se envió"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données envoyées"
           }
         },
         "ja" : {
@@ -95,6 +107,12 @@
             "value" : "Runner de GitHub Actions"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runner GitHub Actions"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -131,6 +149,12 @@
             "value" : "Informe semanal"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapport hebdomadaire"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -165,6 +189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Discos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disques"
           }
         },
         "ja" : {

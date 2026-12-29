@@ -23,6 +23,12 @@
             "value" : "Un trabajo de GitHub Actions"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une tâche GitHub Actions"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57,6 +63,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(app)@ está en uso. Ciérralo e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(app)@ est en cours d’exécution. Mettez-y fin, puis réessayez."
           }
         },
         "ja" : {
@@ -95,6 +107,12 @@
             "value" : "La carpeta cambió desde que la revisaste. Vuelve a analizar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier a changé depuis que vous l’avez vérifié. Relancez l’analyse."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -129,6 +147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El comando %(command)@ falló."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La commande %(command)@ a échoué."
           }
         },
         "ja" : {
@@ -167,6 +191,12 @@
             "value" : "No se encontró el comando %(command)@. No se eliminó nada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La commande %(command)@ est introuvable. Rien n’a été supprimé."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -201,6 +231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo eliminar: %(reason)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suppression impossible : %(reason)@"
           }
         },
         "ja" : {
@@ -239,6 +275,12 @@
             "value" : "No se puede guardar el historial, así que no se eliminó nada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’écrire l’historique, rien n’a donc été supprimé."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La carpeta ya no está ahí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier n’est plus là."
           }
         },
         "ja" : {
@@ -311,6 +359,12 @@
             "value" : "No hay un comando oficial para esta carpeta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n’y a pas de commande officielle pour ce dossier."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -345,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solo se pueden eliminar carpetas que estén dentro de tu carpeta de inicio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les dossiers situés dans votre dossier de départ peuvent être supprimés."
           }
         },
         "ja" : {
@@ -383,6 +443,12 @@
             "value" : "Esta carpeta está protegida. No se eliminó nada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier est protégé. Rien n’a été supprimé."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -417,6 +483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esto forma parte de un repositorio git. No se eliminó nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il fait partie d’un dépôt git. Rien n’a été supprimé."
           }
         },
         "ja" : {
@@ -455,6 +527,12 @@
             "value" : "Vassoura nunca limpia como root. No se eliminó nada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura ne nettoie jamais en tant que root. Rien n’a été supprimé."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -491,6 +569,12 @@
             "value" : "Esto es un enlace a otro lugar. No se eliminó nada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il s’agit d’un lien vers un autre emplacement. Rien n’a été supprimé."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -525,6 +609,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta carpeta guarda tus datos, así que nunca se elimina como archivos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier contient vos données, il n’est donc jamais supprimé comme de simples fichiers."
           }
         },
         "ja" : {

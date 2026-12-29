@@ -21,7 +21,7 @@ private func body(of classify: (@escaping HTTP.Transport) async throws -> Void) 
 
 @Suite struct AnswerLanguageTests {
   @Test(arguments: [
-    ("de", "in German."), ("en", "in English."), ("es", "in Spanish."), ("ja", "in Japanese."),
+    ("de", "in German."), ("en", "in English."), ("es", "in Spanish."), ("fr", "in French."), ("ja", "in Japanese."),
     ("pt-BR", "in Portuguese (Brazil)."),
   ])
   func everyProviderAsksForTheLanguageOfTheApp(language: String, words: String) async throws {

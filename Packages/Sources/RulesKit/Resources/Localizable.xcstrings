@@ -23,6 +23,12 @@
             "value" : "Dispositivos virtuales y sus datos. Elimina en Android Studio los que ya no uses."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareils virtuels et leurs données. Supprimez dans Android Studio ceux que vous n’utilisez plus."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -57,6 +63,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pods descargados. La próxima instalación los vuelve a obtener."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pods téléchargés. Récupérés à nouveau à la prochaine installation."
           }
         },
         "ja" : {
@@ -95,6 +107,12 @@
             "value" : "Contiene Docker.raw: imágenes, contenedores y volúmenes. Libera espacio desde Docker, no eliminando el archivo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contient Docker.raw : images, conteneurs et volumes. Libérez de l’espace depuis Docker, pas en supprimant le fichier."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -129,6 +147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dependencias y distribuciones de Gradle. Se vuelven a descargar en la próxima compilación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dépendances et distributions Gradle. Téléchargées à nouveau à la prochaine compilation."
           }
         },
         "ja" : {
@@ -167,6 +191,12 @@
             "value" : "Instaladores y bottles descargados. Se vuelven a obtener cuando hacen falta."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programmes d’installation et bottles téléchargés. Récupérés à nouveau au besoin."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -201,6 +231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "una caché"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "un cache"
           }
         },
         "ja" : {
@@ -239,6 +275,12 @@
             "value" : "registros"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "des journaux"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "archivos temporales"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "des fichiers temporaires"
           }
         },
         "ja" : {
@@ -311,6 +359,12 @@
             "value" : "archivos de compilación de Xcode"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "des produits de compilation Xcode"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -345,6 +399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herramientas y cachés del compilador. Se vuelven a descargar en la próxima compilación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaînes d’outils et caches du compilateur. Téléchargés à nouveau à la prochaine compilation."
           }
         },
         "ja" : {
@@ -383,6 +443,12 @@
             "value" : "El proyecto tuvo actividad en los últimos 30 días."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le projet a été actif au cours des 30 derniers jours."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -417,6 +483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paquetes que descargó este proyecto. Ejecuta %(command)@ para recuperarlos. %(reason)@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquets téléchargés par ce projet. Exécutez %(command)@ pour les récupérer. %(reason)@"
           }
         },
         "ja" : {
@@ -455,6 +527,12 @@
             "value" : "No hay lockfile, así que al reinstalar podrían llegar otras versiones."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans fichier de verrouillage, une réinstallation peut amener des versions différentes."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -489,6 +567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git no hace seguimiento de este proyecto, así que no se pueden comprobar sus cambios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git ne suit pas ce projet, ses modifications ne peuvent donc pas être vérifiées."
           }
         },
         "ja" : {
@@ -527,6 +611,12 @@
             "value" : "El proyecto está inactivo y no tiene cambios sin confirmar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le projet est au repos et n’a rien à valider."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -561,6 +651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El proyecto tiene cambios sin confirmar, así que nunca se sugiere."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le projet a des modifications non validées, il n’est donc jamais suggéré."
           }
         },
         "ja" : {
@@ -599,6 +695,12 @@
             "value" : "Vassoura no pudo comprobar si este proyecto tiene cambios sin confirmar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura n’a pas pu vérifier si ce projet a des modifications non validées."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -633,6 +735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vassoura no pudo leer el proyecto completo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura n’a pas pu lire le projet en entier."
           }
         },
         "ja" : {
@@ -671,6 +779,12 @@
             "value" : "Paquetes descargados. npm los vuelve a obtener cuando los necesita."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquets téléchargés. npm les récupère à nouveau au besoin."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fotos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos"
           }
         },
         "ja" : {
@@ -743,6 +863,12 @@
             "value" : "Tú"
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous"
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -777,6 +903,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ninguna regla reconoce esta carpeta, pero su ruta sugiere %(kind)@. Mira el contenido antes de eliminar nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune règle ne reconnaît ce dossier, mais son chemin suggère %(kind)@. Regardez à l’intérieur avant de supprimer quoi que ce soit."
           }
         },
         "ja" : {
@@ -815,6 +947,12 @@
             "value" : "Paquetes compartidos entre proyectos. El prune elimina los que ningún proyecto usa."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquets partagés entre les projets. Prune supprime ceux qu’aucun projet n’utilise."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -849,6 +987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registros del runner. Solo sirven para investigar trabajos pasados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journaux du runner. Utiles seulement pour enquêter sur d’anciennes tâches."
           }
         },
         "ja" : {
@@ -887,6 +1031,12 @@
             "value" : "Checkouts y archivos de compilación de trabajos de CI. Puede que un trabajo en curso los esté usando."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extractions et produits de compilation des tâches de CI. Une tâche en cours peut les utiliser."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -921,6 +1071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cachés del Simulador. Se vuelven a crear cuando se inicia un simulador."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches des simulateurs. Reconstruits au démarrage d’un simulateur."
           }
         },
         "ja" : {
@@ -959,6 +1115,12 @@
             "value" : "Dispositivos simulados y los datos de sus apps. El comando elimina solo los que ningún runtime puede ejecutar."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareils simulés et données de leurs apps. La commande supprime seulement ceux qu’aucun runtime ne peut exécuter."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -993,6 +1155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runtimes de simulador instalados. Elimina los que ya no uses para probar; se pueden volver a descargar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtimes de simulateur installés. Supprimez ceux sur lesquels vous ne testez plus ; ils peuvent être retéléchargés."
           }
         },
         "ja" : {
@@ -1031,6 +1199,12 @@
             "value" : "Ninguna regla reconoce todavía esta carpeta. Mira el contenido antes de eliminar nada."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune règle ne reconnaît encore ce dossier. Regardez à l’intérieur avant de supprimer quoi que ce soit."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1065,6 +1239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus propios archivos. Vassoura nunca los ofrece."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos propres fichiers. Vassoura ne les propose jamais."
           }
         },
         "ja" : {
@@ -1103,6 +1283,12 @@
             "value" : "Sincronizado con iCloud: si lo eliminas aquí, se elimina en todas partes."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisé avec iCloud : le supprimer ici le supprime partout."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1137,6 +1323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus contraseñas y claves. Vassoura nunca las ofrece."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos mots de passe et vos clés. Vassoura ne les propose jamais."
           }
         },
         "ja" : {
@@ -1175,6 +1367,12 @@
             "value" : "Tu correo. Vassoura nunca lo ofrece."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre courrier. Vassoura ne le propose jamais."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1209,6 +1407,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus fotos. Vassoura nunca las ofrece."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos photos. Vassoura ne les propose jamais."
           }
         },
         "ja" : {
@@ -1247,6 +1451,12 @@
             "value" : "Builds que archivaste, con los símbolos necesarios para leer sus informes de fallos. No se pueden volver a crear."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les builds que vous avez archivés, avec les symboles nécessaires pour lire leurs rapports de plantage. Ils ne peuvent pas être recréés."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1281,6 +1491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archivos de compilación. Xcode los vuelve a crear en la próxima compilación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produits de compilation. Xcode les recrée à la prochaine compilation."
           }
         },
         "ja" : {
@@ -1319,6 +1535,12 @@
             "value" : "Símbolos de depuración copiados de tus dispositivos. Se vuelven a copiar la próxima vez que conectes un dispositivo."
           }
         },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Symboles de débogage copiés depuis vos appareils. Recopiés à la prochaine connexion d’un appareil."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1353,6 +1575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paquetes descargados. Yarn los vuelve a obtener cuando los necesita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquets téléchargés. Yarn les récupère à nouveau au besoin."
           }
         },
         "ja" : {
