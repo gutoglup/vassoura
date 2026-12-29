@@ -35,7 +35,7 @@ jobs:
           BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
         run: |
           # Only these are known not to affect the build. Anything else runs it.
-          skip='^(\.claude/|design/|[^/]+\.md$|\.github/pull_request_template\.md$|\.github/dependabot\.yml$)'
+          skip='^(\.claude/|design/|docs/|[^/]+\.md$|\.github/pull_request_template\.md$|\.github/dependabot\.yml$)'
           code=true
           if files=$(git diff --name-only --no-renames "$BASE" HEAD) && ! grep -qvE "$skip" <<< "$files"; then
             code=false
