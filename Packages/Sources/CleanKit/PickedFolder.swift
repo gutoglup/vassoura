@@ -144,7 +144,7 @@ extension Cleaner {
     guard found.status != .protected else { throw .protected }
     guard !found.isUserData, !folder.pathComponents.contains(where: Self.isMediaLibrary) else { throw .userData }
     if isUnknown(folder, found), isInRepository(folder) { throw .repository }
-    if let app = apps.owner(found.ruleID ?? "") { throw .appRunning(app) }
+    if let app = apps.owner(holder(of: folder, found) ?? "") { throw .appRunning(app) }
     return found
   }
 
@@ -230,7 +230,13 @@ extension Cleaner {
     guard !Self.isMediaLibrary(folder.lastPathComponent) else { throw .containsProtected }
     let inner = verdict(folder)
     guard inner.status != .protected, !inner.isUserData else { throw .containsProtected }
-    return inner.ruleID
+    return holder(of: folder, inner)
+  }
+
+  /// The rule that tells whose work holds a folder back. No rule knows a build
+  /// folder, so its contents say what wrote it.
+  private func holder(of folder: URL, _ verdict: FolderVerdict) -> String? {
+    verdict.ruleID ?? builds.recognize(folder)?.ruleID
   }
 
   /// Nobody knows this folder, so work in a repository could be lost.

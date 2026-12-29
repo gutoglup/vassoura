@@ -32,7 +32,8 @@ explains each folder in plain words and lets you sweep what you choose.
 - **See it all in one list.** Size, owner app, last use and a status for each
   folder: *Can sweep*, *Review* or *Protected*.
 - **Judged by real use.** A project's `node_modules` is measured by when you
-  last worked on the project, not by the folder's own dates.
+  last worked on the project, not by the folder's own dates. Build folders
+  inside projects are judged the same way, a recent build counting as use.
 - **Friendly to CI.** Shows what a GitHub Actions runner takes up, and cleans
   nothing while a job runs.
 - **Native and private.** SwiftUI, a menu bar item, English, Brazilian
@@ -54,7 +55,8 @@ A sandboxed Mac App Store edition is on its way
 
 | | Examples |
 | --- | --- |
-| **Xcode** | DerivedData, device support files, archives |
+| **Xcode** | DerivedData, also inside projects, device support files, archives |
+| **Swift** | A package's `.build` folder |
 | **Simulators** | Caches, devices, old runtimes |
 | **JavaScript** | Old `node_modules`; npm, pnpm and Yarn caches |
 | **Other tools** | Homebrew, CocoaPods, Gradle, Kotlin/Native, Android virtual devices, Docker data |

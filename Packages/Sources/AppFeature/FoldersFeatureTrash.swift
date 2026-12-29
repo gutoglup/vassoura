@@ -121,6 +121,7 @@ extension FoldersFeature {
     let isGone = { (other: Path) in other.starts(with: path) }
     state.sweepable?.removeAll { isGone($0.path) }
     state.projects = state.projects.filter { !isGone($0.key) }
+    state.buildProjects = state.buildProjects.filter { !isGone($0.key) }
     state.children = state.children.filter { !isGone($0.key) }
     state.expanded = state.expanded.filter { !isGone($0) }
     state.revealed = state.revealed.filter { !isGone($0) }

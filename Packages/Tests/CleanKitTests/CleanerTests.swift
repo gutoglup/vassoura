@@ -50,6 +50,28 @@ struct Sandbox {
     )
   }
 
+  /// A committed package with its `.build`, in the temporary home.
+  func package(_ path: String, git: Git) throws {
+    try file("\(path)/Package.swift")
+    try file("\(path)/.build/arm64-apple-macosx/App.o")
+    try file("\(path)/.build/checkouts/dependency/.git/HEAD")
+    try Data(#"{"object":{},"version":7}"#.utf8)
+      .write(to: home.appending(path: "\(path)/.build/workspace-state.json"))
+    try Data(".build/\n".utf8).write(to: home.appending(path: "\(path)/.gitignore"))
+    for arguments in [["init", "-q"], ["add", "-A"], ["commit", "-qm", "start"]] {
+      _ = try git.output(
+        arguments, in: folder(path),
+        overrides: ["user.name=Test", "user.email=test@example.com", "commit.gpgsign=false"]
+      )
+    }
+  }
+
+  /// The real recognition and project inspection of build folders.
+  func builds(git: Git) -> BuildFolderClient {
+    let inspector = BuildFolderInspector(git: git)
+    return BuildFolderClient(recognize: { inspector.recognize($0) }, inspect: { inspector.inspect($0) })
+  }
+
   func cleanUp() { try? FileManager.default.removeItem(at: root) }
 }
 

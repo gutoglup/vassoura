@@ -14,6 +14,9 @@ struct RunningApps: Sendable {
   }
 
   private static let xcode = Owner(name: "Xcode", bundleIDs: ["com.apple.dt.Xcode"], processes: ["xcodebuild"])
+  private static let swiftPM = Owner(
+    name: "Swift Package Manager", processes: ["swift-(build|test|run|package)|swift (build|test|run|package)"]
+  )
   private static let simulator = Owner(name: "Simulator", bundleIDs: ["com.apple.iphonesimulator"])
   private static let runner = Owner(
     name: String(localized: .cleanBlockingOwnerRunnerJob), processes: ["Runner\\.Worker"]
@@ -22,6 +25,7 @@ struct RunningApps: Sendable {
   private static func owners(of ruleID: String) -> [Owner] {
     switch ruleID.split(separator: ".").first {
     case "xcode": [xcode]
+    case "swiftpm": [swiftPM]
     case "simulators": [simulator, xcode]
     case "gradle": [Owner(name: "Gradle", processes: ["GradleDaemon"])]
     case "android": [Owner(name: "Android Studio", bundleIDs: ["com.google.android.studio"])]

@@ -327,12 +327,12 @@ private struct TreeRow: View {
 
   /// "npm · project active 4 months ago · no uncommitted changes"
   private var projectSummary: String? {
-    guard let project = row.project else { return nil }
+    guard let changes = row.project?.changes ?? row.buildProject?.changes else { return nil }
     var parts = [row.verdict.owner ?? "Node.js"]
-    if let lastActive = project.lastActive {
+    if let lastActive = row.project?.lastActive ?? row.buildProject?.lastActive {
       parts.append(String(localized: .foldersRowProjectActive(date: lastActive.formatted(RelativeDate.style))))
     }
-    switch project.changes {
+    switch changes {
     case .none: parts.append(String(localized: .foldersRowProjectClean))
     case .uncommitted: parts.append(String(localized: .foldersRowProjectDirty))
     case .notTracked: parts.append(String(localized: .foldersRowProjectNoGit))

@@ -105,6 +105,29 @@ struct SweepFeatureTests {
     #expect(store.state.items.map(\.name) == ["a/node_modules"])
   }
 
+  @Test func suggestsBuildFoldersByProjectNameOnlyWhenTheProjectIsQuietAndClean() async throws {
+    let quiet = BuildProject(tool: .xcode, name: "a/build", lastActive: .distantPast, changes: .none)
+    var dirty = quiet
+    dirty.changes = .uncommitted
+    var active = quiet
+    active.lastActive = now
+    let store = await store([(["a", "build"], 5), (["b", "build"], 4), (["c", "build"], 3), (["d", "build"], 2)]) {
+      // "d/build" is only called build: nothing inside says it is one.
+      $0.buildFolders.recognize = { url in url.path.contains("/d/") ? nil : .xcode }
+      $0.buildFolders.inspect = { [dirty, active] url in
+        url.path.contains("/a/") ? quiet : url.path.contains("/b/") ? dirty : active
+      }
+      $0.cleaner.blockingApp = { _ in "Xcode" }
+    }
+
+    let item = try #require(store.state.items.first)
+    #expect(store.state.items.map(\.name) == ["a/build"])
+    #expect(item.sizeInBytes == 5)
+    #expect(item.methods == [.trash, .deletePermanently])
+    #expect(store.state.blocked[item.path] == "Xcode")
+    #expect(store.state.selected.isEmpty)
+  }
+
   @Test func neverCleansBeforeTheReviewIsConfirmed() async {
     // `clean` is left unimplemented: calling it would fail the test.
     let store = await store(usual)

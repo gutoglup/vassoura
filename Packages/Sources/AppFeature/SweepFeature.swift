@@ -17,6 +17,7 @@ public struct SweepFeature {
     public var sizeInBytes: Int64
     public var verdict: FolderVerdict
     public var project: NodeProject?
+    public var buildProject: BuildProject?
 
     public var id: Path { path }
     /// Set when the app can't run the command: the tool is missing, or the app is sandboxed.
@@ -35,6 +36,7 @@ public struct SweepFeature {
 
     /// The package caches and the folders that say little alone get a longer name.
     public var name: String {
+      if let buildProject { return buildProject.name }
       if SweepFeature.packageCaches.contains(verdict.ruleID ?? "") { return verdict.owner ?? path.last ?? "" }
       let needsParent = ["node_modules", "_work", "_diag"].contains(path.last ?? "")
       return path.suffix(needsParent ? 2 : 1).joined(separator: "/")
@@ -192,6 +194,7 @@ public struct SweepFeature {
   @Dependency(\.scanIndex) var scanIndex
   @Dependency(\.rules) var rules
   @Dependency(\.nodeProjects) var nodeProjects
+  @Dependency(\.buildFolders) var buildFolders
   @Dependency(\.cleaner) var cleaner
   @Dependency(\.volume) var volume
   @Dependency(\.date) var date
@@ -234,7 +237,7 @@ public struct SweepFeature {
       case let .projectFound(item):
         state.items.removeAll { $0.path == item.path }
         state.items.append(item)
-        return .none
+        return checkBlocked([item])
 
       case .searchFinished:
         state.isSearching = false

@@ -175,6 +175,24 @@ struct FoldersFeatureTests {
     #expect(store.state.rows.map(\.path) == [["Projects"], ["Projects", "Caches"]])
   }
 
+  @Test(arguments: [(NodeProject.Changes.none, FolderVerdict.Status.canSweep), (.uncommitted, .review)])
+  func judgesABuildFolderByItsProject(changes: NodeProject.Changes, status: FolderVerdict.Status) async {
+    let store = store([folder("out", bytes: 90, daysAgo: 1)])
+    let found = FoundFolder(path: ["out"], totalBytes: 90, lastModified: nil, lastAccessed: nil)
+    store.dependencies.scanIndex.find = { visit in visit(["out"]) == .take ? [found] : [] }
+    store.dependencies.buildFolders.recognize = { _ in .xcode }
+    store.dependencies.buildFolders.inspect = { _ in
+      BuildProject(tool: .xcode, name: "app/out", lastActive: .distantPast, changes: changes)
+    }
+
+    await store.send(.scanChanged)
+    await store.finish()
+    await store.skipReceivedActions()
+
+    #expect(store.state.rows.map(\.verdict.status) == [status])
+    #expect(store.state.sweepableBytes == (status == .canSweep ? 90 : 0))
+  }
+
   @Test func theSweepableTotalCoversFoldersNobodyOpened() async {
     let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
     store.dependencies.scanIndex.find = { visit in

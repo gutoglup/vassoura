@@ -1,17 +1,14 @@
 import ComposableArchitecture
 import Foundation
 import RulesKit
+import ScanKit
 
 /// Finding what to suggest, and how the suggestions are grouped.
 extension SweepFeature {
-  /// What the rules know, then each project that owns a `node_modules`.
+  /// What the rules know, then each project that owns a `node_modules` or a build folder.
   func search(_ root: URL) -> Effect<Action> {
-    .run { [scanIndex, rules, nodeProjects, cleaner, date] send in
-      let found = try await scanIndex.find { path in
-        let verdict = rules.verdict(Self.url(of: path, in: root))
-        if verdict.status == .protected { return .skip }
-        return verdict.ruleID != nil || path.last == "node_modules" ? .take : .descend
-      }
+    .run { [scanIndex, rules, nodeProjects, buildFolders, cleaner, date] send in
+      let found = try await scanIndex.find { Self.visit($0, in: root, rules, buildFolders) }
       var known: [Item] = []
       var packages: [Item] = []
       var commandOnly: [Item] = []
@@ -33,13 +30,11 @@ extension SweepFeature {
       }
       await send(.found(known))
       await send(.commandOnlyFound(commandOnly))
-      for var item in packages.sorted(by: Self.larger) {
+      for item in packages.sorted(by: Self.larger) {
         try Task.checkCancellation()
-        guard let project = await nodeProjects.inspect(item.url) else { continue }
-        item.project = project
-        item.verdict = project.verdict(now: date.now)
+        guard let judged = await Self.judged(item, nodeProjects, buildFolders, now: date.now) else { continue }
         // A project that was active or has uncommitted changes is never suggested.
-        if item.verdict.status == .canSweep { await send(.projectFound(item)) }
+        if judged.verdict.status == .canSweep { await send(.projectFound(judged)) }
       }
       await send(.searchFinished)
     } catch: { error, send in
@@ -48,6 +43,35 @@ extension SweepFeature {
       await send(.searchFinished)
     }
     .cancellable(id: CancelID.search, cancelInFlight: true)
+  }
+
+  /// What a rule knows, or a project may own, is taken as a whole.
+  private static func visit(
+    _ path: Path, in root: URL, _ rules: RulesClient, _ buildFolders: BuildFolderClient
+  ) -> FolderVisit {
+    let folder = url(of: path, in: root)
+    let verdict = rules.verdict(folder)
+    if verdict.status == .protected { return .skip }
+    if verdict.ruleID != nil || path.last == "node_modules" { return .take }
+    return buildFolders.recognize(folder) != nil ? .take : .descend
+  }
+
+  /// The item with the verdict of the project it belongs to, or `nil` when it
+  /// turns out to belong to none.
+  private static func judged(
+    _ item: Item, _ nodeProjects: NodeProjectClient, _ buildFolders: BuildFolderClient, now: Date
+  ) async -> Item? {
+    var item = item
+    if item.path.last == "node_modules", let project = await nodeProjects.inspect(item.url) {
+      item.project = project
+      item.verdict = project.verdict(now: now)
+    } else if let build = await buildFolders.inspect(item.url) {
+      item.buildProject = build
+      item.verdict = build.verdict(now: now)
+    } else {
+      return nil
+    }
+    return item
   }
 
   func loadFreeSpace(_ root: URL) -> Effect<Action> {
@@ -92,7 +116,7 @@ extension SweepFeature {
     }
     let subtitle =
       switch ruleID.split(separator: ".").first {
-      case "xcode": String(localized: .suggestionsGroupBuildOutput)
+      case "xcode", "swiftpm": String(localized: .suggestionsGroupBuildOutput)
       case "simulators": String(localized: .suggestionsGroupDevicesAndCaches)
       case "runner": String(localized: .suggestionsGroupJobFiles)
       case "gradle": String(localized: .suggestionsGroupDependencies)

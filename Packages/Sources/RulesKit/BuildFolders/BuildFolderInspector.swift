@@ -1,0 +1,161 @@
+import Foundation
+
+/// Recognizes build folders by what they hold, never by their name, and reads
+/// the project around them. It only reads.
+///
+/// Removing a folder takes everything in it, so a folder that holds anything
+/// the build tool doesn't write is not recognized. That covers a build pointed
+/// at a project's own folder, and builds with exported apps or results beside them.
+struct BuildFolderInspector: Sendable {
+  let git: Git?
+  /// Projects don't live here, and what tools keep here is for the rules.
+  var library = HomeFolder.real.appending(path: "Library", directoryHint: .isDirectory)
+
+  /// What Xcode writes at the top of a derived data folder.
+  private static let xcodeEntries: Set<String> = [
+    "info.plist", "Build", "ModuleCache.noindex", "CompilationCache.noindex", "Index.noindex", "Logs",
+    "SourcePackages", "SDKExplicitPrecompiledModules", "SDKStatCaches.noindex", "SwiftExplicitPrecompiledModules",
+    "SymbolCache.noindex", ".DS_Store",
+  ]
+
+  /// What Swift Package Manager and SourceKit-LSP write at the top of `.build`,
+  /// besides one folder per target platform.
+  private static let swiftPMEntries: Set<String> = [
+    "workspace-state.json", "artifacts", "checkouts", "repositories", "registry", "plugins", "prebuilts", "out",
+    "apple", "index", "index-build", "debug", "release", "build.db", "manifest.db", "manifest.pif",
+    "description.json", "debug.yaml", "release.yaml", "plugin-tools.yaml", "plugin-tools-description.json",
+    "CACHEDIR.TAG", ".lock", ".buildSystem_debug", ".buildSystem_release", ".DS_Store",
+  ]
+
+  /// A target triple, such as `arm64-apple-macosx`.
+  private static let platform = #"^(arm64|arm64e|x86_64|aarch64)(_32)?-(apple|unknown)-[a-z0-9.-]+$"#
+
+  /// Quick enough to ask of every folder of a scan.
+  func recognize(_ folder: URL) -> BuildProject.Tool? {
+    // Most folders end here, at the price of two lookups.
+    if type(of: folder.appending(path: "ModuleCache.noindex")) == .typeDirectory {
+      return isXcode(folder) ? .xcode : nil
+    }
+    if type(of: folder.appending(path: "workspace-state.json")) == .typeRegular {
+      return isSwiftPM(folder) ? .swiftPM : nil
+    }
+    return nil
+  }
+
+  /// `nil` unless the folder is the build output of the project it is in.
+  func inspect(_ folder: URL) -> BuildProject? {
+    guard let tool = recognize(folder), let folder = resolved(folder), !isInLibrary(folder) else { return nil }
+    let parent = folder.deletingLastPathComponent()
+    let state = ProjectState(git: git)
+    let repository = state.repository(of: parent)
+    guard let top = resolved(repository?.top ?? parent) else { return nil }
+
+    // What git must know for the repository to be this project's.
+    let evidence: (folder: URL, tracked: String)
+    switch tool {
+    case .xcode:
+      // It must be this project that built it: work in another says nothing here.
+      guard let workspace = workspace(of: folder).flatMap(resolved), isInside(workspace, top) else { return nil }
+      evidence = (workspace.deletingLastPathComponent(), ".")
+    case .swiftPM:
+      evidence = (parent, "Package.swift")
+    }
+
+    // Committed files are not build output: building again may not bring them back.
+    if repository != nil {
+      let tracked = try? git?.output(
+        ["--literal-pathspecs", "ls-files", "--", folder.lastPathComponent], in: parent
+      )
+      guard tracked?.isEmpty == true else { return nil }
+    }
+
+    let changes = state.changes(in: evidence.folder, repository: repository, tracked: evidence.tracked)
+    let sources = state.newestSource(in: top) {
+      $0.lastPathComponent == "node_modules" || recognize($0) != nil
+    }
+    let others = (repository?.activityFiles ?? []).compactMap(state.modified) + [lastBuild(of: folder, tool: tool)]
+    let lastActive = sources.map { sources in (others.compactMap { $0 } + [sources]).max() ?? sources }
+
+    let names = folder.pathComponents.dropFirst(top.pathComponents.count)
+    let name = ([top.lastPathComponent] + names).joined(separator: "/")
+    return BuildProject(tool: tool, name: name, lastActive: lastActive, changes: changes)
+  }
+
+  // MARK: Contents
+
+  private func isXcode(_ folder: URL) -> Bool {
+    type(of: folder) == .typeDirectory
+      && type(of: folder.appending(path: "Build")) == .typeDirectory
+      && type(of: folder.appending(path: "info.plist")) == .typeRegular
+      && workspace(of: folder) != nil
+      && holdsOnly(folder) { name in
+        // Xcode's own index of test runs. Results kept there by hand are not its.
+        name == "TestResults"
+          ? holdsOnly(folder.appending(path: name)) { ["metadata.db", ".DS_Store"].contains($0) }
+          : Self.xcodeEntries.contains(name)
+      }
+  }
+
+  private func isSwiftPM(_ folder: URL) -> Bool {
+    guard type(of: folder) == .typeDirectory,
+      type(of: folder.deletingLastPathComponent().appending(path: "Package.swift")) == .typeRegular,
+      let data = try? Data(contentsOf: folder.appending(path: "workspace-state.json")),
+      let state = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+      state["object"] is [String: Any], state["version"] is Int
+    else { return false }
+    return holdsOnly(folder) {
+      Self.swiftPMEntries.contains($0) || $0.range(of: Self.platform, options: .regularExpression) != nil
+    }
+  }
+
+  /// A folder that can't be listed holds who knows what.
+  private func holdsOnly(_ folder: URL, _ isKnown: (String) -> Bool) -> Bool {
+    let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path(percentEncoded: false))
+    return names?.allSatisfy(isKnown) == true
+  }
+
+  /// The workspace, project or package Xcode says it built here.
+  private func workspace(of folder: URL) -> URL? {
+    guard let path = info(of: folder)?["WorkspacePath"] as? String, path.hasPrefix("/") else { return nil }
+    return URL(filePath: path)
+  }
+
+  private func info(of folder: URL) -> [String: Any]? {
+    guard let data = try? Data(contentsOf: folder.appending(path: "info.plist")) else { return nil }
+    return try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any]
+  }
+
+  /// A recent build means the project is in use, even with no source changed.
+  private func lastBuild(of folder: URL, tool: BuildProject.Tool) -> Date? {
+    let state = ProjectState(git: git)
+    let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path(percentEncoded: false))) ?? []
+    var dates = names.filter { $0 != ".DS_Store" }.compactMap { state.modified(folder.appending(path: $0)) }
+    if tool == .xcode, let accessed = info(of: folder)?["LastAccessedDate"] as? Date { dates.append(accessed) }
+    return dates.max()
+  }
+
+  // MARK: Paths
+
+  /// The type of what is at the path itself: a link is a link.
+  private func type(of url: URL) -> FileAttributeType? {
+    var path = url.path(percentEncoded: false)
+    while path.count > 1, path.hasSuffix("/") { path.removeLast() }
+    return (try? FileManager.default.attributesOfItem(atPath: path))?[.type] as? FileAttributeType
+  }
+
+  /// The path with every link followed. `nil` if it isn't there.
+  private func resolved(_ url: URL) -> URL? {
+    guard let real = realpath(url.path(percentEncoded: false), nil) else { return nil }
+    defer { free(real) }
+    return URL(filePath: String(cString: real))
+  }
+
+  private func isInside(_ url: URL, _ folder: URL) -> Bool {
+    url.pathComponents.count > folder.pathComponents.count && url.pathComponents.starts(with: folder.pathComponents)
+  }
+
+  private func isInLibrary(_ folder: URL) -> Bool {
+    guard let library = resolved(library) else { return false }
+    return isInside(folder, library)
+  }
+}
