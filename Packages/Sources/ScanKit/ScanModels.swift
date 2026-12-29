@@ -110,6 +110,8 @@ public struct UnreadableFolder: Equatable, Sendable {
 
   public let url: URL
   public let reason: Reason
+  /// Which of the scan's folders this is.
+  let folderID: FolderNode.ID
 }
 
 public struct ScanProgress: Equatable, Sendable {
