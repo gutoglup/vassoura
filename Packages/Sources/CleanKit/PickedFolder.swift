@@ -192,6 +192,7 @@ extension Cleaner {
     contents.snapshot.add(root, info)
 
     var isUnreadable = false
+    var freed = FreedBytes()
     let files = FileManager.default.enumerator(
       at: folder, includingPropertiesForKeys: nil,
       errorHandler: { _, _ in
@@ -207,11 +208,12 @@ extension Cleaner {
       if info.st_mode & S_IFMT == S_IFDIR {
         if let ruleID = try ruleOfInnerFolder(url, disk: disk) { contents.ruleIDs.insert(ruleID) }
       } else if info.st_mode & S_IFMT == S_IFREG {
-        contents.sizeInBytes += Int64(info.st_blocks) * 512
+        freed.add(info, bytes: Int64(info.st_blocks) * 512)
       }
     }
     // What can't be read could be anything.
     guard files != nil, !isUnreadable else { throw .unreadable }
+    contents.sizeInBytes = freed.total
     try check(contents, of: folder, found)
     return contents
   }
