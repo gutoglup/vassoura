@@ -15001,6 +15001,48 @@
         }
       }
     },
+    "sweep.cleaning.stop.commandDetail" : {
+      "comment" : "Shown under the Stop button while a command line tool is cleaning.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen beendet den Befehl sofort. Der Ordner ist dann möglicherweise nur teilweise bereinigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop ends the command right away. The folder may be left partly cleaned."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detener finaliza el comando de inmediato. La carpeta puede quedar limpia solo en parte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter met fin à la commande immédiatement. Le dossier peut n’être nettoyé qu’en partie."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止するとコマンドはすぐに終了します。フォルダは一部しかクリーンアップされないことがあります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar encerra o comando na hora. A pasta pode ficar limpa só em parte."
+          }
+        }
+      }
+    },
     "sweep.cleaning.stop.detail" : {
       "comment" : "About what Stop does.",
       "extractionState" : "manual",
