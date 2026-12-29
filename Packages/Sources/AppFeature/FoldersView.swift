@@ -112,6 +112,9 @@ struct FoldersView: View {
           )
             .tag(row.path)
             .rowReveal(row.motion, animation: motion)
+            // Outside `rowReveal`: it reads the row's height, which drops a
+            // row background set inside it.
+            .softSelection(folders.selection == row.path)
         }
       }
       // Rows are only as tall as what they show, so one can shrink to nothing.
@@ -303,7 +306,6 @@ private struct TreeRow: View {
       }
     }
     .treeIndent(row.depth)
-    .softSelection(isSelected)
   }
 
   /// Its size isn't known: say why instead of showing zero.
