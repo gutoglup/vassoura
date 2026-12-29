@@ -1,6 +1,7 @@
 import CleanKit
 import Dependencies
 import Foundation
+import LogKit
 import RulesKit
 
 /// The `vassoura` command. Input and output are passed in, so it can be tested.
@@ -108,6 +109,7 @@ public struct Command: Sendable {
       for item in report.largest { write(Self.line(item)) }
       return 0
     } catch {
+      ModuleLog.command.failure("The scan failed", error)
       write("The folder couldn't be scanned.")
       return 1
     }
@@ -144,7 +146,12 @@ public struct Command: Sendable {
     var items: [CleanItem] = []
     for folder in folders {
       let verdict = rules.verdict(folder)
-      let bytes = (try? await Inspector.scan(folder))?.totalBytes
+      var bytes: Int64?
+      do {
+        bytes = try await Inspector.scan(folder).totalBytes
+      } catch {
+        ModuleLog.command.failure("The size of an item couldn't be read", error)
+      }
       write(Self.line(FolderReport(folder, bytes: bytes, verdict: verdict)))
       write("    \(verdict.explanation)")
       if verdict.status == .protected {

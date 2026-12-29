@@ -1,6 +1,7 @@
 import Dependencies
 import DependenciesMacros
 import Foundation
+import LogKit
 import SecretsKit
 
 /// The file count and most common extensions of a folder. Names only.
@@ -58,8 +59,13 @@ extension AIClient: DependencyKey {
   ) -> Self {
     var client = keys()
     client.settings = {
-      defaults().data(forKey: "aiSettings").flatMap { try? JSONDecoder().decode(AISettings.self, from: $0) }
-        ?? AISettings()
+      guard let data = defaults().data(forKey: "aiSettings") else { return AISettings() }
+      do {
+        return try JSONDecoder().decode(AISettings.self, from: data)
+      } catch {
+        ModuleLog.classifier.failure("The AI settings couldn't be read", error)
+        return AISettings()
+      }
     }
     client.saveSettings = { defaults().set(try? JSONEncoder().encode($0), forKey: "aiSettings") }
     client.isAppleAvailable = { AppleProvider.availability == .available }

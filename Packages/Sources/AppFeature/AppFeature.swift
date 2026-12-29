@@ -2,6 +2,7 @@ import ComposableArchitecture
 import DiskAccessKit
 import FolderAccessKit
 import Foundation
+import LogKit
 import ScanKit
 
 /// The root of the app: one window with Folders, Sweep and History, and the
@@ -184,7 +185,12 @@ public struct AppFeature: Sendable {
         return .run { [diskAccess, scanIndex] send in
           await send(.diskAccessChecked(diskAccess.status()))
           // An index that can't be read is the same as no index: scan again.
-          await send(.indexLoaded((try? await scanIndex.load()) ?? nil))
+          do {
+            await send(.indexLoaded(try await scanIndex.load()))
+          } catch {
+            ModuleLog.app.failure("The stored scan couldn't be loaded", error)
+            await send(.indexLoaded(nil))
+          }
         }
 
       case .becameActive:
@@ -317,7 +323,11 @@ public struct AppFeature: Sendable {
     guard let scan = state.sweep.scan, scan.updatedAt == scan.finishedAt else { return .none }
     let bytes = state.sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes }
     return .run { [scanHistory] _ in
-      try? await scanHistory.setSweepable(bytes, scan.finishedAt)
+      do {
+        try await scanHistory.setSweepable(bytes, scan.finishedAt)
+      } catch {
+        ModuleLog.app.failure("The sweepable total couldn't be saved", error)
+      }
     }
   }
 
@@ -339,11 +349,15 @@ public struct AppFeature: Sendable {
       try await readChanges(below: root, since: cursor, send)
     } catch: { error, send in
       guard !(error is CancellationError) else { return }
+      ModuleLog.app.failure("The stored scan couldn't be updated", error)
       await send(.fullScanNeeded)
     }
     .cancellable(id: CancelID.scan, cancelInFlight: true)
   }
+}
 
+/// Reading the disk from the start.
+extension AppFeature {
   /// What a full scan reads, or `nil` if the sandbox allows none of it.
   private func scanRequest(_ state: State) -> ScanRequest? {
     // With Full Disk Access nothing is asked, so everything is measured.
@@ -387,11 +401,16 @@ public struct AppFeature: Sendable {
           let finishedAt = date.now
           try await scanIndex.save(result, finishedAt, cursor)
           // A history that can't be written doesn't fail the scan.
-          try? await scanHistory.record(result, finishedAt)
+          do {
+            try await scanHistory.record(result, finishedAt)
+          } catch {
+            ModuleLog.app.failure("The scan couldn't be added to the history", error)
+          }
           await send(.scanSaved(try await scanIndex.load()))
         }
       }
-    } catch: { _, send in
+    } catch: { error, send in
+      ModuleLog.app.failure("The scan failed", error)
       await send(.scanFailed)
     }
     .cancellable(id: CancelID.scan, cancelInFlight: true)

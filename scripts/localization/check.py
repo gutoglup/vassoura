@@ -147,6 +147,10 @@ def runtime_keys(repository):
     return keys
 
 
+# What goes before the text of a log message, which never reaches the screen.
+LOGGED = re.compile(r'ModuleLog\.\w+\.(?:failure|readFailure)\(\s*"$')
+
+
 def hidden(places, repository):
     for module in INTERFACE:
         for file in find(repository / module, "**/*.swift"):
@@ -154,6 +158,9 @@ def hidden(places, repository):
             previews = preview_lines(source)
             for line, column, text in literals(source):
                 if line in previews or (line, column) in places.get(file.resolve(), set()):
+                    continue
+                before = source.split("\n")[line - 1].encode()[: column].decode(errors="ignore")
+                if LOGGED.search(before):
                     continue
                 if text not in EXCEPTIONS and looks_like_words(text):
                     yield f"{file.relative_to(repository)}:{line}", text.replace("\x01", "\\(…)")

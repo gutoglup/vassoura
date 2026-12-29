@@ -4657,6 +4657,48 @@
         }
       }
     },
+    "folders.row.childrenFailed" : {
+      "comment" : "Folder tree: shown under an open folder whose contents could not be loaded, next to a Try Again button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Inhalt dieses Ordners konnte nicht geladen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t load this folder’s contents."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar el contenido de esta carpeta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger le contenu de ce dossier."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダの内容を読み込めませんでした。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível carregar o conteúdo desta pasta."
+          }
+        }
+      }
+    },
     "folders.row.collapse" : {
       "comment" : "Accessibility label of the button that closes a folder. The argument is the folder's name.",
       "extractionState" : "manual",

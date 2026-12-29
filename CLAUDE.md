@@ -20,6 +20,7 @@ Features depend on kits; kits never depend on features or SwiftUI.
 | `AutomationKit`, `AlertKit`, `RunnerKit` | Scheduled cleanup, notifications, CI runner |
 | `CommandKit`, `VassouraCLI` | Command line and MCP server |
 | `BlockingKit` | Executor for work that blocks its thread |
+| `LogKit` | Logging by module; never keys, names or paths |
 
 ## Keep the context small
 

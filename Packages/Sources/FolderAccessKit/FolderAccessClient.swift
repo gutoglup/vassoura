@@ -2,6 +2,7 @@ import AppKit
 import Dependencies
 import DependenciesMacros
 import Foundation
+import LogKit
 
 public enum ChooseResult: Equatable, Sendable {
   case granted
@@ -61,7 +62,13 @@ struct FolderAccessStore: Sendable {
   private func leads(_ saved: Data, to folder: URL, key: String) -> Bool {
     guard let found = resolve(saved), Self.path(found.url) == Self.path(folder) else { return false }
     // If it can't be written again, the old one is kept and tried next time.
-    if found.isStale, let renewed = try? bookmark(found.url) { save(renewed, key) }
+    if found.isStale {
+      do {
+        save(try bookmark(found.url), key)
+      } catch {
+        ModuleLog.folderAccess.failure("Saved access to a folder couldn't be renewed", error)
+      }
+    }
     return true
   }
 
@@ -107,8 +114,13 @@ extension FolderAccessStore {
       },
       resolve: { data in
         var isStale = false
-        let url = try? URL(resolvingBookmarkData: data, options: .withSecurityScope, bookmarkDataIsStale: &isStale)
-        return url.map { ($0, isStale) }
+        do {
+          let url = try URL(resolvingBookmarkData: data, options: .withSecurityScope, bookmarkDataIsStale: &isStale)
+          return (url, isStale)
+        } catch {
+          ModuleLog.folderAccess.failure("Saved access to a folder couldn't be opened", error)
+          return nil
+        }
       },
       exists: { FileManager.default.fileExists(atPath: $0.path(percentEncoded: false)) },
       pick: { folder in

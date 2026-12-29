@@ -1,6 +1,7 @@
 import Dependencies
 import DependenciesMacros
 import Foundation
+import LogKit
 import ServiceManagement
 
 /// What the app and the launch agent both read.
@@ -23,7 +24,12 @@ struct AutomationStore: Sendable {
   static func file(_ file: URL) -> Self {
     Self(
       load: {
-        (try? JSONDecoder().decode(AutomationSettings.self, from: Data(contentsOf: file))) ?? AutomationSettings()
+        do {
+          return try JSONDecoder().decode(AutomationSettings.self, from: Data(contentsOf: file))
+        } catch {
+          ModuleLog.automation.readFailure("The automation settings couldn't be read", error)
+          return AutomationSettings()
+        }
       },
       save: { settings in
         try FileManager.default.createDirectory(

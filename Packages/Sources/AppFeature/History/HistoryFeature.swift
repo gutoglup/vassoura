@@ -1,6 +1,7 @@
 import CleanKit
 import ComposableArchitecture
 import Foundation
+import LogKit
 import RulesKit
 import ScanKit
 
@@ -140,8 +141,18 @@ public struct HistoryFeature {
       var failed = false
       var records: [CleanRecord] = []
       var scans: [ScanSnapshot] = []
-      do { records = try await cleaner.history() } catch { failed = true }
-      do { scans = try await scanHistory.snapshots() } catch { failed = true }
+      do {
+        records = try await cleaner.history()
+      } catch {
+        ModuleLog.app.failure("The cleanup history couldn't be read", error)
+        failed = true
+      }
+      do {
+        scans = try await scanHistory.snapshots()
+      } catch {
+        ModuleLog.app.failure("The scan history couldn't be read", error)
+        failed = true
+      }
       let home = homeFolder()
       let items = records.map { record in
         CleanedItem(
@@ -161,7 +172,8 @@ public struct HistoryFeature {
     else { return .none }
     return .run { [scanHistory, rules] send in
       await send(.changesLoaded(id, try await Self.comparison(previous, scan, scanHistory, rules)))
-    } catch: { _, _ in
+    } catch: { error, _ in
+      ModuleLog.app.failure("The changes of a scan couldn't be read", error)
     }
   }
 
@@ -190,7 +202,8 @@ public struct HistoryFeature {
   private func compare(_ from: ScanSnapshot, _ to: ScanSnapshot) -> Effect<Action> {
     .run { [scanHistory, rules] send in
       await send(.compared(from.id, to.id, try await Self.comparison(from, to, scanHistory, rules)))
-    } catch: { _, send in
+    } catch: { error, send in
+      ModuleLog.app.failure("Two scans couldn't be compared", error)
       await send(.compared(from.id, to.id, ScanComparison(grew: [], shrank: [])))
     }
     .cancellable(id: CancelID.compare, cancelInFlight: true)
@@ -221,7 +234,8 @@ public struct HistoryFeature {
       return .run { [scanHistory, rules] send in
         let result = try await Self.comparison(from, to, scanHistory, rules)
         await send(.exportCompared(ReportComparison(root: to.root, comparison: result)))
-      } catch: { _, _ in
+      } catch: { error, _ in
+        ModuleLog.app.failure("The report's comparison couldn't be read", error)
       }
 
     case let .exportCompared(compared):

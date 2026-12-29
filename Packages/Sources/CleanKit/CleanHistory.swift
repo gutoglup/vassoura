@@ -1,4 +1,5 @@
 import Foundation
+import LogKit
 
 /// One line of the history.
 public struct CleanRecord: Codable, Equatable, Sendable {
@@ -56,9 +57,11 @@ struct CleanHistory: Sendable {
   func records() throws -> [CleanRecord] {
     guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return [] }
     let decoder = JSONDecoder()
-    return try Data(contentsOf: file)
-      .split(separator: UInt8(ascii: "\n"))
-      .compactMap { try? decoder.decode(CleanRecord.self, from: $0) }
-      .reversed()
+    let lines = try Data(contentsOf: file).split(separator: UInt8(ascii: "\n"))
+    let records = lines.compactMap { try? decoder.decode(CleanRecord.self, from: $0) }
+    if records.count < lines.count {
+      ModuleLog.cleanup.failure("Damaged lines of the cleanup history were skipped")
+    }
+    return records.reversed()
   }
 }

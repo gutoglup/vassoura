@@ -1,4 +1,5 @@
 import Foundation
+import LogKit
 import RulesKit
 
 /// Removes reviewed items, one at a time. Every check is made again here,
@@ -27,6 +28,7 @@ struct Cleaner: Sendable {
     do {
       try history.prepare()
     } catch {
+      ModuleLog.cleanup.failure("The history can't be written, so nothing was cleaned", error)
       outcome.refusal = .historyUnavailable
       return outcome
     }
@@ -112,6 +114,7 @@ struct Cleaner: Sendable {
         outcome.freedBytes = size
       }
     } catch {
+      ModuleLog.cleanup.failure("An item couldn't be removed", error)
       throw .failed(error.localizedDescription)
     }
   }
@@ -124,12 +127,15 @@ struct Cleaner: Sendable {
       case (nil, .officialCommand): .officialCommand
       case (nil, .deletePermanently): .deletedPermanently
       }
-    try? history.append(
-      CleanRecord(
-        date: now(), path: outcome.item.folder.path(percentEncoded: false), result: result,
-        freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes, note: outcome.refusal?.message
-      )
+    let line = CleanRecord(
+      date: now(), path: outcome.item.folder.path(percentEncoded: false), result: result,
+      freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes, note: outcome.refusal?.message
     )
+    do {
+      try history.append(line)
+    } catch {
+      ModuleLog.cleanup.failure("A cleanup couldn't be added to the history", error)
+    }
   }
 
   func isProjectPackages(_ folder: URL, _ verdict: FolderVerdict) -> Bool {

@@ -1,4 +1,5 @@
 import Foundation
+import LogKit
 import RulesKit
 
 /// A folder picked by hand, as CleanKit saw it when it asked the person to
@@ -103,6 +104,7 @@ extension Cleaner {
     do {
       try history.prepare()
     } catch {
+      ModuleLog.cleanup.failure("The history can't be written, so nothing was moved", error)
       outcome.refusal = .historyUnavailable
       return outcome
     }
@@ -131,6 +133,7 @@ extension Cleaner {
       try moveToTrash(review.folder)
     } catch {
       // It stays where it is: there is no other way to remove it.
+      ModuleLog.cleanup.failure("A folder couldn't be moved to the Trash", error)
       throw .failed(error.localizedDescription)
     }
     outcome.trashedBytes = contents.sizeInBytes

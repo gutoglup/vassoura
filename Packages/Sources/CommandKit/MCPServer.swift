@@ -1,4 +1,5 @@
 import Foundation
+import LogKit
 
 /// A Model Context Protocol server over standard input and output, one JSON
 /// message per line. It offers read-only tools: a model can look, and only a
@@ -56,6 +57,7 @@ struct MCPServer: Sendable {
       let limit = min(max(arguments["limit"] as? Int ?? 20, 1), 100)
       return Self.result(id, Command.json(try await Inspector.report(folder, limit: limit)))
     } catch {
+      ModuleLog.command.failure("The scan failed", error)
       return Self.result(id, "The folder couldn't be scanned.", isError: true)
     }
   }

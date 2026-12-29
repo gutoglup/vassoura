@@ -63,6 +63,16 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "LogKitTests"
+               BuildableName = "LogKitTests"
+               BlueprintName = "LogKitTests"
+               ReferencedContainer = "container:Packages">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "ScanKitTests"
                BuildableName = "ScanKitTests"
                BlueprintName = "ScanKitTests"

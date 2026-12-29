@@ -1,6 +1,7 @@
 import ClassifierKit
 import ComposableArchitecture
 import Foundation
+import LogKit
 import SecretsKit
 
 /// The AI tab of Settings. Every change is saved at once.
@@ -114,13 +115,13 @@ public struct AISettingsFeature {
           try await aiClient.test(settings)
           await send(.tested(.works))
           if settings.provider == .openAICompatible {
-            await send(.modelsLoaded((try? await aiClient.models(settings)) ?? []))
+            await send(.modelsLoaded(Self.models(settings, from: aiClient)))
           }
         } catch: { [aiClient] error, send in
           await send(.tested(.failed(AIClient.words(for: error))))
           // With a wrong name, the list is what helps.
           if error as? KeyTestFailure == .unknownModel {
-            await send(.modelsLoaded((try? await aiClient.models(settings)) ?? []))
+            await send(.modelsLoaded(Self.models(settings, from: aiClient)))
           }
         }
         .cancellable(id: CancelID.test, cancelInFlight: true)
@@ -153,9 +154,19 @@ public struct AISettingsFeature {
 
   private func loadModels(_ settings: AISettings) -> Effect<Action> {
     .run { [aiClient] send in
-      await send(.modelsLoaded((try? await aiClient.models(settings)) ?? []))
+      await send(.modelsLoaded(Self.models(settings, from: aiClient)))
     }
     .cancellable(id: CancelID.models, cancelInFlight: true)
+  }
+
+  /// An empty list when the provider can't be asked: the model can be typed.
+  private static func models(_ settings: AISettings, from aiClient: AIClient) async -> [String] {
+    do {
+      return try await aiClient.models(settings)
+    } catch {
+      ModuleLog.classifier.failure("The provider's models couldn't be listed", error)
+      return []
+    }
   }
 
   /// Keeps what was typed, if it is a key. False if the Keychain refused it.
@@ -164,6 +175,7 @@ public struct AISettingsFeature {
     do {
       try aiClient.saveKey(key, state.settings.provider)
     } catch {
+      ModuleLog.classifier.failure("The key couldn't be saved", error)
       state.test = .failed(AIClient.words(for: error))
       return false
     }

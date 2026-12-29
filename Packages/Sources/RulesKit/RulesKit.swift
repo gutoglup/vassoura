@@ -1,6 +1,7 @@
 import Dependencies
 import DependenciesMacros
 import Foundation
+import LogKit
 
 /// What the rules say about a folder.
 public struct FolderVerdict: Equatable, Sendable {
@@ -41,7 +42,12 @@ public struct FolderVerdict: Equatable, Sendable {
 /// Where the rules say the person's data lives.
 public enum UserData {
   public static func folders(home: URL) -> [URL] {
-    let rules = (try? RuleEngine.builtInRules()) ?? []
+    var rules: [Rule] = []
+    do {
+      rules = try RuleEngine.builtInRules()
+    } catch {
+      ModuleLog.rules.failure("The built-in rules couldn't be loaded", error)
+    }
     return rules.filter { $0.kind == .userData || $0.risk == .never }.flatMap(\.paths).compactMap { path in
       if path.hasPrefix("~/") { return home.appending(path: String(path.dropFirst(2))) }
       return path.hasPrefix("/") ? URL(filePath: path) : nil

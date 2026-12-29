@@ -1,4 +1,5 @@
 import Foundation
+import LogKit
 import SQLite3
 
 /// A folder as remembered from the last scan.
@@ -219,6 +220,7 @@ actor ScanIndex {
     do {
       try write(result, finishedAt: finishedAt, cursor: cursor)
     } catch let error as SQLiteError where error.isDamagedFile {
+      ModuleLog.scan.failure("The scan index is damaged and is rebuilt", error)
       try FileManager.default.removeItem(at: file)
       try write(result, finishedAt: finishedAt, cursor: cursor)
     }

@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import FolderAccessKit
 import Foundation
+import LogKit
 import RunnerKit
 
 /// The self-hosted runner of this Mac: what it takes up, whether it is in a
@@ -74,6 +75,7 @@ public struct RunnerFeature {
           try client.createHooks()
           state.problem = nil
         } catch {
+          ModuleLog.app.failure("The runner scripts couldn't be created", error)
           state.problem = .scriptsNotCreated
         }
         state.hooksAreCreated = client.hooksAreCreated()

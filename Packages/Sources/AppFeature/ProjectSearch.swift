@@ -1,6 +1,7 @@
 import CleanKit
 import ComposableArchitecture
 import Foundation
+import LogKit
 import RulesKit
 import ScanKit
 
@@ -57,6 +58,7 @@ private struct ProjectSearch: Sendable {
       try await search(send)
     } catch: { error, send in
       guard !(error is CancellationError) else { return }
+      ModuleLog.app.failure("The search for what can be swept failed", error)
       await send(.folders(.sweepableFound([])))
       await send(.folders(.projectsInspected))
       await send(.sweep(.found([])))

@@ -63,14 +63,16 @@ extension FoldersFeature {
         isExpandable: folder.childCount > 0,
         isExpanded: isExpanded,
         motion: motion(of: path, state),
-        isUnreadable: folder.isUnreadable
+        isUnreadable: folder.isUnreadable,
+        loadFailed: isExpanded && state.loadFailed.contains(path)
       )
       let passes = (matches?.shows(path, state) ?? true)
         && (!state.onlySweepable || row.verdict.status == .canSweep)
         && (!state.onlyOld || isOld(row.lastUsed, now: now))
       // The way to a match stays when closed by hand, to be opened again.
       let leadsToMatch = !state.isFiltering && matches?.ancestors.contains(path) == true
-      return passes || leadsToMatch || !inside.isEmpty ? [row] + inside : []
+      // A filter or a search must not hide a failure behind "no match".
+      return passes || leadsToMatch || !inside.isEmpty || row.loadFailed ? [row] + inside : []
     }
     // Each folder moves together with what is open inside it.
     return branches.sorted { isBefore($0.first, $1.first, state.order) }.flatMap { $0 }

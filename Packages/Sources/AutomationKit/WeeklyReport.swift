@@ -1,4 +1,5 @@
 import Foundation
+import LogKit
 
 /// What one scheduled cleanup did, kept for the weekly report.
 public struct AutomationRun: Codable, Equatable, Sendable {
@@ -74,7 +75,12 @@ struct RunLog: Sendable {
   }
 
   func load() -> [AutomationRun] {
-    (try? JSONDecoder().decode([AutomationRun].self, from: Data(contentsOf: file))) ?? []
+    do {
+      return try JSONDecoder().decode([AutomationRun].self, from: Data(contentsOf: file))
+    } catch {
+      ModuleLog.automation.readFailure("The list of scheduled runs couldn't be read", error)
+      return []
+    }
   }
 
   func append(_ run: AutomationRun) throws {

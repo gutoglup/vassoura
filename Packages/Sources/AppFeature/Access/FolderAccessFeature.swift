@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import FolderAccessKit
 import Foundation
+import LogKit
 
 /// The setup of the App Store edition: which folders the app may read, and why.
 @Reducer
@@ -63,7 +64,8 @@ public struct FolderAccessFeature {
         state.problem = nil
         return .run { [folderAccess] send in
           await send(.chose(try await folderAccess.choose(kind)))
-        } catch: { _, send in
+        } catch: { error, send in
+          ModuleLog.app.failure("Access to a folder couldn't be saved", error)
           await send(.chooseFailed)
         }
 

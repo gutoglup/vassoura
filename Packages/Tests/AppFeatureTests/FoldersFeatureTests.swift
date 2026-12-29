@@ -102,6 +102,43 @@ struct FoldersFeatureTests {
     #expect(store.state.rows.map(\.name) == ["Projects"])
   }
 
+  @Test(arguments: [false, true])
+  func aFolderThatCannotBeLoadedIsNotShownAsEmptyAndCanBeTriedAgain(filtered: Bool) async {
+    let child = folder("Caches", bytes: 5, daysAgo: 60)
+    let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
+    store.dependencies.scanIndex.children = { _ in throw CocoaError(.fileReadUnknown) }
+
+    await store.send(.scanChanged)
+    // The filter alone would hide the folder: the failure must still show.
+    if filtered { await store.send(.onlyOldToggled(true)) }
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenFailed) { $0.loadFailed = [["Projects"]] }
+    #expect(store.state.rows.map(\.path) == [["Projects"]])
+    #expect(store.state.rows.first?.loadFailed == true)
+
+    store.dependencies.scanIndex.children = { _ in [child] }
+    await store.send(.retryLoadTapped(["Projects"])) { $0.loadFailed = [] }
+    await store.receive(\.childrenLoaded)
+    #expect(store.state.rows.map(\.path) == [["Projects"], ["Projects", "Caches"]])
+    #expect(store.state.rows.first?.loadFailed == false)
+  }
+
+  @Test func aSearchByNameDoesNotHideAFolderThatCannotBeLoaded() async {
+    let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
+    store.dependencies.scanIndex.children = { _ in throw CocoaError(.fileReadUnknown) }
+    store.dependencies.scanIndex.find = { _ in [] }
+    store.dependencies.continuousClock = ImmediateClock()
+
+    await store.send(.scanChanged)
+    await store.send(.disclosureTapped(["Projects"]))
+    await store.receive(\.childrenFailed) { $0.loadFailed = [["Projects"]] }
+
+    await store.send(.queryChanged("nothing by this name")) { $0.query = "nothing by this name" }
+    await store.receive(\.nameSearched)
+    #expect(store.state.rows.map(\.path) == [["Projects"]])
+    #expect(store.state.rows.first?.loadFailed == true)
+  }
+
   @Test func openedAndClosedRowsTakeTimeToComeAndGo() async {
     let child = folder("app", bytes: 5, daysAgo: 1)
     let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
