@@ -255,8 +255,15 @@ private struct TreeRow: View {
             .rotationEffect(.degrees(row.isExpanded ? 90 : 0))
             .animation(motion, value: row.isExpanded)
             .frame(width: Spacing.large)
+            // The arrow alone is too small to hit: a near miss selects the row.
+            .padding(.horizontal, Spacing.small)
+            .padding(.vertical, Spacing.medium)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        // The larger target takes no more room.
+        .padding(.horizontal, -Spacing.small)
+        .padding(.vertical, -Spacing.medium)
         .accessibilityLabel(row.isExpanded ? .foldersRowCollapse(name: row.name) : .foldersRowExpand(name: row.name))
         .opacity(row.isExpandable ? 1 : 0)
         .accessibilityHidden(!row.isExpandable)

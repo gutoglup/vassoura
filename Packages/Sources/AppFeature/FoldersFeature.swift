@@ -178,13 +178,16 @@ public struct FoldersFeature {
         let wasClosing = state.closing.remove(path) != nil
         if !wasClosing, state.isOpen(path) {
           state.opening.remove(path)
+          // A selection that is about to be hidden moves to the folder.
+          let hidesSelection = state.selection.map { $0.count > path.count && $0.starts(with: path) } ?? false
+          let select: Effect<Action> = hidesSelection ? .send(.rowSelected(path)) : .none
           guard state.isAnimated else {
             close(path, &state)
-            return .none
+            return select
           }
           state.closing.insert(path)
           rebuild(&state)
-          return settle(path, opening: false)
+          return .merge(select, settle(path, opening: false))
         }
         state.expanded.insert(path)
         if state.isAnimated { state.opening.insert(path) }
