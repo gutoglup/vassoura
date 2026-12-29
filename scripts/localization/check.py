@@ -139,13 +139,6 @@ def runtime_keys(repository):
     for file in sorted((repository / "Packages/Sources/RulesKit/Resources").glob("rules-*.json")):
         for rule in json.loads(file.read_text())["rules"]:
             keys[rule["explanation"]] = str(file.relative_to(repository))
-    heuristics = repository / "Packages/Sources/RulesKit/OwnerHeuristics.swift"
-    if heuristics.is_file():
-        table = re.search(r"static let kinds = \[(.*?)\n  \]", heuristics.read_text(), re.S)
-        if not table:
-            sys.exit(f"The table of folder kinds moved: update {__file__}.")
-        for value in re.findall(r':\s*"([^"]*)"', table[1]):
-            keys[value] = str(heuristics.relative_to(repository))
     return keys
 
 

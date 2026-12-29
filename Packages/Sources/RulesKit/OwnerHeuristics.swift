@@ -17,8 +17,9 @@ struct OwnerHeuristics: Sendable {
     var hinted = verdict
     hinted.owner = Self.nearestOwner(names, appName: owner)
     if let kind = names.lazy.compactMap({ Self.kinds[$0.lowercased()] }).first {
-      let suggested = String(localized: String.LocalizationValue(kind), bundle: .module)
-      hinted.explanation = String(localized: .rulesPathHintExplanation(kind: suggested))
+      // Both lookups go through generated symbols: a key built at run time can
+      // answer in another language than the sentence around it.
+      hinted.explanation = String(localized: .rulesPathHintExplanation(kind: String(localized: kind)))
     }
     return hinted
   }
@@ -52,11 +53,11 @@ struct OwnerHeuristics: Sendable {
     "XCPGDevices": "Xcode",
   ]
 
-  private static let kinds = [
-    "caches": "rules.kind.cache", "cache": "rules.kind.cache",
-    "tmp": "rules.kind.temporaryFiles", "temp": "rules.kind.temporaryFiles",
-    "logs": "rules.kind.logs", "log": "rules.kind.logs",
-    "deriveddata": "rules.kind.xcodeBuildOutput",
+  private static let kinds: [String: LocalizedStringResource] = [
+    "caches": .rulesKindCache, "cache": .rulesKindCache,
+    "tmp": .rulesKindTemporaryFiles, "temp": .rulesKindTemporaryFiles,
+    "logs": .rulesKindLogs, "log": .rulesKindLogs,
+    "deriveddata": .rulesKindXcodeBuildOutput,
   ]
 
   /// `com.company.app`, also with what macOS and helpers add around it, as in
