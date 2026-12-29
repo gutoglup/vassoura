@@ -23,6 +23,10 @@ enum SQLiteValue {
 /// A thin wrapper over the system SQLite, just enough for the scan index.
 /// Closing on deinit also rolls back a transaction that was not committed.
 final class SQLiteDatabase {
+  /// How long to wait for another connection to let go of the file. The app and
+  /// the scheduled cleanup are two processes that may open it at once.
+  private static let busyTimeoutMilliseconds: Int32 = 10_000
+
   private var handle: OpaquePointer?
 
   init(path: String) throws {
@@ -31,6 +35,8 @@ final class SQLiteDatabase {
       sqlite3_close(handle)
       throw SQLiteError(code: code)
     }
+    // Without it, a locked file fails at once with SQLITE_BUSY.
+    sqlite3_busy_timeout(handle, Self.busyTimeoutMilliseconds)
   }
 
   deinit {

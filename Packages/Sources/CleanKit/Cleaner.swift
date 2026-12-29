@@ -152,15 +152,18 @@ struct Cleaner: Sendable {
     return unreadable
   }
 
-  /// Allocated bytes of the files below the folder. Links are not followed.
+  /// What removing the folder frees: the allocated bytes of the files below it
+  /// that keep no name outside. Symbolic links are not followed.
   private static func size(of folder: URL) -> Int64 {
     let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .isRegularFileKey]
     let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: Array(keys))
-    var total: Int64 = 0
+    var freed = FreedBytes()
     while let url = files?.nextObject() as? URL {
       let values = try? url.resourceValues(forKeys: keys)
-      if values?.isRegularFile == true { total += Int64(values?.totalFileAllocatedSize ?? 0) }
+      var info = stat()
+      guard values?.isRegularFile == true, lstat(url.path(percentEncoded: false), &info) == 0 else { continue }
+      freed.add(info, bytes: Int64(values?.totalFileAllocatedSize ?? 0))
     }
-    return total
+    return freed.total
   }
 }

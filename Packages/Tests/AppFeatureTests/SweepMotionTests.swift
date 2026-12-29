@@ -31,6 +31,13 @@ struct SweepMotionTests {
     #expect(!run(freed: 10, refusal: .protected).celebrates)
   }
 
+  @Test(arguments: [(-1.0, "0:00"), (0, "0:00"), (65, "1:05"), (4_500, "75:00")])
+  func showsForHowLongTheCurrentItemHasBeenAtWork(seconds: Double, shown: String) {
+    var run = SweepFeature.Run(batch: [planned(.deletePermanently)])
+    run.currentStarted = Date(timeIntervalSince1970: 1_000)
+    #expect(run.elapsed(at: run.currentStarted + seconds) == shown)
+  }
+
   @Test func holdsStillWhileSomethingIsDeletedForGood() {
     #expect(SweepFeature.Run(batch: [planned(.trash), planned(.officialCommand)]).showsMotion)
     #expect(!SweepFeature.Run(batch: [planned(.trash), planned(.deletePermanently)]).showsMotion)

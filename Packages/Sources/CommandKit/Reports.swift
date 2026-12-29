@@ -86,6 +86,6 @@ enum Inspector {
   static func explain(_ folder: URL) async -> FolderReport {
     @Dependency(\.rules) var rules
     @Dependency(\.cleaner) var cleaner
-    return FolderReport(folder, verdict: rules.verdict(folder), blockedBy: await cleaner.blockingApp(folder))
+    return FolderReport(folder, verdict: rules.verdict(folder), blockedBy: cleaner.appCheck()(folder))
   }
 }
