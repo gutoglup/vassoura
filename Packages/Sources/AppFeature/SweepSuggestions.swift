@@ -28,13 +28,19 @@ extension SweepFeature {
           commandOnly.append(item)
         }
       }
+      // One check for the whole list. Each answer goes before its items, so none
+      // is offered as free while the check is still to come.
+      let blockingApp = cleaner.appCheck()
+      await send(Self.checked(known, with: blockingApp))
       await send(.found(known))
       await send(.commandOnlyFound(commandOnly))
       for item in packages.sorted(by: Self.larger) {
         try Task.checkCancellation()
         guard let judged = await Self.judged(item, nodeProjects, buildFolders, now: date.now) else { continue }
         // A project that was active or has uncommitted changes is never suggested.
-        if judged.verdict.status == .canSweep { await send(.projectFound(judged)) }
+        guard judged.verdict.status == .canSweep else { continue }
+        await send(Self.checked([judged], with: blockingApp))
+        await send(.projectFound(judged))
       }
       await send(.searchFinished)
     } catch: { error, send in
@@ -81,12 +87,16 @@ extension SweepFeature {
   func checkBlocked(_ items: [Item]) -> Effect<Action> {
     guard !items.isEmpty else { return .none }
     return .run { [cleaner] send in
-      var blocked: [Path: String] = [:]
-      for item in items {
-        blocked[item.path] = await cleaner.blockingApp(item.url)
-      }
-      await send(.blockedChecked(checked: items.map(\.path), blocked: blocked))
+      await send(Self.checked(items, with: cleaner.appCheck()))
     }
+  }
+
+  private static func checked(_ items: [Item], with blockingApp: (URL) -> String?) -> Action {
+    var blocked: [Path: String] = [:]
+    for item in items {
+      blocked[item.path] = blockingApp(item.url)
+    }
+    return .blockedChecked(checked: items.map(\.path), blocked: blocked)
   }
 
   private static func url(of path: Path, in root: URL) -> URL {

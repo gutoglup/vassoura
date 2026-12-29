@@ -16,6 +16,13 @@ package struct ProcessList: Sendable {
   package var entries: @Sendable () -> [Entry]?
   var userID: uid_t = getuid()
 
+  /// The processes as they are now, listed once, to ask about many folders.
+  /// Never for the check made right before removing something.
+  package func snapshot() -> Self {
+    let taken = entries()
+    return Self(entries: { taken }, userID: userID)
+  }
+
   /// Whether a process matches the pattern, by name or command line, as
   /// `pgrep -f` does. Any doubt counts as running.
   package func isRunning(_ pattern: String) -> Bool {
