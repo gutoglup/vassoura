@@ -15,6 +15,10 @@ struct Cleaner: Sendable {
   var delete: @Sendable (URL) throws -> Void
   var now: @Sendable () -> Date
   var isRoot: @Sendable () -> Bool
+  /// The folders the sandboxed edition was given. `nil` outside the sandbox.
+  var granted: @Sendable () -> [URL]? = { nil }
+  /// The disk a folder is on, or `nil` when it can't be told.
+  var device: @Sendable (URL) -> UInt64? = { FolderSnapshot.device(of: $0) }
 
   func clean(_ item: CleanItem) async -> CleanOutcome {
     var outcome = CleanOutcome(item: item)
@@ -48,7 +52,7 @@ struct Cleaner: Sendable {
   }
 
   /// The folder must still deserve what it was offered as.
-  private func confirm(_ item: CleanItem, _ found: FolderVerdict) async throws(CleanRefusal) {
+  func confirm(_ item: CleanItem, _ found: FolderVerdict) async throws(CleanRefusal) {
     guard item.offeredAs == .canSweep, found.status != .canSweep else { return }
     // Project packages and build folders are offered by looking at the project,
     // so look again.
@@ -110,7 +114,7 @@ struct Cleaner: Sendable {
     }
   }
 
-  private func record(_ outcome: CleanOutcome) {
+  func record(_ outcome: CleanOutcome) {
     let result: CleanRecord.Result =
       switch (outcome.refusal, outcome.item.method) {
       case (.some, _): .notCleaned
@@ -126,7 +130,7 @@ struct Cleaner: Sendable {
     )
   }
 
-  private func isProjectPackages(_ folder: URL, _ verdict: FolderVerdict) -> Bool {
+  func isProjectPackages(_ folder: URL, _ verdict: FolderVerdict) -> Bool {
     folder.lastPathComponent == "node_modules" && verdict.ruleID == nil
   }
 

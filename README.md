@@ -75,6 +75,9 @@ export), **low space alerts** and an optional **scheduled cleanup**.
   output, package downloads and runner logs.
 - **Your files are off limits.** Documents, photos, mail, keychains and iCloud
   are *Protected* and never offered.
+- **Any other folder, if you say so.** In the folder list you can move a folder
+  to the Trash after confirming it, never delete it for good. Protected folders,
+  your data, git repositories and folders in use are refused.
 - **Simulate first.** See how much you'd get back without removing anything.
 - **You pick how.** Move to Trash, run the tool's own cleanup command, or delete
   permanently with a clear warning.

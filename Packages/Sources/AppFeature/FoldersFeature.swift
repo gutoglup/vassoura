@@ -1,3 +1,4 @@
+import CleanKit
 import ComposableArchitecture
 import DesignSystem
 import Foundation
@@ -64,6 +65,12 @@ public struct FoldersFeature {
     public var rows: [Row] = []
     /// The AI guess about the selected folder.
     public var guess = GuessFeature.State()
+    public var removal: Removal?
+    public var confirmation: Confirmation?
+    /// The folder being moved to the Trash.
+    public var trashing: Path?
+    /// Why a confirmed folder was left where it was.
+    public var trashFailure: CleanRefusal?
 
     public init(scan: IndexedScan? = nil) {
       self.scan = scan
@@ -109,6 +116,21 @@ public struct FoldersFeature {
     case measureLibrariesTapped
     case copyCommandTapped(String)
     case guess(GuessFeature.Action)
+    case removalChecked(Path, CleanRefusal?)
+    case checkAgainTapped
+    case trashTapped
+    case trashReviewed(Path, Result<FolderReview, CleanRefusal>)
+    case trashCancelled
+    case trashConfirmed
+    case trashFinished(Path, CleanOutcome)
+    case trashFailureDismissed
+    case delegate(Delegate)
+  }
+
+  @CasePathable
+  public enum Delegate: Equatable {
+    /// The folder at this path, from the scan root, is in the Trash now.
+    case trashed(Path)
   }
 
   @Dependency(\.scanIndex) var scanIndex
@@ -119,6 +141,7 @@ public struct FoldersFeature {
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
   @Dependency(\.continuousClock) var clock
+  @Dependency(\.cleaner) var cleaner
 
   private enum CancelID { case search }
 
@@ -147,7 +170,9 @@ public struct FoldersFeature {
           .run { [volume] send in await send(.freeSpaceLoaded(volume.freeBytes(root))) },
           // Open folders stay open: read their new contents.
           .merge(state.expanded.union(state.revealed).map(load)),
-          search(root)
+          search(root),
+          // The selected folder may have changed, or its app may have quit.
+          state.removal?.status == .reviewing ? .none : checkRemoval(&state)
         )
 
       case let .freeSpaceLoaded(bytes):
@@ -226,10 +251,17 @@ public struct FoldersFeature {
 
       case let .rowSelected(path):
         state.selection = path
-        return .send(.guess(.selected(target(path, state))))
+        return .merge(
+          .send(.guess(.selected(target(path, state)))),
+          checkRemoval(&state)
+        )
 
       case .guess:
         return .none
+
+      case .removalChecked, .checkAgainTapped, .trashTapped, .trashReviewed, .trashCancelled, .trashConfirmed,
+        .trashFinished, .trashFailureDismissed, .delegate:
+        return reduceRemoval(&state, action)
 
       case let .onlySweepableToggled(isOn):
         state.onlySweepable = isOn
@@ -298,7 +330,7 @@ public struct FoldersFeature {
     }
   }
 
-  private func rebuild(_ state: inout State) {
+  func rebuild(_ state: inout State) {
     guard let scan = state.scan else {
       state.rows = []
       return

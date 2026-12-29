@@ -121,6 +121,19 @@ public struct SweepFeature {
       blocked[item.path] == nil && (choices[item.path] ?? (item.verdict.status == .canSweep))
     }
 
+    /// Drops what was suggested inside a folder moved to the Trash from another
+    /// screen. A suggestion that contained it stays: the refresh updates its size.
+    mutating func forget(_ folder: Path) {
+      let isStale = { (path: Path) in path.starts(with: folder) }
+      items.removeAll { isStale($0.path) }
+      commandOnly.removeAll { isStale($0.path) }
+      choices = choices.filter { !isStale($0.key) }
+      chosenMethods = chosenMethods.filter { !isStale($0.key) }
+      blocked = blocked.filter { !isStale($0.key) }
+      review?.removeAll { isStale($0.id) }
+      if review?.isEmpty == true { review = nil }
+    }
+
     public func method(of item: Item) -> CleanMethod {
       chosenMethods[item.path] ?? item.methods[0]
     }

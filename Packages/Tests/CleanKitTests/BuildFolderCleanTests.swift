@@ -80,6 +80,46 @@ struct BuildFolderCleanTests {
     #expect(sandbox.exists("\(build)/workspace-state.json"))
   }
 
+  /// "Move to Trash" in Folders: no rule knows the folder, so its contents must
+  /// say whose work holds it back, also when it is somewhere inside the pick.
+  @Test(arguments: ["stuff/app/.build", "stuff"])
+  func neverMovesAPickedBuildFolderWhileABuildIsRunning(picked: String) async throws {
+    let git = try #require(Git.installed())
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file("stuff/app/Package.swift")
+    try sandbox.file("stuff/app/.build/workspace-state.json")
+    try Data(#"{"object":{},"version":7}"#.utf8)
+      .write(to: sandbox.home.appending(path: "stuff/app/.build/workspace-state.json"))
+    var cleaner = cleaner(sandbox, git: git)
+    let quiet = try await cleaner.review(sandbox.folder(picked), scanRoot: sandbox.home, offeredAs: .review)
+    cleaner.apps = RunningApps { $0 == "swiftpm.build-folder" ? "Swift Package Manager" : nil }
+
+    await #expect(throws: CleanRefusal.appRunning("Swift Package Manager")) {
+      try await cleaner.review(sandbox.folder(picked), scanRoot: sandbox.home, offeredAs: .review)
+    }
+    // A build that started after the confirmation.
+    let outcome = await cleaner.trash(quiet)
+
+    #expect(outcome.refusal == .appRunning("Swift Package Manager"))
+    #expect(sandbox.exists("stuff/app/.build/workspace-state.json"))
+  }
+
+  /// Picking by hand stays stricter than a suggestion inside a repository.
+  @Test(arguments: [FolderVerdict.Status.canSweep, .review])
+  func neverMovesAPickedBuildFolderInsideARepository(offeredAs: FolderVerdict.Status) async throws {
+    let git = try #require(Git.installed())
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.package("Projects/app", git: git)
+    let cleaner = cleaner(sandbox, git: git)
+
+    await #expect(throws: CleanRefusal.repository) {
+      try await cleaner.review(sandbox.folder(build), scanRoot: sandbox.home, offeredAs: offeredAs)
+    }
+    #expect(sandbox.exists("\(build)/workspace-state.json"))
+  }
+
   @Test(arguments: [
     "/usr/bin/swift-build -c release", "swift-test", "/Applications/Xcode.app/usr/bin/swift build",
   ])
