@@ -121,7 +121,7 @@ public struct AppFeature: Sendable {
     case folderAccess(PresentationAction<FolderAccessFeature.Action>)
   }
 
-  enum CancelID { case scan, refresh }
+  enum CancelID { case scan, refresh, search }
 
   @Dependency(\.diskAccess) var diskAccess
   @Dependency(\.scanClient) var scanClient
@@ -253,6 +253,10 @@ public struct AppFeature: Sendable {
       case .refreshFinished:
         state.refresh = nil
         return .none
+
+      // Whichever screen notices a new scan first, the search is for both.
+      case .folders(.scanChanged), .sweep(.scanChanged):
+        return searchIfDue(&state)
 
       case .sweep(.searchFinished):
         return recordSweepable(state)

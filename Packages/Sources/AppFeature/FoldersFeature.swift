@@ -150,15 +150,13 @@ public struct FoldersFeature {
 
   @Dependency(\.scanIndex) var scanIndex
   @Dependency(\.rules) var rules
-  @Dependency(\.nodeProjects) var nodeProjects
-  @Dependency(\.buildFolders) var buildFolders
   @Dependency(\.volume) var volume
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
   @Dependency(\.continuousClock) var clock
   @Dependency(\.cleaner) var cleaner
 
-  enum CancelID { case search, nameSearch }
+  enum CancelID { case nameSearch }
 
   public init() {}
 
@@ -171,14 +169,6 @@ public struct FoldersFeature {
       case .scanChanged:
         guard let scan = state.scan else { return .none }
         let root = scan.root
-        // A project may have changed since: forget until it is read again.
-        let inspected = state.projects
-        state.sweepable?.removeAll { inspected[$0.path] != nil }
-        let builds = state.buildProjects
-        state.sweepable?.removeAll { builds[$0.path] != nil }
-        state.projects = [:]
-        state.buildProjects = [:]
-        state.isInspectingProjects = true
         // What is closed now may have changed by the time it is opened again.
         let open = state.expanded.union(state.revealed)
         state.children = state.children.filter { open.contains($0.key) }
@@ -188,7 +178,6 @@ public struct FoldersFeature {
           .run { [volume] send in await send(.freeSpaceLoaded(volume.freeBytes(root))) },
           // Open folders stay open: read their new contents.
           .merge(state.expanded.union(state.revealed).map(load)),
-          search(root),
           searchByName(state),
           // The selected folder may have changed, or its app may have quit.
           state.removal?.status == .reviewing ? .none : checkRemoval(&state)
@@ -336,7 +325,21 @@ public struct FoldersFeature {
   }
 }
 
-/// Looking for what can be swept.
+/// What the app's search of the scan found.
+extension FoldersFeature.State {
+  /// A search is starting. A project may have changed since: forget until it is read again.
+  mutating func forgetProjects() {
+    let inspected = projects
+    let builds = buildProjects
+    sweepable?.removeAll { inspected[$0.path] != nil || builds[$0.path] != nil }
+    projects = [:]
+    buildProjects = [:]
+    isInspectingProjects = true
+    FoldersFeature().rebuild(&self)
+  }
+}
+
+/// Looking at what can be swept.
 extension FoldersFeature {
   /// With "Only sweepable" on or a name searched, opens the way to every match.
   func reveal(_ state: inout State) -> Effect<Action> {
@@ -364,44 +367,6 @@ extension FoldersFeature {
 
   func isOld(_ lastUsed: Date?, now: Date) -> Bool {
     lastUsed.map { now.timeIntervalSince($0) > Self.oldAfter } ?? false
-  }
-
-  /// Looks through the whole scan for what can be swept: first what the rules
-  /// know, then each project that owns a `node_modules` or a build folder.
-  private func search(_ root: URL) -> Effect<Action> {
-    .run { [scanIndex, rules, nodeProjects, buildFolders] send in
-      let found = try await scanIndex.find { path in
-        let verdict = rules.verdict(Self.url(of: path, in: root))
-        switch verdict.status {
-        case .canSweep: return .take
-        // Nothing inside a protected folder is ever offered.
-        case .protected: return .skip
-        case .review:
-          if Self.isProjectPackages(path, verdict) { return .take }
-          let isBuild = verdict.ruleID == nil && buildFolders.recognize(Self.url(of: path, in: root)) != nil
-          return isBuild ? .take : .descend
-        }
-      }
-      // What no rule speaks for was taken to look at its project.
-      let packages = found.filter { rules.verdict(Self.url(of: $0.path, in: root)).status == .review }
-      await send(.sweepableFound(found.filter { !packages.contains($0) }))
-      // Largest first, one at a time, so results arrive where they matter.
-      for folder in packages.sorted(by: { $0.totalBytes > $1.totalBytes }) {
-        try Task.checkCancellation()
-        let url = Self.url(of: folder.path, in: root)
-        if folder.path.last == "node_modules", let project = await nodeProjects.inspect(url) {
-          await send(.projectInspected(folder, project))
-        } else if let build = await buildFolders.inspect(url) {
-          await send(.buildInspected(folder, build))
-        }
-      }
-      await send(.projectsInspected)
-    } catch: { error, send in
-      guard !(error is CancellationError) else { return }
-      await send(.sweepableFound([]))
-      await send(.projectsInspected)
-    }
-    .cancellable(id: CancelID.search, cancelInFlight: true)
   }
 
   /// A `node_modules` that no rule speaks for.

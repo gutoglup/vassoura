@@ -193,27 +193,19 @@ public struct SweepFeature {
     "npm.cache", "pnpm.store", "yarn.cache", "cocoapods.cache", "homebrew.cache",
   ]
 
-  @Dependency(\.scanIndex) var scanIndex
-  @Dependency(\.rules) var rules
-  @Dependency(\.nodeProjects) var nodeProjects
-  @Dependency(\.buildFolders) var buildFolders
   @Dependency(\.cleaner) var cleaner
   @Dependency(\.volume) var volume
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
-
-  enum CancelID { case search }
 
   public init() {}
 
   public var body: some ReducerOf<Self> {
     Reduce { state, action in
       switch action {
+      // The app searches the scan, for this screen and for Folders.
       case .scanChanged:
-        guard let scan = state.scan, scan.updatedAt != state.searchedScan else { return .none }
-        state.searchedScan = scan.updatedAt
-        state.isSearching = true
-        return .merge(loadFreeSpace(scan.root), search(scan.root))
+        return state.scan.map { loadFreeSpace($0.root) } ?? .none
 
       case .appeared:
         return .merge(
