@@ -254,7 +254,7 @@ struct FoldersView: View {
       }
     }
     .help(Text(title))
-    .disabled(isUpdating || store.lastScan == nil)
+    .disabled(!store.canScanAgain)
   }
 
   /// In limited mode it leads to the access guide.
