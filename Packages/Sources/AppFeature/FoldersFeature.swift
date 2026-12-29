@@ -1,3 +1,4 @@
+import CleanKit
 import ComposableArchitecture
 import DesignSystem
 import Foundation
@@ -61,6 +62,12 @@ public struct FoldersFeature {
     public var rows: [Row] = []
     /// The AI guess about the selected folder.
     public var guess = GuessFeature.State()
+    public var removal: Removal?
+    public var confirmation: Confirmation?
+    /// The folder being moved to the Trash.
+    public var trashing: Path?
+    /// Why a confirmed folder was left where it was.
+    public var trashFailure: CleanRefusal?
 
     public init(scan: IndexedScan? = nil) {
       self.scan = scan
@@ -105,6 +112,21 @@ public struct FoldersFeature {
     case measureLibrariesTapped
     case copyCommandTapped(String)
     case guess(GuessFeature.Action)
+    case removalChecked(Path, CleanRefusal?)
+    case checkAgainTapped
+    case trashTapped
+    case trashReviewed(Path, Result<FolderReview, CleanRefusal>)
+    case trashCancelled
+    case trashConfirmed
+    case trashFinished(Path, CleanOutcome)
+    case trashFailureDismissed
+    case delegate(Delegate)
+  }
+
+  @CasePathable
+  public enum Delegate: Equatable {
+    /// The folder at this path, from the scan root, is in the Trash now.
+    case trashed(Path)
   }
 
   @Dependency(\.scanIndex) var scanIndex
@@ -114,6 +136,7 @@ public struct FoldersFeature {
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
   @Dependency(\.continuousClock) var clock
+  @Dependency(\.cleaner) var cleaner
 
   private enum CancelID { case search }
 
@@ -139,7 +162,9 @@ public struct FoldersFeature {
           .run { [volume] send in await send(.freeSpaceLoaded(volume.freeBytes(root))) },
           // Open folders stay open: read their new contents.
           .merge(state.expanded.union(state.revealed).map(load)),
-          search(root)
+          search(root),
+          // The selected folder may have changed, or its app may have quit.
+          state.removal?.status == .reviewing ? .none : checkRemoval(&state)
         )
 
       case let .freeSpaceLoaded(bytes):
@@ -211,10 +236,17 @@ public struct FoldersFeature {
 
       case let .rowSelected(path):
         state.selection = path
-        return .send(.guess(.selected(target(path, state))))
+        return .merge(
+          .send(.guess(.selected(target(path, state)))),
+          checkRemoval(&state)
+        )
 
       case .guess:
         return .none
+
+      case .removalChecked, .checkAgainTapped, .trashTapped, .trashReviewed, .trashCancelled, .trashConfirmed,
+        .trashFinished, .trashFailureDismissed, .delegate:
+        return reduceRemoval(&state, action)
 
       case let .onlySweepableToggled(isOn):
         state.onlySweepable = isOn
@@ -250,46 +282,6 @@ public struct FoldersFeature {
     return GuessFeature.Target(path: row.path, url: row.url, sizeInBytes: row.sizeInBytes, lastUsed: row.lastUsed)
   }
 
-  /// Looks through the whole scan for what can be swept: first what the rules
-  /// know, then each project that owns a `node_modules`.
-  private func search(_ root: URL) -> Effect<Action> {
-    .run { [scanIndex, rules, nodeProjects] send in
-      let found = try await scanIndex.find { path in
-        let verdict = rules.verdict(Self.url(of: path, in: root))
-        switch verdict.status {
-        case .canSweep: return .take
-        // Nothing inside a protected folder is ever offered.
-        case .protected: return .skip
-        case .review: return Self.isProjectPackages(path, verdict) ? .take : .descend
-        }
-      }
-      let packages = found.filter { Self.isProjectPackages($0.path, rules.verdict(Self.url(of: $0.path, in: root))) }
-      await send(.sweepableFound(found.filter { !packages.contains($0) }))
-      // Largest first, one at a time, so results arrive where they matter.
-      for folder in packages.sorted(by: { $0.totalBytes > $1.totalBytes }) {
-        try Task.checkCancellation()
-        if let project = await nodeProjects.inspect(Self.url(of: folder.path, in: root)) {
-          await send(.projectInspected(folder, project))
-        }
-      }
-      await send(.projectsInspected)
-    } catch: { error, send in
-      guard !(error is CancellationError) else { return }
-      await send(.sweepableFound([]))
-      await send(.projectsInspected)
-    }
-    .cancellable(id: CancelID.search, cancelInFlight: true)
-  }
-
-  /// A `node_modules` that no rule speaks for.
-  private static func isProjectPackages(_ path: Path, _ verdict: FolderVerdict) -> Bool {
-    path.last == "node_modules" && verdict.ruleID == nil
-  }
-
-  private static func url(of path: Path, in root: URL) -> URL {
-    path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
-  }
-
   /// With "Only sweepable" on, opens the way to every match.
   private func reveal(_ state: inout State) -> Effect<Action> {
     var wanted: Set<Path> = []
@@ -322,7 +314,7 @@ public struct FoldersFeature {
     }
   }
 
-  private func rebuild(_ state: inout State) {
+  func rebuild(_ state: inout State) {
     guard let scan = state.scan else {
       state.rows = []
       return
@@ -369,6 +361,49 @@ public struct FoldersFeature {
         && (!state.onlyOld || isOld(row.lastUsed, now: now))
       return passes || !inside.isEmpty ? [row] + inside : []
     }
+  }
+}
+
+/// Looking for what can be swept.
+extension FoldersFeature {
+  /// Looks through the whole scan for what can be swept: first what the rules
+  /// know, then each project that owns a `node_modules`.
+  private func search(_ root: URL) -> Effect<Action> {
+    .run { [scanIndex, rules, nodeProjects] send in
+      let found = try await scanIndex.find { path in
+        let verdict = rules.verdict(Self.url(of: path, in: root))
+        switch verdict.status {
+        case .canSweep: return .take
+        // Nothing inside a protected folder is ever offered.
+        case .protected: return .skip
+        case .review: return Self.isProjectPackages(path, verdict) ? .take : .descend
+        }
+      }
+      let packages = found.filter { Self.isProjectPackages($0.path, rules.verdict(Self.url(of: $0.path, in: root))) }
+      await send(.sweepableFound(found.filter { !packages.contains($0) }))
+      // Largest first, one at a time, so results arrive where they matter.
+      for folder in packages.sorted(by: { $0.totalBytes > $1.totalBytes }) {
+        try Task.checkCancellation()
+        if let project = await nodeProjects.inspect(Self.url(of: folder.path, in: root)) {
+          await send(.projectInspected(folder, project))
+        }
+      }
+      await send(.projectsInspected)
+    } catch: { error, send in
+      guard !(error is CancellationError) else { return }
+      await send(.sweepableFound([]))
+      await send(.projectsInspected)
+    }
+    .cancellable(id: CancelID.search, cancelInFlight: true)
+  }
+
+  /// A `node_modules` that no rule speaks for.
+  private static func isProjectPackages(_ path: Path, _ verdict: FolderVerdict) -> Bool {
+    path.last == "node_modules" && verdict.ruleID == nil
+  }
+
+  private static func url(of path: Path, in root: URL) -> URL {
+    path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
   }
 }
 

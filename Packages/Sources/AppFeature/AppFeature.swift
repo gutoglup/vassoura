@@ -246,6 +246,10 @@ public struct AppFeature: Sendable {
       case let .sweep(.delegate(.cleaned(folders, movedToTrash))):
         return refreshCleaned(&state, folders: folders, movedToTrash: movedToTrash)
 
+      case let .folders(.delegate(.trashed(path))):
+        state.sweep.forget(path)
+        return refreshCleaned(&state, folders: [path], movedToTrash: true)
+
       case .refreshFinished:
         state.refresh = nil
         return .none

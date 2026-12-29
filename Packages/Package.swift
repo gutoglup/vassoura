@@ -150,6 +150,7 @@ let package = Package(
     .target(
       name: "CleanKit",
       dependencies: [
+        "FolderAccessKit",
         "RulesKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),

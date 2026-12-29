@@ -211,6 +211,48 @@
         }
       }
     },
+    "clean.refusal.containsProtected" : {
+      "comment" : "Why a folder cannot be moved to the Trash: something inside it must be kept.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A folder inside this one is protected or holds your data."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma pasta dentro desta é protegida ou guarda seus dados."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una carpeta dentro de esta está protegida o guarda tus datos."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Ordner darin ist geschützt oder enthält deine Daten."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この中に、保護されたフォルダか、あなたのデータを含むフォルダがあります。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dossier à l’intérieur est protégé ou contient vos données."
+          }
+        }
+      }
+    },
     "clean.refusal.failed" : {
       "comment" : "Why a folder was not cleaned. The argument is the system's error message.",
       "extractionState" : "manual",
@@ -295,6 +337,48 @@
         }
       }
     },
+    "clean.refusal.inTrash" : {
+      "comment" : "Why a folder cannot be moved to the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is already in the Trash."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pasta já está no Lixo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta ya está en la Papelera."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner ist bereits im Papierkorb."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダはすでにゴミ箱にあります。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier est déjà dans la corbeille."
+          }
+        }
+      }
+    },
     "clean.refusal.missing" : {
       "comment" : "Why a folder was not cleaned: it was not found.",
       "extractionState" : "manual",
@@ -375,6 +459,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não há comando oficial para esta pasta."
+          }
+        }
+      }
+    },
+    "clean.refusal.notGranted" : {
+      "comment" : "Why a folder cannot be moved to the Trash in the App Store edition.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura only removes folders inside the ones you gave it access to."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Vassoura só remove pastas dentro das que você deu acesso."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura solo elimina carpetas dentro de aquellas a las que le diste acceso."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura entfernt nur Ordner innerhalb derjenigen, auf die du Zugriff gewährt hast."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraは、アクセスを許可したフォルダの中にあるフォルダのみを削除します。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura ne supprime que les dossiers situés dans ceux auxquels vous lui avez donné accès."
+          }
+        }
+      }
+    },
+    "clean.refusal.otherVolume" : {
+      "comment" : "Why a folder cannot be moved to the Trash: it is, or holds, another disk.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is on another disk, or has one inside it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pasta está em outro disco ou tem um dentro dela."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta está en otro disco o contiene uno."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner liegt auf einem anderen Volume oder enthält eines."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダは別のディスク上にあるか、中に別のディスクがあります。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier est sur un autre disque ou en contient un."
           }
         }
       }
@@ -589,6 +757,48 @@
         }
       }
     },
+    "clean.refusal.unreadable" : {
+      "comment" : "Why a folder cannot be moved to the Trash: part of it cannot be checked.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part of this folder can’t be read, so it can’t be checked."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte desta pasta não pode ser lida, então não dá para verificá-la."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte de esta carpeta no se puede leer, así que no se puede comprobar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Teil dieses Ordners ist nicht lesbar und kann deshalb nicht geprüft werden."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダの一部が読み取れないため、確認できません。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une partie de ce dossier est illisible et ne peut donc pas être vérifiée."
+          }
+        }
+      }
+    },
     "clean.refusal.userData" : {
       "comment" : "Why a folder was not cleaned: it holds the person's own data.",
       "extractionState" : "manual",
@@ -627,6 +837,48 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta pasta guarda os seus dados, então nunca é removida como arquivos."
+          }
+        }
+      }
+    },
+    "clean.refusal.wholeFolder" : {
+      "comment" : "Why a folder cannot be moved to the Trash.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The home folder and the scanned folder are never removed as a whole."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pasta pessoal e a pasta analisada nunca são removidas por inteiro."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carpeta de inicio y la carpeta analizada nunca se eliminan enteras."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Benutzerordner und der gescannte Ordner werden nie als Ganzes entfernt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームフォルダとスキャンしたフォルダは、丸ごと削除することはありません。"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier de départ et le dossier analysé ne sont jamais supprimés en entier."
           }
         }
       }
