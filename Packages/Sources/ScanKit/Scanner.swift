@@ -1,14 +1,20 @@
+import BlockingKit
 import Foundation
 
 /// Walks a folder tree with a queue of folders instead of recursion.
 ///
 /// Up to `maxConcurrentReads` folders are read at the same time by a task
-/// group. Workers only read; a single coordinating task merges their results,
+/// group, off Swift's own threads because reading blocks. Workers only read; a
+/// single coordinating task merges their results,
 /// so the totals need no locks. Hard links are counted once, symlinks are
 /// never followed, and folders that cannot be read are reported.
 struct Scanner: Sendable {
   let request: ScanRequest
   let report: @Sendable (ScanProgress) -> Void
+
+  /// Two folders per trip to the reading threads pay for the trip. Many more
+  /// keep every core busy, and other tasks wait longer for one.
+  private static let foldersPerTask = 2
 
   private struct FolderRead: Sendable {
     let folderID: FolderNode.ID
@@ -178,22 +184,21 @@ struct Scanner: Sendable {
     var lastReport = clock.now
     var inFlight = 0
 
-    try await withThrowingTaskGroup(of: FolderRead.self) { group in
+    try await withThrowingTaskGroup(of: [FolderRead].self) { group in
       func launchReads() {
-        while inFlight < request.maxConcurrentReads, let id = state.pending.popLast() {
-          let url = state.folders[id].url
+        while inFlight < request.maxConcurrentReads, !state.pending.isEmpty {
+          let folders = state.pending.suffix(Self.foldersPerTask).map { (id: $0, url: state.folders[$0].url) }
+          state.pending.removeLast(folders.count)
           inFlight += 1
-          group.addTask {
-            FolderRead(folderID: id, url: url, outcome: DirectoryReader.read(url.path))
-          }
+          group.addTask(executorPreference: BlockingExecutor.shared) { Self.read(folders) }
         }
       }
       launchReads()
 
-      while let read = try await group.next() {
+      while let reads = try await group.next() {
         inFlight -= 1
         try Task.checkCancellation()
-        state.apply(read)
+        for read in reads { state.apply(read) }
         if clock.now - lastReport > .milliseconds(100) {
           lastReport = clock.now
           report(state.progress)
@@ -207,6 +212,17 @@ struct Scanner: Sendable {
       throw ScanError.rootNotReadable(first)
     }
     return result(state, root: rootURL, duration: clock.now - started)
+  }
+
+  /// Stops between folders when cancelled: the scan then throws, so what is
+  /// missing is never used.
+  private static func read(_ folders: [(id: FolderNode.ID, url: URL)]) -> [FolderRead] {
+    var reads: [FolderRead] = []
+    for folder in folders where !Task.isCancelled {
+      let outcome = DirectoryReader.read(folder.url.path)
+      reads.append(FolderRead(folderID: folder.id, url: folder.url, outcome: outcome))
+    }
+    return reads
   }
 
   /// Folders are appended after their parent, so walking backwards sees every

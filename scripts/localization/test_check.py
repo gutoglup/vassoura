@@ -195,6 +195,17 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(len(problems), 1, problems)
         self.assertIn("View.swift:3: shown as written", problems[0])
 
+    def test_ignores_the_files_macos_adds_on_exfat_disks(self):
+        folders = ["App", "Packages/Sources/CleanKit", "derived/Build/Intermediates.noindex/VassouraKit.build"]
+        for path in [
+            f"{folders[0]}/._View.swift",
+            f"{folders[1]}/._Clean.swift",
+            f"{folders[1]}/Resources/._Localizable.xcstrings",
+            f"{folders[2]}/._View.stringsdata",
+        ]:
+            self.write(path, "").write_bytes(b"\x00\x05\x16\x07\xb0")
+        self.assertEqual(self.run_semantic(module={}), [])
+
     def test_reports_an_entry_no_code_uses(self):
         problems = self.run_check('Text("app.kept")\n', [("app.kept", 1, 6)], ["app.kept", "app.old"])
         self.assertEqual(problems, ["App/Localizable.xcstrings: no code uses the entry 'app.old'"])

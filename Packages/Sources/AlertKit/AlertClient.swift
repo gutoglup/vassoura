@@ -77,11 +77,11 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
   private static let laterAction = "remind-later"
   static let report = "weekly-report"
 
-  private let stream = AsyncStream.makeStream(of: AlertResponse.self)
+  private let answers = AlertResponses()
 
   func responses() -> AsyncStream<AlertResponse> {
     UNUserNotificationCenter.current().delegate = self
-    return stream.stream
+    return answers.stream()
   }
 
   func post(_ alert: LowSpaceAlert) async -> Bool {
@@ -153,7 +153,7 @@ final class NotificationCenterDelegate: NSObject, UNUserNotificationCenterDelega
   ) async {
     var answer = Self.response(to: response.actionIdentifier)
     if answer == .open, response.notification.request.identifier == Self.report { answer = .openReport }
-    if let answer { stream.continuation.yield(answer) }
+    if let answer { answers.send(answer) }
   }
 
   func userNotificationCenter(

@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] Tests added or updated (`swift test --package-path Packages`)
-- [ ] `swiftlint lint --strict` passes
+- [ ] Tests added or updated
+- [ ] `scripts/verify.sh` passes (lint, tests, localization)
 - [ ] No secrets, keys, certificates or personal paths in the diff
 - [ ] Nothing can delete files without the person's review

@@ -92,6 +92,8 @@ let package = Package(
 
     // MARK: Kits (no SwiftUI)
 
+    .target(name: "BlockingKit"),
+
     .target(
       name: "DiskAccessKit",
       dependencies: [
@@ -116,6 +118,7 @@ let package = Package(
     .target(
       name: "ScanKit",
       dependencies: [
+        "BlockingKit",
         "LogKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),
@@ -125,6 +128,7 @@ let package = Package(
     .target(
       name: "RulesKit",
       dependencies: [
+        "BlockingKit",
         "LogKit",
         .product(name: "Dependencies", package: "swift-dependencies"),
         .product(name: "DependenciesMacros", package: "swift-dependencies"),

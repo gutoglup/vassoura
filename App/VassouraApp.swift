@@ -32,6 +32,7 @@ struct VassouraApp: App {
       RootView()
     }
     .windowToolbarStyle(.unified)
+    .commands { AppCommands() }
 
     Window("app.window.sentLog.title", id: SentLogRootView.windowID) {
       SentLogRootView()

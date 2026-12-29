@@ -35,7 +35,6 @@ struct FoldersFeatureTests {
       $0.date = .constant(now)
       $0.volume.freeBytes = { _ in 500 }
       $0.scanIndex.children = { _ in [] }
-      $0.scanIndex.find = { _ in [] }
       // Selecting a row asks whether it could go to the Trash.
       $0.cleaner.refusalToTrash = { _, _ in nil }
       $0.nodeProjects.inspect = { _ in nil }
@@ -44,6 +43,36 @@ struct FoldersFeatureTests {
           ? FolderVerdict(status: .canSweep, owner: "Tests", explanation: "Rebuilt when needed.")
           : .unrecognized
       }
+    }
+    store.exhaustivity = .off
+    return store
+  }
+
+  /// The whole app, for what comes from its search of the scan.
+  private func app(_ folders: [IndexedFolder]) -> TestStoreOf<AppFeature> {
+    var state = AppFeature.State()
+    state.lastScan = IndexedScan(
+      root: URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory),
+      finishedAt: now,
+      totalBytes: 100,
+      unreadableCount: 0,
+      folders: folders
+    )
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.date = .constant(now)
+      $0.volume.freeBytes = { _ in 500 }
+      $0.scanIndex.children = { _ in [] }
+      $0.scanHistory.setSweepable = { _, _ in }
+      $0.cleaner.appCheck = { { _ in nil } }
+      $0.nodeProjects.inspect = { _ in nil }
+      $0.rules.verdict = { url in
+        url.lastPathComponent == "Caches"
+          ? FolderVerdict(status: .canSweep, owner: "Tests", explanation: "Rebuilt.", ruleID: "tests.caches")
+          : .unrecognized
+      }
+      $0.cleaner.canRun = { _ in true }
     }
     store.exhaustivity = .off
     return store
@@ -216,7 +245,7 @@ struct FoldersFeatureTests {
 
   @Test(arguments: [(NodeProject.Changes.none, FolderVerdict.Status.canSweep), (.uncommitted, .review)])
   func judgesABuildFolderByItsProject(changes: NodeProject.Changes, status: FolderVerdict.Status) async {
-    let store = store([folder("out", bytes: 90, daysAgo: 1)])
+    let store = app([folder("out", bytes: 90, daysAgo: 1)])
     let found = FoundFolder(path: ["out"], totalBytes: 90, lastModified: nil, lastAccessed: nil)
     store.dependencies.scanIndex.find = { visit in visit(["out"]) == .take ? [found] : [] }
     store.dependencies.buildFolders.recognize = { _ in .xcode }
@@ -224,30 +253,30 @@ struct FoldersFeatureTests {
       BuildProject(tool: .xcode, name: "app/out", lastActive: .distantPast, changes: changes)
     }
 
-    await store.send(.scanChanged)
+    await store.send(.folders(.scanChanged))
     await store.finish()
     await store.skipReceivedActions()
 
-    #expect(store.state.rows.map(\.verdict.status) == [status])
-    #expect(store.state.sweepableBytes == (status == .canSweep ? 90 : 0))
+    #expect(store.state.folders.rows.map(\.verdict.status) == [status])
+    #expect(store.state.folders.sweepableBytes == (status == .canSweep ? 90 : 0))
   }
 
   @Test func theSweepableTotalCoversFoldersNobodyOpened() async {
-    let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
+    let store = app([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
     store.dependencies.scanIndex.find = { visit in
       #expect(visit(["Projects"]) == .descend)
       #expect(visit(["Projects", "Caches"]) == .take)
       return [FoundFolder(path: ["Projects", "Caches"], totalBytes: 40, lastModified: nil, lastAccessed: nil)]
     }
 
-    await store.send(.scanChanged)
-    await store.receive(\.sweepableFound)
-    #expect(store.state.sweepableBytes == 40)
+    await store.send(.folders(.scanChanged))
+    await store.receive(\.folders.sweepableFound)
+    #expect(store.state.folders.sweepableBytes == 40)
   }
 
   @Test func onlySweepableOpensTheWayToAMatchAndClosesItAgain() async {
     let child = folder("Caches", bytes: 40, daysAgo: 60)
-    let store = store([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
+    let store = app([folder("Projects", bytes: 90, daysAgo: 1, children: 1)])
     store.dependencies.scanIndex.children = { _ in [child] }
     store.dependencies.scanIndex.find = { _ in
       [
@@ -256,16 +285,16 @@ struct FoldersFeatureTests {
         )
       ]
     }
-    await store.send(.scanChanged)
-    await store.receive(\.sweepableFound)
+    await store.send(.folders(.scanChanged))
+    await store.receive(\.folders.sweepableFound)
 
-    await store.send(.onlySweepableToggled(true))
-    await store.receive(\.childrenLoaded)
-    #expect(store.state.rows.map(\.path) == [["Projects"], ["Projects", "Caches"]])
+    await store.send(.folders(.onlySweepableToggled(true)))
+    await store.receive(\.folders.childrenLoaded)
+    #expect(store.state.folders.rows.map(\.path) == [["Projects"], ["Projects", "Caches"]])
 
-    await store.send(.filtersTurnedOff)
-    #expect(store.state.rows.map(\.path) == [["Projects"]])
-    #expect(!store.state.isFiltering)
+    await store.send(.folders(.filtersTurnedOff))
+    #expect(store.state.folders.rows.map(\.path) == [["Projects"]])
+    #expect(!store.state.folders.isFiltering)
   }
 
   @Test(arguments: [
@@ -276,7 +305,7 @@ struct FoldersFeatureTests {
     changes: NodeProject.Changes, status: FolderVerdict.Status, total: Int64
   ) async {
     let packages = folder("node_modules", bytes: 40, daysAgo: 1)
-    let store = store([packages])
+    let store = app([packages])
     let lastActive = now.addingTimeInterval(-86_400 * 120)
     store.dependencies.scanIndex.find = { visit in
       #expect(visit(["app", "node_modules"]) == .take)
@@ -286,12 +315,12 @@ struct FoldersFeatureTests {
       NodeProject(packageManager: .npm, lastActive: lastActive, changes: changes)
     }
 
-    await store.send(.scanChanged)
-    await store.receive(\.projectsInspected)
+    await store.send(.folders(.scanChanged))
+    await store.receive(\.folders.projectsInspected)
 
-    #expect(store.state.sweepableBytes == total)
-    #expect(store.state.rows.map(\.verdict.status) == [status])
-    #expect(store.state.rows.first?.lastUsed == lastActive)
+    #expect(store.state.folders.sweepableBytes == total)
+    #expect(store.state.folders.rows.map(\.verdict.status) == [status])
+    #expect(store.state.folders.rows.first?.lastUsed == lastActive)
   }
 
   @Test func actionsOnlyRevealOrCopy() async {

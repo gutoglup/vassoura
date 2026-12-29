@@ -98,6 +98,50 @@ struct MenuBarFeatureTests {
     await store.send(.alertAnswered(.open)) { $0.openRequests = 1 }
   }
 
+  @Test func theButtonsStillWorkAfterTheReaderRestarts() async {
+    let answers = AlertResponses()
+    let now = Date(timeIntervalSinceReferenceDate: 1_000)
+    let store = TestStore(initialState: MenuBarFeature.State()) {
+      MenuBarFeature()
+    } withDependencies: {
+      $0.volume.freeBytes = { _ in nil }
+      $0.continuousClock = TestClock()
+      $0.alerts.responses = { answers.stream() }
+      $0.date = .constant(now)
+      $0.automation.policy = { AutomationPolicy() }
+      $0.calendar = .current
+    }
+    store.exhaustivity = .off
+
+    let first = await store.send(.task)
+    let second = await store.send(.task)
+
+    answers.send(.open)
+    await store.receive(.alertAnswered(.open)) { $0.openRequests = 1 }
+    answers.send(.remindLater)
+    await store.receive(.alertAnswered(.remindLater)) {
+      $0.$remindAt.withLock { $0 = 1_000 + MenuBarFeature.remindAfter }
+    }
+
+    await first.cancel()
+    await second.cancel()
+  }
+
+  @Test func givesASecondReaderItsOwnStream() async {
+    let answers = AlertResponses()
+    let stream = answers.stream()
+    let first = Task { for await _ in stream {} }
+    first.cancel()
+    await first.value
+
+    // Nobody is reading: the answer waits for the next reader.
+    answers.send(.open)
+    var second = answers.stream().makeAsyncIterator()
+    #expect(await second.next() == .open)
+    answers.send(.remindLater)
+    #expect(await second.next() == .remindLater)
+  }
+
   @Test func readsTheNotificationActions() {
     #expect(NotificationCenterDelegate.response(to: "open") == .open)
     #expect(NotificationCenterDelegate.response(to: "remind-later") == .remindLater)

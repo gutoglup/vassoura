@@ -56,6 +56,7 @@ public struct AppView: View {
         openSettings: { store.send(.openDiskAccessSettingsTapped) }
       )
     }
+    .focusedSceneValue(\.appStore, store)
     .task { store.send(.onAppear) }
     .onChange(of: scenePhase) { _, phase in
       if phase == .active { store.send(.becameActive) }

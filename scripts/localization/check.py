@@ -113,12 +113,17 @@ def looks_like_words(text):
     return bool(WORDS.search(plain) or ONE_WORD.fullmatch(plain))
 
 
+def find(folder, pattern):
+    """Files in order, without the `._` ones macOS adds beside each file on exFAT disks."""
+    return sorted(file for file in folder.glob(pattern) if not file.name.startswith("._"))
+
+
 def extracted(derived_data, repository):
     """Keys the compiler found, and where: {source: {(line, column)}}."""
     keys, places = {}, {}
     for target in ["Vassoura", "VassouraKit"]:
         folder = derived_data / "Build/Intermediates.noindex" / f"{target}.build"
-        for file in folder.rglob("*.stringsdata"):
+        for file in find(folder, "**/*.stringsdata"):
             data = json.loads(file.read_text())
             source = pathlib.Path(data["source"]).resolve()
             # The file of generated symbols names every key of a catalog, used or not.
@@ -136,16 +141,9 @@ def extracted(derived_data, repository):
 def runtime_keys(repository):
     """Keys the code builds while running, which the compiler can't see."""
     keys = {}
-    for file in sorted((repository / "Packages/Sources/RulesKit/Resources").glob("rules-*.json")):
+    for file in find(repository / "Packages/Sources/RulesKit/Resources", "rules-*.json"):
         for rule in json.loads(file.read_text())["rules"]:
             keys[rule["explanation"]] = str(file.relative_to(repository))
-    heuristics = repository / "Packages/Sources/RulesKit/OwnerHeuristics.swift"
-    if heuristics.is_file():
-        table = re.search(r"static let kinds = \[(.*?)\n  \]", heuristics.read_text(), re.S)
-        if not table:
-            sys.exit(f"The table of folder kinds moved: update {__file__}.")
-        for value in re.findall(r':\s*"([^"]*)"', table[1]):
-            keys[value] = str(heuristics.relative_to(repository))
     return keys
 
 
@@ -155,7 +153,7 @@ LOGGED = re.compile(r'ModuleLog\.\w+\.(?:failure|readFailure)\(\s*"$')
 
 def hidden(places, repository):
     for module in INTERFACE:
-        for file in sorted((repository / module).rglob("*.swift")):
+        for file in find(repository / module, "**/*.swift"):
             source = file.read_text()
             previews = preview_lines(source)
             for line, column, text in literals(source):
@@ -174,7 +172,7 @@ def read_catalog(file):
 
 def package_catalogs(repository):
     """{module folder: (catalog file, its strings)} of the modules that moved."""
-    files = sorted((repository / "Packages/Sources").glob("*/Resources/*.xcstrings"))
+    files = find(repository / "Packages/Sources", "*/Resources/*.xcstrings")
     return {file.parents[1]: (file, read_catalog(file)) for file in files}
 
 
@@ -244,7 +242,7 @@ def check(derived_data, repository):
     catalogs += [(file, strings, module) for module, (file, strings) in modules.items()]
     for file, strings, module in catalogs:
         # The app's catalog is read by key, a module's by the symbol of the key.
-        code = "" if module is None else "".join(source.read_text() for source in sorted(module.rglob("*.swift")))
+        code = "" if module is None else "".join(source.read_text() for source in find(module, "**/*.swift"))
         where = file.relative_to(repository)
         for key, entry in sorted(strings.items()):
             if not SEMANTIC.fullmatch(key):

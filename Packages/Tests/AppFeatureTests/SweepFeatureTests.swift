@@ -36,37 +36,6 @@ struct SweepFeatureTests {
     }
   }
 
-  /// A store that has already looked through a scan with the given folders.
-  private func store(
-    _ folders: [(path: [String], bytes: Int64)],
-    configure: (inout DependencyValues) -> Void = { _ in }
-  ) async -> TestStoreOf<SweepFeature> {
-    let store = TestStore(initialState: SweepFeature.State(scan: scan)) {
-      SweepFeature()
-    } withDependencies: {
-      $0.date = .constant(now)
-      $0.volume.freeBytes = { _ in 1_000 }
-      $0.rules.verdict = { Self.verdict($0) }
-      $0.nodeProjects.inspect = { _ in nil }
-      $0.cleaner.appCheck = { { _ in nil } }
-      $0.cleaner.canRun = { _ in true }
-      $0.cleaner.isInstalled = { _ in false }
-      $0.scanIndex.find = { visit in
-        folders.compactMap { folder in
-          visit(folder.path) == .take
-            ? FoundFolder(path: folder.path, totalBytes: folder.bytes, lastModified: nil, lastAccessed: nil)
-            : nil
-        }
-      }
-      configure(&$0)
-    }
-    store.exhaustivity = .off
-    await store.send(.scanChanged)
-    await store.finish()
-    await store.skipReceivedActions()
-    return store
-  }
-
   private var usual: [(path: [String], bytes: Int64)] {
     [(derived, 30), (archives, 20), (brew, 10)]
   }
@@ -362,5 +331,52 @@ struct SweepFeatureTests {
     #expect(store.state.selected.map(\.id) == [derived, archives, brew])
     await store.send(.groupToggled(xcode.id, false))
     #expect(store.state.selected.map(\.id) == [brew])
+  }
+}
+
+extension SweepFeatureTests {
+  /// A store that has already looked through a scan with the given folders.
+  private func store(
+    _ folders: [(path: [String], bytes: Int64)],
+    configure: @escaping (inout DependencyValues) -> Void = { _ in }
+  ) async -> TestStoreOf<SweepFeature> {
+    let dependencies: (inout DependencyValues) -> Void = {
+      $0.date = .constant(now)
+      $0.volume.freeBytes = { _ in 1_000 }
+      $0.rules.verdict = { Self.verdict($0) }
+      $0.nodeProjects.inspect = { _ in nil }
+      $0.cleaner.appCheck = { { _ in nil } }
+      $0.cleaner.canRun = { _ in true }
+      $0.cleaner.isInstalled = { _ in false }
+      $0.scanIndex.find = { visit in
+        folders.compactMap { folder in
+          [.take, .takeAndDescend].contains(visit(folder.path))
+            ? FoundFolder(path: folder.path, totalBytes: folder.bytes, lastModified: nil, lastAccessed: nil)
+            : nil
+        }
+      }
+      configure(&$0)
+    }
+    // The app searches the scan; the screen is then tested with what it got.
+    var state = AppFeature.State()
+    state.lastScan = scan
+    let app = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      dependencies(&$0)
+      $0.scanHistory.setSweepable = { _, _ in }
+    }
+    app.exhaustivity = .off
+    await app.send(.sweep(.scanChanged))
+    await app.finish()
+    await app.skipReceivedActions()
+
+    let store = TestStore(initialState: app.state.sweep) {
+      SweepFeature()
+    } withDependencies: {
+      dependencies(&$0)
+    }
+    store.exhaustivity = .off
+    return store
   }
 }

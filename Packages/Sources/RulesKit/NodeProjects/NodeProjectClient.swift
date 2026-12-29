@@ -1,3 +1,4 @@
+import BlockingKit
 import Dependencies
 import DependenciesMacros
 import Foundation
@@ -10,9 +11,14 @@ public struct NodeProjectClient: Sendable {
 }
 
 extension NodeProjectClient: DependencyKey {
-  public static var liveValue: Self {
-    let inspector = NodeProjectInspector(git: Git.installed())
-    return Self(inspect: { inspector.inspect(nodeModules: $0) })
+  public static var liveValue: Self { live(git: Git.installed()) }
+
+  static func live(git: Git?) -> Self {
+    let inspector = NodeProjectInspector(git: git)
+    // Waiting for git and walking the project both block their thread.
+    return Self(inspect: { folder in
+      await withTaskExecutorPreference(BlockingExecutor.shared) { inspector.inspect(nodeModules: folder) }
+    })
   }
 
   public static let previewValue = Self(inspect: { _ in nil })

@@ -19,6 +19,7 @@ Features depend on kits; kits never depend on features or SwiftUI.
 | `ClassifierKit`, `SecretsKit` | AI providers, keys |
 | `AutomationKit`, `AlertKit`, `RunnerKit` | Scheduled cleanup, notifications, CI runner |
 | `CommandKit`, `VassouraCLI` | Command line and MCP server |
+| `BlockingKit` | Executor for work that blocks its thread |
 | `LogKit` | Logging by module; never keys, names or paths |
 
 ## Keep the context small
@@ -29,8 +30,8 @@ Everything read stays in the context and is paid for again on every turn.
   source files in one command.
 - Never read a `Localizable.xcstrings` whole: some are hundreds of KB. Search
   for the key and read around it.
-- Send long build and test output to a file, then search it:
-  `xcodebuild ... > "$TMPDIR/test.log" 2>&1; echo $?`
+- Build and test with `scripts/verify.sh [module ...]`: it prints only the
+  failures. Send any other long output to a file, then search it.
 - For questions that need several whole files, long logs or web pages, ask the
   `reader` agent.
 - Read code that removes or protects files yourself (`CleanKit`, the scheduled
