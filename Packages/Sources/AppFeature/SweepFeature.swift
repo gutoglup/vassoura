@@ -77,6 +77,8 @@ public struct SweepFeature {
     /// Everything attempted so far, including runs before a "Try Again".
     public var reports: [Report] = []
     public var isStopping = false
+    /// When the current item started, to show for how long it has been at work.
+    public var currentStarted = Date.distantPast
 
     public var current: Planned? { done < batch.count ? batch[done] : nil }
     public var cleaned: [Report] { reports.filter { $0.outcome.refusal == nil } }
@@ -318,6 +320,8 @@ public struct SweepFeature {
   // MARK: Cleaning
 
   private func start(_ run: Run, _ state: inout State) -> Effect<Action> {
+    var run = run
+    run.currentStarted = date.now
     state.phase = .cleaning(run)
     return run.current.map(clean) ?? .none
   }
@@ -341,6 +345,7 @@ public struct SweepFeature {
       state.chosenMethods[planned.id] = nil
     }
     if !run.isStopping, let next = run.current {
+      run.currentStarted = date.now
       state.phase = .cleaning(run)
       return clean(next)
     }
