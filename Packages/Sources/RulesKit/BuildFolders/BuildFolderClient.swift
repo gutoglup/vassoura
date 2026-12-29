@@ -1,3 +1,4 @@
+import BlockingKit
 import Dependencies
 import DependenciesMacros
 import Foundation
@@ -12,9 +13,17 @@ public struct BuildFolderClient: Sendable {
 }
 
 extension BuildFolderClient: DependencyKey {
-  public static var liveValue: Self {
-    let inspector = BuildFolderInspector(git: Git.installed())
-    return Self(recognize: { inspector.recognize($0) }, inspect: { inspector.inspect($0) })
+  public static var liveValue: Self { live(git: Git.installed()) }
+
+  static func live(git: Git?) -> Self {
+    let inspector = BuildFolderInspector(git: git)
+    return Self(
+      recognize: { inspector.recognize($0) },
+      // Waiting for git and walking the project both block their thread.
+      inspect: { folder in
+        await withTaskExecutorPreference(BlockingExecutor.shared) { inspector.inspect(folder) }
+      }
+    )
   }
 
   public static let previewValue = Self(recognize: { _ in nil }, inspect: { _ in nil })
