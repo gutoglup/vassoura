@@ -41,8 +41,8 @@ Reply to the person in Portuguese. `CLAUDE.md` and `CONTRIBUTING.md` hold the ru
 - If the branch depends on one that is not merged, set that branch as the PR base and say which one to merge first.
 - **Never push to `main`, and never merge unless asked.**
 - Use `Closes #$ARGUMENTS` only if the whole issue is done, otherwise `Part of #$ARGUMENTS`.
-- If the PR needs screenshots, say where the files are and that they must be attached before merging.
-- Run the `pr-report` agent, if there is one, only when the person asks for the report.
+- Run the `pr-report` agent with the PR number only when the person asks for the report. It publishes lint, tests and snapshots as a PR artifact (public, like the repository). Say what it published. A failed report does not hold the PR.
+- Its snapshots cover only the Folders view (`scripts/pr-report/`). If the PR needs other screenshots, say where the files are and that they must be attached before merging.
 
 ## 6. CI
 - Watch the run with one background command (`gh run watch <id> --exit-status > /dev/null`). Don't poll with `sleep`: each check rereads the whole session.

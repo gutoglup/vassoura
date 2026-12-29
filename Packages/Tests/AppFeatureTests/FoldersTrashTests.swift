@@ -41,7 +41,6 @@ struct FoldersTrashTests {
       $0.aiClient.settings = { AISettings() }
       $0.volume.freeBytes = { _ in 500 }
       $0.scanIndex.children = { _ in [] }
-      $0.scanIndex.find = { _ in [] }
       $0.nodeProjects.inspect = { _ in nil }
       $0.rules.verdict = { _ in .unrecognized }
       $0.cleaner.refusalToTrash = { _, _ in refusal }
