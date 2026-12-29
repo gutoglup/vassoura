@@ -300,33 +300,6 @@ public struct FoldersFeature {
     return GuessFeature.Target(path: row.path, url: row.url, sizeInBytes: row.sizeInBytes, lastUsed: row.lastUsed)
   }
 
-  /// With "Only sweepable" on, opens the way to every match.
-  private func reveal(_ state: inout State) -> Effect<Action> {
-    var wanted: Set<Path> = []
-    if state.onlySweepable {
-      let now = date.now
-      for folder in state.sweepable ?? [] where !state.onlyOld || isOld(lastUsed(folder, state), now: now) {
-        for length in 1..<max(folder.path.count, 1) {
-          wanted.insert(Array(folder.path.prefix(length)))
-        }
-      }
-    }
-    state.revealed = wanted
-    rebuild(&state)
-    return .merge(wanted.filter { state.children[$0] == nil }.map(load))
-  }
-
-  /// For project packages only the project's activity counts.
-  private func lastUsed(_ folder: FoundFolder, _ state: State) -> Date? {
-    if let project = state.projects[folder.path] { return project.lastActive }
-    if let build = state.buildProjects[folder.path] { return build.lastActive }
-    return [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
-  }
-
-  private func isOld(_ lastUsed: Date?, now: Date) -> Bool {
-    lastUsed.map { now.timeIntervalSince($0) > Self.oldAfter } ?? false
-  }
-
   private func load(_ path: Path) -> Effect<Action> {
     .run { [scanIndex] send in
       await send(.childrenLoaded(path, (try? await scanIndex.children(path)) ?? []))
@@ -391,6 +364,33 @@ public struct FoldersFeature {
 
 /// Looking for what can be swept.
 extension FoldersFeature {
+  /// With "Only sweepable" on, opens the way to every match.
+  private func reveal(_ state: inout State) -> Effect<Action> {
+    var wanted: Set<Path> = []
+    if state.onlySweepable {
+      let now = date.now
+      for folder in state.sweepable ?? [] where !state.onlyOld || isOld(lastUsed(folder, state), now: now) {
+        for length in 1..<max(folder.path.count, 1) {
+          wanted.insert(Array(folder.path.prefix(length)))
+        }
+      }
+    }
+    state.revealed = wanted
+    rebuild(&state)
+    return .merge(wanted.filter { state.children[$0] == nil }.map(load))
+  }
+
+  /// For project packages only the project's activity counts.
+  private func lastUsed(_ folder: FoundFolder, _ state: State) -> Date? {
+    if let project = state.projects[folder.path] { return project.lastActive }
+    if let build = state.buildProjects[folder.path] { return build.lastActive }
+    return [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
+  }
+
+  private func isOld(_ lastUsed: Date?, now: Date) -> Bool {
+    lastUsed.map { now.timeIntervalSince($0) > Self.oldAfter } ?? false
+  }
+
   /// Looks through the whole scan for what can be swept: first what the rules
   /// know, then each project that owns a `node_modules` or a build folder.
   private func search(_ root: URL) -> Effect<Action> {

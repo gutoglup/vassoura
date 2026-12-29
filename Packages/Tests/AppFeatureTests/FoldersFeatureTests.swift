@@ -36,6 +36,8 @@ struct FoldersFeatureTests {
       $0.volume.freeBytes = { _ in 500 }
       $0.scanIndex.children = { _ in [] }
       $0.scanIndex.find = { _ in [] }
+      // Selecting a row asks whether it could go to the Trash.
+      $0.cleaner.refusalToTrash = { _, _ in nil }
       $0.nodeProjects.inspect = { _ in nil }
       $0.rules.verdict = { url in
         url.lastPathComponent == "Caches"
