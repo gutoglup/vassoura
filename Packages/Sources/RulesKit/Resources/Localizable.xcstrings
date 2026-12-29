@@ -23,6 +23,12 @@
             "value" : "Dispositivos virtuales y sus datos. Elimina en Android Studio los que ya no uses."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仮想デバイスとそのデータ。使わなくなったものはAndroid Studioで削除してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51,6 +57,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pods descargados. La próxima instalación los vuelve a obtener."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードしたPod。次回のインストールで再取得されます。"
           }
         },
         "pt-BR" : {
@@ -83,6 +95,12 @@
             "value" : "Contiene Docker.raw: imágenes, contenedores y volúmenes. Libera espacio desde Docker, no eliminando el archivo."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Docker.raw（イメージ、コンテナ、ボリューム）が入っています。ファイルを削除するのではなく、Dockerから容量を解放してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -111,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dependencias y distribuciones de Gradle. Se vuelven a descargar en la próxima compilación."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依存関係とGradleの配布物。次回のビルドで再ダウンロードされます。"
           }
         },
         "pt-BR" : {
@@ -143,6 +167,12 @@
             "value" : "Instaladores y bottles descargados. Se vuelven a obtener cuando hacen falta."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードしたインストーラとbottle。必要に応じて再取得されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "una caché"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャッシュ"
           }
         },
         "pt-BR" : {
@@ -203,6 +239,12 @@
             "value" : "registros"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -231,6 +273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "archivos temporales"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時ファイル"
           }
         },
         "pt-BR" : {
@@ -263,6 +311,12 @@
             "value" : "archivos de compilación de Xcode"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcodeのビルド成果物"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -291,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Herramientas y cachés del compilador. Se vuelven a descargar en la próxima compilación."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コンパイラのツールチェーンとキャッシュ。次回のビルドで再ダウンロードされます。"
           }
         },
         "pt-BR" : {
@@ -323,6 +383,12 @@
             "value" : "El proyecto tuvo actividad en los últimos 30 días."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクトは過去30日以内に使われています。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -351,6 +417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paquetes que descargó este proyecto. Ejecuta %(command)@ para recuperarlos. %(reason)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このプロジェクトがダウンロードしたパッケージです。%(command)@を実行すると元に戻せます。%(reason)@"
           }
         },
         "pt-BR" : {
@@ -383,6 +455,12 @@
             "value" : "No hay lockfile, así que al reinstalar podrían llegar otras versiones."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロックファイルがないため、再インストールすると異なるバージョンになる可能性があります。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git no hace seguimiento de este proyecto, así que no se pueden comprobar sus cambios."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このプロジェクトはGitで管理されていないため、変更を確認できません。"
           }
         },
         "pt-BR" : {
@@ -443,6 +527,12 @@
             "value" : "El proyecto está inactivo y no tiene cambios sin confirmar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクトは最近使われておらず、未コミットの変更もありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -471,6 +561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El proyecto tiene cambios sin confirmar, así que nunca se sugiere."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクトに未コミットの変更があるため、削除を提案することはありません。"
           }
         },
         "pt-BR" : {
@@ -503,6 +599,12 @@
             "value" : "Vassoura no pudo comprobar si este proyecto tiene cambios sin confirmar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraは、このプロジェクトに未コミットの変更があるかを確認できませんでした。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -531,6 +633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vassoura no pudo leer el proyecto completo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraはプロジェクト全体を読み取れませんでした。"
           }
         },
         "pt-BR" : {
@@ -563,6 +671,12 @@
             "value" : "Paquetes descargados. npm los vuelve a obtener cuando los necesita."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードしたパッケージ。必要に応じてnpmが再取得します。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -591,6 +705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fotos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真"
           }
         },
         "pt-BR" : {
@@ -623,6 +743,12 @@
             "value" : "Tú"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなた"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -651,6 +777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ninguna regla reconoce esta carpeta, pero su ruta sugiere %(kind)@. Mira el contenido antes de eliminar nada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダに該当するルールはありませんが、パスから%(kind)@と考えられます。削除する前に中身を確認してください。"
           }
         },
         "pt-BR" : {
@@ -683,6 +815,12 @@
             "value" : "Paquetes compartidos entre proyectos. El prune elimina los que ningún proyecto usa."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクト間で共有されるパッケージ。pruneを実行すると、どのプロジェクトも使っていないものが削除されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -711,6 +849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Registros del runner. Solo sirven para investigar trabajos pasados."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランナーのログ。過去のジョブを調査するときにだけ必要です。"
           }
         },
         "pt-BR" : {
@@ -743,6 +887,12 @@
             "value" : "Checkouts y archivos de compilación de trabajos de CI. Puede que un trabajo en curso los esté usando."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CIジョブのチェックアウトとビルド成果物。実行中のジョブが使っている可能性があります。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -771,6 +921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cachés del Simulador. Se vuelven a crear cuando se inicia un simulador."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレータのキャッシュ。シミュレータの起動時に再作成されます。"
           }
         },
         "pt-BR" : {
@@ -803,6 +959,12 @@
             "value" : "Dispositivos simulados y los datos de sus apps. El comando elimina solo los que ningún runtime puede ejecutar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレータのデバイスと、そのアプリ内のデータ。コマンドは、どのランタイムでも実行できないものだけを削除します。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -831,6 +993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runtimes de simulador instalados. Elimina los que ya no uses para probar; se pueden volver a descargar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストール済みのシミュレータランタイム。テストに使わなくなったものは削除してください。再ダウンロードできます。"
           }
         },
         "pt-BR" : {
@@ -863,6 +1031,12 @@
             "value" : "Ninguna regla reconoce todavía esta carpeta. Mira el contenido antes de eliminar nada."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダに該当するルールはまだありません。削除する前に中身を確認してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -891,6 +1065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus propios archivos. Vassoura nunca los ofrece."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなた自身のファイル。Vassouraが削除を提案することはありません。"
           }
         },
         "pt-BR" : {
@@ -923,6 +1103,12 @@
             "value" : "Sincronizado con iCloud: si lo eliminas aquí, se elimina en todas partes."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudと同期しています。ここで削除すると、すべての場所から削除されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -951,6 +1137,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus contraseñas y claves. Vassoura nunca las ofrece."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワードと鍵。Vassouraが削除を提案することはありません。"
           }
         },
         "pt-BR" : {
@@ -983,6 +1175,12 @@
             "value" : "Tu correo. Vassoura nunca lo ofrece."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたのメール。Vassouraが削除を提案することはありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1011,6 +1209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus fotos. Vassoura nunca las ofrece."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あなたの写真。Vassouraが削除を提案することはありません。"
           }
         },
         "pt-BR" : {
@@ -1043,6 +1247,12 @@
             "value" : "Builds que archivaste, con los símbolos necesarios para leer sus informes de fallos. No se pueden volver a crear."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アーカイブしたビルドと、そのクラッシュレポートを読むために必要なシンボル。再作成できません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1071,6 +1281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archivos de compilación. Xcode los vuelve a crear en la próxima compilación."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビルド成果物。次回のビルドでXcodeが再作成します。"
           }
         },
         "pt-BR" : {
@@ -1103,6 +1319,12 @@
             "value" : "Símbolos de depuración copiados de tus dispositivos. Se vuelven a copiar la próxima vez que conectes un dispositivo."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスからコピーしたデバッグシンボル。次にデバイスを接続すると再びコピーされます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1131,6 +1353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paquetes descargados. Yarn los vuelve a obtener cuando los necesita."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードしたパッケージ。必要に応じてYarnが再取得します。"
           }
         },
         "pt-BR" : {

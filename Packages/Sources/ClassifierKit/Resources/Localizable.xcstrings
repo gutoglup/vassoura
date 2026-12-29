@@ -23,6 +23,12 @@
             "value" : "A ningún lugar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信先なし"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51,6 +57,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En este Mac"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMac上"
           }
         },
         "pt-BR" : {
@@ -83,6 +95,12 @@
             "value" : "Una clave solo se envía a otro equipo mediante https."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーをほかのコンピュータに送信するのは、httpsを使う場合だけです。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -111,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primero guarda una clave de API."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先にAPIキーを保存してください。"
           }
         },
         "pt-BR" : {
@@ -143,6 +167,12 @@
             "value" : "El proveedor no respondió sobre esta carpeta."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダについて、プロバイダから回答がありませんでした。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se ha elegido ningún proveedor."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダが選択されていません。"
           }
         },
         "pt-BR" : {
@@ -203,6 +239,12 @@
             "value" : "No hay respuesta para esta carpeta."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダの回答はありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -231,6 +273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El proveedor no está listo. Comprueba la dirección, el modelo y los ajustes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダの準備ができていません。アドレス、モデル、設定を確認してください。"
           }
         },
         "pt-BR" : {
@@ -263,6 +311,12 @@
             "value" : "No se pudo completar la solicitud."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストを完了できませんでした。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -291,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este análisis ya hizo todas las solicitudes que permites."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このスキャンでは、許可した回数のリクエストをすべて使いました。"
           }
         },
         "pt-BR" : {
@@ -323,6 +383,12 @@
             "value" : "Modelo de Apple en el dispositivo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appleのオンデバイスモデル"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -353,6 +419,12 @@
             "value" : "Ninguno"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なし"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -381,6 +453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Servidor compatible con OpenAI"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAI互換サーバ"
           }
         },
         "pt-BR" : {

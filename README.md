@@ -36,7 +36,7 @@ explains each folder in plain words and lets you sweep what you choose.
 - **Friendly to CI.** Shows what a GitHub Actions runner takes up, and cleans
   nothing while a job runs.
 - **Native and private.** SwiftUI, a menu bar item, English, Brazilian
-  Portuguese, Spanish and German, and no analytics or telemetry.
+  Portuguese, Spanish, German and Japanese, and no analytics or telemetry.
 
 ## Get Vassoura
 
