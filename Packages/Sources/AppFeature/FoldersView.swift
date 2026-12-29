@@ -165,18 +165,29 @@ struct FoldersView: View {
       .accessibilityValue(folders.isFiltering ? Text(.foldersFilterStateOn) : Text(.foldersFilterStateOff))
       .disabled(store.lastScan == nil)
     }
-    ToolbarItem(placement: .primaryAction) {
-      if store.isScanning || store.refresh != nil {
-        ProgressView()
-          .controlSize(.small)
-          .help(.foldersScanRefreshing)
-          .accessibilityLabel(.foldersScanRefreshing)
-      } else {
-        Button(.foldersScanAgainButton, systemImage: "arrow.clockwise") { store.send(.scanButtonTapped) }
-          .help(.foldersScanAgainButton)
-          .disabled(store.lastScan == nil)
+    ToolbarItem(placement: .primaryAction) { scanAgain }
+  }
+
+  /// One button in both states: swapping it for a spinner shrinks the item.
+  private var scanAgain: some View {
+    let isUpdating = store.isScanning || store.refresh != nil
+    let title: LocalizedStringResource = isUpdating ? .foldersScanRefreshing : .foldersScanAgainButton
+    return Button {
+      store.send(.scanButtonTapped)
+    } label: {
+      Label {
+        Text(title)
+      } icon: {
+        // The hidden arrow holds the size under the spinner.
+        Image(systemName: "arrow.clockwise")
+          .opacity(isUpdating ? 0 : 1)
+          .overlay {
+            if isUpdating { ProgressView().controlSize(.small) }
+          }
       }
     }
+    .help(Text(title))
+    .disabled(isUpdating || store.lastScan == nil)
   }
 
   /// In limited mode it leads to the access guide.
