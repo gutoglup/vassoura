@@ -62,7 +62,8 @@ struct Scanner: Sendable {
       progress.currentFolder = read.url
       switch read.outcome {
       case .failure(let failure):
-        unreadable.append(UnreadableFolder(url: read.url, reason: Scanner.reason(for: failure.code)))
+        let reason = Scanner.reason(for: failure.code)
+        unreadable.append(UnreadableFolder(url: read.url, reason: reason, folderID: read.folderID))
       case .success(let entries):
         for entry in entries { merge(entry, into: read.folderID) }
       }
@@ -81,7 +82,7 @@ struct Scanner: Sendable {
         folders.append(child)
         folders[folderID].childIDs.append(id)
         if skipsMediaLibraries, isMediaLibrary(rootPath + url.pathComponents.dropFirst(rootDepth)) {
-          unreadable.append(UnreadableFolder(url: url, reason: .permissionDenied))
+          unreadable.append(UnreadableFolder(url: url, reason: .permissionDenied, folderID: id))
         } else {
           pending.append(id)
         }
