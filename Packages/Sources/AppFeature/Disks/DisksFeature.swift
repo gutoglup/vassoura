@@ -29,7 +29,7 @@ public struct DiskFolder: Equatable, Identifiable, Sendable {
       let folders = ids.compactMap { nodes[$0] }.sorted { $0.totalBytes > $1.totalBytes }.prefix(breadth)
       guard !folders.isEmpty else { return nil }
       return folders.map {
-        DiskFolder(url: $0.url, bytes: $0.totalBytes, children: list($0.childIDs, level: level + 1))
+        DiskFolder(url: result.url(of: $0.id), bytes: $0.totalBytes, children: list($0.childIDs, level: level + 1))
       }
     }
     return list(result.rootNode?.childIDs ?? [], level: 1) ?? []

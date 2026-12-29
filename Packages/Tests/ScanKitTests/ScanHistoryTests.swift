@@ -53,11 +53,11 @@ struct ScanHistoryTests {
 
   private func result(_ total: Int64) -> ScanResult {
     let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
-    var home = FolderNode(id: 0, parentID: nil, url: root)
+    var home = FolderNode(id: 0, parentID: nil, name: root.lastPathComponent)
     home.totalBytes = total
-    var big = FolderNode(id: 1, parentID: 0, url: root.appending(path: "big"))
+    var big = FolderNode(id: 1, parentID: 0, name: "big")
     big.totalBytes = total
-    var small = FolderNode(id: 2, parentID: 0, url: root.appending(path: "small"))
+    var small = FolderNode(id: 2, parentID: 0, name: "small")
     small.totalBytes = 5
     return ScanResult(
       root: root, folders: [home, big, small], unreadable: [], totalBytes: total,

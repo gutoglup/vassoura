@@ -24,6 +24,7 @@ struct Scanner: Sendable {
 
   /// Everything the coordinating task accumulates. Only that task touches it.
   private struct State {
+    let root: URL
     var folders: [FolderNode]
     var pending: [FolderNode.ID] = [0]
     var unreadable: [UnreadableFolder] = []
@@ -39,7 +40,7 @@ struct Scanner: Sendable {
     /// Replaces reading the root by reading `only`. A folder inside another of
     /// them is read as part of it.
     mutating func startAt(_ only: [URL]) {
-      let rootNames = folders[0].url.pathComponents
+      let rootNames = root.pathComponents
       let paths = only.map(\.standardizedFileURL.pathComponents)
         .filter { $0.count > rootNames.count && $0.starts(with: rootNames) }
         .sorted { $0.count < $1.count }
@@ -53,8 +54,7 @@ struct Scanner: Sendable {
             id = child
           } else {
             let child = folders.count
-            let url = folders[id].url.appending(path: name, directoryHint: .isDirectory)
-            folders.append(FolderNode(id: child, parentID: id, url: url))
+            folders.append(FolderNode(id: child, parentID: id, name: name))
             folders[id].childIDs.append(child)
             id = child
           }
@@ -71,24 +71,23 @@ struct Scanner: Sendable {
         let reason = Scanner.reason(for: failure.code)
         unreadable.append(UnreadableFolder(url: read.url, reason: reason, folderID: read.folderID))
       case .success(let entries):
-        for entry in entries { merge(entry, into: read.folderID) }
+        for entry in entries { merge(entry, into: read.folderID, at: read.url) }
       }
     }
 
-    private mutating func merge(_ entry: RawEntry, into folderID: FolderNode.ID) {
+    private mutating func merge(_ entry: RawEntry, into folderID: FolderNode.ID, at folder: URL) {
       switch entry.kind {
       case .directory:
         // Never cross onto another volume unless asked to.
         if !crossesVolumes, let rootDevice, entry.device != rootDevice { return }
         let id = folders.count
-        let url = folders[folderID].url.appending(path: entry.name, directoryHint: .isDirectory)
-        var child = FolderNode(id: id, parentID: folderID, url: url)
+        var child = FolderNode(id: id, parentID: folderID, name: entry.name)
         child.fileID = entry.fileID
         child.lastModified = entry.modified
         folders.append(child)
         folders[folderID].childIDs.append(id)
-        if skipsMediaLibraries, isMediaLibrary(rootPath + url.pathComponents.dropFirst(rootDepth)) {
-          unreadable.append(UnreadableFolder(url: url, reason: .permissionDenied, folderID: id))
+        if skipsMediaLibraries, let library = mediaLibrary(entry.name, in: folder) {
+          unreadable.append(UnreadableFolder(url: library, reason: .permissionDenied, folderID: id))
         } else {
           pending.append(id)
         }
@@ -96,6 +95,12 @@ struct Scanner: Sendable {
       case .file, .symlink, .other:
         addFile(entry, to: folderID)
       }
+    }
+
+    /// The URL of the folder `name` inside `folder`, if it is a media library.
+    private func mediaLibrary(_ name: String, in folder: URL) -> URL? {
+      let url = folder.appending(path: name, directoryHint: .isDirectory)
+      return isMediaLibrary(rootPath + url.pathComponents.dropFirst(rootDepth)) ? url : nil
     }
 
     private mutating func addFile(_ entry: RawEntry, to folderID: FolderNode.ID) {
@@ -134,20 +139,21 @@ struct Scanner: Sendable {
     state.seenLinks = counted
     while let id = state.pending.popLast() {
       try Task.checkCancellation()
-      let url = state.folders[id].url
+      let url = state.folders.url(of: id, root: rootURL)
       state.apply(FolderRead(folderID: id, url: url, outcome: DirectoryReader.read(url.path)))
     }
     return result(state, root: rootURL, duration: .zero)
   }
 
   private func state(at rootURL: URL) -> State {
-    var root = FolderNode(id: 0, parentID: nil, url: rootURL)
+    var root = FolderNode(id: 0, parentID: nil, name: rootURL.lastPathComponent)
     var info = stat()
     if lstat(rootURL.path, &info) == 0 {
       root.fileID = UInt64(info.st_ino)
       root.lastModified = Self.modified(info)
     }
     var state = State(
+      root: rootURL,
       folders: [root],
       rootDevice: Self.device(of: rootURL.path),
       crossesVolumes: request.crossesVolumes,
@@ -187,7 +193,9 @@ struct Scanner: Sendable {
     try await withThrowingTaskGroup(of: [FolderRead].self) { group in
       func launchReads() {
         while inFlight < request.maxConcurrentReads, !state.pending.isEmpty {
-          let folders = state.pending.suffix(Self.foldersPerTask).map { (id: $0, url: state.folders[$0].url) }
+          let folders = state.pending.suffix(Self.foldersPerTask).map {
+            (id: $0, url: state.folders.url(of: $0, root: rootURL))
+          }
           state.pending.removeLast(folders.count)
           inFlight += 1
           group.addTask(executorPreference: BlockingExecutor.shared) { Self.read(folders) }

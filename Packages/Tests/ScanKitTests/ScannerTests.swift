@@ -45,6 +45,19 @@ private func node(_ name: String, in result: ScanResult) throws -> FolderNode {
 }
 
 struct ScannerTests {
+  /// Folders keep only their name; the URL is rebuilt from the parents.
+  @Test func rebuildsTheURLOfEveryFolder() {
+    let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
+    let folders = [
+      FolderNode(id: 0, parentID: nil, name: "fake-home"),
+      FolderNode(id: 1, parentID: 0, name: "Application Support"),
+      FolderNode(id: 2, parentID: 1, name: "50% #1?"),
+    ]
+    let child = root.appending(path: "Application Support", directoryHint: .isDirectory)
+    #expect(folders.url(of: 0, root: root) == root)
+    #expect(folders.url(of: 2, root: root) == child.appending(path: "50% #1?", directoryHint: .isDirectory))
+  }
+
   @Test func sumsAllocatedSizesAndRollsUpToParents() async throws {
     let box = try Sandbox()
     try box.folder("a/b")

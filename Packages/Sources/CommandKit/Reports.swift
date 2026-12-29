@@ -63,10 +63,11 @@ enum Inspector {
     var recognized: [FolderReport] = []
     var pending = top
     while let folder = pending.popLast() {
-      let verdict = rules.verdict(folder.url)
+      let url = result.url(of: folder.id)
+      let verdict = rules.verdict(url)
       if verdict.status == .protected { continue }
       if verdict.ruleID != nil {
-        recognized.append(FolderReport(folder.url, bytes: folder.totalBytes, verdict: verdict))
+        recognized.append(FolderReport(url, bytes: folder.totalBytes, verdict: verdict))
       } else {
         pending += folder.childIDs.compactMap { folders[$0] }
       }
@@ -78,7 +79,8 @@ enum Inspector {
       unreadableFolders: result.unreadable.count,
       recognized: Array(recognized.sorted { ($0.bytes ?? 0, $1.path) > ($1.bytes ?? 0, $0.path) }.prefix(limit)),
       largest: top.sorted { $0.totalBytes > $1.totalBytes }.prefix(limit).map {
-        FolderReport($0.url, bytes: $0.totalBytes, verdict: rules.verdict($0.url))
+        let url = result.url(of: $0.id)
+        return FolderReport(url, bytes: $0.totalBytes, verdict: rules.verdict(url))
       }
     )
   }

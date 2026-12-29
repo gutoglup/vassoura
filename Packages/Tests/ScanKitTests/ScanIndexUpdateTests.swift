@@ -46,7 +46,7 @@ struct ScanIndexUpdateTests {
     let found = try await index.find { _ in .descend }
     #expect(found.isEmpty)
     for node in fresh.folders {
-      let path = Array(node.url.pathComponents.dropFirst(fresh.root.pathComponents.count))
+      let path = Array(fresh.url(of: node.id).pathComponents.dropFirst(fresh.root.pathComponents.count))
       let children = try await index.children(of: path)
       let expected = node.childIDs.map { fresh.folders[$0] }
       #expect(Set(children.map(\.name)) == Set(expected.map(\.name)), "\(path)")
