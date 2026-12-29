@@ -1,0 +1,94 @@
+import ComposableArchitecture
+import Foundation
+import RulesKit
+import ScanKit
+
+/// The rows of the list, built from the tree.
+extension FoldersFeature {
+  /// What stays the same from one level of the tree to the next.
+  private struct Listing {
+    var state: State
+    var matches: NameMatches?
+    var now: Date
+  }
+
+  func rebuild(_ state: inout State) {
+    guard let scan = state.scan else {
+      state.rows = []
+      return
+    }
+    state.rows = rows(
+      of: scan.folders, under: [], at: scan.root,
+      in: Listing(state: state, matches: NameMatches(state), now: date.now)
+    )
+  }
+
+  /// Depth first. A filtered-out folder still shows when something open
+  /// inside it passes, so the match keeps its place in the tree.
+  private func rows(
+    of folders: [IndexedFolder], under parent: Path, at url: URL, in listing: Listing
+  ) -> [Row] {
+    let (state, matches, now) = (listing.state, listing.matches, listing.now)
+    let branches = folders.map { folder -> [Row] in
+      let path = parent + [folder.name]
+      let folderURL = url.appending(path: folder.name, directoryHint: .isDirectory)
+      let isOpen = state.isOpen(path)
+      // A closing folder already shows as closed, with its rows still there.
+      let isExpanded = isOpen && !state.closing.contains(path)
+      let inside = isOpen
+        ? rows(of: state.children[path] ?? [], under: path, at: folderURL, in: listing)
+        : []
+      var verdict = rules.verdict(folderURL)
+      var lastUsed = [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
+      // The dates of installed packages say nothing about use.
+      if Self.isProjectPackages(path, verdict) { lastUsed = nil }
+      let project = verdict.status == .protected ? nil : state.projects[path]
+      if let project {
+        verdict = project.verdict(now: now)
+        lastUsed = project.lastActive
+      }
+      let build = verdict.status == .protected ? nil : state.buildProjects[path]
+      if let build {
+        verdict = build.verdict(now: now)
+        lastUsed = build.lastActive
+      }
+      let row = Row(
+        path: path,
+        url: folderURL,
+        sizeInBytes: folder.totalBytes,
+        lastUsed: lastUsed,
+        verdict: verdict,
+        project: project,
+        buildProject: build,
+        isExpandable: folder.childCount > 0,
+        isExpanded: isExpanded,
+        motion: motion(of: path, state),
+        isUnreadable: folder.isUnreadable
+      )
+      let passes = (matches?.shows(path, state) ?? true)
+        && (!state.onlySweepable || row.verdict.status == .canSweep)
+        && (!state.onlyOld || isOld(row.lastUsed, now: now))
+      // The way to a match stays when closed by hand, to be opened again.
+      let leadsToMatch = !state.isFiltering && matches?.ancestors.contains(path) == true
+      return passes || leadsToMatch || !inside.isEmpty ? [row] + inside : []
+    }
+    // Each folder moves together with what is open inside it.
+    return branches.sorted { isBefore($0.first, $1.first, state.order) }.flatMap { $0 }
+  }
+
+  func isBefore(_ first: Row?, _ second: Row?, _ order: Order) -> Bool {
+    guard let first, let second else { return false }
+    switch order {
+    case .size:
+      break
+    case .name:
+      return Self.isNameBefore(first.name, second.name)
+    case .lastUsed:
+      // What was never dated goes last.
+      let dates = (first.lastUsed ?? .distantFuture, second.lastUsed ?? .distantFuture)
+      if dates.0 != dates.1 { return dates.0 < dates.1 }
+    }
+    if first.sizeInBytes != second.sizeInBytes { return first.sizeInBytes > second.sizeInBytes }
+    return Self.isNameBefore(first.name, second.name)
+  }
+}

@@ -120,6 +120,7 @@ extension FoldersFeature {
   private func forget(_ path: Path, _ state: inout State) {
     let isGone = { (other: Path) in other.starts(with: path) }
     state.sweepable?.removeAll { isGone($0.path) }
+    state.nameSearch?.matches.removeAll { isGone($0.path) }
     state.projects = state.projects.filter { !isGone($0.key) }
     state.buildProjects = state.buildProjects.filter { !isGone($0.key) }
     state.children = state.children.filter { !isGone($0.key) }

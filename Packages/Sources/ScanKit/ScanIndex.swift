@@ -35,6 +35,8 @@ public enum FolderVisit: Sendable {
   case skip
   /// Look inside.
   case descend
+  /// Report it and look inside too.
+  case takeAndDescend
 }
 
 /// A folder reported by a search of the index.
@@ -149,18 +151,17 @@ actor ScanIndex {
       try Task.checkCancellation()
       for child in children[parent.id] ?? [] {
         let path = parent.path + [child.name]
-        switch visit(path) {
-        case .take:
+        let choice = visit(path)
+        if choice == .take || choice == .takeAndDescend {
           found.append(
             FoundFolder(
               path: path, totalBytes: child.totalBytes,
               lastModified: child.lastModified, lastAccessed: child.lastAccessed
             )
           )
-        case .descend:
+        }
+        if choice == .descend || choice == .takeAndDescend {
           pending.append((Int64(child.id), path))
-        case .skip:
-          break
         }
       }
     }
