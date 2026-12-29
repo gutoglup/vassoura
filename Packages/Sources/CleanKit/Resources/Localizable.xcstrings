@@ -23,6 +23,12 @@
             "value" : "Un trabajo de GitHub Actions"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub Actionsのジョブ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51,6 +57,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(app)@ está en uso. Ciérralo e inténtalo de nuevo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(app)@が実行中です。終了してから、もう一度お試しください。"
           }
         },
         "pt-BR" : {
@@ -83,6 +95,12 @@
             "value" : "La carpeta cambió desde que la revisaste. Vuelve a analizar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認したあとにフォルダが変更されました。もう一度スキャンしてください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -111,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El comando %(command)@ falló."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(command)@コマンドが失敗しました。"
           }
         },
         "pt-BR" : {
@@ -143,6 +167,12 @@
             "value" : "No se encontró el comando %(command)@. No se eliminó nada."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(command)@コマンドが見つかりませんでした。何も削除していません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo eliminar: %(reason)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除できませんでした：%(reason)@"
           }
         },
         "pt-BR" : {
@@ -203,6 +239,12 @@
             "value" : "No se puede guardar el historial, así que no se eliminó nada."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴を書き込めないため、何も削除していません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -231,6 +273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La carpeta ya no está ahí."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダはもう存在しません。"
           }
         },
         "pt-BR" : {
@@ -263,6 +311,12 @@
             "value" : "No hay un comando oficial para esta carpeta."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダには公式コマンドがありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -291,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solo se pueden eliminar carpetas que estén dentro de tu carpeta de inicio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除できるのは、ホームフォルダ内のフォルダだけです。"
           }
         },
         "pt-BR" : {
@@ -323,6 +383,12 @@
             "value" : "Esta carpeta está protegida. No se eliminó nada."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダは保護されています。何も削除していません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -351,6 +417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esto forma parte de un repositorio git. No se eliminó nada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これはgitリポジトリの一部です。何も削除していません。"
           }
         },
         "pt-BR" : {
@@ -383,6 +455,12 @@
             "value" : "Vassoura nunca limpia como root. No se eliminó nada."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraがrootとしてクリーンアップすることはありません。何も削除していません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -413,6 +491,12 @@
             "value" : "Esto es un enlace a otro lugar. No se eliminó nada."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これは別の場所へのリンクです。何も削除していません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -441,6 +525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta carpeta guarda tus datos, así que nunca se elimina como archivos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダにはあなたのデータが含まれるため、ファイルとして削除することはありません。"
           }
         },
         "pt-BR" : {

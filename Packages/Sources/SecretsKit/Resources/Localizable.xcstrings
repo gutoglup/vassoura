@@ -23,6 +23,12 @@
             "value" : "El proveedor rechazó esta clave. Comprueba que esté completa y siga activa."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダがこのキーを拒否しました。キー全体が入力されていて、まだ有効かを確認してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51,6 +57,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El servidor respondió con un error (%(status)lld). Inténtalo más tarde."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバがエラーを返しました（%(status)lld）。しばらくしてからもう一度お試しください。"
           }
         },
         "pt-BR" : {
@@ -83,6 +95,12 @@
             "value" : "El servidor no tiene ningún modelo con este nombre. Elige uno de la lista."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバにこの名前のモデルはありません。一覧から選択してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -113,6 +131,12 @@
             "value" : "El servidor no respondió. Comprueba la dirección y que el servidor esté en marcha."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバから応答がありません。アドレスとサーバが起動していることを確認してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -141,6 +165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo usar el Llavero (error %(status)d)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーチェーンを使用できませんでした（エラー%(status)d）。"
           }
         },
         "pt-BR" : {

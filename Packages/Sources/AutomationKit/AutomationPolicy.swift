@@ -123,7 +123,7 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
     }
     guard let last = parts.last else { return String(localized: .automationSummaryNoRule) }
     let list = parts.count == 1
-      ? last : String(localized: .automationSummaryList(list: parts.dropLast().joined(separator: ", "), last: last))
+      ? last : String(localized: .automationSummaryList(list: Self.series(parts.dropLast()), last: last))
     let when = switch frequency {
     case .everyNight: String(localized: .automationFrequencyEveryNight)
     case .weeknights: String(localized: .automationSummaryWeeknights)
@@ -134,6 +134,13 @@ public struct AutomationPolicy: Codable, Equatable, Sendable {
       return String(localized: .automationSummaryMovesToTrash(when: when, time: time, list: list))
     }
     return String(localized: .automationSummaryCleans(when: when, time: time, list: list))
+  }
+
+  /// Names one after the other, with the comma of the language.
+  private static func series(_ names: ArraySlice<String>) -> String {
+    names.dropFirst().reduce(names.first ?? "") { list, next in
+      String(localized: .automationSummaryListSeparator(list: list, next: next))
+    }
   }
 
   /// How late a run may start, for a Mac that was asleep at the chosen time.

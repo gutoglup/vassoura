@@ -74,7 +74,7 @@ struct LocalizationTests {
         #expect(Self.isSemantic(key), "\(path): \(key)")
         #expect(entry.comment?.isEmpty == false, "\(key)")
         var taken: [[String: String]] = []
-        for language in ["de", "en", "es", "pt-BR"] {
+        for language in ["de", "en", "es", "ja", "pt-BR"] {
           let units = entry.localizations[language]?.units ?? []
           #expect(!units.isEmpty, "\(language): \(key)")
           #expect(units.allSatisfy { $0.state == "translated" && !$0.value.isEmpty }, "\(language): \(key)")

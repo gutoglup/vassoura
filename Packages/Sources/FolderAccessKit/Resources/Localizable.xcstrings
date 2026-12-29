@@ -23,6 +23,12 @@
             "value" : "Los emuladores y los datos que contienen."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エミュレータとその中のデータ。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51,6 +57,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos virtuales de Android"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android仮想デバイス"
           }
         },
         "pt-BR" : {
@@ -83,6 +95,12 @@
             "value" : "Descargas de Homebrew, CocoaPods y Yarn, entre otras."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Homebrew、CocoaPods、Yarnのダウンロードなど。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -111,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cachés de apps y paquetes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリとパッケージのキャッシュ"
           }
         },
         "pt-BR" : {
@@ -143,6 +167,12 @@
             "value" : "Archivos de compilación, símbolos de dispositivos, archives y datos de simuladores."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビルド成果物、デバイスのシンボル、アーカイブ、シミュレータのデータ。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xcode y simuladores"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcodeとシミュレータ"
           }
         },
         "pt-BR" : {
@@ -203,6 +239,12 @@
             "value" : "Dependencias y versiones de Gradle descargadas."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードした依存関係とGradleの各バージョン。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -228,6 +270,12 @@
           }
         },
         "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gradle"
+          }
+        },
+        "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gradle"
@@ -263,6 +311,12 @@
             "value" : "Muestra todo lo que ocupa espacio e incluye los elementos de abajo."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "容量を使っているものがすべて表示され、以下の項目もすべて含まれます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -291,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carpeta de inicio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームフォルダ"
           }
         },
         "pt-BR" : {
@@ -323,6 +383,12 @@
             "value" : "Paquetes que npm vuelve a descargar cuando los necesita."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "必要に応じてnpmが再ダウンロードするパッケージ。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -351,6 +417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descargas de npm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "npmのダウンロード"
           }
         },
         "pt-BR" : {
@@ -383,6 +455,12 @@
             "value" : "Paquetes compartidos entre tus proyectos."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクト間で共有されるパッケージ。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Almacén de pnpm"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pnpmストア"
           }
         },
         "pt-BR" : {
@@ -443,6 +527,12 @@
             "value" : "Versiones instaladas de iOS, watchOS y tvOS."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストール済みのiOS、watchOS、tvOSの各バージョン。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -471,6 +561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runtimes de simulador"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレータのランタイム"
           }
         },
         "pt-BR" : {
@@ -503,6 +599,12 @@
             "value" : "Permitir"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -531,6 +633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige la carpeta que se muestra y permite el acceso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示されているフォルダを選択して、アクセスを許可してください。"
           }
         },
         "pt-BR" : {

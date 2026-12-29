@@ -23,6 +23,12 @@
             "value" : "Permitir…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51,6 +57,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo guardar el acceso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセス権を保存できませんでした。"
           }
         },
         "pt-BR" : {
@@ -83,6 +95,12 @@
             "value" : "Esa es otra carpeta. Elige la que se muestra, para que no se abra nada más."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別のフォルダです。ほかの場所が開かれないように、表示されているフォルダを選択してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -111,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quitar acceso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセス権を削除"
           }
         },
         "pt-BR" : {
@@ -143,6 +167,12 @@
             "value" : "Permitido"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "許可済み"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se perdió el acceso. Vuelve a permitir esta carpeta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセスできなくなりました。このフォルダをもう一度許可してください。"
           }
         },
         "pt-BR" : {
@@ -203,6 +239,12 @@
             "value" : "No está en este Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacにはありません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -231,6 +273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin permiso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未許可"
           }
         },
         "pt-BR" : {
@@ -263,6 +311,12 @@
             "value" : "Lee estas carpetas para medirlas. No se elimina nada sin tu revisión."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイズを測るためにこれらのフォルダを読み取ります。確認なしに削除されるものはありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -291,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
           }
         },
         "pt-BR" : {
@@ -323,6 +383,12 @@
             "value" : "Ahora no"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今はしない"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -351,6 +417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carpeta por carpeta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダごと"
           }
         },
         "pt-BR" : {
@@ -383,6 +455,12 @@
             "value" : "Carpeta de inicio"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームフォルダ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -411,6 +489,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS también pregunta por Documentos, Escritorio y Descargas. Puedes negarte: Vassoura nunca elimina esos archivos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSは「書類」「デスクトップ」「ダウンロード」についても確認します。拒否してもかまいません。Vassouraがこれらを削除することはありません。"
           }
         },
         "pt-BR" : {
@@ -443,6 +527,12 @@
             "value" : "Acceso"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセス"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -471,6 +561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige qué puede leer Vassoura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraに読み取りを許可する場所を選択"
           }
         },
         "pt-BR" : {
@@ -503,6 +599,12 @@
             "value" : "Cómo activar el acceso"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクセスをオンにする方法"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -531,6 +633,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin Acceso total al disco, algunas carpetas se omiten y faltan sus tamaños. Nunca se elimina nada sin tu revisión."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フルディスクアクセスがないと一部のフォルダがスキップされ、そのサイズは含まれません。確認なしに何かが削除されることはありません。"
           }
         },
         "pt-BR" : {
@@ -563,6 +671,12 @@
             "value" : "Abrir Ajustes del Sistema"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定を開く"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -591,6 +705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vassoura todavía no puede ver todo el disco"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraはまだディスク全体を参照できません"
           }
         },
         "pt-BR" : {
@@ -623,6 +743,12 @@
             "value" : "Discos"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスク"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -651,6 +777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otros discos conectados a este Mac"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacに接続されているほかのディスク"
           }
         },
         "pt-BR" : {
@@ -683,6 +815,12 @@
             "value" : "Carpetas"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -711,6 +849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historial"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴"
           }
         },
         "pt-BR" : {
@@ -743,6 +887,12 @@
             "value" : "Sección"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セクション"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -771,6 +921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpieza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリーンアップ"
           }
         },
         "pt-BR" : {
@@ -803,6 +959,12 @@
             "value" : "macOS no aceptó la limpieza programada, así que está desactivada."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSがスケジュールされたクリーンアップを受け付けなかったため、オフになっています。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -831,6 +993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron guardar los ajustes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を保存できませんでした。"
           }
         },
         "pt-BR" : {
@@ -863,6 +1031,12 @@
             "value" : "Volver al historial"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴に戻る"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -891,6 +1065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(name)@ fue lo que más creció."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最も増えたのは%(name)@です。"
           }
         },
         "pt-BR" : {
@@ -923,6 +1103,12 @@
             "value" : "Ninguna carpeta cambió 0,1 GB o más"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0.1 GB以上変化したフォルダはありません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -951,6 +1137,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se muestran las carpetas que cambiaron menos de 0,1 GB."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変化が0.1 GB未満のフォルダは表示されません。"
           }
         },
         "pt-BR" : {
@@ -983,6 +1175,12 @@
             "value" : "Desde"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較元"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1011,6 +1209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hasta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較先"
           }
         },
         "pt-BR" : {
@@ -1043,6 +1247,12 @@
             "value" : "de %(before)@ a %(after)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(before)@ → %(after)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1071,6 +1281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Creció"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "増加"
           }
         },
         "pt-BR" : {
@@ -1103,6 +1319,12 @@
             "value" : "Se redujo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "減少"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1131,6 +1353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(before)@ antes, %(after)@ el %(date)@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(before)@から%(after)@に変化（%(date)@時点）。"
           }
         },
         "pt-BR" : {
@@ -1163,6 +1391,12 @@
             "value" : "%(size)@ menos que el %(date)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@減（%(date)@比）"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1191,6 +1425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ más que el %(date)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@増（%(date)@比）"
           }
         },
         "pt-BR" : {
@@ -1223,6 +1463,12 @@
             "value" : "No se pudieron leer algunas carpetas, así que un cambio puede deberse a falta de acceso y no a un crecimiento real."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部のフォルダを読み取れなかったため、変化は実際の増加ではなく、アクセス不足が原因の可能性があります。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1251,6 +1497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elige un disco para analizarlo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャンするディスクを選択"
           }
         },
         "pt-BR" : {
@@ -1283,6 +1535,12 @@
             "value" : "El disco de arranque está en la ventana principal."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起動ディスクはメインウインドウに表示されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1311,6 +1569,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay ningún otro disco conectado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかのディスクは接続されていません"
           }
         },
         "pt-BR" : {
@@ -1343,6 +1607,12 @@
             "value" : "Vassoura solo lee los otros discos. Elimina archivos desde el Finder."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraはほかのディスクを読み取るだけです。ファイルはFinderで削除してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1371,6 +1641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comprobar de nuevo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再確認"
           }
         },
         "pt-BR" : {
@@ -1403,6 +1679,12 @@
             "value" : "%(free)@ libres de %(total)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空き%(free)@ / 全体%(total)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1431,6 +1713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar en el Finder"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finderに表示"
           }
         },
         "pt-BR" : {
@@ -1463,6 +1751,12 @@
             "value" : "Cancelar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1491,6 +1785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo leer el disco"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクを読み取れませんでした"
           }
         },
         "pt-BR" : {
@@ -1572,6 +1872,18 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%(count)lld carpetas, %(size)@"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld個のフォルダ、%(size)@"
                 }
               }
             }
@@ -1679,6 +1991,18 @@
             }
           }
         },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld個のフォルダを読み取れなかったため、サイズは完全ではありません。"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -1727,6 +2051,12 @@
             "value" : "%(size)@ en uso"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@を使用中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1755,6 +2085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Así Vassoura puede medir todas las carpetas. Sigue sin eliminar nada sin tu revisión, y puedes desactivarlo cuando quieras."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これにより、Vassouraはすべてのフォルダのサイズを測れます。その場合も確認なしに削除することはなく、いつでもオフにできます。"
           }
         },
         "pt-BR" : {
@@ -1787,6 +2123,12 @@
             "value" : "Ahora no"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今はしない"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1815,6 +2157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Ajustes del Sistema"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定を開く"
           }
         },
         "pt-BR" : {
@@ -1847,6 +2195,12 @@
             "value" : "macOS te pide tu contraseña o Touch ID."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSがパスワードまたはTouch IDを求めます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1875,6 +2229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "2. Activa Vassoura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Vassouraをオンにする"
           }
         },
         "pt-BR" : {
@@ -1907,6 +2267,12 @@
             "value" : "Haz clic en +, elige Vassoura en Aplicaciones y actívalo."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「+」をクリックし、「アプリケーション」でVassouraを選択してからオンにします。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1935,6 +2301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿No está en la lista?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一覧にない場合"
           }
         },
         "pt-BR" : {
@@ -1967,6 +2339,12 @@
             "value" : "Acceso total al disco"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フルディスクアクセス"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1995,6 +2373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En Privacidad y seguridad, elige Acceso total al disco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「プライバシーとセキュリティ」で「フルディスクアクセス」を選択します。"
           }
         },
         "pt-BR" : {
@@ -2027,6 +2411,12 @@
             "value" : "1. Abre el ajuste"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. 設定を開く"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2055,6 +2445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puede que macOS te pida cerrar y volver a abrir Vassoura."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSがVassouraを終了して開き直すよう求める場合があります。"
           }
         },
         "pt-BR" : {
@@ -2087,6 +2483,12 @@
             "value" : "Activa el Acceso total al disco"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フルディスクアクセスをオンにする"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2115,6 +2517,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
           }
         },
         "pt-BR" : {
@@ -2147,6 +2555,12 @@
             "value" : "Puedes cambiarlo más tarde en Ajustes, IA."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これはあとで「設定」の「AI」で変更できます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2177,6 +2591,12 @@
             "value" : "Omitir por ahora"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今はスキップ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2205,6 +2625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esto puede tardar unos minutos. Puedes seguir usando tu Mac."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数分かかることがあります。その間もMacを使えます。"
           }
         },
         "pt-BR" : {
@@ -2291,6 +2717,18 @@
             }
           }
         },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld個のフォルダを読み取りました"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -2339,6 +2777,12 @@
             "value" : "Analizando tu carpeta de inicio"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームフォルダをスキャン中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2367,6 +2811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Puede que macOS te pida acceso a algunas carpetas después de empezar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始後、macOSが一部のフォルダへのアクセス許可を求める場合があります。"
           }
         },
         "pt-BR" : {
@@ -2399,6 +2849,12 @@
             "value" : "Configurar IA (opcional)"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIを設定（任意）"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2427,6 +2883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se elimina nada sin tu revisión."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認なしに削除されるものはありません。"
           }
         },
         "pt-BR" : {
@@ -2459,6 +2921,12 @@
             "value" : "Deja la decisión en tus manos"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決めるのはあなたです"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2487,6 +2955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lee tu carpeta de inicio y la ordena por tamaño."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームフォルダを読み取り、サイズ順に並べます。"
           }
         },
         "pt-BR" : {
@@ -2519,6 +2993,12 @@
             "value" : "Encuentra las carpetas más grandes"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大きいフォルダを見つける"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2547,6 +3027,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo completar el análisis."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャンを完了できませんでした。"
           }
         },
         "pt-BR" : {
@@ -2579,6 +3065,12 @@
             "value" : "Cachés, carpetas de compilación, node_modules antiguos."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャッシュ、ビルドフォルダ、古いnode_modules。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2607,6 +3099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Señala lo que se puede limpiar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除できるものを提示"
           }
         },
         "pt-BR" : {
@@ -2639,6 +3137,12 @@
             "value" : "Descubre qué ocupa espacio en tu Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macの容量を何が使っているかを確認"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2667,6 +3171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comando oficial"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公式コマンド"
           }
         },
         "pt-BR" : {
@@ -2699,6 +3209,12 @@
             "value" : "Sustituye la parte entre < > antes de ejecutarlo."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実行する前に、山かっこの部分を置き換えてください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2727,6 +3243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copiar ruta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスをコピー"
           }
         },
         "pt-BR" : {
@@ -2759,6 +3281,12 @@
             "value" : "Vassoura no abre las fototecas y bibliotecas multimedia si no se lo pides. Puede que macOS te pida permiso."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指示がない限り、Vassouraはメディアライブラリに触れません。macOSが許可を求める場合があります。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2787,6 +3315,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medir bibliotecas multimedia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メディアライブラリを測定"
           }
         },
         "pt-BR" : {
@@ -2819,6 +3353,12 @@
             "value" : "Mostrar en el Finder"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finderに表示"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2847,6 +3387,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filtros"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィルタ"
           }
         },
         "pt-BR" : {
@@ -2879,6 +3425,12 @@
             "value" : "Ninguna carpeta de aquí tiene más de 30 días."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここには30日より古いフォルダはありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2907,6 +3459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay nada que se pueda limpiar en este análisis."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このスキャンには削除できるものはありません。"
           }
         },
         "pt-BR" : {
@@ -2939,6 +3497,12 @@
             "value" : "Nada de lo que se puede limpiar tiene más de 30 días."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除できるもので30日より古いものはありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2967,6 +3531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay coincidencias"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該当なし"
           }
         },
         "pt-BR" : {
@@ -2999,6 +3569,12 @@
             "value" : "Desactivar filtros"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィルタをオフにする"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3027,6 +3603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Más de 30 días"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30日より古い"
           }
         },
         "pt-BR" : {
@@ -3059,6 +3641,12 @@
             "value" : "Desactivado"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3087,6 +3675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オン"
           }
         },
         "pt-BR" : {
@@ -3119,6 +3713,12 @@
             "value" : "Solo lo que se puede limpiar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除できるもののみ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3147,6 +3747,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Libre"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空き"
           }
         },
         "pt-BR" : {
@@ -3179,6 +3785,12 @@
             "value" : "Analizado"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャン済み"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3207,6 +3819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se puede limpiar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除可能"
           }
         },
         "pt-BR" : {
@@ -3239,6 +3857,12 @@
             "value" : "Contraer %(name)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@を折りたたむ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3267,6 +3891,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expandir %(name)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@を展開"
           }
         },
         "pt-BR" : {
@@ -3299,6 +3929,12 @@
             "value" : "Origen no identificado"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作成元不明"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3327,6 +3963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "proyecto activo %(date)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクトの最終作業：%(date)@"
           }
         },
         "pt-BR" : {
@@ -3359,6 +4001,12 @@
             "value" : "sin cambios sin confirmar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未コミットの変更なし"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3387,6 +4035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "cambios sin confirmar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未コミットの変更あり"
           }
         },
         "pt-BR" : {
@@ -3419,6 +4073,12 @@
             "value" : "fuera de git"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "git管理外"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3447,6 +4107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "cambios sin comprobar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更は未確認"
           }
         },
         "pt-BR" : {
@@ -3479,6 +4145,12 @@
             "value" : "Sin medir"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未測定"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3507,6 +4179,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(owner)@ · omitida, requiere Acceso total al disco"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(owner)@ · スキップ（フルディスクアクセスが必要）"
           }
         },
         "pt-BR" : {
@@ -3539,6 +4217,12 @@
             "value" : "%(owner)@ · no se pudo leer"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(owner)@ · 読み取れませんでした"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3567,6 +4251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar de nuevo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再スキャン"
           }
         },
         "pt-BR" : {
@@ -3599,6 +4289,12 @@
             "value" : "Estos son los resultados del %(date)@."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(date)@時点の結果を表示しています。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3627,6 +4323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La última actualización no terminó."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回の更新は完了しませんでした。"
           }
         },
         "pt-BR" : {
@@ -3659,6 +4361,12 @@
             "value" : "Actualizando…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新中…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3687,6 +4395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reintentar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やり直す"
           }
         },
         "pt-BR" : {
@@ -3719,6 +4433,12 @@
             "value" : "Actualizando el análisis…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析を更新中…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3747,6 +4467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Requiere Acceso total al disco"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フルディスクアクセスが必要"
           }
         },
         "pt-BR" : {
@@ -3779,6 +4505,12 @@
             "value" : "Carpetas ilegibles"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取れないフォルダ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3807,6 +4539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carpetas omitidas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキップしたフォルダ"
           }
         },
         "pt-BR" : {
@@ -3839,6 +4577,12 @@
             "value" : "Buscando lo que se puede limpiar…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除できるものを検索中…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3867,6 +4611,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preguntar a la IA…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIに聞く…"
           }
         },
         "pt-BR" : {
@@ -3899,6 +4649,12 @@
             "value" : "Preguntando…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "問い合わせ中…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3927,6 +4683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No quedan preguntas a la IA en este análisis. El límite está en Ajustes."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このスキャンでは、これ以上AIに質問できません。上限は「設定」で変更できます。"
           }
         },
         "pt-BR" : {
@@ -3959,6 +4721,12 @@
             "value" : "Reintentar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やり直す"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3987,6 +4755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confianza de la suposición"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推測の確信度"
           }
         },
         "pt-BR" : {
@@ -4019,6 +4793,12 @@
             "value" : "Creada por"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作成元"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4047,6 +4827,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin identificar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "特定できません"
           }
         },
         "pt-BR" : {
@@ -4079,6 +4865,12 @@
             "value" : "Lo que se envió…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信した内容…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4107,6 +4899,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De %(provider)@, %(date)@. Puede equivocarse."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(provider)@による推測（%(date)@）。間違っている可能性があります。"
           }
         },
         "pt-BR" : {
@@ -4139,6 +4937,12 @@
             "value" : "La carpeta sigue marcada como Revisar y nunca se selecciona por ti."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダは「要確認」のままで、自動的に選択されることはありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4167,6 +4971,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suposición de la IA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIの推測"
           }
         },
         "pt-BR" : {
@@ -4199,6 +5009,12 @@
             "value" : "alta"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4227,6 +5043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "baja"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低"
           }
         },
         "pt-BR" : {
@@ -4259,6 +5081,12 @@
             "value" : "media"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4287,6 +5115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No enviar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信しない"
           }
         },
         "pt-BR" : {
@@ -4373,6 +5207,18 @@
             }
           }
         },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "以降は、1回のスキャンにつき最大%(limit)lld件のリクエストを、確認なしでこのアドレスに送信します（選択した未認識のフォルダごとに1件）。プロバイダやそのアドレスを変更すると、Vassouraは改めて確認します。すべてのリクエストは「送信した内容」に記録されます。"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -4421,6 +5267,12 @@
             "value" : "Esta es la primera solicitud que sale de tu Mac. Abajo está el mensaje completo, palabra por palabra. No se incluye nada del contenido de tus archivos."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これはMacの外に送信される最初のリクエストです。以下が送信内容の全文です。ファイルの中身は含まれません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4449,6 +5301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信"
           }
         },
         "pt-BR" : {
@@ -4481,6 +5339,12 @@
             "value" : "¿Enviar esto a %(destination)@?"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これを%(destination)@に送信しますか？"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4509,6 +5373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparar análisis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャンを比較"
           }
         },
         "pt-BR" : {
@@ -4541,6 +5411,12 @@
             "value" : "Aquí queda registrado cada análisis y cada limpieza, para que veas qué creció y qué se eliminó."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのスキャンとクリーンアップがここに記録されるので、何が増え、何が削除されたかを確認できます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4569,6 +5445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar carpeta de inicio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームフォルダをスキャン"
           }
         },
         "pt-BR" : {
@@ -4601,6 +5483,12 @@
             "value" : "Todavía no hay historial"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴はまだありません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4629,6 +5517,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los archivos se dejaron tal como estaban."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルは変更していません。"
           }
         },
         "pt-BR" : {
@@ -4661,6 +5555,12 @@
             "value" : "No se puede leer el historial"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴を読み取れません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4689,6 +5589,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportar informe…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レポートを書き出す…"
           }
         },
         "pt-BR" : {
@@ -4721,6 +5627,12 @@
             "value" : "Informe de Vassoura.md"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraレポート.md"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4749,6 +5661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se guarda como archivo Markdown."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdownファイルとして保存されます。"
           }
         },
         "pt-BR" : {
@@ -4781,6 +5699,12 @@
             "value" : "Limpiezas, con todos los elementos"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリーンアップ（全項目）"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4809,6 +5733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparación de los dos últimos análisis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直近2回のスキャンの比較"
           }
         },
         "pt-BR" : {
@@ -4841,6 +5771,12 @@
             "value" : "Análisis"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャン"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4869,6 +5805,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incluir"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "含める内容"
           }
         },
         "pt-BR" : {
@@ -4901,6 +5843,12 @@
             "value" : "Vista previa"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレビュー"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4929,6 +5877,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las rutas se escriben con ~, así que tu nombre de usuario no aparece. Las claves de IA nunca se incluyen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスは「~」を使って記載するため、ユーザ名は含まれません。AIのキーが含まれることはありません。"
           }
         },
         "pt-BR" : {
@@ -4961,6 +5915,12 @@
             "value" : "Exportar…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出す…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4989,6 +5949,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exportar informe"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レポートを書き出す"
           }
         },
         "pt-BR" : {
@@ -5021,6 +5987,12 @@
             "value" : "%(scans)@ y %(cleanups)@ desde el %(date)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(scans)@、%(cleanups)@（%(date)@以降）"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5049,6 +6021,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Historial"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴"
           }
         },
         "pt-BR" : {
@@ -5081,6 +6059,12 @@
             "value" : "No se puede leer parte del historial, así que esta lista está incompleta."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴の一部を読み取れないため、この一覧は完全ではありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5109,6 +6093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpiezas"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリーンアップ"
           }
         },
         "pt-BR" : {
@@ -5141,6 +6131,12 @@
             "value" : "No hay nada que mostrar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "該当する項目はありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5169,6 +6165,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que creció"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "増えたもの"
           }
         },
         "pt-BR" : {
@@ -5201,6 +6203,12 @@
             "value" : "Comando"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コマンド"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5229,6 +6237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除"
           }
         },
         "pt-BR" : {
@@ -5261,6 +6275,12 @@
             "value" : "Sin limpiar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未処理"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5289,6 +6309,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Papelera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱"
           }
         },
         "pt-BR" : {
@@ -5321,6 +6347,12 @@
             "value" : "Lo que se redujo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "減ったもの"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5349,6 +6381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Informe de Vassoura, %(date)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraレポート（%(date)@）"
           }
         },
         "pt-BR" : {
@@ -5381,6 +6419,12 @@
             "value" : "%(size)@ liberados"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@を解放"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5409,6 +6453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se movió nada a la Papelera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱に入れたものはありません"
           }
         },
         "pt-BR" : {
@@ -5441,6 +6491,12 @@
             "value" : "Limpieza, %(cleaned)lld de %(total)lld elementos"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリーンアップ：%(cleaned)lld / %(total)lld項目"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5469,6 +6525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ movidos a la Papelera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@をゴミ箱に移動"
           }
         },
         "pt-BR" : {
@@ -5501,6 +6563,12 @@
             "value" : "Comando oficial"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公式コマンド"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5529,6 +6597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminado definitivamente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完全に削除"
           }
         },
         "pt-BR" : {
@@ -5561,6 +6635,12 @@
             "value" : "Movido a la Papelera"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱に移動"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5591,10 +6671,52 @@
             "value" : "Primer análisis"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初のスキャン"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primeira análise"
+          }
+        }
+      }
+    },
+    "history.row.scan.joined" : {
+      "comment" : "Joins two facts about a scan on one line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(text)@, %(next)@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(text)@, %(next)@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(text)@, %(next)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(text)@、%(next)@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(text)@, %(next)@"
           }
         }
       }
@@ -5619,6 +6741,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ menos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@減"
           }
         },
         "pt-BR" : {
@@ -5651,6 +6779,12 @@
             "value" : "%(size)@ más"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@増"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5679,6 +6813,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No hay un análisis anterior con el que comparar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較できる以前のスキャンがありません。"
           }
         },
         "pt-BR" : {
@@ -5711,6 +6851,12 @@
             "value" : "%(size)@ analizados"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@をスキャン"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5739,6 +6885,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ se podían limpiar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@を削除可能"
           }
         },
         "pt-BR" : {
@@ -5771,6 +6923,12 @@
             "value" : "Análisis"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャン"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5799,6 +6957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ninguna carpeta cambió 0,1 GB o más."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0.1 GB以上変化したフォルダはありません。"
           }
         },
         "pt-BR" : {
@@ -5831,6 +6995,12 @@
             "value" : "algunas carpetas ilegibles"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取れないフォルダあり"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5859,6 +7029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "por debajo de tu límite"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下限を下回っています"
           }
         },
         "pt-BR" : {
@@ -5891,6 +7067,12 @@
             "value" : "%(size)@ libres"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空き%(size)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5919,6 +7101,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ liberados automáticamente esta semana."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今週は%(size)@を自動的に解放しました。"
           }
         },
         "pt-BR" : {
@@ -5951,6 +7139,12 @@
             "value" : "Próxima limpieza: %(date)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次回のクリーンアップ：%(date)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5979,6 +7173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La limpieza automática está desactivada"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動クリーンアップはオフです"
           }
         },
         "pt-BR" : {
@@ -6011,6 +7211,12 @@
             "value" : "Por debajo de tu límite de %(limit)lld GB"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下限の%(limit)lld GBを下回っています"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6039,6 +7245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Espacio libre desconocido"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空き容量は不明"
           }
         },
         "pt-BR" : {
@@ -6071,6 +7283,12 @@
             "value" : "Abrir Vassoura"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraを開く"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6099,6 +7317,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salir de Vassoura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraを終了"
           }
         },
         "pt-BR" : {
@@ -6131,6 +7355,12 @@
             "value" : "Analizado %(date)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最終スキャン：%(date)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6159,6 +7389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizando…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャン中…"
           }
         },
         "pt-BR" : {
@@ -6191,6 +7427,12 @@
             "value" : "Todavía sin analizar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未スキャン"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6219,6 +7461,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定…"
           }
         },
         "pt-BR" : {
@@ -6251,6 +7499,12 @@
             "value" : "Se puede limpiar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除可能"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6279,6 +7533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscando…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索中…"
           }
         },
         "pt-BR" : {
@@ -6311,6 +7571,12 @@
             "value" : "Ajustes de automatización…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動化の設定…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6339,6 +7605,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ liberados automáticamente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@を自動的に解放"
           }
         },
         "pt-BR" : {
@@ -6371,6 +7643,12 @@
             "value" : "Otros %(size)@ están en la Papelera."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかに%(size)@がゴミ箱にあります。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6399,6 +7677,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Omitida. Había un trabajo del runner en curso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキップしました。ランナーのジョブが実行中でした。"
           }
         },
         "pt-BR" : {
@@ -6431,6 +7715,12 @@
             "value" : "Abrir historial"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "履歴を開く"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6459,6 +7749,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se eliminó nada automáticamente esta semana."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今週、自動的に削除されたものはありません。"
           }
         },
         "pt-BR" : {
@@ -6491,6 +7787,12 @@
             "value" : "Lo que se eliminó"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除されたもの"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6519,6 +7821,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simuladores, nunca automatizados"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレータ（自動化の対象外）"
           }
         },
         "pt-BR" : {
@@ -6551,6 +7859,12 @@
             "value" : "%(used)@ de %(limit)lld GB"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(used)@ / %(limit)lld GB"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6579,6 +7893,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se medirá en la próxima limpieza programada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次回のスケジュールされたクリーンアップで測定します。"
           }
         },
         "pt-BR" : {
@@ -6611,6 +7931,12 @@
             "value" : "Espacio usado frente a tus límites"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用量と上限"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6639,6 +7965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se encontró ningún runner. Uno en marcha se detecta solo; si no, elige su carpeta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランナーが見つかりません。実行中のランナーは自動的に検出されます。それ以外の場合は、フォルダを選択してください。"
           }
         },
         "pt-BR" : {
@@ -6671,6 +8003,12 @@
             "value" : "Elegir carpeta del runner…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランナーのフォルダを選択…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6699,6 +8037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esa carpeta no tiene un runner configurado."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのフォルダには設定済みのランナーがありません。"
           }
         },
         "pt-BR" : {
@@ -6731,6 +8075,12 @@
             "value" : "Olvidar carpeta"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダの登録を解除"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6759,6 +8109,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permite tu carpeta de inicio en Ajustes para que Vassoura pueda leer las notas de los trabajos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraがジョブの記録を読み取れるように、「設定」でホームフォルダを許可してください。"
           }
         },
         "pt-BR" : {
@@ -6791,6 +8147,12 @@
             "value" : "Crear scripts"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリプトを作成"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6819,6 +8181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volver a crear los scripts"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリプトを再作成"
           }
         },
         "pt-BR" : {
@@ -6851,6 +8219,12 @@
             "value" : "Tu runner llama a dos scripts antes y después de cada trabajo. Solo dejan una nota, para el historial de trabajos. No limpian nada ni hacen que los trabajos fallen."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランナーは各ジョブの前後に2つのスクリプトを呼び出します。スクリプトはジョブの履歴用の記録を残すだけで、何かを削除したりジョブを失敗させたりすることはありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6879,6 +8253,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron crear los scripts."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スクリプトを作成できませんでした。"
           }
         },
         "pt-BR" : {
@@ -6911,6 +8291,12 @@
             "value" : "1. Crea los scripts: ejecuta esto en Terminal"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. スクリプトを作成：ターミナルで次を実行します"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6939,6 +8325,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1. Crea los scripts"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. スクリプトを作成"
           }
         },
         "pt-BR" : {
@@ -6971,6 +8363,12 @@
             "value" : "2. Añade estas líneas al archivo .env del runner"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. ランナーの.envファイルに次の行を追加します"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6999,6 +8397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "3. Reinicia el runner, en su carpeta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. ランナーのフォルダで、ランナーを再起動します"
           }
         },
         "pt-BR" : {
@@ -7031,6 +8435,12 @@
             "value" : "Hooks de trabajo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ジョブのフック"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7059,6 +8469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(count)lld · %(date)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld件 · %(date)@"
           }
         },
         "pt-BR" : {
@@ -7091,6 +8507,12 @@
             "value" : "Trabajos por repositorio"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リポジトリごとのジョブ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7119,6 +8541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esperando el primer trabajo. Ejecuta uno para confirmar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最初のジョブを待っています。ジョブを実行して確認してください。"
           }
         },
         "pt-BR" : {
@@ -7151,6 +8579,12 @@
             "value" : "Registros"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7179,6 +8613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Midiendo…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測定中…"
           }
         },
         "pt-BR" : {
@@ -7211,6 +8651,12 @@
             "value" : "Herramientas instaladas"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インストール済みのツール"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7239,6 +8685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Checkouts y archivos de compilación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チェックアウトとビルド成果物"
           }
         },
         "pt-BR" : {
@@ -7271,6 +8723,12 @@
             "value" : "Ejecutando un trabajo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ジョブを実行中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7299,6 +8757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se limpia nada mientras hay un trabajo en curso."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ジョブの実行中は何も削除しません。"
           }
         },
         "pt-BR" : {
@@ -7331,6 +8795,12 @@
             "value" : "Inactivo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待機中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7359,6 +8829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Runner"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ランナー"
           }
         },
         "pt-BR" : {
@@ -7391,6 +8867,12 @@
             "value" : "Todavía sin respuesta."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ回答はありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7419,6 +8901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que se recibió"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返ってきた回答"
           }
         },
         "pt-BR" : {
@@ -7451,6 +8939,12 @@
             "value" : "Cuándo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日時"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7479,6 +8973,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviado a"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信先"
           }
         },
         "pt-BR" : {
@@ -7511,6 +9011,12 @@
             "value" : "Todo lo que se envió"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信した全内容"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7539,6 +9045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aquí aparece cada solicitud a un proveedor de IA, palabra por palabra."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIプロバイダへのすべてのリクエストが、全文のままここに一覧表示されます。"
           }
         },
         "pt-BR" : {
@@ -7571,6 +9083,12 @@
             "value" : "No se ha enviado nada"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ何も送信していません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7599,6 +9117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(first)@, %(second)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(first)@、%(second)@"
           }
         },
         "pt-BR" : {
@@ -7631,6 +9155,12 @@
             "value" : "Ocultar la clave"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを隠す"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7659,6 +9189,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clave de API"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIキー"
           }
         },
         "pt-BR" : {
@@ -7691,6 +9227,12 @@
             "value" : "Clave de API, opcional"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APIキー（任意）"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7719,6 +9261,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La mayoría de los servidores locales no la necesitan"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほとんどのローカルサーバでは不要です"
           }
         },
         "pt-BR" : {
@@ -7751,6 +9299,12 @@
             "value" : "La clave guardada se escribió para otra dirección, así que no se envía. Escribe una para esta."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存されているキーは別のアドレス用に入力されたため、送信されません。このアドレス用のキーを入力してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7779,6 +9333,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pega tu clave"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーをペースト"
           }
         },
         "pt-BR" : {
@@ -7811,6 +9371,12 @@
             "value" : "Eliminar clave"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを削除"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7839,6 +9405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se elimina de tu Llavero."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーチェーンから削除されます。"
           }
         },
         "pt-BR" : {
@@ -7871,6 +9443,12 @@
             "value" : "¿Eliminar la clave guardada?"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存されているキーを削除しますか？"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7899,6 +9477,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guardar clave"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを保存"
           }
         },
         "pt-BR" : {
@@ -7931,6 +9515,12 @@
             "value" : "Guardada en tu Llavero"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーチェーンに保存済み"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7959,6 +9549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar la clave"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを表示"
           }
         },
         "pt-BR" : {
@@ -7991,6 +9587,12 @@
             "value" : "Todavía sin guardar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ保存されていません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8019,6 +9621,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escribe la dirección hasta la versión, como http://localhost:11434/v1, y un modelo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョンまでのアドレス（例：http://localhost:11434/v1）とモデルを入力してください。"
           }
         },
         "pt-BR" : {
@@ -8051,6 +9659,12 @@
             "value" : "Esta dirección no es de este Mac, así que las solicitudes salen de él."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアドレスはこのMac上ではないため、リクエストはMacの外に送信されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8079,6 +9693,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta dirección es de este Mac, así que nada sale de él."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアドレスはこのMac上なので、何も外に送信されません。"
           }
         },
         "pt-BR" : {
@@ -8111,6 +9731,12 @@
             "value" : "URL base"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ベースURL"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8139,6 +9765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elegir"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択"
           }
         },
         "pt-BR" : {
@@ -8171,6 +9803,12 @@
             "value" : "Modelo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデル"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8199,6 +9837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personalizado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カスタム"
           }
         },
         "pt-BR" : {
@@ -8231,6 +9875,12 @@
             "value" : "Servicio"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービス"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8259,6 +9909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Probar conexión"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続をテスト"
           }
         },
         "pt-BR" : {
@@ -8291,6 +9947,12 @@
             "value" : "No envía nada sobre tus carpetas y no cuesta nada."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダに関する情報は送信せず、料金もかかりません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8319,6 +9981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Funciona. El servidor respondió."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続できました。サーバから応答がありました。"
           }
         },
         "pt-BR" : {
@@ -8351,6 +10019,12 @@
             "value" : "Conexión"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8379,6 +10053,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opcional. La IA solo supone a quién pertenece una carpeta y para qué sirve. Nunca selecciona ni elimina nada."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任意の機能です。AIはフォルダの作成元と用途を推測するだけで、何かを選択したり削除したりすることはありません。"
           }
         },
         "pt-BR" : {
@@ -8411,6 +10091,12 @@
             "value" : "Explicar carpetas que ninguna regla reconoce"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ルールで認識できないフォルダを説明"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8439,6 +10125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "la ruta de la carpeta con ~, los nombres de sus subcarpetas más grandes, el número de archivos, las extensiones habituales, el tamaño y las fechas. Nunca el contenido de tus archivos. Las carpetas protegidas nunca se incluyen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「~」で表したフォルダのパス、大きいサブフォルダの名前、ファイル数、よくある拡張子、サイズ、日付。ファイルの中身は含まれません。保護されたフォルダが含まれることはありません。"
           }
         },
         "pt-BR" : {
@@ -8471,6 +10163,12 @@
             "value" : "Lo que incluye una solicitud:"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストに含まれる内容："
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8499,6 +10197,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lo que se envió…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "送信した内容…"
           }
         },
         "pt-BR" : {
@@ -8531,6 +10235,12 @@
             "value" : "Privacidad"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシー"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8559,6 +10269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude, con tu propia clave de API."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分のAPIキーでClaudeを使用します。"
           }
         },
         "pt-BR" : {
@@ -8591,6 +10307,12 @@
             "value" : "Sale de este Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacの外に送信"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8619,6 +10341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Integrado en macOS. Funciona sin conexión y sin cuenta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSに内蔵。オフラインで動作し、アカウントは不要です。"
           }
         },
         "pt-BR" : {
@@ -8651,6 +10379,12 @@
             "value" : "Se queda en este Mac"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMac内で処理"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8679,6 +10413,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las carpetas no reconocidas siguen marcadas como Revisar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "認識できないフォルダは「要確認」のままになります。"
           }
         },
         "pt-BR" : {
@@ -8711,6 +10451,12 @@
             "value" : "No se envía nada"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "何も送信しない"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8739,6 +10485,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ollama o LM Studio en este Mac, OpenAI o el tuyo propio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMac上のOllamaやLM Studio、OpenAI、または独自のサーバ。"
           }
         },
         "pt-BR" : {
@@ -8771,6 +10523,12 @@
             "value" : "Depende del servidor"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバによる"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8799,6 +10557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proveedor"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダ"
           }
         },
         "pt-BR" : {
@@ -8831,6 +10595,12 @@
             "value" : "IA"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8859,6 +10629,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cada solicitud se cobra en tu cuenta de Anthropic."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各リクエストの料金は、あなたのAnthropicアカウントに請求されます。"
           }
         },
         "pt-BR" : {
@@ -8891,6 +10667,12 @@
             "value" : "Un servicio de pago cobra cada solicitud en tu cuenta."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有料サービスの場合は、各リクエストの料金があなたのアカウントに請求されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8919,6 +10701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vassoura deja de preguntar después de este número de carpetas en un análisis."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回のスキャンでこの数のフォルダに達すると、Vassouraは問い合わせを停止します。"
           }
         },
         "pt-BR" : {
@@ -8951,6 +10739,12 @@
             "value" : "Solicitudes por análisis: %(count)lld"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回のスキャンあたりのリクエスト数：%(count)lld"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8979,6 +10773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用量"
           }
         },
         "pt-BR" : {
@@ -9011,6 +10811,12 @@
             "value" : "Abrir Ítems de inicio"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログイン項目を開く"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9039,6 +10845,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permite Vassoura en Ajustes del Sistema, General, Ítems de inicio, para que pueda ejecutarse por la noche."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜間に実行できるように、「システム設定」＞「一般」＞「ログイン項目」でVassouraを許可してください。"
           }
         },
         "pt-BR" : {
@@ -9071,6 +10883,12 @@
             "value" : "Los simuladores, los archives, los node_modules y todo lo marcado como Revisar no se pueden automatizar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレータ、アーカイブ、node_modules、および「要確認」のものは自動化できません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9099,6 +10917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamaño"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイズ"
           }
         },
         "pt-BR" : {
@@ -9131,6 +10955,12 @@
             "value" : "Más de %(limit)lld GB"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(limit)lld GB超"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9159,6 +10989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Qué puede limpiar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリーンアップの対象"
           }
         },
         "pt-BR" : {
@@ -9191,6 +11027,12 @@
             "value" : "Limpieza automática"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動クリーンアップ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9219,6 +11061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpiar automáticamente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動的にクリーンアップ"
           }
         },
         "pt-BR" : {
@@ -9251,6 +11099,12 @@
             "value" : "Solo reglas de bajo riesgo. Desactivado hasta que lo actives."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低リスクのルールのみ。オンにするまではオフです。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9279,6 +11133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Días"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "曜日"
           }
         },
         "pt-BR" : {
@@ -9311,6 +11171,12 @@
             "value" : "Hora"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時刻"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9339,6 +11205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Programación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スケジュール"
           }
         },
         "pt-BR" : {
@@ -9371,6 +11243,12 @@
             "value" : "Estado"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状況"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9399,6 +11277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desactivada"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフ"
           }
         },
         "pt-BR" : {
@@ -9431,6 +11315,12 @@
             "value" : "Activada"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オン"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9459,6 +11349,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esperando tu aprobación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "承認待ち"
           }
         },
         "pt-BR" : {
@@ -9491,6 +11387,12 @@
             "value" : "Automatización"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動化"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9519,6 +11421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edición de App Store"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store版"
           }
         },
         "pt-BR" : {
@@ -9551,6 +11459,12 @@
             "value" : "Versión de desarrollo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開発ビルド"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9579,6 +11493,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edición de descarga directa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直接ダウンロード版"
           }
         },
         "pt-BR" : {
@@ -9611,6 +11531,12 @@
             "value" : "Runner de GitHub Actions…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub Actionsランナー…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9639,6 +11565,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para un Mac que ejecuta trabajos de GitHub Actions: lo que ocupa el runner y un historial de trabajos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub Actionsのジョブを実行するMac向け：ランナーの使用容量とジョブの履歴。"
           }
         },
         "pt-BR" : {
@@ -9671,6 +11603,12 @@
             "value" : "Avanzado"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9699,6 +11637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las notificaciones de Vassoura están desactivadas. Permítelas en Ajustes del Sistema, Notificaciones."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassouraの通知はオフです。「システム設定」＞「通知」で許可してください。"
           }
         },
         "pt-BR" : {
@@ -9731,6 +11675,12 @@
             "value" : "Menos de %(limit)lld GB"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(limit)lld GB未満"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9759,6 +11709,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Por debajo del límite, la barra de menús muestra un aviso y se envía una notificación."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下限を下回ると、メニューバーに警告が表示され、通知が送られます。"
           }
         },
         "pt-BR" : {
@@ -9791,6 +11747,12 @@
             "value" : "Poco espacio en disco"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空き容量の低下"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9819,6 +11781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desactivado"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフ"
           }
         },
         "pt-BR" : {
@@ -9851,6 +11819,12 @@
             "value" : "Notificaciones"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9879,6 +11853,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar informe…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レポートを表示…"
           }
         },
         "pt-BR" : {
@@ -9911,6 +11891,12 @@
             "value" : "Avisarme una vez por semana de lo que se limpió automáticamente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動クリーンアップの内容を週に1回通知"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9939,6 +11925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "General"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
           }
         },
         "pt-BR" : {
@@ -9971,6 +11963,12 @@
             "value" : "Archivos de compilación"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビルド成果物"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9999,6 +11997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dependencias"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依存関係"
           }
         },
         "pt-BR" : {
@@ -10031,6 +12035,12 @@
             "value" : "Dispositivos y cachés"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスとキャッシュ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10059,6 +12069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paquetes descargados"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードしたパッケージ"
           }
         },
         "pt-BR" : {
@@ -10091,6 +12107,12 @@
             "value" : "Imágenes y contenedores"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "イメージとコンテナ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10119,6 +12141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archivos de trabajos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ジョブのファイル"
           }
         },
         "pt-BR" : {
@@ -10151,6 +12179,12 @@
             "value" : "node_modules antiguos"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古いnode_modules"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10179,6 +12213,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestores de paquetes"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パッケージマネージャ"
           }
         },
         "pt-BR" : {
@@ -10211,6 +12251,12 @@
             "value" : "Herramientas y cachés"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ツールチェーンとキャッシュ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10239,6 +12285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos virtuales"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仮想デバイス"
           }
         },
         "pt-BR" : {
@@ -10271,6 +12323,12 @@
             "value" : "%(name)@, %(size)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@、%(size)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10299,6 +12357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpiando %(current)lld de %(total)lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリーンアップ中：%(current)lld / %(total)lld"
           }
         },
         "pt-BR" : {
@@ -10331,6 +12395,12 @@
             "value" : "Ejecutando %(command)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(command)@を実行中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10359,6 +12429,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Detener"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止"
           }
         },
         "pt-BR" : {
@@ -10391,6 +12467,12 @@
             "value" : "Al detener, primero termina el elemento actual."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止すると、現在の項目が終わってから止まります。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10419,6 +12501,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deteniendo…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止中…"
           }
         },
         "pt-BR" : {
@@ -10451,6 +12539,12 @@
             "value" : "%(freed)@ liberados · %(trashed)@ en la Papelera"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@を解放 · ゴミ箱に%(trashed)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10479,6 +12573,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Las sugerencias aparecen aquí después de un análisis."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャン後、ここに候補が表示されます。"
           }
         },
         "pt-BR" : {
@@ -10511,6 +12611,12 @@
             "value" : "Analizar carpeta de inicio"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームフォルダをスキャン"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10539,6 +12645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todavía no hay nada que limpiar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除候補はまだありません"
           }
         },
         "pt-BR" : {
@@ -10571,6 +12683,12 @@
             "value" : "El último análisis no encontró nada que sugerir. Las demás carpetas siguen en Carpetas."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前回のスキャンでは提案できるものがありませんでした。ほかのフォルダは「フォルダ」で確認できます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10599,6 +12717,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar de nuevo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再スキャン"
           }
         },
         "pt-BR" : {
@@ -10631,6 +12755,12 @@
             "value" : "Nada que limpiar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除候補はありません"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10661,6 +12791,12 @@
             "value" : "Seleccionar todo en %(group)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(group)@をすべて選択"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10689,6 +12825,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ · selección: %(selected)lld de %(total)lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@ · %(selected)lld / %(total)lld件を選択中"
           }
         },
         "pt-BR" : {
@@ -10775,6 +12917,18 @@
             }
           }
         },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld項目"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -10823,6 +12977,12 @@
             "value" : "Ejecútalo en Terminal. Vassoura no puede, y la Papelera se llevaría tus datos."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ターミナルで実行してください。Vassouraは実行できず、ゴミ箱に入れるとデータも一緒に移動してしまいます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10851,6 +13011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solo su propio comando limpia estos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "専用のコマンドでのみ削除できるもの"
           }
         },
         "pt-BR" : {
@@ -10883,6 +13049,12 @@
             "value" : "No se elimina nada hasta que confirmes la revisión."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "内容を確認して実行するまで、何も削除されません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10911,6 +13083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Los elementos seguros empiezan seleccionados. Lo marcado como Revisar te espera."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安全な項目は最初から選択されています。「要確認」のものは、あなたの判断を待ちます。"
           }
         },
         "pt-BR" : {
@@ -10943,6 +13121,12 @@
             "value" : "Selección: %(items)@ · %(size)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択中：%(items)@ · %(size)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10971,6 +13155,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simular"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレート"
           }
         },
         "pt-BR" : {
@@ -11003,6 +13193,12 @@
             "value" : "Eliminar definitivamente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完全に削除"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11031,6 +13227,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comando oficial"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公式コマンド"
           }
         },
         "pt-BR" : {
@@ -11063,6 +13265,12 @@
             "value" : "Mover a la Papelera"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱に入れる"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11091,6 +13299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "con comandos oficiales"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "を公式コマンドでクリーンアップ"
           }
         },
         "pt-BR" : {
@@ -11123,6 +13337,12 @@
             "value" : "con eliminación definitiva"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "を完全に削除"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11151,6 +13371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Listo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
           }
         },
         "pt-BR" : {
@@ -11183,6 +13409,12 @@
             "value" : "%(folder)@ no se limpió, %(size)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@は削除されませんでした（%(size)@）"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11211,6 +13443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(size)@ liberados."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(size)@を解放しました。"
           }
         },
         "pt-BR" : {
@@ -11243,6 +13481,12 @@
             "value" : "%(freed)@ Al vaciar la Papelera se liberan otros %(size)@."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(freed)@ゴミ箱を空にすると、さらに%(size)@が解放されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11271,6 +13515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir la Papelera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱を開く"
           }
         },
         "pt-BR" : {
@@ -11303,6 +13553,12 @@
             "value" : "Reintentar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やり直す"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11331,6 +13587,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Detenido. Sin cambios: %(items)@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止しました。%(items)@は手を付けていません。"
           }
         },
         "pt-BR" : {
@@ -11363,6 +13625,12 @@
             "value" : "Limpieza: %(cleaned)lld de %(items)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(cleaned)lld / %(items)@をクリーンアップしました"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11391,6 +13659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "a la Papelera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "をゴミ箱に移動"
           }
         },
         "pt-BR" : {
@@ -11423,6 +13697,12 @@
             "value" : "Cancelar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11451,6 +13731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No usan la Papelera y pueden liberar menos que el tamaño de la carpeta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱を使わないため、解放される容量がフォルダのサイズより少ない場合があります。"
           }
         },
         "pt-BR" : {
@@ -11483,6 +13769,12 @@
             "value" : "Comandos oficiales que se ejecutarán"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実行する公式コマンド"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11511,6 +13803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpiar %(items)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@をクリーンアップ"
           }
         },
         "pt-BR" : {
@@ -11543,6 +13841,12 @@
             "value" : "Limpiar y eliminar definitivamente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリーンアップして完全に削除"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11571,6 +13875,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No pasa por la Papelera. No se puede deshacer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱を経由しません。この操作は取り消せません。"
           }
         },
         "pt-BR" : {
@@ -11603,6 +13913,12 @@
             "value" : "Se eliminarán definitivamente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完全に削除するもの"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11631,6 +13947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La tecla Retorno cancela."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Returnキーでキャンセルします。"
           }
         },
         "pt-BR" : {
@@ -11663,6 +13985,12 @@
             "value" : "%(size)@ en total. Comprueba la lista antes de continuar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計%(size)@。続ける前に一覧を確認してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11691,6 +14019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Limpiar %(items)@?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@をクリーンアップしますか？"
           }
         },
         "pt-BR" : {
@@ -11723,6 +14057,12 @@
             "value" : "Puedes recuperarlos. El espacio se libera cuando vacías la Papelera."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらは元に戻せます。容量はゴミ箱を空にすると解放されます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11751,6 +14091,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Van a la Papelera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱に入れるもの"
           }
         },
         "pt-BR" : {
@@ -11783,6 +14129,12 @@
             "value" : "O ejecuta %(command)@ en Terminal."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "またはターミナルで%(command)@を実行します。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11811,6 +14163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copiar comando"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コマンドをコピー"
           }
         },
         "pt-BR" : {
@@ -11843,6 +14201,12 @@
             "value" : "%(detail)@ Ejecuta %(command)@."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(detail)@%(command)@を実行します。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11871,6 +14235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Método para %(name)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(name)@の削除方法"
           }
         },
         "pt-BR" : {
@@ -11903,6 +14273,12 @@
             "value" : "Última actividad del proyecto: %(date)@, sin cambios sin confirmar."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクトの最終作業：%(date)@、未コミットの変更はありません。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11931,6 +14307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revisando tus proyectos… Puede que macOS te pida acceso a una carpeta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクトを確認中… macOSがフォルダへのアクセス許可を求める場合があります。"
           }
         },
         "pt-BR" : {
@@ -11963,6 +14345,12 @@
             "value" : "Analizando… Puede que macOS te pida acceso a algunas carpetas."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャン中… macOSが一部のフォルダへのアクセス許可を求める場合があります。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11991,6 +14379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizando el análisis…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分析を更新中…"
           }
         },
         "pt-BR" : {
@@ -12023,6 +14417,12 @@
             "value" : "Volver a la lista"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一覧に戻る"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12051,6 +14451,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin pasar por la Papelera. Pueden liberar menos que el tamaño de la carpeta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱を使いません。解放される容量がフォルダのサイズより少ない場合があります。"
           }
         },
         "pt-BR" : {
@@ -12083,6 +14489,12 @@
             "value" : "Comandos oficiales que se ejecutarían"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公式コマンドを実行するもの"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12111,6 +14523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se podrían recuperar."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらは元に戻せません。"
           }
         },
         "pt-BR" : {
@@ -12143,6 +14561,12 @@
             "value" : "Se eliminarían definitivamente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完全に削除するもの"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12171,6 +14595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se cambió nada en tu Mac. Esto es lo que haría una limpieza real."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac上のものは何も変更していません。実際にクリーンアップすると、このようになります。"
           }
         },
         "pt-BR" : {
@@ -12203,6 +14633,12 @@
             "value" : "Libre justo después"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "実行直後の空き容量"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12231,6 +14667,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Libre al vaciar la Papelera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱を空にした後の空き容量"
           }
         },
         "pt-BR" : {
@@ -12263,6 +14705,12 @@
             "value" : "Libre ahora"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の空き容量"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12291,6 +14739,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desconocido"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明"
           }
         },
         "pt-BR" : {
@@ -12323,6 +14777,12 @@
             "value" : "Revisar %(items)@…"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@を確認…"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12351,6 +14811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Simulación"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "シミュレーション"
           }
         },
         "pt-BR" : {
@@ -12383,6 +14849,12 @@
             "value" : "Podrías recuperarlos."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらは元に戻せます。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12411,6 +14883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Irían a la Papelera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱に移動するもの"
           }
         },
         "pt-BR" : {
@@ -12492,6 +14970,18 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Limpieza, %(count)lld elementos"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "クリーンアップ：%(count)lld項目"
                 }
               }
             }
@@ -12599,6 +15089,18 @@
             }
           }
         },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "スキャン%(count)lld回"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -12696,6 +15198,18 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%(count)lld limpiezas"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "クリーンアップ%(count)lld回"
                 }
               }
             }
@@ -12803,6 +15317,18 @@
             }
           }
         },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(count)lld晩スキップしました。"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -12851,6 +15377,12 @@
             "value" : "Cancelar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12879,6 +15411,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
           }
         },
         "pt-BR" : {
@@ -12911,6 +15449,12 @@
             "value" : "Comprobar de nuevo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再確認"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12939,6 +15483,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analizar carpeta de inicio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ホームフォルダをスキャン"
           }
         },
         "pt-BR" : {
@@ -12971,6 +15521,12 @@
             "value" : "Del %(start)@ al %(end)@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(start)@〜%(end)@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12999,6 +15555,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Análisis"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スキャン"
           }
         },
         "pt-BR" : {
@@ -13031,6 +15593,12 @@
             "value" : "Sin limpiar"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未処理"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13061,6 +15629,12 @@
             "value" : "Movido a la Papelera"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゴミ箱に移動"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13089,6 +15663,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(items)@ %(action)@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(items)@%(action)@"
           }
         },
         "pt-BR" : {

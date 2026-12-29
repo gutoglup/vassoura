@@ -61,9 +61,12 @@ struct HistoryRow: View {
     case let .scan(scan, _):
       var text = String(localized: .historyRowScanScanned(size: size(scan.totalBytes)))
       if let sweepable = scan.sweepableBytes {
-        text += ", " + String(localized: .historyRowScanSweepable(size: size(sweepable)))
+        let next = String(localized: .historyRowScanSweepable(size: size(sweepable)))
+        text = String(localized: .historyRowScanJoined(text: text, next: next))
       }
-      if scan.unreadableCount > 0 { text += ", " + String(localized: .historyRowScanUnreadable) }
+      if scan.unreadableCount > 0 {
+        text = String(localized: .historyRowScanJoined(text: text, next: String(localized: .historyRowScanUnreadable)))
+      }
       return text
     }
   }
