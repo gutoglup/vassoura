@@ -56,6 +56,11 @@ struct TrashConfirmationView: View {
         Text(confirmation.explanation)
           .fixedSize(horizontal: false, vertical: true)
       }
+      if confirmation.review.isInRepository {
+        Label(.foldersTrashConfirmationRepository, systemImage: "exclamationmark.triangle")
+          .foregroundStyle(Palette.review)
+          .fixedSize(horizontal: false, vertical: true)
+      }
       Text(.foldersTrashConfirmationDetail)
         .detailStyle()
       HStack {

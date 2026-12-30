@@ -228,17 +228,6 @@ struct PickedFolderTests {
     await expectLeftAlone(cleaner, granted, root: sandbox.home, as: [.notGranted])
   }
 
-  @Test(arguments: ["Projects", "Projects/app", "Projects/app/src"])
-  func neverMovesAnUnknownFolderOfARepository(path: String) async throws {
-    let sandbox = try Sandbox()
-    defer { sandbox.cleanUp() }
-    try sandbox.file("Projects/app/.git/HEAD")
-    try sandbox.file("Projects/app/src/new.swift")
-
-    await expectLeftAlone(picker(sandbox), sandbox.folder(path), root: sandbox.home, as: [.repository])
-    #expect(sandbox.exists("Projects/app/src/new.swift"))
-  }
-
   @Test func neverMovesWhileTheOwnerIsOpen() async throws {
     let sandbox = try Sandbox()
     defer { sandbox.cleanUp() }
@@ -372,5 +361,69 @@ extension PickedFolderTests {
     try FileManager.default.createDirectory(at: sandbox.history.file, withIntermediateDirectories: true)
     #expect(await cleaner.trash(review).refusal == .historyUnavailable)
     #expect(sandbox.exists("stuff/a"))
+  }
+}
+
+/// Folders that have to do with a git repository.
+extension PickedFolderTests {
+  @Test(arguments: ["Projects", "Projects/app", "Projects/app/src"])
+  func movesAFolderOfARepositoryOnlyAfterSayingSo(path: String) async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file("Projects/app/.git/HEAD")
+    try sandbox.file("Projects/app/src/new.swift")
+    let cleaner = picker(sandbox)
+
+    let review = try await cleaner.review(sandbox.folder(path), scanRoot: sandbox.home, offeredAs: .review)
+    #expect(review.isInRepository)
+    var untold = review
+    untold.isInRepository = false
+    #expect(await cleaner.trash(untold).refusal == .changedSinceReview)
+    #expect(sandbox.exists("Projects/app/src/new.swift"))
+
+    #expect(await cleaner.trash(review).refusal == nil)
+    #expect(!sandbox.exists(path))
+    #expect(try count(sandbox.trash) == 1)
+  }
+
+  /// In a linked worktree, `.git` is a file.
+  @Test func movesAFolderOfWorktreesOnlyAfterSayingSo() async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file("worktrees/feature/.git")
+    let cleaner = picker(sandbox)
+
+    let review = try await cleaner.review(sandbox.folder("worktrees"), scanRoot: sandbox.home, offeredAs: .review)
+
+    #expect(review.isInRepository)
+    #expect(await cleaner.trash(review).refusal == nil)
+    #expect(!sandbox.exists("worktrees"))
+  }
+
+  @Test(arguments: ["Projects/app/.git", "Projects/app/.git/objects", "Projects/app/.GIT"])
+  func neverMovesTheGitFolderOfARepository(path: String) async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file("Projects/app/.git/objects/a")
+
+    #expect(picker(sandbox).refusalToTrash(sandbox.folder(path), scanRoot: sandbox.home) == .repository)
+    await expectLeftAlone(picker(sandbox), sandbox.folder(path), root: sandbox.home, as: [.repository])
+    #expect(sandbox.exists("Projects/app/.git/objects/a"))
+  }
+
+  @Test func neverMovesAFolderThatJoinedARepositoryAfterTheConfirmation() async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file("Projects/app/src/a")
+    let cleaner = picker(sandbox)
+    let review = try await cleaner.review(
+      sandbox.folder("Projects/app/src"), scanRoot: sandbox.home, offeredAs: .review
+    )
+    #expect(!review.isInRepository)
+
+    try sandbox.file("Projects/app/.git/HEAD")
+
+    #expect(await cleaner.trash(review).refusal == .changedSinceReview)
+    #expect(sandbox.exists("Projects/app/src/a"))
   }
 }

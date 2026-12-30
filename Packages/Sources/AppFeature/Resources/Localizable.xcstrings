@@ -19290,6 +19290,48 @@
           }
         }
       }
+    },
+    "folders.trash.confirmation.repository" : {
+      "comment" : "Warning in the confirmation for a folder that is in a git repository, is one, or holds one.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner gehört zu einem Git-Repository oder enthält eines. Nicht committete oder nicht gepushte Arbeit wird mit verschoben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is part of a git repository or holds one. Work you haven’t committed or pushed goes with it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta forma parte de un repositorio git o contiene uno. El trabajo sin commit o sin push se va con ella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce dossier fait partie d’un dépôt git ou en contient un. Le travail sans commit ou sans push part avec lui."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダはgitリポジトリの一部か、リポジトリを含んでいます。コミットやプッシュをしていない作業も一緒に移動します。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta pasta faz parte de um repositório git ou contém um. O trabalho sem commit ou sem push vai junto."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -14,17 +14,22 @@ public struct FolderReview: Equatable, Sendable {
   public var sizeInBytes: Int64
   /// No rule knows the folder.
   public var isUnrecognized: Bool
+  /// No rule knows the folder, and it is in a git repository, is one, or holds
+  /// one. The person has to be told: work that is nowhere else could be lost.
+  public var isInRepository: Bool
   /// What was inside. One made by hand matches no folder, so nothing is moved.
   var snapshot = FolderSnapshot()
 
   public init(
-    folder: URL, scanRoot: URL, offeredAs: FolderVerdict.Status, sizeInBytes: Int64, isUnrecognized: Bool
+    folder: URL, scanRoot: URL, offeredAs: FolderVerdict.Status, sizeInBytes: Int64, isUnrecognized: Bool,
+    isInRepository: Bool = false
   ) {
     self.folder = folder
     self.scanRoot = scanRoot
     self.offeredAs = offeredAs
     self.sizeInBytes = sizeInBytes
     self.isUnrecognized = isUnrecognized
+    self.isInRepository = isInRepository
   }
 
   public var item: CleanItem {
@@ -93,7 +98,8 @@ extension Cleaner {
     var review = FolderReview(
       folder: folder, scanRoot: scanRoot, offeredAs: offeredAs, sizeInBytes: contents.sizeInBytes,
       // A project's packages that were looked at and offered are known.
-      isUnrecognized: found.ruleID == nil && offeredAs != .canSweep
+      isUnrecognized: found.ruleID == nil && offeredAs != .canSweep,
+      isInRepository: holdsRepositoryWork(folder, found, contents)
     )
     review.snapshot = contents.snapshot
     return review
@@ -123,6 +129,10 @@ extension Cleaner {
     try await confirm(review.item, found)
     let contents = try inspect(review.folder, found)
     guard contents.snapshot == review.snapshot else { throw .changedSinceReview }
+    // It became part of a repository, and the person wasn't told.
+    guard review.isInRepository || !holdsRepositoryWork(review.folder, found, contents) else {
+      throw .changedSinceReview
+    }
     // Looking inside takes time: check the path once more, right before moving.
     _ = try allowedByPath(review.folder, scanRoot: review.scanRoot)
     var info = stat()
@@ -146,15 +156,16 @@ extension Cleaner {
     let found = verdict(folder)
     guard found.status != .protected else { throw .protected }
     guard !found.isUserData, !folder.pathComponents.contains(where: Self.isMediaLibrary) else { throw .userData }
-    if isUnknown(folder, found), isInRepository(folder) { throw .repository }
+    // Without its `.git`, or with a part missing, a repository stops working.
+    guard !folder.pathComponents.contains(where: { $0.lowercased() == ".git" }) else { throw .repository }
     if let app = apps.owner(holder(of: folder, found) ?? "") { throw .appRunning(app) }
     return found
   }
 
-  /// Its own `.git`, or one above it. Those deeper are found by looking inside.
-  private func isInRepository(_ folder: URL) -> Bool {
-    let git = folder.appending(path: ".git").path(percentEncoded: false)
-    return protection.isInsideRepository(folder) || FileManager.default.fileExists(atPath: git)
+  /// Nobody knows this folder, and there is a `.git` above it or somewhere inside.
+  private func holdsRepositoryWork(_ folder: URL, _ found: FolderVerdict, _ contents: Contents) -> Bool {
+    found.ruleID == nil && !isProjectPackages(folder, found)
+      && (contents.hasRepository || protection.isInsideRepository(folder))
   }
 
   /// Where the folder is, whatever it holds.
@@ -217,13 +228,12 @@ extension Cleaner {
     // What can't be read could be anything.
     guard files != nil, !isUnreadable else { throw .unreadable }
     contents.sizeInBytes = freed.total
-    try check(contents, of: folder, found)
+    try check(contents)
     return contents
   }
 
   /// What depends on everything that was found inside.
-  private func check(_ contents: Contents, of folder: URL, _ found: FolderVerdict) throws(CleanRefusal) {
-    if isUnknown(folder, found), contents.hasRepository { throw .repository }
+  private func check(_ contents: Contents) throws(CleanRefusal) {
     for ruleID in contents.ruleIDs.sorted() {
       if let app = apps.owner(ruleID) { throw .appRunning(app) }
     }
@@ -242,11 +252,6 @@ extension Cleaner {
   /// folder, so its contents say what wrote it.
   private func holder(of folder: URL, _ verdict: FolderVerdict) -> String? {
     verdict.ruleID ?? builds.recognize(folder)?.ruleID
-  }
-
-  /// Nobody knows this folder, so work in a repository could be lost.
-  private func isUnknown(_ folder: URL, _ found: FolderVerdict) -> Bool {
-    found.ruleID == nil && !isProjectPackages(folder, found)
   }
 
   private static func isMediaLibrary(_ name: String) -> Bool {
