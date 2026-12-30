@@ -289,7 +289,7 @@ struct FoldersFeatureTests {
     await store.receive(\.folders.sweepableFound)
 
     await store.send(.folders(.onlySweepableToggled(true)))
-    await store.receive(\.folders.childrenLoaded)
+    await store.receive(\.folders.branchesLoaded)
     #expect(store.state.folders.rows.map(\.path) == [["Projects"], ["Projects", "Caches"]])
 
     await store.send(.folders(.filtersTurnedOff))

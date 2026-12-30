@@ -38,6 +38,12 @@ extension FoldersFeature {
       let inside = isOpen
         ? rows(of: state.children[path] ?? [], under: path, at: folderURL, in: listing)
         : []
+      let loadFailed = isExpanded && state.loadFailed.contains(path)
+      let isMatch = matches?.shows(path, state) ?? true
+      // The way to a match stays when closed by hand, to be opened again.
+      let leadsToMatch = !state.isFiltering && matches?.ancestors.contains(path) == true
+      // What the search hides is not worth asking the rules about: there can be thousands.
+      guard isMatch || leadsToMatch || !inside.isEmpty || loadFailed else { return [] }
       var verdict = rules.verdict(folderURL)
       var lastUsed = [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
       // The dates of installed packages say nothing about use.
@@ -64,13 +70,11 @@ extension FoldersFeature {
         isExpanded: isExpanded,
         motion: motion(of: path, state),
         isUnreadable: folder.isUnreadable,
-        loadFailed: isExpanded && state.loadFailed.contains(path)
+        loadFailed: loadFailed
       )
-      let passes = (matches?.shows(path, state) ?? true)
+      let passes = isMatch
         && (!state.onlySweepable || row.verdict.status == .canSweep)
         && (!state.onlyOld || isOld(row.lastUsed, now: now))
-      // The way to a match stays when closed by hand, to be opened again.
-      let leadsToMatch = !state.isFiltering && matches?.ancestors.contains(path) == true
       // A filter or a search must not hide a failure behind "no match".
       return passes || leadsToMatch || !inside.isEmpty || row.loadFailed ? [row] + inside : []
     }

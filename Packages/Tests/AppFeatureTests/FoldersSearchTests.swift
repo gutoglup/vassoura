@@ -26,7 +26,9 @@ struct FoldersSearchTests {
     )
   }
 
-  private func store(_ tree: [[String]: [IndexedFolder]]? = nil) async -> TestStoreOf<FoldersFeature> {
+  private func store(
+    _ tree: [[String]: [IndexedFolder]]? = nil, verdict: (@Sendable () -> FolderVerdict)? = nil
+  ) async -> TestStoreOf<FoldersFeature> {
     let tree = tree ?? self.tree
     let scan = IndexedScan(
       root: URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory),
@@ -62,7 +64,8 @@ struct FoldersSearchTests {
       $0.cleaner.refusalToTrash = { _, _ in nil }
       $0.nodeProjects.inspect = { _ in nil }
       $0.rules.verdict = { url in
-        url.lastPathComponent == "Caches"
+        if let verdict { return verdict() }
+        return url.lastPathComponent == "Caches"
           ? FolderVerdict(status: .canSweep, owner: "Tests", explanation: "Rebuilt when needed.")
           : .unrecognized
       }
@@ -161,6 +164,48 @@ struct FoldersSearchTests {
     await store.send(.queryChanged("item"))
     await settle(store)
     #expect(store.state.hiddenMatches == 5)
+  }
+
+  /// Every folder read used to rebuild the list, and judge all of it again.
+  @Test func opensTheWayToManyMatchesWithoutStartingOver() async {
+    let boxes = 100
+    let siblings = 20
+    var tree: [[String]: [IndexedFolder]] = [
+      []: (0..<boxes).map { folder("box \($0)", bytes: Int64(1000 - $0), daysAgo: 1, children: siblings + 1) },
+    ]
+    for box in 0..<boxes {
+      tree[["box \(box)"]] = [folder("wanted", bytes: 50, daysAgo: 1)]
+        + (0..<siblings).map { folder("other \($0)", bytes: 1, daysAgo: 1) }
+    }
+    let judged = LockIsolated(0)
+    let store = await store(tree) {
+      judged.withValue { $0 += 1 }
+      return .unrecognized
+    }
+    await settle(store)
+    judged.setValue(0)
+
+    await store.send(.queryChanged("wanted"))
+    await settle(store)
+
+    #expect(paths(store).count == boxes * 2)
+    #expect(judged.value <= boxes * 10)
+  }
+
+  @Test func aFolderThatCannotBeReadDoesNotHideTheOtherMatches() async {
+    let store = await store()
+    let tree = tree
+    store.dependencies.scanIndex.children = { path in
+      if path == ["Projects", "app"] { throw CocoaError(.fileReadCorruptFile) }
+      return tree[path] ?? []
+    }
+
+    await store.send(.queryChanged("caches"))
+    await settle(store)
+
+    #expect(paths(store) == ["Projects", "Projects/app", "Caches"])
+    #expect(store.state.loadFailed == [["Projects", "app"]])
+    #expect(!store.state.isSearching)
   }
 
   @Test func clearingTheSearchDropsALateResult() async {
