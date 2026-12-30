@@ -116,6 +116,8 @@ public struct FoldersFeature {
     case freeSpaceLoaded(Int64?)
     case childrenLoaded(Path, [IndexedFolder])
     case childrenFailed(Path)
+    /// Many folders read at once, to show what a filter or a search found.
+    case branchesLoaded([Path: [IndexedFolder]], failed: Set<Path>)
     case retryLoadTapped(Path)
     case sweepableFound([FoundFolder])
     case projectInspected(FoundFolder, NodeProject)
@@ -184,7 +186,7 @@ public struct FoldersFeature {
           .send(.guess(.scanChanged(scan.finishedAt))),
           .run { [volume] send in await send(.freeSpaceLoaded(volume.freeBytes(root))) },
           // Open folders stay open: read their new contents.
-          .merge(state.expanded.union(state.revealed).map(load)),
+          loadTogether(state.expanded.union(state.revealed)),
           searchByName(state),
           // The selected folder may have changed, or its app may have quit.
           state.removal?.status == .reviewing ? .none : checkRemoval(&state)
@@ -199,6 +201,15 @@ public struct FoldersFeature {
         state.loadFailed.remove(path)
         rebuild(&state)
         return state.opening.contains(path) ? settle(path, opening: true) : .none
+
+      case let .branchesLoaded(children, failed):
+        state.children.merge(children) { $1 }
+        state.loadFailed.subtract(children.keys)
+        state.loadFailed.formUnion(failed)
+        rebuild(&state)
+        return .merge(
+          state.opening.filter { children[$0] != nil || failed.contains($0) }.map { settle($0, opening: true) }
+        )
 
       // Rows read before stay: they are better than nothing.
       case let .childrenFailed(path):
@@ -338,6 +349,25 @@ public struct FoldersFeature {
     return GuessFeature.Target(path: row.path, url: row.url, sizeInBytes: row.sizeInBytes, lastUsed: row.lastUsed)
   }
 
+  /// Reads many folders and shows them at once: each time the list changes, all of it is
+  /// built again, which froze the app when every folder did it on its own.
+  private func loadTogether(_ paths: Set<Path>) -> Effect<Action> {
+    guard !paths.isEmpty else { return .none }
+    return .run { [scanIndex] send in
+      var children: [Path: [IndexedFolder]] = [:]
+      var failed: Set<Path> = []
+      for path in paths {
+        do {
+          children[path] = try await scanIndex.children(path)
+        } catch {
+          ModuleLog.app.failure("The contents of a folder couldn't be loaded", error)
+          failed.insert(path)
+        }
+      }
+      await send(.branchesLoaded(children, failed: failed))
+    }
+  }
+
   private func load(_ path: Path) -> Effect<Action> {
     .run { [scanIndex] send in
       do {
@@ -380,7 +410,7 @@ extension FoldersFeature {
     wanted.formUnion(revealMatches(&state))
     state.revealed = wanted
     rebuild(&state)
-    return .merge(wanted.filter { state.children[$0] == nil }.map(load))
+    return loadTogether(wanted.filter { state.children[$0] == nil })
   }
 
   /// For project packages only the project's activity counts.
