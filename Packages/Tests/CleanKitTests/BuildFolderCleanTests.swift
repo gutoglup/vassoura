@@ -105,19 +105,20 @@ struct BuildFolderCleanTests {
     #expect(sandbox.exists("stuff/app/.build/workspace-state.json"))
   }
 
-  /// Picking by hand stays stricter than a suggestion inside a repository.
+  /// Picked by hand in a repository, it moves only after the person is told.
   @Test(arguments: [FolderVerdict.Status.canSweep, .review])
-  func neverMovesAPickedBuildFolderInsideARepository(offeredAs: FolderVerdict.Status) async throws {
+  func movesAPickedBuildFolderInsideARepositoryAfterSayingSo(offeredAs: FolderVerdict.Status) async throws {
     let git = try #require(Git.installed())
     let sandbox = try Sandbox()
     defer { sandbox.cleanUp() }
     try sandbox.package("Projects/app", git: git)
     let cleaner = cleaner(sandbox, git: git)
 
-    await #expect(throws: CleanRefusal.repository) {
-      try await cleaner.review(sandbox.folder(build), scanRoot: sandbox.home, offeredAs: offeredAs)
-    }
-    #expect(sandbox.exists("\(build)/workspace-state.json"))
+    let review = try await cleaner.review(sandbox.folder(build), scanRoot: sandbox.home, offeredAs: offeredAs)
+    #expect(review.isInRepository)
+    #expect(await cleaner.trash(review).refusal == nil)
+    #expect(!sandbox.exists(build))
+    #expect(sandbox.exists("Projects/app/Package.swift"))
   }
 
   @Test(arguments: [
