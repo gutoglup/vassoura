@@ -9,9 +9,9 @@ struct ScanIndexTests {
 
   private func result(_ children: [(String, Int64)]) -> ScanResult {
     let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
-    var folders = [FolderNode(id: 0, parentID: nil, url: root)]
+    var folders = [FolderNode(id: 0, parentID: nil, name: root.lastPathComponent)]
     for (offset, child) in children.enumerated() {
-      var node = FolderNode(id: offset + 1, parentID: 0, url: root.appending(path: child.0))
+      var node = FolderNode(id: offset + 1, parentID: 0, name: child.0)
       node.totalBytes = child.1
       node.lastModified = Date(timeIntervalSinceReferenceDate: 1_000)
       folders.append(node)
@@ -54,14 +54,14 @@ struct ScanIndexTests {
     defer { cleanUp() }
     let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
     func node(_ id: Int, _ parent: Int?, _ path: String, _ bytes: Int64) -> FolderNode {
-      var node = FolderNode(id: id, parentID: parent, url: root.appending(path: path))
+      var node = FolderNode(id: id, parentID: parent, name: root.appending(path: path).lastPathComponent)
       node.totalBytes = bytes
       return node
     }
     let tree = ScanResult(
       root: root,
       folders: [
-        FolderNode(id: 0, parentID: nil, url: root),
+        FolderNode(id: 0, parentID: nil, name: root.lastPathComponent),
         node(1, 0, "a", 30), node(2, 1, "a/cache", 20), node(3, 2, "a/cache/cache", 5),
         node(4, 0, "private", 10), node(5, 4, "private/cache", 10),
       ],
@@ -95,11 +95,13 @@ struct ScanIndexTests {
   @Test func readsOneLevelByPath() async throws {
     defer { cleanUp() }
     let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
-    var parent = FolderNode(id: 1, parentID: 0, url: root.appending(path: "a"))
+    var parent = FolderNode(id: 1, parentID: 0, name: "a")
     parent.totalBytes = 5
-    let child = FolderNode(id: 2, parentID: 1, url: root.appending(path: "a/b"))
+    let child = FolderNode(id: 2, parentID: 1, name: "b")
     let nested = ScanResult(
-      root: root, folders: [FolderNode(id: 0, parentID: nil, url: root), parent, child], unreadable: [],
+      root: root,
+      folders: [FolderNode(id: 0, parentID: nil, name: root.lastPathComponent), parent, child],
+      unreadable: [],
       totalBytes: 5, approximateBytes: 0, purgeableBytes: 0, fileCount: 0, duration: .zero
     )
     let index = ScanIndex(file: file)

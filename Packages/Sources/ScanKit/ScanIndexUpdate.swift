@@ -253,7 +253,7 @@ private struct Update {
 
   /// What the folder holds itself.
   private func storeFiles(_ files: [RawEntry], in id: Int64, at url: URL) throws {
-    var own = FolderNode(id: 0, parentID: nil, url: url)
+    var own = FolderNode(id: 0, parentID: nil, name: url.lastPathComponent)
     var info = stat()
     if lstat(url.path(percentEncoded: false), &info) == 0 {
       own.lastModified = Scanner.modified(info)
@@ -364,7 +364,7 @@ private struct Update {
       try database.run(
         ScanIndex.insertFolder,
         ScanIndex.values(
-          of: FolderNode(id: 0, parentID: nil, url: url),
+          of: FolderNode(id: 0, parentID: nil, name: url.lastPathComponent),
           id: Int(try database.rows("SELECT MAX(id) FROM folder", [], { $0.integer(0) }).first ?? 0) + 1,
           parent: Int(parent), name: url.lastPathComponent
         )

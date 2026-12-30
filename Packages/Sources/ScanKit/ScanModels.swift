@@ -59,7 +59,9 @@ public struct FolderNode: Equatable, Identifiable, Sendable {
   public typealias ID = Int // swiftlint:disable:this type_name
   public let id: ID
   public let parentID: ID?
-  public let url: URL
+  /// Only the name: a `URL` per folder is most of the memory of a large scan.
+  /// `ScanResult.url(of:)` gives the whole one.
+  public let name: String
   /// Allocated bytes of the files directly in this folder (hard links counted once).
   public internal(set) var ownBytes: Int64 = 0
   /// Allocated bytes of this folder and everything below it.
@@ -78,8 +80,20 @@ public struct FolderNode: Equatable, Identifiable, Sendable {
   var fileID: UInt64 = 0
   /// What the folder says by itself, before adding what is below it.
   var own = OwnValues()
+}
 
-  public var name: String { url.lastPathComponent }
+extension [FolderNode] {
+  /// The URL of the folder `id`, when the first folder is at `root`.
+  func url(of id: FolderNode.ID, root: URL) -> URL {
+    var names: [String] = []
+    var node = self[id]
+    while let parent = node.parentID {
+      names.append(node.name)
+      node = self[parent]
+    }
+    guard !names.isEmpty else { return root }
+    return root.appending(path: names.reversed().joined(separator: "/"), directoryHint: .isDirectory)
+  }
 }
 
 struct OwnValues: Equatable, Sendable {
@@ -134,6 +148,8 @@ public struct ScanResult: Equatable, Sendable {
   var links: [LinkClaim] = []
 
   public var rootNode: FolderNode? { folders.first }
+  /// Where a folder of this scan is. Built on each call.
+  public func url(of id: FolderNode.ID) -> URL { folders.url(of: id, root: root) }
   /// Whether the scan is complete, or some folders were unreadable (limited mode).
   public var isComplete: Bool { unreadable.isEmpty }
 }
