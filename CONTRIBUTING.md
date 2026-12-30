@@ -34,12 +34,26 @@ sentences in
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org)
   (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`, `ci:`).
 - Every pull request must pass CI: SwiftLint (`--strict`), the package
-  tests, the app build and the secret scan.
+  tests, the app build and the secret scan. A merge to `main` runs only
+  SwiftLint and the secret scan: see [The daily run](#the-daily-run).
 - `scripts/verify.sh` runs the lint, the tests and the localization check that
   CI runs. Add module names (`scripts/verify.sh CleanKit`) to test only those.
 - Features depend on kits; kits never depend on features or SwiftUI.
 - Nothing may delete files without the person's explicit review. Changes to
   cleanup code need a "never deletes" test.
+
+### The daily run
+
+`main` is built and tested once a day, at 06:17 UTC or later, and not on each
+merge. Two pull requests that pass alone but break together are found then.
+The run skips `Build and test` when nothing the build depends on changed since
+the last daily run that passed. To test `main` now:
+`gh workflow run ci.yml --ref main`.
+
+When a daily run fails, it opens the issue "The daily CI run on main failed",
+assigned to the repository owner, or comments on it if it is still open. Close
+it once `main` is fixed. A run that no runner took opens no issue; the next day
+tries again. The CI badge in the README shows the last daily run.
 
 ### When no macOS runner takes the job
 

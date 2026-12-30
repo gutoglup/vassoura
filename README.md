@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gutoglup/vassoura/actions/workflows/ci.yml"><img src="https://github.com/gutoglup/vassoura/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/gutoglup/vassoura/actions/workflows/ci.yml"><img src="https://github.com/gutoglup/vassoura/actions/workflows/ci.yml/badge.svg?branch=main&event=schedule" alt="CI status"></a>
   <img src="https://img.shields.io/badge/macOS-26%2B-000000?logo=apple" alt="macOS 26 or later">
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-PolyForm%20Strict-blue" alt="PolyForm Strict license"></a>
