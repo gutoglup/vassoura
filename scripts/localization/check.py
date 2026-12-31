@@ -9,9 +9,10 @@ Keys are semantic (`feature.screen.element`). Each module keeps its own catalog
 in Packages/Sources/<module>/Resources/, used through the symbols Xcode generates
 from it. App/Localizable.xcstrings, read from the main bundle, has only what the
 app target shows, as the titles of its windows.
+App/AppShortcuts.xcstrings has the phrases of Siri, whose keys must be the phrases.
 
 It checks four things:
-- every key the compiler found is in App/Localizable.xcstrings, and every key
+- every key the compiler found is in one of the catalogs of App, and every key
   built at run time is in the catalog of RulesKit;
 - every key is semantic, with English, Portuguese, Spanish, French, German and
   Japanese values that take the same arguments, and a comment for translators;
@@ -151,7 +152,24 @@ def runtime_keys(repository):
 LOGGED = re.compile(r'ModuleLog\.\w+\.(?:failure|readFailure)\(\s*"$')
 
 
-def hidden(places, repository):
+# What App Intents puts in a phrase for the name of the app, `\(.applicationName)` in the code.
+APP_NAME = "${applicationName}"
+
+
+def phrase_problems(phrases, keys):
+    """What is wrong with the phrases of Siri."""
+    for key, entry in sorted(phrases.items()):
+        yield from entry_problems(key, entry)
+        for language, value in entry.get("localizations", {}).items():
+            if any(unit.get("value", "").count(APP_NAME) != 1 for unit in units(value)):
+                yield f"needs {APP_NAME} once in {language}: {key!r}"
+        if key not in keys:
+            yield f"no code uses the entry {key!r}"
+
+
+def hidden(places, repository, phrases=()):
+    # The compiler reports a phrase at the line of `appShortcuts`, not at its own.
+    spoken = {phrase.replace(APP_NAME, "\x01") for phrase in phrases}
     for module in INTERFACE:
         for file in find(repository / module, "**/*.swift"):
             source = file.read_text()
@@ -162,7 +180,7 @@ def hidden(places, repository):
                 before = source.split("\n")[line - 1].encode()[: column].decode(errors="ignore")
                 if LOGGED.search(before):
                     continue
-                if text not in EXCEPTIONS and looks_like_words(text):
+                if text not in EXCEPTIONS and text not in spoken and looks_like_words(text):
                     yield f"{file.relative_to(repository)}:{line}", text.replace("\x01", "\\(…)")
 
 
@@ -218,6 +236,8 @@ def check(derived_data, repository):
     """The problems found."""
     app_file = repository / "App/Localizable.xcstrings"
     catalog = read_catalog(app_file)
+    phrases_file = repository / "App/AppShortcuts.xcstrings"
+    phrases = read_catalog(phrases_file) if phrases_file.is_file() else {}
     keys, places = extracted(derived_data, repository)
     if not keys:
         sys.exit("No extracted strings. Build with SWIFT_EMIT_LOC_STRINGS=YES first.")
@@ -230,7 +250,7 @@ def check(derived_data, repository):
         if key not in rules:
             problems.append(f"{where}: not in the catalog of RulesKit: {key!r}")
     for key, where in sorted(keys.items()):
-        if key in catalog:
+        if key in catalog or key in phrases:
             continue
         if any(key in strings for _, strings in modules.values()):
             # A literal is looked up in the app's catalog, so the key would show.
@@ -256,7 +276,10 @@ def check(derived_data, repository):
             if not used:
                 problems.append(f"{where}: no code uses the entry {key!r}")
 
-    for where, text in hidden(places, repository):
+    where = phrases_file.relative_to(repository)
+    problems += [f"{where}: {text}" for text in phrase_problems(phrases, keys)]
+
+    for where, text in hidden(places, repository, phrases):
         problems.append(f"{where}: shown as written, use String(localized:): {text!r}")
     return problems
 

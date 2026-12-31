@@ -115,6 +115,9 @@ then fails the build. A new module needs
 of its windows, named by key: `Window("app.window.disks.title", id: …)`. Keep
 every language there, or the app loses the one left out.
 
+`App/AppShortcuts.xcstrings` has the phrases that start the Shortcuts actions. The
+system looks them up by the English phrase, so these keys are not semantic.
+
 Symbols are internal to their module, so a `common.` key used by two modules
 needs a shared module with public accessors. None exists yet.
 
