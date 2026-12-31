@@ -39,6 +39,10 @@ public struct FoldersFeature {
   /// How long a row takes to grow in or shrink out.
   public static let motionDuration = Duration.milliseconds(180)
 
+  /// How many rows may grow or shrink together. Rows with almost no height all fit in the
+  /// window, so the list creates every one of them, which froze the app on large folders.
+  static let motionLimit = 20
+
   @ObservableState
   public struct State: Equatable {
     public var scan: IndexedScan?
@@ -199,6 +203,7 @@ public struct FoldersFeature {
       case let .childrenLoaded(path, folders):
         state.children[path] = folders
         state.loadFailed.remove(path)
+        dropLargeMotion(&state)
         rebuild(&state)
         return state.opening.contains(path) ? settle(path, opening: true) : .none
 
@@ -206,6 +211,7 @@ public struct FoldersFeature {
         state.children.merge(children) { $1 }
         state.loadFailed.subtract(children.keys)
         state.loadFailed.formUnion(failed)
+        dropLargeMotion(&state)
         rebuild(&state)
         return .merge(
           state.opening.filter { children[$0] != nil || failed.contains($0) }.map { settle($0, opening: true) }
@@ -257,7 +263,7 @@ public struct FoldersFeature {
           // A selection that is about to be hidden moves to the folder.
           let hidesSelection = state.selection.map { $0.count > path.count && $0.starts(with: path) } ?? false
           let select: Effect<Action> = hidesSelection ? .send(.rowSelected(path)) : .none
-          guard state.isAnimated else {
+          guard state.isAnimated, fitsMotion(path, state) else {
             close(path, &state)
             return select
           }
@@ -267,10 +273,10 @@ public struct FoldersFeature {
         }
         state.expanded.insert(path)
         state.loadFailed.remove(path)
-        if state.isAnimated { state.opening.insert(path) }
+        if state.isAnimated, fitsMotion(path, state) { state.opening.insert(path) }
         rebuild(&state)
         // Rows already read appear now. Others start their time when they arrive.
-        let growing: Effect<Action> = state.isAnimated && state.children[path] != nil
+        let growing: Effect<Action> = state.opening.contains(path) && state.children[path] != nil
           ? settle(path, opening: true)
           : .cancel(id: Motion(path: path))
         return .merge(growing, load(path))
@@ -438,6 +444,26 @@ extension FoldersFeature {
 extension FoldersFeature {
   private struct Motion: Hashable {
     let path: Path
+  }
+
+  /// Whether what shows inside a folder is little enough to move. Folders not read yet
+  /// count as empty, and are checked again when they arrive.
+  private func fitsMotion(_ path: Path, _ state: State) -> Bool {
+    var count = 0
+    var open = [path]
+    while let parent = open.popLast() {
+      let children = state.children[parent] ?? []
+      count += children.count
+      if count > Self.motionLimit { return false }
+      open += children.map { parent + [$0.name] }.filter(state.isOpen)
+    }
+    return true
+  }
+
+  /// What arrived may be too much to grow in: it shows at once instead.
+  private func dropLargeMotion(_ state: inout State) {
+    let current = state
+    state.opening = state.opening.filter { fitsMotion($0, current) }
   }
 
   private func close(_ path: Path, _ state: inout State) {
