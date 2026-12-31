@@ -35,7 +35,7 @@ struct PutBackTests {
 
   /// The refusal, or `nil` when it was put back.
   func putBack(_ record: CleanRecord) -> PutBackRefusal? {
-    switch PutBack().perform(record) {
+    switch PutBack(boundary: home.path(percentEncoded: false)).perform(record) {
     case .success: nil
     case .failure(let refusal): refusal
     }
@@ -90,6 +90,17 @@ struct PutBackTests {
     let work = home.appending(path: "work")
     try FileManager.default.removeItem(at: work)
     try FileManager.default.createSymbolicLink(at: work, withDestinationURL: trash)
+
+    #expect(putBack(record) == .throughLink)
+  }
+
+  @Test func refusesWhenAnAncestorIsALink() throws {
+    defer { cleanUp() }
+    var record = try trashed()
+    let real = home.appending(path: "real", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: real.appending(path: "work"), withIntermediateDirectories: true)
+    try FileManager.default.createSymbolicLink(at: home.appending(path: "link"), withDestinationURL: real)
+    record.path = home.appending(path: "link/work/build", directoryHint: .isDirectory).path(percentEncoded: false)
 
     #expect(putBack(record) == .throughLink)
   }
