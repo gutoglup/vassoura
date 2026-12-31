@@ -55,6 +55,7 @@ extension SweepFeature {
       case "simulators": String(localized: .suggestionsGroupDevicesAndCaches)
       case "runner": String(localized: .suggestionsGroupJobFiles)
       case "gradle": String(localized: .suggestionsGroupDependencies)
+      case "vscode": String(localized: .suggestionsGroupDownloadedPackages)
       case "docker": String(localized: .suggestionsGroupImagesAndContainers)
       case "android": String(localized: .suggestionsGroupVirtualDevices)
       default: String(localized: .suggestionsGroupToolchains)
