@@ -18,7 +18,7 @@ private struct Sandbox {
     try write("App.xcodeproj/project.pbxproj", "1")
     try write("Package.swift", "// swift-tools-version: 6.2")
     try write("Sources/main.swift", "1")
-    try write(".gitignore", "build/\n.build/\nout/\n")
+    try write(".gitignore", "build/\n.build/\nout/\ntarget/\n")
   }
 
   func write(_ path: String, _ text: String) throws {
@@ -51,6 +51,34 @@ private struct Sandbox {
       atPath: folder(path).appending(path: "debug").path(percentEncoded: false),
       withDestinationPath: "arm64-apple-macosx/debug"
     )
+  }
+
+  /// Turns the project into a Cargo one, with what `cargo build` leaves in `target`.
+  func cargo(_ path: String = "target") throws {
+    try write("Cargo.toml", "[package]\nname = \"app\"")
+    try write("Cargo.lock", "version = 4")
+    let tag = "Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n"
+    try write("\(path)/CACHEDIR.TAG", tag)
+    try write("\(path)/.rustc_info.json", "{}")
+    try write("\(path)/debug/app", "1")
+    try write("\(path)/aarch64-apple-darwin/release/app", "1")
+  }
+
+  /// Turns a good Cargo target folder into a look-alike.
+  func spoilCargo(_ flaw: String, path: String = "target") throws {
+    let folder = folder(path)
+    switch flaw {
+    case "no Cargo.toml": try FileManager.default.removeItem(at: project.appending(path: "Cargo.toml"))
+    case "no Cargo.lock": try FileManager.default.removeItem(at: project.appending(path: "Cargo.lock"))
+    case "no tag": try FileManager.default.removeItem(at: folder.appending(path: "CACHEDIR.TAG"))
+    case "other tag": try write("\(path)/CACHEDIR.TAG", "Signature: 00000000\n")
+    case "a source file": try write("\(path)/main.rs", "1")
+    case "an exported app": try write("\(path)/app.dmg", "1")
+    case "a link":
+      try FileManager.default.removeItem(at: folder)
+      try FileManager.default.createSymbolicLink(at: folder, withDestinationURL: self.folder("Sources"))
+    default: try write("\(path)/notes.txt", "1")
+    }
   }
 
   /// Turns a good derived data folder into a look-alike.
@@ -345,5 +373,75 @@ struct BuildFolderTests {
 
     #expect(build.name == "feature/build")
     #expect(build.verdict(now: .now).status == .canSweep)
+  }
+
+  @Test func aQuietCleanCargoTargetCanBeSwept() throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.cargo()
+    try sandbox.commit()
+    try sandbox.age()
+
+    let target = try #require(sandbox.inspector.inspect(sandbox.folder("target")))
+
+    #expect(target.tool == .rust)
+    #expect(target.name == "app/target")
+    #expect(target.verdict(now: .now).status == .canSweep)
+  }
+
+  /// The name says nothing: a folder named `target` without Cargo's evidence is not one.
+  @Test(arguments: [
+    "no Cargo.toml", "no Cargo.lock", "no tag", "other tag", "a source file", "an exported app", "a link",
+    "a file of its own",
+  ])
+  func neverRecognizesALookAlikeOfCargosTarget(flaw: String) throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.cargo()
+    let folder = sandbox.folder("target")
+    #expect(sandbox.inspector.recognize(folder) == .rust)
+
+    try sandbox.spoilCargo(flaw)
+
+    #expect(sandbox.inspector.recognize(folder) == nil)
+  }
+
+  @Test func neverSuggestsACargoTargetCommittedToGit() throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.cargo()
+    try sandbox.run(["init", "-q"])
+    try sandbox.run(["add", "-f", "-A"])
+    try sandbox.run(["commit", "-qm", "init"])
+    try sandbox.age()
+
+    #expect(sandbox.inspector.inspect(sandbox.folder("target")) == nil)
+  }
+
+  @Test func neverSuggestsACargoProjectWithUncommittedChanges() throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.cargo()
+    try sandbox.commit()
+    try sandbox.age()
+    try sandbox.write("src/main.rs", "fn main() {}")
+
+    let target = try #require(sandbox.inspector.inspect(sandbox.folder("target")))
+    #expect(target.changes == .notTracked || target.changes == .uncommitted)
+    #expect(target.verdict(now: .now).status == .review)
+  }
+
+  @Test func neverSuggestsACargoProjectWithRecentWork() throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.cargo()
+    try sandbox.commit()
+    try sandbox.age()
+    try sandbox.write("src/main.rs", "fn main() {}")
+    try sandbox.run(["add", "-A"])
+    try sandbox.run(["commit", "-qm", "work"])
+
+    let target = try #require(sandbox.inspector.inspect(sandbox.folder("target")))
+    #expect(target.verdict(now: .now).status == .review)
   }
 }

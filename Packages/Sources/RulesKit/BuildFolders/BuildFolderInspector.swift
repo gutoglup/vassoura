@@ -30,14 +30,28 @@ struct BuildFolderInspector: Sendable {
   /// A target triple, such as `arm64-apple-macosx`.
   private static let platform = #"^(arm64|arm64e|x86_64|aarch64)(_32)?-(apple|unknown)-[a-z0-9.-]+$"#
 
+  /// What Cargo writes at the top of `target`, besides one folder per target triple.
+  private static let cargoEntries: Set<String> = [
+    "CACHEDIR.TAG", ".rustc_info.json", "debug", "release", "doc", "tmp", ".DS_Store",
+  ]
+
+  /// The first lines Cargo writes in `CACHEDIR.TAG`, as the cache directory tag format defines them.
+  private static let cargoTag = """
+    Signature: 8a477f597d28d172789f06886806bc55
+    # This file is a cache directory tag created by cargo.
+    """
+
   /// Quick enough to ask of every folder of a scan.
   func recognize(_ folder: URL) -> BuildProject.Tool? {
-    // Most folders end here, at the price of two lookups.
+    // Most folders end here, at the price of three lookups.
     if type(of: folder.appending(path: "ModuleCache.noindex")) == .typeDirectory {
       return isXcode(folder) ? .xcode : nil
     }
     if type(of: folder.appending(path: "workspace-state.json")) == .typeRegular {
       return isSwiftPM(folder) ? .swiftPM : nil
+    }
+    if type(of: folder.appending(path: "CACHEDIR.TAG")) == .typeRegular {
+      return isRust(folder) ? .rust : nil
     }
     return nil
   }
@@ -59,6 +73,8 @@ struct BuildFolderInspector: Sendable {
       evidence = (workspace.deletingLastPathComponent(), ".")
     case .swiftPM:
       evidence = (parent, "Package.swift")
+    case .rust:
+      evidence = (parent, "Cargo.toml")
     }
 
     // Committed files are not build output: building again may not bring them back.
@@ -105,6 +121,21 @@ struct BuildFolderInspector: Sendable {
     else { return false }
     return holdsOnly(folder) {
       Self.swiftPMEntries.contains($0) || $0.range(of: Self.platform, options: .regularExpression) != nil
+    }
+  }
+
+  /// Cargo's `target`: tagged by Cargo, with the `Cargo.toml` and `Cargo.lock` that
+  /// say how to build it again. Without the lockfile, the build can't be repeated.
+  private func isRust(_ folder: URL) -> Bool {
+    let parent = folder.deletingLastPathComponent()
+    guard type(of: folder) == .typeDirectory,
+      type(of: parent.appending(path: "Cargo.toml")) == .typeRegular,
+      type(of: parent.appending(path: "Cargo.lock")) == .typeRegular,
+      let tag = try? String(contentsOf: folder.appending(path: "CACHEDIR.TAG"), encoding: .utf8),
+      tag.hasPrefix(Self.cargoTag)
+    else { return false }
+    return holdsOnly(folder) {
+      Self.cargoEntries.contains($0) || $0.range(of: Self.platform, options: .regularExpression) != nil
     }
   }
 
