@@ -445,6 +445,7 @@
 			baseConfigurationReference = 35E10D6075D90A1EA53EDBD4 /* Debug.xcconfig */;
 			buildSettings = {
 				INFOPLIST_FILE = Config/Direct-Info.plist;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DIRECT $(inherited)";
 			};
 			name = Debug;
 		};
@@ -453,6 +454,7 @@
 			baseConfigurationReference = 95449DB5EC7E480EBABD29F8 /* Release.xcconfig */;
 			buildSettings = {
 				INFOPLIST_FILE = Config/Direct-Info.plist;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DIRECT $(inherited)";
 			};
 			name = Release;
 		};
