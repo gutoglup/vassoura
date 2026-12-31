@@ -338,21 +338,7 @@ public struct SweepFeature {
 
       case .undoTapped:
         guard case .result(let run) = state.phase else { return .none }
-        let moved = run.cleaned.compactMap { report -> CleanRecord? in
-          guard let trashed = report.outcome.trashed else { return nil }
-          return CleanRecord(
-            date: Date(), path: report.planned.item.url.path(percentEncoded: false), result: .movedToTrash,
-            freedBytes: 0, trashedBytes: report.outcome.trashedBytes, note: nil, trashed: trashed)
-        }
-        return .run { [cleaner] send in
-          var notes: [String] = []
-          for record in moved {
-            if case .failure(let refusal) = await cleaner.putBack(record) {
-              notes.append("\(URL(filePath: record.path).lastPathComponent): \(HistoryFeature.message(for: refusal))")
-            }
-          }
-          await send(.undoFinished(notes))
-        }
+        return putBack(run)
 
       case let .undoFinished(notes):
         guard case .result(var run) = state.phase else { return .none }
