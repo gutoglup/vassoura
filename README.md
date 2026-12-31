@@ -61,7 +61,8 @@ A sandboxed Mac App Store edition is on its way
 | **Simulators** | Caches, devices, old runtimes |
 | **JavaScript** | Old `node_modules`; npm, pnpm and Yarn caches |
 | **Other tools** | Homebrew, CocoaPods, Gradle, Kotlin/Native, Android virtual devices, Docker data, VS Code extension installers |
-| **Languages** | Cargo, Go modules and build cache, pip, uv; Maven for review |
+| **Languages** | Cargo, Go modules and build cache, pip, uv, Bundler and RubyGems index; Maven for review |
+| **Editors** | VS Code caches, for review |
 | **AI models** | Ollama, Hugging Face and LM Studio models, always for review |
 | **CI** | Self-hosted runner workspaces and logs |
 
