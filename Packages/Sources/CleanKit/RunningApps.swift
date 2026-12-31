@@ -22,20 +22,22 @@ struct RunningApps: Sendable {
     name: String(localized: .cleanBlockingOwnerRunnerJob), processes: ["Runner\\.Worker"]
   )
 
+  /// By the first part of the rule's ID.
+  private static let owners: [Substring: [Owner]] = [
+    "xcode": [xcode],
+    "swiftpm": [swiftPM],
+    "simulators": [simulator, xcode],
+    "nextjs": [Owner(name: "Next.js", processes: ["next (build|dev|start)"])],
+    "gradle": [Owner(name: "Gradle", processes: ["GradleDaemon"])],
+    "android": [Owner(name: "Android Studio", bundleIDs: ["com.google.android.studio"])],
+    "vscode": [Owner(name: "VS Code", bundleIDs: ["com.microsoft.VSCode"])],
+    "go": [Owner(name: "Go", processes: ["gopls", "go (build|test|run|install|get|mod) "])],
+    "pip": [Owner(name: "pip", processes: ["pip3? (install|download) "])],
+    "uv": [Owner(name: "uv", processes: ["uv (pip|sync|add|run|lock) "])],
+  ]
+
   private static func owners(of ruleID: String) -> [Owner] {
-    switch ruleID.split(separator: ".").first {
-    case "xcode": [xcode]
-    case "swiftpm": [swiftPM]
-    case "simulators": [simulator, xcode]
-    case "nextjs": [Owner(name: "Next.js", processes: ["next (build|dev|start)"])]
-    case "gradle": [Owner(name: "Gradle", processes: ["GradleDaemon"])]
-    case "android": [Owner(name: "Android Studio", bundleIDs: ["com.google.android.studio"])]
-    case "vscode": [Owner(name: "VS Code", bundleIDs: ["com.microsoft.VSCode"])]
-    case "go": [Owner(name: "Go", processes: ["gopls", "go (build|test|run|install|get|mod) "])]
-    case "pip": [Owner(name: "pip", processes: ["pip3? (install|download) "])]
-    case "uv": [Owner(name: "uv", processes: ["uv (pip|sync|add|run|lock) "])]
-    default: []
-    }
+    ruleID.split(separator: ".").first.flatMap { owners[$0] } ?? []
   }
 
   static let live = live(processes: .live)
