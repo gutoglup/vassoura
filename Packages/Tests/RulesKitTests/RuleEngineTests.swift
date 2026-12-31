@@ -42,6 +42,13 @@ struct RuleEngineTests {
     }
   }
 
+  /// AI models and Maven hold what can't always be downloaded again, so they are never offered already selected.
+  @Test func modelsAndMavenAreNeverSafe() throws {
+    for rule in try RuleEngine.builtInRules() where rule.kind == .model || rule.id == "maven.repository" {
+      #expect(rule.risk == .manual, "\(rule.id)")
+    }
+  }
+
   /// Two rules for the same folder would make the order of the files matter.
   @Test func noExampleIsClaimedByTwoRules() throws {
     let rules = try RuleEngine.builtInRules()

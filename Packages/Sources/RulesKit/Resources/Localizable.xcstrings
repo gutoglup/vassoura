@@ -85,6 +85,48 @@
         }
       }
     },
+    "rules.cargo.registry.explanation" : {
+      "comment" : "Why the folders of the rule cargo.registry are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Cargo heruntergeladene und entpackte Crates. Cargo lädt sie erneut, wenn ein Build sie braucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crates Cargo downloaded and unpacked. Cargo downloads them again when a build needs them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crates que Cargo descargó y descomprimió. Cargo los vuelve a descargar cuando una compilación los necesita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crates téléchargés et décompressés par Cargo. Cargo les retélécharge quand une compilation en a besoin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargo がダウンロードして展開したクレート。ビルドに必要になると Cargo が再びダウンロードします。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes que o Cargo baixou e descompactou. O Cargo os baixa de novo quando uma compilação precisa deles."
+          }
+        }
+      }
+    },
     "rules.cocoapods.cache.explanation" : {
       "comment" : "Why the folders of the rule cocoapods.cache are there, shown under the folder.",
       "extractionState" : "manual",
@@ -169,6 +211,90 @@
         }
       }
     },
+    "rules.go.build.explanation" : {
+      "comment" : "Why the folders of the rule go.build are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompilierte Ergebnisse von Go-Builds. Go baut sie neu, wenn sie wieder gebraucht werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compiled output of Go builds. Go rebuilds it when it is needed again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultado compilado de las compilaciones de Go. Go lo recrea cuando vuelve a hacer falta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultats compilés des builds Go. Go les reconstruit quand ils sont à nouveau nécessaires."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go のビルドでコンパイルされた結果。再び必要になると Go が再構築します。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultado compilado das builds do Go. O Go o recria quando for preciso de novo."
+          }
+        }
+      }
+    },
+    "rules.go.modcache.explanation" : {
+      "comment" : "Why the folders of the rule go.modcache are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Go für deine Projekte heruntergeladene Module. Go lädt sie erneut, wenn ein Build sie braucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modules Go downloaded for your projects. Go downloads them again when a build needs them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Módulos que Go descargó para tus proyectos. Go los vuelve a descargar cuando una compilación los necesita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modules téléchargés par Go pour vos projets. Go les retélécharge quand une compilation en a besoin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクト用に Go がダウンロードしたモジュール。ビルドに必要になると Go が再びダウンロードします。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Módulos que o Go baixou para os seus projetos. O Go os baixa de novo quando uma compilação precisa deles."
+          }
+        }
+      }
+    },
     "rules.gradle.cache.explanation" : {
       "comment" : "Why the folders of the rule gradle.cache are there, shown under the folder.",
       "extractionState" : "manual",
@@ -249,6 +375,48 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instaladores e bottles baixados. Buscados de novo quando precisar."
+          }
+        }
+      }
+    },
+    "rules.huggingface.hub.explanation" : {
+      "comment" : "Why the folders of the rule huggingface.hub are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Modelle, die du von Hugging Face geladen hast. Sie lassen sich erneut laden, große brauchen aber eine Weile."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI models you downloaded from Hugging Face. They can be downloaded again, and big ones take a while."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de IA que descargaste de Hugging Face. Se pueden volver a descargar, y los grandes tardan un rato."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèles d'IA téléchargés depuis Hugging Face. Ils peuvent être retéléchargés, et les gros prennent du temps."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugging Face からダウンロードした AI モデル。再ダウンロードできますが、大きいものは時間がかかります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de IA que você baixou do Hugging Face. Podem ser baixados de novo, e os grandes levam um tempo."
           }
         }
       }
@@ -459,6 +627,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ferramentas e caches do compilador. Baixados de novo na próxima compilação."
+          }
+        }
+      }
+    },
+    "rules.lmstudio.models.explanation" : {
+      "comment" : "Why the folders of the rule lmstudio.models are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Modelle, die du in LM Studio geladen oder importiert hast. Importierte Dateien lassen sich womöglich nicht erneut laden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI models you downloaded or imported into LM Studio. Imported files may not be downloadable again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de IA que descargaste o importaste en LM Studio. Los archivos importados quizá no se puedan volver a descargar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèles d'IA téléchargés ou importés dans LM Studio. Les fichiers importés ne sont peut-être pas retéléchargeables."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LM Studio にダウンロードまたはインポートした AI モデル。インポートしたファイルは再ダウンロードできない場合があります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de IA que você baixou ou importou no LM Studio. Arquivos importados podem não ser baixáveis de novo."
+          }
+        }
+      }
+    },
+    "rules.maven.repository.explanation" : {
+      "comment" : "Why the folders of the rule maven.repository are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Maven heruntergeladene Bibliotheken sowie lokal installierte Builds, die sich nicht erneut herunterladen lassen. Vor dem Löschen prüfen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libraries Maven downloaded, and builds you installed locally that cannot be downloaded again. Review before deleting."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotecas que Maven descargó y compilaciones instaladas localmente que no se pueden volver a descargar. Revisa antes de borrar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliothèques téléchargées par Maven, et builds installés localement qui ne peuvent pas être retéléchargés. Vérifiez avant de supprimer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maven がダウンロードしたライブラリと、再ダウンロードできないローカルにインストールしたビルド。削除する前に確認してください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotecas que o Maven baixou, e builds instalados localmente que não podem ser baixados de novo. Revise antes de apagar."
           }
         }
       }
@@ -841,6 +1093,48 @@
         }
       }
     },
+    "rules.ollama.models.explanation" : {
+      "comment" : "Why the folders of the rule ollama.models are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Ollama heruntergeladene KI-Modelle. Sie lassen sich erneut laden, große Modelle brauchen aber Stunden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI models Ollama downloaded. They can be downloaded again, but big ones take hours."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de IA que Ollama descargó. Se pueden volver a descargar, pero los grandes tardan horas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèles d'IA téléchargés par Ollama. Ils peuvent être retéléchargés, mais les gros prennent des heures."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ollama がダウンロードした AI モデル。再ダウンロードできますが、大きいものは数時間かかります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de IA que o Ollama baixou. Podem ser baixados de novo, mas os grandes levam horas."
+          }
+        }
+      }
+    },
     "rules.owner.photos" : {
       "comment" : "Owner of the photo library: Apple's Photos app.",
       "extractionState" : "manual",
@@ -963,6 +1257,48 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma regra reconhece esta pasta, mas o caminho sugere %(kind)@. Olhe o conteúdo antes de remover algo."
+          }
+        }
+      }
+    },
+    "rules.pip.cache.explanation" : {
+      "comment" : "Why the folders of the rule pip.cache are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von pip heruntergeladene Pakete. pip lädt sie erneut, wenn eine Installation sie braucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages pip downloaded. pip downloads them again when an install needs them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes que pip descargó. pip los vuelve a descargar cuando una instalación los necesita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquets téléchargés par pip. pip les retélécharge quand une installation en a besoin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pip がダウンロードしたパッケージ。インストールに必要になると pip が再びダウンロードします。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes que o pip baixou. O pip os baixa de novo quando uma instalação precisa deles."
           }
         }
       }
@@ -1467,6 +1803,48 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suas fotos. O Vassoura nunca as oferece."
+          }
+        }
+      }
+    },
+    "rules.uv.cache.explanation" : {
+      "comment" : "Why the folders of the rule uv.cache are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pakete und Python-Builds, die uv für Installationen behält. uv lädt sie erneut, wenn sie gebraucht werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packages and Python builds uv keeps for installs. uv downloads them again when they are needed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquetes y builds de Python que uv guarda para las instalaciones. uv los vuelve a descargar cuando hagan falta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquets et builds Python conservés par uv pour les installations. uv les retélécharge quand ils sont nécessaires."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uv がインストール用に保持しているパッケージと Python ビルド。必要になると uv が再びダウンロードします。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pacotes e builds do Python que o uv guarda para instalações. O uv os baixa de novo quando forem necessários."
           }
         }
       }

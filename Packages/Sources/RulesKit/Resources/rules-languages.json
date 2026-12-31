@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "cargo.registry",
+      "owner": "Cargo",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/.cargo/registry/cache",
+        "~/.cargo/registry/src",
+        "~/.cargo/git/checkouts"
+      ],
+      "explanation": "rules.cargo.registry.explanation",
+      "examples": {
+        "matching": [
+          "~/.cargo/registry/cache/index.crates.io-6f17d22bba15001f/serde-1.0.0.crate",
+          "~/.cargo/git/checkouts"
+        ],
+        "other": [
+          "~/.cargo/bin",
+          "~/.cargo/credentials.toml",
+          "~/.cargo"
+        ]
+      }
+    },
+    {
+      "id": "go.modcache",
+      "owner": "Go",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/go/pkg/mod"
+      ],
+      "explanation": "rules.go.modcache.explanation",
+      "examples": {
+        "matching": [
+          "~/go/pkg/mod/github.com"
+        ],
+        "other": [
+          "~/go/bin",
+          "~/go"
+        ]
+      }
+    },
+    {
+      "id": "go.build",
+      "owner": "Go",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Caches/go-build"
+      ],
+      "explanation": "rules.go.build.explanation",
+      "examples": {
+        "matching": [
+          "~/Library/Caches/go-build/ab"
+        ],
+        "other": [
+          "~/Library/Caches"
+        ]
+      }
+    },
+    {
+      "id": "pip.cache",
+      "owner": "pip",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Caches/pip"
+      ],
+      "explanation": "rules.pip.cache.explanation",
+      "examples": {
+        "matching": [
+          "~/Library/Caches/pip/http-v2"
+        ],
+        "other": [
+          "~/Library/Caches",
+          "~/.pip"
+        ]
+      }
+    },
+    {
+      "id": "uv.cache",
+      "owner": "uv",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/.cache/uv",
+        "~/Library/Caches/uv"
+      ],
+      "explanation": "rules.uv.cache.explanation",
+      "examples": {
+        "matching": [
+          "~/.cache/uv/archive-v0",
+          "~/Library/Caches/uv"
+        ],
+        "other": [
+          "~/.cache",
+          "~/.config/uv"
+        ]
+      }
+    },
+    {
+      "id": "maven.repository",
+      "owner": "Maven",
+      "kind": "cache",
+      "risk": "manual",
+      "paths": [
+        "~/.m2/repository"
+      ],
+      "explanation": "rules.maven.repository.explanation",
+      "examples": {
+        "matching": [
+          "~/.m2/repository/org"
+        ],
+        "other": [
+          "~/.m2",
+          "~/.m2/settings.xml"
+        ]
+      }
+    }
+  ]
+}

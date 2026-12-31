@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "ollama.models",
+      "owner": "Ollama",
+      "kind": "model",
+      "risk": "manual",
+      "paths": [
+        "~/.ollama/models"
+      ],
+      "explanation": "rules.ollama.models.explanation",
+      "examples": {
+        "matching": [
+          "~/.ollama/models/blobs"
+        ],
+        "other": [
+          "~/.ollama",
+          "~/app/.ollama/models"
+        ]
+      }
+    },
+    {
+      "id": "huggingface.hub",
+      "owner": "Hugging Face",
+      "kind": "model",
+      "risk": "manual",
+      "paths": [
+        "~/.cache/huggingface/hub"
+      ],
+      "explanation": "rules.huggingface.hub.explanation",
+      "examples": {
+        "matching": [
+          "~/.cache/huggingface/hub/models--org--name"
+        ],
+        "other": [
+          "~/.cache/huggingface",
+          "~/.cache/huggingface/token"
+        ]
+      }
+    },
+    {
+      "id": "lmstudio.models",
+      "owner": "LM Studio",
+      "kind": "model",
+      "risk": "manual",
+      "paths": [
+        "~/.lmstudio/models"
+      ],
+      "explanation": "rules.lmstudio.models.explanation",
+      "examples": {
+        "matching": [
+          "~/.lmstudio/models/author/model.gguf"
+        ],
+        "other": [
+          "~/.lmstudio",
+          "~/.lmstudio/settings.json"
+        ]
+      }
+    }
+  ]
+}
