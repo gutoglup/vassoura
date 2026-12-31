@@ -71,6 +71,8 @@ public struct MenuBarFeature {
   @Dependency(\.automation) var automation
   @Dependency(\.date) var date
   @Dependency(\.calendar) var calendar
+  @Dependency(\.scanHistory) var scanHistory
+  @Dependency(\.rules) var rules
 
   public init() {}
 
@@ -161,8 +163,16 @@ public struct MenuBarFeature {
     guard state.alertedGB != limit, date.now.timeIntervalSinceReferenceDate >= state.remindAt else { return .none }
     state.$alertedGB.withLock { $0 = limit }
     let alert = LowSpaceAlert(freeBytes: free, limitGB: limit, sweepableBytes: state.sweepableBytes)
-    return .run { [alerts] send in
-      await send(.alertPosted(await alerts.post(alert)))
+    // The cause is looked up only now, so that the alert is not delayed for it.
+    return .run { [alerts, scanHistory, rules, date] send in
+      var named = alert
+      let growth = try? await ScanGrowth.load(root: HomeFolder.real, history: scanHistory, rules: rules)
+      if let change = growth?.recentCause(now: date.now), let growth {
+        named.cause = LowSpaceAlert.Cause(
+          folderName: change.path.last ?? "", grownBytes: change.delta, since: growth.baseline.finishedAt
+        )
+      }
+      await send(.alertPosted(await alerts.post(named)))
     }
   }
 }

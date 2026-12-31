@@ -7,6 +7,8 @@ import ScanKit
 public struct ScanGrowth: Equatable, Sendable {
   /// At most this many folders are named on the card.
   public static let namedFolders = 3
+  /// The cause is named in the low space alert only when the latest scan is this recent.
+  public static let recent: TimeInterval = 2 * 86_400
 
   public let latest: ScanSnapshot
   public let baseline: ScanSnapshot
@@ -23,6 +25,12 @@ public struct ScanGrowth: Equatable, Sendable {
     self.latest = latest
     self.baseline = baseline
     self.comparison = comparison
+  }
+
+  /// The biggest grown folder, when the latest scan is recent enough to name it.
+  public func recentCause(now: Date) -> FolderChange? {
+    guard now.timeIntervalSince(latest.finishedAt) <= Self.recent else { return nil }
+    return grew.first
   }
 
   /// `nil` when there is no earlier scan to compare with, as on the first scan.
