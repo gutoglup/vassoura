@@ -36,6 +36,9 @@ sentences in
 - Every pull request must pass CI: SwiftLint (`--strict`), the package
   tests, the app build and the secret scan. A merge to `main` runs only
   SwiftLint and the secret scan: see [The daily run](#the-daily-run).
+- A pull request does one thing, with its tests: aim for 200 lines of code and
+  tests, at most 400. `scripts/pr-size.sh` counts them. Split a larger change
+  into a stack: see [docs/workflow.md](docs/workflow.md).
 - `scripts/verify.sh` runs the lint, the tests and the localization check that
   CI runs. Add module names (`scripts/verify.sh CleanKit`) to test only those.
 - Features depend on kits; kits never depend on features or SwiftUI.

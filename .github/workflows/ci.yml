@@ -65,6 +65,12 @@ jobs:
           printf '%s\n' "$files"
           echo "code=$code" | tee -a "$GITHUB_OUTPUT"
 
+      # Only a warning. In a stack the base is the pull request below.
+      - name: Size
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: scripts/pr-size.sh 'HEAD^1'
+
   lint:
     name: Lint
     # SwiftLint runs in its Linux container, so it costs no macOS minutes.
