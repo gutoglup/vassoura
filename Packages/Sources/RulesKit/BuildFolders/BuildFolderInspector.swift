@@ -41,6 +41,22 @@ struct BuildFolderInspector: Sendable {
     # This file is a cache directory tag created by cargo.
     """
 
+  /// What Next.js writes at the top of its build folder (`.next` by default), as `next build`
+  /// leaves it. `standalone` and `export` are left out: people ship or keep those.
+  private static let nextEntries: Set<String> = [
+    "BUILD_ID", "build-manifest.json", "app-build-manifest.json", "app-path-routes-manifest.json",
+    "fallback-build-manifest.json", "middleware-build-manifest.json", "prerender-manifest.json",
+    "routes-manifest.json", "required-server-files.json", "images-manifest.json",
+    "react-loadable-manifest.json", "export-marker.json", "export-detail.json",
+    "next-minimal-server.js.nft.json", "next-server.js.nft.json", "package.json",
+    "server", "static", "cache", "types", "trace", "diagnostics", ".DS_Store",
+  ]
+
+  /// Lockfiles that pin the dependencies a Next.js build comes from.
+  private static let lockfiles = [
+    "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb",
+  ]
+
   /// Quick enough to ask of every folder of a scan.
   func recognize(_ folder: URL) -> BuildProject.Tool? {
     // Most folders end here, at the price of three lookups.
@@ -52,6 +68,9 @@ struct BuildFolderInspector: Sendable {
     }
     if type(of: folder.appending(path: "CACHEDIR.TAG")) == .typeRegular {
       return isRust(folder) ? .rust : nil
+    }
+    if type(of: folder.appending(path: "BUILD_ID")) == .typeRegular {
+      return isNextJS(folder) ? .nextjs : nil
     }
     return nil
   }
@@ -75,6 +94,8 @@ struct BuildFolderInspector: Sendable {
       evidence = (parent, "Package.swift")
     case .rust:
       evidence = (parent, "Cargo.toml")
+    case .nextjs:
+      evidence = (parent, "package.json")
     }
 
     // Committed files are not build output: building again may not bring them back.
@@ -137,6 +158,26 @@ struct BuildFolderInspector: Sendable {
     return holdsOnly(folder) {
       Self.cargoEntries.contains($0) || $0.range(of: Self.platform, options: .regularExpression) != nil
     }
+  }
+
+  /// Next.js's build folder: written by `next build`, for a project whose
+  /// `package.json` names next, with a lockfile to repeat the build from.
+  private func isNextJS(_ folder: URL) -> Bool {
+    let parent = folder.deletingLastPathComponent()
+    guard type(of: folder) == .typeDirectory,
+      type(of: folder.appending(path: "routes-manifest.json")) == .typeRegular,
+      namesNext(parent.appending(path: "package.json")),
+      Self.lockfiles.contains(where: { type(of: parent.appending(path: $0)) == .typeRegular })
+    else { return false }
+    return holdsOnly(folder) { Self.nextEntries.contains($0) }
+  }
+
+  /// Whether a `package.json` lists next as a dependency.
+  private func namesNext(_ manifest: URL) -> Bool {
+    guard let data = try? Data(contentsOf: manifest),
+      let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+    else { return false }
+    return ["dependencies", "devDependencies"].contains { (json[$0] as? [String: Any])?["next"] != nil }
   }
 
   /// A folder that can't be listed holds who knows what.

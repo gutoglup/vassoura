@@ -27,6 +27,7 @@ struct RunningApps: Sendable {
     case "xcode": [xcode]
     case "swiftpm": [swiftPM]
     case "simulators": [simulator, xcode]
+    case "nextjs": [Owner(name: "Next.js", processes: ["next (build|dev|start)"])]
     case "gradle": [Owner(name: "Gradle", processes: ["GradleDaemon"])]
     case "android": [Owner(name: "Android Studio", bundleIDs: ["com.google.android.studio"])]
     case "vscode": [Owner(name: "VS Code", bundleIDs: ["com.microsoft.VSCode"])]
