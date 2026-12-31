@@ -30,6 +30,30 @@ def git(*arguments)
   sh("git", "-C", ROOT, *arguments, log: false).strip
 end
 
+def build_number_in(xcconfig)
+  xcconfig[/^CURRENT_PROJECT_VERSION *= *(\d+)/, 1]&.to_i
+end
+
+# Sparkle compares CFBundleVersion, so every direct release must raise it.
+# The highest build of an earlier release tag is the bar to clear.
+def previous_build_number
+  git("tag", "--list", "v*").split("\n").filter_map do |tag|
+    build_number_in(git("show", "#{tag}:Config/App.xcconfig"))
+  rescue StandardError
+    nil # a tag from before the file existed has no build number
+  end.max || 0
+end
+
+def ensure_build_number_is_higher
+  current = build_number_in(File.read(File.join(ROOT, "Config/App.xcconfig")))
+  UI.user_error!("CURRENT_PROJECT_VERSION is not set in Config/App.xcconfig") unless current
+
+  previous = previous_build_number
+  return if current > previous
+
+  UI.user_error!("CURRENT_PROJECT_VERSION is #{current}, but an earlier release has build #{previous}: raise it")
+end
+
 def api_key
   app_store_connect_api_key(
     key_id: setting("ASC_KEY_ID"),
@@ -87,6 +111,7 @@ platform :mac do
     version = marketing_version
     tag = "v#{version}"
     team = setting("TEAM_ID")
+    ensure_build_number_is_higher
 
     unless build_only
       ensure_releasing_main
