@@ -336,6 +336,29 @@ struct SweepFeatureTests {
 
 extension SweepFeatureTests {
   /// A store that has already looked through a scan with the given folders.
+  @Test func keepingAFolderTakesItOffTheListAndUndoPutsItBack() async {
+    let kept = LockIsolated<[URL]>([])
+    let store = await store(usual) {
+      $0.keptFolders.load = { kept.value }
+      $0.keptFolders.keep = { url in kept.withValue { $0.append(url) } }
+      $0.keptFolders.stopKeeping = { url in kept.withValue { $0.removeAll { $0 == url } } }
+    }
+    store.exhaustivity = .off
+    let before = store.state.items.count
+
+    await store.send(.keepTapped(derived))
+    #expect(kept.value.map(\.lastPathComponent) == ["DerivedData"])
+    #expect(store.state.items.count == before - 1)
+    #expect(!store.state.items.contains { $0.path == derived })
+    #expect(store.state.justKept?.path == derived)
+
+    await store.send(.undoKeepTapped)
+    #expect(kept.value.isEmpty)
+    #expect(store.state.items.count == before)
+    #expect(store.state.justKept == nil)
+    await store.finish()
+  }
+
   private func store(
     _ folders: [(path: [String], bytes: Int64)],
     configure: @escaping (inout DependencyValues) -> Void = { _ in }

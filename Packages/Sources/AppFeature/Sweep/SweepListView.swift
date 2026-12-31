@@ -14,6 +14,15 @@ struct SweepListView: View {
       )
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(Spacing.large)
+      if let kept = store.justKept {
+        HStack {
+          Text(.sweepKeepNotice)
+          Spacer()
+          Button(.sweepKeepUndoButton) { store.send(.undoKeepTapped) }
+        }
+        .padding(.horizontal, Spacing.large)
+        .padding(.bottom, Spacing.small)
+      }
       Divider()
       List {
         ForEach(store.groups) { group in

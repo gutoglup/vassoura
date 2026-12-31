@@ -113,6 +113,8 @@ public struct SweepFeature {
     public var phase = Phase.list
     /// What the final review shows. Only this is cleaned when confirmed.
     public var review: [Planned]?
+    /// The suggestion the person just kept, until Undo or the next action.
+    public var justKept: Item?
     var searchedScan: Date?
 
     public init(scan: IndexedScan? = nil) {
@@ -169,6 +171,9 @@ public struct SweepFeature {
     case groupToggled(String, Bool)
     case methodChosen(Path, CleanMethod)
     case retryBlockedTapped(Path)
+    /// "Never suggest this folder": the folder is kept, and leaves the list.
+    case keepTapped(Path)
+    case undoKeepTapped
     case simulateTapped
     case backToListTapped
     case reviewTapped
@@ -197,6 +202,7 @@ public struct SweepFeature {
   @Dependency(\.volume) var volume
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
+  @Dependency(\.keptFolders) var keptFolders
 
   public init() {}
 
@@ -218,7 +224,7 @@ public struct SweepFeature {
         return .none
 
       case let .found(items):
-        state.items = items
+        state.items = visible(items)
         return .none
 
       case let .commandOnlyFound(items):
@@ -230,7 +236,7 @@ public struct SweepFeature {
 
       case let .projectFound(item):
         state.items.removeAll { $0.path == item.path }
-        state.items.append(item)
+        state.items += visible([item])
         return .none
 
       case .searchFinished:
@@ -255,6 +261,21 @@ public struct SweepFeature {
         guard state.items.first(where: { $0.path == path })?.methods.contains(method) == true else { return .none }
         state.chosenMethods[path] = method
         return .none
+
+      case let .keepTapped(path):
+        guard let item = state.items.first(where: { $0.path == path }) else { return .none }
+        // Nothing leaves the list unless the list was written.
+        do { try keptFolders.keep(item.url) } catch { return .none }
+        state.forget(path)
+        state.justKept = item
+        return .none
+
+      case .undoKeepTapped:
+        guard let item = state.justKept else { return .none }
+        state.justKept = nil
+        do { try keptFolders.stopKeeping(item.url) } catch { return .none }
+        state.items.append(item)
+        return checkBlocked([item])
 
       case let .retryBlockedTapped(path):
         return checkBlocked(state.items.filter { $0.path == path })
