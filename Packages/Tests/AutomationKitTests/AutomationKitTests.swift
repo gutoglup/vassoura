@@ -110,8 +110,12 @@ struct NightlyRunTests {
     gigabytes: Int64 = 100,
     status: FolderVerdict.Status = .canSweep,
     isInstalled: Bool = true,
+    keptUnreadable: Bool = false,
     change: (inout AutomationPolicy) -> Void = { _ in }
   ) async throws -> NightlyRun.Result {
+    let keptFile = FileManager.default.temporaryDirectory.appending(path: "kept-\(UUID().uuidString).json")
+    try (keptUnreadable ? "not a list" : "[]").write(to: keptFile, atomically: true, encoding: .utf8)
+    defer { try? FileManager.default.removeItem(at: keptFile) }
     var settings = AutomationSettings()
     settings.policy.isEnabled = enabled
     change(&settings.policy)
@@ -154,7 +158,8 @@ struct NightlyRunTests {
     }
     return try await NightlyRun(
       store: AutomationStore(load: { saved.value }, save: { saved.setValue($0) }),
-      openFolders: { hasAccess }, cleaner: cleaner, rules: rules, scanIndex: index,
+      openFolders: { hasAccess }, cleaner: cleaner, kept: KeptFolders(file: keptFile), rules: rules,
+      scanIndex: index,
       record: { run in recorded.withValue { $0.append(run) } },
       size: { _ in gigabytes * 1_000_000_000 }, now: { time(3) }, calendar: calendar
     ).run()
@@ -176,6 +181,12 @@ struct NightlyRunTests {
     #expect(try await run(enabled: false) == .notDue)
     #expect(try await run(runnerBusy: true) == .runnerBusy)
     #expect(asked.value.isEmpty)
+  }
+
+  @Test func neverDeletesWhenTheKeptListCannotBeRead() async throws {
+    #expect(try await run(keptUnreadable: true) == .keptUnreadable)
+    #expect(asked.value.isEmpty)
+    #expect(recorded.value.map(\.skippedForKept) == [true])
   }
 
   @Test func neverDeletesWithoutAccessToAnyFolder() async throws {

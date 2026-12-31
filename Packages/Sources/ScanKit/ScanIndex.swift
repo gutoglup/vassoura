@@ -88,12 +88,15 @@ public struct IndexedScan: Equatable, Sendable {
 /// folder names, so it stays private to the user and out of backups.
 actor ScanIndex {
   /// Bump when the schema changes; older files are rebuilt.
-  static let schemaVersion: Int32 = 1
+  static let schemaVersion: Int32 = 2
 
   let file: URL
+  /// Files at least this big are kept. Tests lower it.
+  let largeFileThreshold: Int64
 
-  init(file: URL) {
+  init(file: URL, largeFileThreshold: Int64 = LargeFile.threshold) {
     self.file = file
+    self.largeFileThreshold = largeFileThreshold
   }
 
   static var defaultFile: URL {
@@ -311,6 +314,19 @@ actor ScanIndex {
     for link in result.links {
       try insertLink(link.file, folder: Int64(firstID + link.folderID), in: database)
     }
+    for file in result.largeFiles {
+      try insertLargeFile(file, folder: Int64(firstID + file.folderID), in: database)
+    }
+  }
+
+  static func insertLargeFile(_ file: LargeFile, folder: Int64, in database: SQLiteDatabase) throws {
+    try database.run(
+      "INSERT INTO large_file VALUES (?, ?, ?, ?, ?)",
+      [
+        .integer(folder), .text(file.name), .integer(file.allocatedBytes), .date(file.lastModified),
+        .date(file.lastAccessed),
+      ]
+    )
   }
 
   static func insertLink(_ file: FileKey, folder: Int64, in database: SQLiteDatabase) throws {
@@ -325,6 +341,7 @@ actor ScanIndex {
     try database.execute("DROP TABLE IF EXISTS folder")
     try database.execute("DROP TABLE IF EXISTS link")
     try database.execute("DROP TABLE IF EXISTS sync")
+    try database.execute("DROP TABLE IF EXISTS large_file")
     try createUpdateTables(in: database)
     try database.execute(
       """
@@ -375,7 +392,12 @@ actor ScanIndex {
         device INTEGER NOT NULL, file_id INTEGER NOT NULL, folder_id INTEGER NOT NULL,
         PRIMARY KEY (device, file_id)
       );
-      CREATE INDEX link_by_folder ON link (folder_id)
+      CREATE INDEX link_by_folder ON link (folder_id);
+      CREATE TABLE large_file (
+        folder_id INTEGER NOT NULL, name TEXT NOT NULL, allocated_bytes INTEGER NOT NULL,
+        last_modified REAL, last_accessed REAL
+      );
+      CREATE INDEX large_file_by_folder ON large_file (folder_id)
       """
     )
   }

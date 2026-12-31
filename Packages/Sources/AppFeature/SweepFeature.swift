@@ -10,95 +10,6 @@ import ScanKit
 public struct SweepFeature {
   public typealias Path = [String]
 
-  /// One folder that is suggested.
-  public struct Item: Equatable, Identifiable, Sendable {
-    public var path: Path
-    public var url: URL
-    public var sizeInBytes: Int64
-    public var verdict: FolderVerdict
-    public var project: NodeProject?
-    public var buildProject: BuildProject?
-
-    public var id: Path { path }
-    /// Set when the app can't run the command: the tool is missing, or the app is sandboxed.
-    public var isCommandMissing = false
-    /// The command for the person to run, when the app can't and the tool is installed.
-    public var commandToCopy: String?
-
-    /// The official command, only when it can really be run.
-    public var command: OfficialCommand? { isCommandMissing ? nil : OfficialCommand.forRule(verdict.ruleID) }
-
-    /// The person's data is only ever cleaned by the tool that owns it.
-    public var methods: [CleanMethod] {
-      if verdict.isUserData { return [.officialCommand] }
-      return command == nil ? [.trash, .deletePermanently] : [.officialCommand, .trash, .deletePermanently]
-    }
-
-    /// The package caches and the folders that say little alone get a longer name.
-    public var name: String {
-      if let buildProject { return buildProject.name }
-      if SweepFeature.packageCaches.contains(verdict.ruleID ?? "") { return verdict.owner ?? path.last ?? "" }
-      let needsParent = ["node_modules", "_work", "_diag"].contains(path.last ?? "")
-      return path.suffix(needsParent ? 2 : 1).joined(separator: "/")
-    }
-  }
-
-  public struct Group: Equatable, Identifiable, Sendable {
-    public var title: String
-    public var subtitle: String
-    public var items: [Item]
-
-    public var id: String { "\(title)/\(subtitle)" }
-    public var sizeInBytes: Int64 { items.reduce(0) { $0 + $1.sizeInBytes } }
-  }
-
-  /// An item and how it is to be removed, fixed at the moment of the review.
-  public struct Planned: Equatable, Identifiable, Sendable {
-    public var item: Item
-    public var method: CleanMethod
-
-    public var id: Path { item.path }
-    var cleanItem: CleanItem {
-      CleanItem(folder: item.url, method: method, offeredAs: item.verdict.status)
-    }
-  }
-
-  public struct Report: Equatable, Identifiable, Sendable {
-    public var planned: Planned
-    public var outcome: CleanOutcome
-
-    public var id: Path { planned.id }
-  }
-
-  public struct Run: Equatable, Sendable {
-    /// What this run cleans, in order.
-    public var batch: [Planned]
-    public var done = 0
-    /// Everything attempted so far, including runs before a "Try Again".
-    public var reports: [Report] = []
-    public var isStopping = false
-    /// When the current item started, to show for how long it has been at work.
-    public var currentStarted = Date.distantPast
-    /// Set once Undo has run. `undoNotes` says why each item could not go back.
-    public var undone = false
-    public var undoNotes: [String] = []
-
-    public var current: Planned? { done < batch.count ? batch[done] : nil }
-    public var cleaned: [Report] { reports.filter { $0.outcome.refusal == nil } }
-    public var failed: [Report] { reports.filter { $0.outcome.refusal != nil } }
-    /// Left alone because the person pressed Stop.
-    public var notStarted: Int { batch.count - done }
-    public var freedBytes: Int64 { reports.reduce(0) { $0 + $1.outcome.freedBytes } }
-    public var trashedBytes: Int64 { reports.reduce(0) { $0 + $1.outcome.trashedBytes } }
-  }
-
-  public enum Phase: Equatable, Sendable {
-    case list
-    case simulation
-    case cleaning(Run)
-    case result(Run)
-  }
-
   @ObservableState
   public struct State: Equatable {
     public var scan: IndexedScan?
@@ -116,6 +27,10 @@ public struct SweepFeature {
     public var phase = Phase.list
     /// What the final review shows. Only this is cleaned when confirmed.
     public var review: [Planned]?
+    /// The suggestion the person just kept, until Undo or the next action.
+    public var justKept: Item?
+    /// Folders the person kept for good, shown at the end of the list.
+    public var keptCount = 0
     var searchedScan: Date?
 
     public init(scan: IndexedScan? = nil) {
@@ -172,6 +87,9 @@ public struct SweepFeature {
     case groupToggled(String, Bool)
     case methodChosen(Path, CleanMethod)
     case retryBlockedTapped(Path)
+    /// "Never suggest this folder": the folder is kept, and leaves the list.
+    case keepTapped(Path)
+    case undoKeepTapped
     case simulateTapped
     case backToListTapped
     case reviewTapped
@@ -204,6 +122,7 @@ public struct SweepFeature {
   @Dependency(\.volume) var volume
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
+  @Dependency(\.keptFolders) var keptFolders
 
   public init() {}
 
@@ -225,7 +144,8 @@ public struct SweepFeature {
         return .none
 
       case let .found(items):
-        state.items = items
+        state.items = visible(items)
+        state.keptCount = keptTotal()
         return .none
 
       case let .commandOnlyFound(items):
@@ -237,7 +157,7 @@ public struct SweepFeature {
 
       case let .projectFound(item):
         state.items.removeAll { $0.path == item.path }
-        state.items.append(item)
+        state.items += visible([item])
         return .none
 
       case .searchFinished:
@@ -262,6 +182,23 @@ public struct SweepFeature {
         guard state.items.first(where: { $0.path == path })?.methods.contains(method) == true else { return .none }
         state.chosenMethods[path] = method
         return .none
+
+      case let .keepTapped(path):
+        guard let item = state.items.first(where: { $0.path == path }) else { return .none }
+        // Nothing leaves the list unless the list was written.
+        do { try keptFolders.keep(item.url) } catch { return .none }
+        state.forget(path)
+        state.justKept = item
+        state.keptCount = keptTotal()
+        return .none
+
+      case .undoKeepTapped:
+        guard let item = state.justKept else { return .none }
+        state.justKept = nil
+        do { try keptFolders.stopKeeping(item.url) } catch { return .none }
+        state.keptCount = keptTotal()
+        state.items.append(item)
+        return checkBlocked([item])
 
       case let .retryBlockedTapped(path):
         return checkBlocked(state.items.filter { $0.path == path })
@@ -314,21 +251,7 @@ public struct SweepFeature {
 
       case .undoTapped:
         guard case .result(let run) = state.phase else { return .none }
-        let moved = run.cleaned.compactMap { report -> CleanRecord? in
-          guard let trashed = report.outcome.trashed else { return nil }
-          return CleanRecord(
-            date: Date(), path: report.planned.item.url.path(percentEncoded: false), result: .movedToTrash,
-            freedBytes: 0, trashedBytes: report.outcome.trashedBytes, note: nil, trashed: trashed)
-        }
-        return .run { [cleaner] send in
-          var notes: [String] = []
-          for record in moved {
-            if case .failure(let refusal) = await cleaner.putBack(record) {
-              notes.append("\(URL(filePath: record.path).lastPathComponent): \(HistoryFeature.message(for: refusal))")
-            }
-          }
-          await send(.undoFinished(notes))
-        }
+        return putBack(run)
 
       case let .undoFinished(notes):
         guard case .result(var run) = state.phase else { return .none }

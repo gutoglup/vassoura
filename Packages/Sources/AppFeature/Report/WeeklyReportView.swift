@@ -128,6 +128,9 @@ struct WeeklyReportView: View {
         if run.skippedForRunner {
           Label(.reportNightSkippedRunner, systemImage: "pause.circle")
         }
+        if run.skippedForKept == true {
+          Label(.reportNightSkippedKept, systemImage: "lock.slash")
+        }
         ForEach(Array(run.removals.enumerated()), id: \.offset) { _, removal in
           HStack {
             Text(removal.name)

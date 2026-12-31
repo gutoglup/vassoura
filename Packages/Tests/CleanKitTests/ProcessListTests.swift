@@ -1,3 +1,4 @@
+import AppKit
 @testable import CleanKit
 import Foundation
 import os
@@ -36,6 +37,12 @@ struct ProcessListTests {
   @Test func keepsTheGuardedRuleWhenInDoubt() {
     let apps = RunningApps.live(processes: list(nil))
     #expect(apps.owner("gradle.cache") == "Gradle")
+  }
+
+  @Test func vsCodeHoldsBackItsInstallersOnlyWhileOpen() {
+    let isOpen = !NSRunningApplication.runningApplications(withBundleIdentifier: "com.microsoft.VSCode").isEmpty
+    let apps = RunningApps.live(processes: list([entry("zsh", "zsh")]))
+    #expect(apps.owner("vscode.extension-installers") == (isOpen ? "VS Code" : nil))
   }
 
   @Test func aSnapshotListsTheProcessesOnce() {

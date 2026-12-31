@@ -76,6 +76,30 @@
           "~/Library/Containers/com.example.app"
         ]
       }
+    },
+    {
+      "id": "vscode.extension-installers",
+      "owner": "VS Code",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Application Support/Code/CachedExtensionVSIXs"
+      ],
+      "explanation": "rules.vscode.extensionInstallers.explanation",
+      "examples": {
+        "matching": [
+          "~/Library/Application Support/Code/CachedExtensionVSIXs",
+          "~/Library/Application Support/Code/CachedExtensionVSIXs/.trash"
+        ],
+        "other": [
+          "~/Library/Application Support/Code",
+          "~/Library/Application Support/Code/User",
+          "~/Library/Application Support/Code/User/workspaceStorage",
+          "~/Library/Application Support/Code/Backups",
+          "~/.vscode/extensions",
+          "~/app/CachedExtensionVSIXs"
+        ]
+      }
     }
   ]
 }

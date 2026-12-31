@@ -11,6 +11,8 @@ public struct NightlyRun: Sendable {
   public enum Result: Equatable, Sendable {
     case notDue
     case runnerBusy
+    /// The list of kept folders can't be read, so nothing is cleaned tonight.
+    case keptUnreadable
     /// The sandboxed app has no folder it may read.
     case noAccess
     case finished([CleanOutcome])
@@ -21,6 +23,8 @@ public struct NightlyRun: Sendable {
   /// until it does. `false` when there is nothing it may read.
   var openFolders: @Sendable () -> Bool
   var cleaner: CleanClient
+  /// Read before anything else: a list that can't be read stops the run.
+  var kept = KeptFolders(file: KeptFolders.defaultFile)
   var rules: RulesClient
   var scanIndex: ScanIndexClient
   var record: @Sendable (AutomationRun) throws -> Void
@@ -41,6 +45,11 @@ public struct NightlyRun: Sendable {
       // The report is extra: failing to write it changes nothing else.
       keep(AutomationRun(date: started, skippedForRunner: true))
       return .runnerBusy
+    }
+    // An unreadable list is never taken as an empty one: nothing is cleaned without the person.
+    guard (try? kept.load()) != nil else {
+      keep(AutomationRun(date: started, skippedForKept: true))
+      return .keptUnreadable
     }
 
     var outcomes: [CleanOutcome] = []
