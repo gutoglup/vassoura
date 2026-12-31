@@ -88,6 +88,14 @@ struct HistoryRow: View {
   private var details: some View {
     switch entry.kind {
     case let .cleanup(items):
+      let restorable = items.compactMap(\.putBack)
+      if restorable.count > 1 {
+        HStack {
+          Spacer()
+          Button(.historyPutBackAll) { store.send(.putBackAll(restorable)) }
+            .controlSize(.small)
+        }
+      }
       ForEach(Array(items.enumerated()), id: \.offset) { _, item in
         CleanedItemRow(store: store, item: item)
       }

@@ -192,6 +192,8 @@ public struct SweepFeature {
     /// Something was removed, so the last scan is out of date in `folders`, and
     /// in the Trash when something was moved there.
     case cleaned(folders: [Path], movedToTrash: Bool)
+    /// Items were put back by Undo, so the last scan is out of date in `folders`.
+    case restored(folders: [Path])
   }
 
   static let packageCaches: Set<String> = [
@@ -333,7 +335,8 @@ public struct SweepFeature {
         run.undone = true
         run.undoNotes = notes
         state.phase = .result(run)
-        return .none
+        let restored = run.cleaned.filter { $0.outcome.trashed != nil }.map(\.id)
+        return .send(.delegate(.restored(folders: restored)))
 
       case .delegate:
         return .none
