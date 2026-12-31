@@ -33,6 +33,17 @@ struct OfficialCommandTests {
     #expect(CommandRunner.executable(for: command, in: [path]) == nil)
   }
 
+  @Test func aLanguageCacheHasItsToolsOwnCleanCommand() {
+    #expect(OfficialCommand.forRule("go.modcache")?.line == "go clean -modcache")
+    #expect(OfficialCommand.forRule("go.build")?.line == "go clean -cache")
+    #expect(OfficialCommand.forRule("pip.cache")?.line == "pip cache purge")
+    #expect(OfficialCommand.forRule("uv.cache")?.line == "uv cache clean")
+    // Bundler, RubyGems, Cargo and Maven have no command that empties their caches.
+    for ruleID in ["bundler.cache", "rubygems.specs", "cargo.registry", "maven.repository", "vscode.cache"] {
+      #expect(OfficialCommand.forRule(ruleID) == nil, "\(ruleID)")
+    }
+  }
+
   @Test func asksThePersonToTypeADockerPruneThatStillConfirms() {
     #expect(OfficialCommand.forRule("docker.data")?.lineToType == "docker system prune")
     #expect(OfficialCommand.forRule("npm.cache")?.lineToType == "npm cache clean --force")

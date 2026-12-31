@@ -33,6 +33,7 @@
         "~/go/pkg/mod"
       ],
       "explanation": "rules.go.modcache.explanation",
+      "command": "go clean -modcache",
       "examples": {
         "matching": [
           "~/go/pkg/mod/github.com"
@@ -52,6 +53,7 @@
         "~/Library/Caches/go-build"
       ],
       "explanation": "rules.go.build.explanation",
+      "command": "go clean -cache",
       "examples": {
         "matching": [
           "~/Library/Caches/go-build/ab"
@@ -70,6 +72,7 @@
         "~/Library/Caches/pip"
       ],
       "explanation": "rules.pip.cache.explanation",
+      "command": "pip cache purge",
       "examples": {
         "matching": [
           "~/Library/Caches/pip/http-v2"
@@ -90,6 +93,7 @@
         "~/Library/Caches/uv"
       ],
       "explanation": "rules.uv.cache.explanation",
+      "command": "uv cache clean",
       "examples": {
         "matching": [
           "~/.cache/uv/archive-v0",
@@ -117,6 +121,44 @@
         "other": [
           "~/.m2",
           "~/.m2/settings.xml"
+        ]
+      }
+    },
+    {
+      "id": "bundler.cache",
+      "owner": "Bundler",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/.bundle/cache"
+      ],
+      "explanation": "rules.bundler.cache.explanation",
+      "examples": {
+        "matching": [
+          "~/.bundle/cache"
+        ],
+        "other": [
+          "~/.bundle",
+          "~/.bundle/config"
+        ]
+      }
+    },
+    {
+      "id": "rubygems.specs",
+      "owner": "RubyGems",
+      "kind": "cache",
+      "risk": "safe",
+      "paths": [
+        "~/.gem/specs"
+      ],
+      "explanation": "rules.rubygems.specs.explanation",
+      "examples": {
+        "matching": [
+          "~/.gem/specs"
+        ],
+        "other": [
+          "~/.gem",
+          "~/.gem/credentials"
         ]
       }
     }

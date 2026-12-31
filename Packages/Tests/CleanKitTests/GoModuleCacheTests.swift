@@ -1,0 +1,57 @@
+@testable import CleanKit
+import Foundation
+@testable import RulesKit
+import Testing
+
+/// Go writes each module version read-only, folders included. The cache folder itself stays writable, so moving it
+/// away must still work. The test moves it within the same volume, which is how the Trash is reached.
+struct GoModuleCacheTests {
+  private func makeModuleCache(in root: URL) throws -> URL {
+    let manager = FileManager.default
+    let mod = root.appending(path: "pkg/mod", directoryHint: .isDirectory)
+    let version = mod.appending(path: "github.com/x/y@v1.0.0", directoryHint: .isDirectory)
+    let sub = version.appending(path: "sub", directoryHint: .isDirectory)
+    try manager.createDirectory(at: sub, withIntermediateDirectories: true)
+    let files = [version.appending(path: "a.go"), sub.appending(path: "b.go")]
+    for file in files {
+      try Data("package x\n".utf8).write(to: file)
+      try manager.setAttributes([.posixPermissions: 0o444], ofItemAtPath: file.path(percentEncoded: false))
+    }
+    for folder in [sub, version, mod.appending(path: "github.com/x"), mod.appending(path: "github.com")] {
+      try manager.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder.path(percentEncoded: false))
+    }
+    return mod
+  }
+
+  /// Makes everything writable again so the scratch folder can be deleted.
+  private func release(_ root: URL) {
+    let manager = FileManager.default
+    guard let items = manager.enumerator(at: root, includingPropertiesForKeys: nil) else { return }
+    for case let item as URL in items {
+      try? manager.setAttributes([.posixPermissions: 0o755], ofItemAtPath: item.path(percentEncoded: false))
+    }
+    try? manager.removeItem(at: root)
+  }
+
+  @Test func aReadOnlyModuleCacheMovesAwayAsOneFolder() throws {
+    let root = FileManager.default.temporaryDirectory.appending(
+      path: "vassoura-go-\(UUID().uuidString)", directoryHint: .isDirectory
+    )
+    defer { release(root) }
+    let mod = try makeModuleCache(in: root)
+    let trash = root.appending(path: "Trash", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: trash, withIntermediateDirectories: true)
+
+    try FileManager.default.moveItem(at: mod, to: trash.appending(path: "mod"))
+
+    #expect(!FileManager.default.fileExists(atPath: mod.path(percentEncoded: false)))
+    let moved = trash.appending(path: "mod/github.com/x/y@v1.0.0/sub/b.go").path(percentEncoded: false)
+    #expect(FileManager.default.fileExists(atPath: moved))
+  }
+
+  @Test func theModuleCacheRuleCoversTheWholeFolder() throws {
+    let rule = try #require(RuleEngine.builtInRules().first { $0.id == "go.modcache" })
+    #expect(rule.paths == ["~/go/pkg/mod"])
+    #expect(rule.risk == .safe)
+  }
+}

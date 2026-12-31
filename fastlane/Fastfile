@@ -134,7 +134,8 @@ platform :mac do
       export_options: { signingStyle: "manual", signingCertificate: "Developer ID Application" },
       xcargs: "#{PACKAGE_FLAGS} DEVELOPMENT_TEAM=#{team} CODE_SIGN_STYLE=Manual " \
               "CODE_SIGN_IDENTITY='Developer ID Application' " \
-              "ASSETCATALOG_COMPILER_APPICON_NAME=AppIconDirect"
+              "ASSETCATALOG_COMPILER_APPICON_NAME=AppIconDirect VASSOURA_ENTITLEMENTS=Config/Direct.entitlements " \
+              "VASSOURA_WIDGET_ENTITLEMENTS=Config/Widget.entitlements"
     )
     app = File.join(output, "Vassoura.app")
     verify_direct_app(app)
@@ -202,7 +203,8 @@ platform :mac do
       # fastlane passes these to the export as well.
       xcargs: "#{PACKAGE_FLAGS} #{signing} DEVELOPMENT_TEAM=#{team} CODE_SIGN_STYLE=Automatic " \
               "CODE_SIGN_IDENTITY='Apple Development' CURRENT_PROJECT_VERSION=#{build} " \
-              "VASSOURA_SANDBOX=YES VASSOURA_ENTITLEMENTS=Config/AppStore.entitlements"
+              "VASSOURA_SANDBOX=YES VASSOURA_ENTITLEMENTS=Config/AppStore.entitlements " \
+              "VASSOURA_WIDGET_ENTITLEMENTS=Config/Widget.entitlements"
     }
 
     # Archive, fix the archive, then export it.

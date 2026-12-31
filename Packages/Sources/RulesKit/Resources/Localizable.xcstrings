@@ -85,6 +85,48 @@
         }
       }
     },
+    "rules.bundler.cache.explanation" : {
+      "comment" : "Why the folders of this rule are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Bundler für Projekte heruntergeladene Gems. Bundler lädt sie beim nächsten bundle install erneut herunter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gems Bundler downloaded for your projects. Bundler downloads them again on the next bundle install."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gems que Bundler descargó para tus proyectos. Bundler los vuelve a descargar en el próximo bundle install."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gems téléchargés par Bundler pour vos projets. Bundler les télécharge à nouveau au prochain bundle install."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bundler がプロジェクト用にダウンロードした gem。次の bundle install で再びダウンロードされます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gems que o Bundler baixou para seus projetos. O Bundler os baixa de novo no próximo bundle install."
+          }
+        }
+      }
+    },
     "rules.cargo.registry.explanation" : {
       "comment" : "Why the folders of the rule cargo.registry are there, shown under the folder.",
       "extractionState" : "manual",
@@ -1345,6 +1387,48 @@
         }
       }
     },
+    "rules.rubygems.specs.explanation" : {
+      "comment" : "Why the folders of this rule are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Verzeichnis der Gem-Versionen, das RubyGems von den Gem-Servern speichert. RubyGems lädt es erneut herunter, wenn es gebraucht wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The index of gem versions RubyGems keeps from the gem servers. RubyGems downloads it again when it is needed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El índice de versiones de gems que RubyGems guarda de los servidores. RubyGems lo vuelve a descargar cuando lo necesita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'index des versions de gems que RubyGems conserve depuis les serveurs. RubyGems le retélécharge quand il en a besoin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gem サーバーから保存している gem のバージョン一覧。必要になると RubyGems が再びダウンロードします。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O índice de versões de gems que o RubyGems guarda dos servidores. O RubyGems o baixa de novo quando precisa."
+          }
+        }
+      }
+    },
     "rules.runner.diag.explanation" : {
       "comment" : "Why the folders of the rule runner.diag are there, shown under the folder.",
       "extractionState" : "manual",
@@ -1845,6 +1929,48 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pacotes e builds do Python que o uv guarda para instalações. O uv os baixa de novo quando forem necessários."
+          }
+        }
+      }
+    },
+    "rules.vscode.cache.explanation" : {
+      "comment" : "Why the folders of this rule are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Caches von VS Code für Code und Webinhalte. VS Code legt sie beim Start wieder an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VS Code's own caches of code and web content. VS Code creates them again when it starts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cachés propios de VS Code para código y contenido web. VS Code las vuelve a crear al iniciarse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches propres à VS Code pour le code et le contenu web. VS Code les recrée au démarrage."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VS Code 自身のコードと Web コンテンツのキャッシュ。VS Code は起動時に再び作成します。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches do próprio VS Code para código e conteúdo web. O VS Code os recria ao iniciar."
           }
         }
       }

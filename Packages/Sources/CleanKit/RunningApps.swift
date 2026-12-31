@@ -27,9 +27,13 @@ struct RunningApps: Sendable {
     case "xcode": [xcode]
     case "swiftpm": [swiftPM]
     case "simulators": [simulator, xcode]
+    case "nextjs": [Owner(name: "Next.js", processes: ["next (build|dev|start)"])]
     case "gradle": [Owner(name: "Gradle", processes: ["GradleDaemon"])]
     case "android": [Owner(name: "Android Studio", bundleIDs: ["com.google.android.studio"])]
     case "vscode": [Owner(name: "VS Code", bundleIDs: ["com.microsoft.VSCode"])]
+    case "go": [Owner(name: "Go", processes: ["gopls", "go (build|test|run|install|get|mod) "])]
+    case "pip": [Owner(name: "pip", processes: ["pip3? (install|download) "])]
+    case "uv": [Owner(name: "uv", processes: ["uv (pip|sync|add|run|lock) "])]
     default: []
     }
   }

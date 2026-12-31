@@ -10,6 +10,7 @@ in Packages/Sources/<module>/Resources/, used through the symbols Xcode generate
 from it. App/Localizable.xcstrings, read from the main bundle, has only what the
 app target shows, as the titles of its windows.
 App/AppShortcuts.xcstrings has the phrases of Siri, whose keys must be the phrases.
+Widget/Localizable.xcstrings has the text of the widget, read by key like the app's.
 
 It checks four things:
 - every key the compiler found is in one of the catalogs of App, and every key
@@ -236,6 +237,8 @@ def check(derived_data, repository):
     """The problems found."""
     app_file = repository / "App/Localizable.xcstrings"
     catalog = read_catalog(app_file)
+    widget_file = repository / "Widget/Localizable.xcstrings"
+    widget = read_catalog(widget_file) if widget_file.is_file() else {}
     phrases_file = repository / "App/AppShortcuts.xcstrings"
     phrases = read_catalog(phrases_file) if phrases_file.is_file() else {}
     keys, places = extracted(derived_data, repository)
@@ -250,7 +253,7 @@ def check(derived_data, repository):
         if key not in rules:
             problems.append(f"{where}: not in the catalog of RulesKit: {key!r}")
     for key, where in sorted(keys.items()):
-        if key in catalog or key in phrases:
+        if key in catalog or key in widget or key in phrases:
             continue
         if any(key in strings for _, strings in modules.values()):
             # A literal is looked up in the app's catalog, so the key would show.
@@ -258,7 +261,7 @@ def check(derived_data, repository):
         else:
             problems.append(f"{where}: not in the catalog: {key!r}")
 
-    catalogs = [(app_file, catalog, None)]
+    catalogs = [(app_file, catalog, None), (widget_file, widget, None)]
     catalogs += [(file, strings, module) for module, (file, strings) in modules.items()]
     for file, strings, module in catalogs:
         # The app's catalog is read by key, a module's by the symbol of the key.
