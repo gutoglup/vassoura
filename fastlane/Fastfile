@@ -148,6 +148,8 @@ def verify_direct_app(app)
   UI.user_error!("the direct download must not be sandboxed") if entitlements.include?("app-sandbox")
   UI.user_error!("get-task-allow would fail notarization") if entitlements.include?("get-task-allow")
   UI.user_error!("wrong icon: #{icon}") unless icon == "AppIconDirect"
+  widget = File.join(app, "Contents/PlugIns/VassouraWidget.appex")
+  UI.user_error!("the widget is missing from the direct app") unless File.directory?(widget)
 
   feed = plist_value(app, "SUFeedURL").to_s
   UI.user_error!("the update feed must be HTTPS: #{feed}") unless feed.start_with?("https://")
