@@ -112,6 +112,30 @@ def ensure_tag_is_free(tag)
   UI.user_error!("#{tag} exists (it may be a draft): raise MARKETING_VERSION")
 end
 
+# The public half of the EdDSA key that signs the updates. It is public, and pinned here so
+# that a changed key is a deliberate change to this file.
+UPDATE_PUBLIC_KEY = "8YlpERuGPOjDd7ikkzMVKZ+kf/17FRM54hAt05AbnsU="
+
+def plist_value(app, key)
+  sh("plutil", "-extract", key, "raw", File.join(app, "Contents/Info.plist"), log: false).strip
+rescue StandardError
+  nil
+end
+
+# Sparkle's own code, which runs the update: each piece must be signed with the hardened runtime.
+def verify_sparkle_signed(app)
+  sparkle = File.join(app, "Contents/Frameworks/Sparkle.framework")
+  UI.user_error!("Sparkle is missing from the direct app") unless File.directory?(sparkle)
+  parts = Dir.glob(File.join(sparkle, "Versions/B/{Sparkle,Autoupdate}")) +
+          Dir.glob(File.join(sparkle, "Versions/B/**/*.{xpc,app}"))
+  UI.user_error!("Sparkle's helpers are missing") if parts.size < 3
+  parts.each do |part|
+    details = sh("codesign", "-dvv", part, log: false)
+    UI.user_error!("#{File.basename(part)} is not signed with Developer ID") unless details.include?("Developer ID Application")
+    UI.user_error!("#{File.basename(part)} lacks the hardened runtime") unless details.match?(/flags=.*runtime/)
+  end
+end
+
 def verify_direct_app(app)
   sh("codesign", "--verify", "--deep", "--strict", app)
   signature = sh("codesign", "-dvv", app, log: false)
@@ -124,6 +148,22 @@ def verify_direct_app(app)
   UI.user_error!("the direct download must not be sandboxed") if entitlements.include?("app-sandbox")
   UI.user_error!("get-task-allow would fail notarization") if entitlements.include?("get-task-allow")
   UI.user_error!("wrong icon: #{icon}") unless icon == "AppIconDirect"
+
+  feed = plist_value(app, "SUFeedURL").to_s
+  UI.user_error!("the update feed must be HTTPS: #{feed}") unless feed.start_with?("https://")
+  UI.user_error!("the update key is not the expected one") unless plist_value(app, "SUPublicEDKey") == UPDATE_PUBLIC_KEY
+  UI.user_error!("system profiling must stay off") if plist_value(app, "SUEnableSystemProfiling") == "true"
+  verify_sparkle_signed(app)
+end
+
+# The App Store build has no updater: the store updates it, and Sparkle must not ship there.
+def verify_no_sparkle(app)
+  leftovers = Dir.glob(File.join(app, "**/*Sparkle*"))
+  UI.user_error!("the App Store build contains Sparkle: #{leftovers.first}") unless leftovers.empty?
+  Dir.glob(File.join(app, "Contents/MacOS/*")).each do |binary|
+    linked = sh("otool", "-L", binary, log: false)
+    UI.user_error!("#{File.basename(binary)} links Sparkle") if linked.match?(/sparkle/i)
+  end
 end
 
 # Xcode signs the packages' resource bundles with the development certificate
@@ -242,6 +282,7 @@ platform :mac do
 
     # Archive, fix the archive, then export it.
     build_app(**settings, clean: true, skip_package_pkg: true)
+    verify_no_sparkle(File.join(archive, "Products/Applications/Vassoura.app"))
     unsign_resource_bundles(File.join(archive, "Products/Applications/Vassoura.app"))
     build_app(**settings, skip_build_archive: true)
 
