@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Sparkle 2 checks this key against the signature of each update. The private half is not in the repository. -->
+	<key>SUPublicEDKey</key>
+	<string>8YlpERuGPOjDd7ikkzMVKZ+kf/17FRM54hAt05AbnsU=</string>
+</dict>
+</plist>
