@@ -79,6 +79,9 @@ public struct SweepFeature {
     public var isStopping = false
     /// When the current item started, to show for how long it has been at work.
     public var currentStarted = Date.distantPast
+    /// Set once Undo has run. `undoNotes` says why each item could not go back.
+    public var undone = false
+    public var undoNotes: [String] = []
 
     public var current: Planned? { done < batch.count ? batch[done] : nil }
     public var cleaned: [Report] { reports.filter { $0.outcome.refusal == nil } }
@@ -179,6 +182,8 @@ public struct SweepFeature {
     case retryTapped(Path)
     case doneTapped
     case openTrashTapped
+    case undoTapped
+    case undoFinished([String])
     case delegate(Delegate)
   }
 
@@ -304,6 +309,31 @@ public struct SweepFeature {
 
       case .openTrashTapped:
         return .run { [fileActions] _ in await fileActions.openTrash() }
+
+      case .undoTapped:
+        guard case .result(let run) = state.phase else { return .none }
+        let moved = run.cleaned.compactMap { report -> CleanRecord? in
+          guard let trashed = report.outcome.trashed else { return nil }
+          return CleanRecord(
+            date: Date(), path: report.planned.item.url.path(percentEncoded: false), result: .movedToTrash,
+            freedBytes: 0, trashedBytes: report.outcome.trashedBytes, note: nil, trashed: trashed)
+        }
+        return .run { [cleaner] send in
+          var notes: [String] = []
+          for record in moved {
+            if case .failure(let refusal) = await cleaner.putBack(record) {
+              notes.append("\(URL(filePath: record.path).lastPathComponent): \(HistoryFeature.message(for: refusal))")
+            }
+          }
+          await send(.undoFinished(notes))
+        }
+
+      case let .undoFinished(notes):
+        guard case .result(var run) = state.phase else { return .none }
+        run.undone = true
+        run.undoNotes = notes
+        state.phase = .result(run)
+        return .none
 
       case .delegate:
         return .none

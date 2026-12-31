@@ -35,10 +35,16 @@ struct SweepResultView: View {
           .padding(Spacing.medium)
           .background(Palette.rowBackground, in: RoundedRectangle(cornerRadius: Spacing.small))
         }
+        ForEach(run.undoNotes, id: \.self) { note in
+          Text(note).detailStyle().foregroundStyle(Palette.destructive)
+        }
         summary(.trash, String(localized: .sweepResultTrashed), "trash")
         summary(.officialCommand, String(localized: .sweepResultCommands), "terminal")
         summary(.deletePermanently, String(localized: .sweepResultDeleted), "xmark.bin")
         HStack {
+          if run.trashedBytes > 0, !run.undone {
+            Button(.sweepResultUndoButton) { store.send(.undoTapped) }
+          }
           if run.trashedBytes > 0 { Button(.sweepResultOpenTrashButton) { store.send(.openTrashTapped) } }
           Button(.sweepResultDoneButton) { store.send(.doneTapped) }
             .primaryButton()
