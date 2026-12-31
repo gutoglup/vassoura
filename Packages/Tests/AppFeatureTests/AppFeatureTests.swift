@@ -175,6 +175,35 @@ struct AppFeatureScanIndexTests {
     #expect(asked.value == [[["a"], [".Trash"]]])
   }
 
+  /// `lastScan.root` ends with a slash when it is read from the index, and not always elsewhere.
+  @Test(arguments: [URL.DirectoryHint.isDirectory, .notDirectory])
+  func whatHistoryPutBackIsReadAgain(hint: URL.DirectoryHint) async {
+    let asked = LockIsolated<[[[String]]]>([])
+    var state = AppFeature.State(diskAccess: .granted)
+    state.lastScan = IndexedScan(
+      root: URL(filePath: "/tmp/home", directoryHint: hint), finishedAt: previous.finishedAt, totalBytes: 1,
+      unreadableCount: 0, folders: []
+    )
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.scanIndex.refresh = { folders, _, _ in
+        asked.withValue { $0.append(folders) }
+        return .unchanged
+      }
+      $0.scanIndex.cursor = { nil }
+      $0.date = .constant(.now)
+    }
+
+    // The second one is beside the scanned folder, not in it.
+    let paths = ["/tmp/home/web shop/node_modules", "/tmp/home-old/cache"]
+    await store.send(.history(.delegate(.restored(paths: paths)))) {
+      $0.refresh = AppFeature.Refresh(folders: [["web shop", "node_modules"]], movedToTrash: false)
+    }
+    await store.receive(.refreshFinished) { $0.refresh = nil }
+    #expect(asked.value == [[["web shop", "node_modules"]]])
+  }
+
   @Test func afterACleanupWhatElseChangedIsReadToo() async {
     let changes = FileChanges(folders: [["b"]], cursor: EventCursor(eventID: 2, volume: "volume"))
     let applied = LockIsolated<[FileChanges]>([])

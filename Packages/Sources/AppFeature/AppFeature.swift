@@ -287,10 +287,11 @@ public struct AppFeature: Sendable {
 
       case let .history(.delegate(.restored(paths))):
         // History keeps full paths; the scan keeps components below its root.
-        guard let root = state.lastScan?.root.path(percentEncoded: false) else { return .none }
+        guard let root = state.lastScan?.root.pathComponents else { return .none }
         let folders = paths.compactMap { path -> [String]? in
-          guard path.hasPrefix(root + "/") else { return nil }
-          return path.dropFirst(root.count + 1).split(separator: "/").map(String.init)
+          let components = URL(filePath: path).pathComponents
+          guard components.count > root.count, components.starts(with: root) else { return nil }
+          return Array(components.dropFirst(root.count))
         }
         guard !folders.isEmpty else { return .none }
         return refreshCleaned(&state, folders: folders, movedToTrash: false)
