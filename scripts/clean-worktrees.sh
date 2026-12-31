@@ -45,10 +45,9 @@ git worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r tr
     echo "would remove  issue-$number"
     continue
   fi
-  build="/tmp/vassoura-build-$(printf '%s' "$(cd "$tree" && pwd -P)" | cksum | cut -d' ' -f1)"
+  # The builds of scripts/verify.sh are inside, in `build/`, and go too.
   # No --force: git refuses too if something changed since the check above.
   if git worktree remove "$tree"; then
-    rm -rf "$build"
     echo "removed issue-$number"
   else
     echo "keep    issue-$number: git could not remove it"

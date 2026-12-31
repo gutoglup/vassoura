@@ -15,9 +15,8 @@ for module in "$@"; do
   only+=("-only-testing:${module}Tests")
 done
 
-# Outside the worktree: on an exFAT disk macOS adds `._` files that break the localization
-# check. One folder per worktree, so the next build is incremental.
-work="/tmp/vassoura-build-$(printf '%s' "$root" | cksum | cut -d' ' -f1)"
+# In the worktree, and ignored by git: on the same disk, incremental, and gone when the worktree is.
+work="$root/build/verify"
 logs="$work/logs"
 mkdir -p "$logs" || exit 2
 rm -f "$logs"/*.log

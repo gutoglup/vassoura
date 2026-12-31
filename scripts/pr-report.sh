@@ -32,7 +32,7 @@ publish() {
 }
 
 generate() {
-  local pr="$1" scenes="${2:-}" root oid out
+  local pr="$1" scenes="${2:-}" root oid out dd
   [[ "$pr" =~ ^[0-9]+$ ]] || usage
   if [ -n "$scenes" ]; then
     [ -f "$scenes" ] || { echo "No such file: $scenes" >&2; exit 2; }
@@ -56,12 +56,14 @@ generate() {
   oid="$(gh pr view "$pr" --json headRefOid --jq .headRefOid)"
   out="$(mktemp -d /tmp/pr-report.XXXXXX)"
   mkdir "$out/png"
+  # The build is large: keep it on the disk of the worktree, not in /tmp.
+  dd="$root/build/$(basename "$out")"
   echo "$pr" > "$out/pr"
   echo "$oid" > "$out/oid"
   git fetch -q origin "pull/$pr/head"
   git worktree add -q --detach "$out/repo" "$oid"
   # shellcheck disable=SC2064
-  trap "cd '$root'; git worktree remove --force '$out/repo'; rm -rf '$out/dd'" EXIT
+  trap "cd '$root'; git worktree remove --force '$out/repo'; rm -rf '$dd'" EXIT
   cd "$out/repo"
 
   local suite="Packages/Tests/AppFeatureTests"
@@ -69,7 +71,7 @@ generate() {
   cp "$here/pr-report/SnapshotDrawing.swift" "$suite/PRSnapshotDrawing.swift"
   TEST_RUNNER_SNAPSHOT_DIR="$out/png" xcodebuild test -workspace Vassoura.xcworkspace -scheme Vassoura \
     -destination 'platform=macOS' -skipMacroValidation -skipPackagePluginValidation \
-    -derivedDataPath "$out/dd" CODE_SIGN_IDENTITY=- -testLanguage en -testRegion US \
+    -derivedDataPath "$dd" CODE_SIGN_IDENTITY=- -testLanguage en -testRegion US \
     -only-testing:AppFeatureTests/PRSnapshotTests > "$out/snapshots.log" 2>&1 ||
     { echo "The scenes did not build or draw: $out/snapshots.log" >&2; exit 1; }
   # A suite with another name runs nothing, and still passes.
