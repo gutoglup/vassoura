@@ -51,11 +51,37 @@ public struct Volume: Equatable, Identifiable, Sendable {
   }
 }
 
+/// The two free space figures of a volume, and its size.
+///
+/// Finder and the header show `importantFreeBytes`, which counts the space
+/// macOS can purge as free. `plainFreeBytes` leaves it out. Their difference is
+/// the purgeable space. Only APFS reports the first figure: elsewhere it is 0.
+public struct VolumeSpace: Equatable, Sendable {
+  public var totalBytes: Int64
+  public var importantFreeBytes: Int64
+  public var plainFreeBytes: Int64
+  /// True for the startup disk: the Trash and Time Machine snapshots are read
+  /// from it only.
+  public var isStartupDisk: Bool
+
+  public init(totalBytes: Int64, importantFreeBytes: Int64, plainFreeBytes: Int64, isStartupDisk: Bool) {
+    self.totalBytes = totalBytes
+    self.importantFreeBytes = importantFreeBytes
+    self.plainFreeBytes = plainFreeBytes
+    self.isStartupDisk = isStartupDisk
+  }
+
+  /// The used space as the disk counts it: total minus plain free space, so
+  /// purgeable space is in it. Never negative.
+  public var usedBytes: Int64 { max(0, totalBytes - plainFreeBytes) }
+}
+
 /// Facts about the volume a folder lives on.
 @DependencyClient
 public struct VolumeClient: Sendable {
   /// Space that can still be used, including what macOS can purge.
   public var freeBytes: @Sendable (_ folder: URL) -> Int64? = { _ in nil }
+  public var space: @Sendable (_ folder: URL) -> VolumeSpace? = { _ in nil }
   public var volumes: @Sendable () -> [Volume] = { [] }
 }
 
@@ -64,6 +90,26 @@ extension VolumeClient: DependencyKey {
     freeBytes: { folder in
       try? folder.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
         .volumeAvailableCapacityForImportantUsage
+    },
+    space: { folder in
+      let keys: Set<URLResourceKey> = [
+        .volumeTotalCapacityKey, .volumeAvailableCapacityKey,
+        .volumeAvailableCapacityForImportantUsageKey, .volumeUUIDStringKey,
+      ]
+      guard let values = try? folder.resourceValues(forKeys: keys),
+        let total = values.volumeTotalCapacity,
+        let plain = values.volumeAvailableCapacity
+      else { return nil }
+      // The home folder is on the startup disk. Its volume is the one whose
+      // Trash and snapshots are read.
+      let home = FileManager.default.homeDirectoryForCurrentUser
+      let homeVolume = try? home.resourceValues(forKeys: [.volumeUUIDStringKey]).volumeUUIDString
+      return VolumeSpace(
+        totalBytes: Int64(total),
+        importantFreeBytes: Int64(values.volumeAvailableCapacityForImportantUsage ?? 0),
+        plainFreeBytes: Int64(plain),
+        isStartupDisk: homeVolume != nil && values.volumeUUIDString == homeVolume
+      )
     },
     volumes: { Volume.connected() }
   )
