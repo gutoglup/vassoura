@@ -140,7 +140,12 @@ extension Cleaner {
       UInt64(info.st_ino) == review.snapshot.fileID
     else { throw .changedSinceReview }
     do {
-      try moveToTrash(review.folder)
+      let inTrash = try moveToTrash(review.folder)
+      if let inTrash {
+        outcome.trashed = TrashedItem(
+          trashPath: inTrash.path(percentEncoded: false),
+          device: UInt64(truncatingIfNeeded: info.st_dev), fileID: review.snapshot.fileID)
+      }
     } catch {
       // It stays where it is: there is no other way to remove it.
       ModuleLog.cleanup.failure("A folder couldn't be moved to the Trash", error)

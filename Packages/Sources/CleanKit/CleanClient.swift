@@ -40,6 +40,8 @@ public struct CleanClient: Sendable {
   public var trash: @Sendable (_ review: FolderReview) async -> CleanOutcome = { review in
     CleanOutcome(item: review.item, refusal: .protected)
   }
+  /// Moves an item the app took to the Trash back to where it was. Never overwrites.
+  public var putBack: @Sendable (CleanRecord) async -> Result<Void, PutBackRefusal> = { _ in .failure(.notRecorded) }
   /// Newest first.
   public var history: @Sendable () async throws -> [CleanRecord]
 }
@@ -61,7 +63,11 @@ extension CleanClient: DependencyKey {
       verdict: { [rules] in rules.verdict($0) },
       project: { [nodeProjects] in await nodeProjects.inspect($0) },
       builds: buildFolders,
-      moveToTrash: { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) },
+      moveToTrash: {
+        var inTrash: NSURL?
+        try FileManager.default.trashItem(at: $0, resultingItemURL: &inTrash)
+        return inTrash as URL?
+      },
       delete: { try FileManager.default.removeItem(at: $0) },
       now: { Date() },
       isRoot: { geteuid() == 0 },
@@ -90,6 +96,7 @@ extension CleanClient: DependencyKey {
         }
       },
       trash: { await cleaner.trash($0) },
+      putBack: { record in PutBack().perform(record) },
       history: { try history.records() }
     )
   }

@@ -17,6 +17,8 @@ public struct CleanRecord: Codable, Equatable, Sendable {
   public var trashedBytes: Int64
   /// Why it was not cleaned.
   public var note: String?
+  /// Set when the app moved the item to the Trash. Older lines have none.
+  public var trashed: TrashedItem?
 }
 
 /// What was cleaned, when and how much was freed: one JSON object per line,
