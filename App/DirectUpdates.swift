@@ -18,10 +18,10 @@ enum DirectUpdates {
     if !defaults.bool(forKey: askedKey) {
       defaults.set(true, forKey: askedKey)
       let alert = NSAlert()
-      alert.messageText = String(localized: "updates.consent.title")
-      alert.informativeText = String(localized: "updates.consent.message")
-      alert.addButton(withTitle: String(localized: "updates.consent.yes"))
-      alert.addButton(withTitle: String(localized: "updates.consent.no"))
+      alert.messageText = UpdateText.consentTitle
+      alert.informativeText = UpdateText.consentMessage
+      alert.addButton(withTitle: UpdateText.consentYes)
+      alert.addButton(withTitle: UpdateText.consentNo)
       let agreed = alert.runModal() == .alertFirstButtonReturn
       updater.automaticallyChecksForUpdates = agreed
     }
@@ -49,8 +49,8 @@ enum DirectUpdates {
 
   static func showFailure() {
     let alert = NSAlert()
-    alert.messageText = String(localized: "updates.failed.title")
-    alert.informativeText = String(localized: "updates.failed.message")
+    alert.messageText = UpdateText.failedTitle
+    alert.informativeText = UpdateText.failedMessage
     alert.runModal()
   }
 }
@@ -59,7 +59,7 @@ enum DirectUpdates {
 struct DirectUpdateCommands: Commands {
   var body: some Commands {
     CommandGroup(after: .appInfo) {
-      Button(String(localized: "updates.menu.check")) {
+      Button(UpdateText.menuCheck) {
         DirectUpdates.checkByHand()
       }
     }
@@ -71,8 +71,8 @@ struct DirectUpdateSettingsSection: View {
   @State private var automatic = DirectUpdates.updater.automaticallyChecksForUpdates
 
   var body: some View {
-    Section(String(localized: "updates.settings.title")) {
-      Toggle(String(localized: "updates.settings.automatic"), isOn: Binding(
+    Section(UpdateText.settingsTitle) {
+      Toggle(UpdateText.settingsAutomatic, isOn: Binding(
         get: { automatic },
         set: { value in
           automatic = value
@@ -80,17 +80,17 @@ struct DirectUpdateSettingsSection: View {
           if value { DirectUpdates.startIfNeeded() }
         }
       ))
-      LabeledContent(String(localized: "updates.settings.version")) {
+      LabeledContent(UpdateText.settingsVersion) {
         Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
       }
-      LabeledContent(String(localized: "updates.settings.lastChecked")) {
+      LabeledContent(UpdateText.settingsLastChecked) {
         if let date = DirectUpdates.updater.lastUpdateCheckDate {
           Text(date, style: .date)
         } else {
-          Text(String(localized: "updates.settings.never"))
+          Text(UpdateText.settingsNever)
         }
       }
-      Button(String(localized: "updates.settings.checkNow")) {
+      Button(UpdateText.settingsCheckNow) {
         DirectUpdates.checkByHand()
       }
     }
