@@ -8,11 +8,14 @@ public struct BuildProject: Equatable, Sendable {
     case xcode
     /// The `.build` folder of Swift Package Manager.
     case swiftPM
+    /// The `target` folder of Cargo, the Rust build tool.
+    case rust
 
     public var owner: String {
       switch self {
       case .xcode: "Xcode"
       case .swiftPM: "Swift Package Manager"
+      case .rust: "Cargo"
       }
     }
 
@@ -20,6 +23,7 @@ public struct BuildProject: Equatable, Sendable {
       switch self {
       case .xcode: "xcode.build-folder"
       case .swiftPM: "swiftpm.build-folder"
+      case .rust: "cargo.build-folder"
       }
     }
   }
