@@ -23,6 +23,7 @@ let package = Package(
     .library(name: "SecretsKit", targets: ["SecretsKit"]),
     .library(name: "CleanKit", targets: ["CleanKit"]),
     .library(name: "RunnerKit", targets: ["RunnerKit"]),
+    .library(name: "UpdateKit", targets: ["UpdateKit"]),
     .library(name: "CommandKit", targets: ["CommandKit"]),
     .executable(name: "vassoura", targets: ["VassouraCLI"]),
   ],
@@ -31,6 +32,8 @@ let package = Package(
     .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.17.0"),
     // The official binary build of lottie-ios, pinned: it plays the broom animations.
     .package(url: "https://github.com/airbnb/lottie-spm", exact: "4.6.1"),
+    // Sparkle 2, for the direct download only: no App Store target depends on UpdateKit.
+    .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.11.2"),
   ],
   targets: [
     // MARK: Features (SwiftUI + TCA)
@@ -70,6 +73,16 @@ let package = Package(
 
     .target(name: "LogKit"),
     .testTarget(name: "LogKitTests", dependencies: ["LogKit"]),
+
+    // MARK: Direct-download updates (Sparkle 2)
+
+    .target(
+      name: "UpdateKit",
+      dependencies: [
+        .product(name: "Sparkle", package: "Sparkle"),
+      ]
+    ),
+    .testTarget(name: "UpdateKitTests", dependencies: ["UpdateKit"]),
 
     .target(
       name: "AlertKit",
