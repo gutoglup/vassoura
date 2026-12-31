@@ -67,8 +67,11 @@ struct ProcessListTests {
   @Test func findsARealProcessAndLosesItWhenItEnds() throws {
     let marker = "vassoura-test-\(UUID().uuidString)"
     let process = Process()
-    process.executableURL = URL(filePath: "/bin/sh")
-    process.arguments = ["-c", "sleep 30; : \(marker)"]
+    // One process that waits on its input. A shell would start another, which shows the
+    // same command line for a moment and can outlive it.
+    process.executableURL = URL(filePath: "/bin/cat")
+    process.arguments = ["-", marker]
+    process.standardInput = Pipe()
     try process.run()
     defer { process.terminate() }
     #expect(ProcessList.live.isRunning(marker))
