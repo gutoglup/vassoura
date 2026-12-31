@@ -13,6 +13,7 @@
 		2943A1BA0D39F6485A1C9836 /* AppFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 18E46E7C7D9A6C16248CAD9F /* AppFeature */; };
 		931AF5128FC568DAF5F204D7 /* io.github.gutoglup.Vassoura.nightly.plist in Embed Launch Agents (direct) */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* io.github.gutoglup.Vassoura.nightly.plist */; };
 		2B648103C1F20F0E2B8A2A2F /* UpdateKit in Frameworks */ = {isa = PBXBuildFile; productRef = 74B962CAAA9DDDB0ABFB88E5 /* UpdateKit */; };
+		7D2E5A90C4B1386F0A9E4D01 /* VassouraWidget.appex in Embed Foundation Extensions (direct) */ = {isa = PBXBuildFile; fileRef = 6A1B2C3D4E5F60718293A4C2 /* VassouraWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -60,6 +61,17 @@
 			name = "Embed Launch Agents";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7D2E5A90C4B1386F0A9E4D02 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7D2E5A90C4B1386F0A9E4D01 /* VassouraWidget.appex in Embed Foundation Extensions (direct) */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -83,6 +95,13 @@
 			remoteGlobalIDString = 6A1B2C3D4E5F60718293A4C1;
 			remoteInfo = VassouraWidget;
 		};
+		7D2E5A90C4B1386F0A9E4D04 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 76140D290A7EE8C1BE1703DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A1B2C3D4E5F60718293A4C1;
+			remoteInfo = VassouraWidget;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXTargetDependency section */
@@ -90,6 +109,11 @@
 			isa = PBXTargetDependency;
 			target = 6A1B2C3D4E5F60718293A4C1 /* VassouraWidget */;
 			targetProxy = 6A1B2C3D4E5F60718293A4CD /* PBXContainerItemProxy */;
+		};
+		7D2E5A90C4B1386F0A9E4D03 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A1B2C3D4E5F60718293A4C1 /* VassouraWidget */;
+			targetProxy = 7D2E5A90C4B1386F0A9E4D04 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -209,10 +233,12 @@
 				FA667D8E95324B3C09B839BF /* Frameworks */,
 				B92922B0555FBC891D0CD391 /* Resources */,
 				E9DB5CF591A5E797F412A14E /* Embed Launch Agents */,
+				7D2E5A90C4B1386F0A9E4D02 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				7D2E5A90C4B1386F0A9E4D03 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8AE237A8A08A7F0BBD3B26D7 /* App */,
