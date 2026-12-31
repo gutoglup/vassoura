@@ -14,7 +14,8 @@ struct Cleaner: Sendable {
   var verdict: @Sendable (URL) -> FolderVerdict
   var project: @Sendable (_ nodeModules: URL) async -> NodeProject?
   var builds: BuildFolderClient = .previewValue
-  var moveToTrash: @Sendable (URL) throws -> Void
+  /// Returns where the Trash put the item, when the system tells.
+  var moveToTrash: @Sendable (URL) throws -> URL?
   var delete: @Sendable (URL) throws -> Void
   var now: @Sendable () -> Date
   var isRoot: @Sendable () -> Bool
@@ -103,12 +104,17 @@ struct Cleaner: Sendable {
     if let app = apps.owner(ruleID) { throw .appRunning(app) }
 
     let size = Self.size(of: item.folder)
+    let identity = FileIdentity(path: item.folder.path(percentEncoded: false))
     // Once more, in case the folder was swapped for a link meanwhile.
     try protection.check(item.folder)
     do {
       if item.method == .trash {
-        try moveToTrash(item.folder)
+        let inTrash = try moveToTrash(item.folder)
         outcome.trashedBytes = size
+        if let inTrash, let identity {
+          outcome.trashed = TrashedItem(
+            trashPath: inTrash.path(percentEncoded: false), device: identity.device, fileID: identity.fileID)
+        }
       } else {
         try delete(item.folder)
         outcome.freedBytes = size
@@ -129,7 +135,8 @@ struct Cleaner: Sendable {
       }
     let line = CleanRecord(
       date: now(), path: outcome.item.folder.path(percentEncoded: false), result: result,
-      freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes, note: outcome.refusal?.message
+      freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes, note: outcome.refusal?.message,
+      trashed: outcome.trashed
     )
     do {
       try history.append(line)

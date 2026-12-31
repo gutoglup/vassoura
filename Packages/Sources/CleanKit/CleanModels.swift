@@ -96,6 +96,8 @@ public struct CleanOutcome: Equatable, Sendable {
   public var trashedBytes: Int64
   /// `nil` when the item was cleaned.
   public var refusal: CleanRefusal?
+  /// Where the Trash put the item, when it was moved there.
+  public var trashed: TrashedItem?
 
   public init(item: CleanItem, freedBytes: Int64 = 0, trashedBytes: Int64 = 0, refusal: CleanRefusal? = nil) {
     self.item = item

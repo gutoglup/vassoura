@@ -43,7 +43,11 @@ struct Sandbox {
       commands: CommandRunner { command, _ in ran.append(command.name) },
       verdict: { engine.verdict(for: $0) },
       project: { _ in project },
-      moveToTrash: { try FileManager.default.moveItem(at: $0, to: trash.appending(path: UUID().uuidString)) },
+      moveToTrash: {
+        let target = trash.appending(path: UUID().uuidString)
+        try FileManager.default.moveItem(at: $0, to: target)
+        return target
+      },
       delete: { try FileManager.default.removeItem(at: $0) },
       now: { Date(timeIntervalSinceReferenceDate: 100_000_000) },
       isRoot: { false }
