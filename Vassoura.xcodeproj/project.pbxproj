@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		19FDBC3E93FF4D88885C13C9 /* AppFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 18E46E7C7D9A6C16248CAD9F /* AppFeature */; };
 		A1B2C3D4E5F60718293A4B01 /* io.github.gutoglup.Vassoura.nightly.plist in Embed Launch Agents */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* io.github.gutoglup.Vassoura.nightly.plist */; };
+		6A1B2C3D4E5F60718293A4CB /* VassouraWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6A1B2C3D4E5F60718293A4C2 /* VassouraWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -17,6 +18,7 @@
 		35E10D6075D90A1EA53EDBD4 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		95449DB5EC7E480EBABD29F8 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4B02 /* io.github.gutoglup.Vassoura.nightly.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = io.github.gutoglup.Vassoura.nightly.plist; path = LaunchAgents/io.github.gutoglup.Vassoura.nightly.plist; sourceTree = "<group>"; };
+		6A1B2C3D4E5F60718293A4C2 /* VassouraWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VassouraWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -31,6 +33,17 @@
 			name = "Embed Launch Agents";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6A1B2C3D4E5F60718293A4CA /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6A1B2C3D4E5F60718293A4CB /* VassouraWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -39,7 +52,30 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		6A1B2C3D4E5F60718293A4C3 /* Widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXContainerItemProxy section */
+		6A1B2C3D4E5F60718293A4CD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 76140D290A7EE8C1BE1703DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A1B2C3D4E5F60718293A4C1;
+			remoteInfo = VassouraWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		6A1B2C3D4E5F60718293A4CC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A1B2C3D4E5F60718293A4C1 /* VassouraWidget */;
+			targetProxy = 6A1B2C3D4E5F60718293A4CD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		88FC96C859518F66D1C88C8B /* Frameworks */ = {
@@ -50,6 +86,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6A1B2C3D4E5F60718293A4C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -57,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				8AE237A8A08A7F0BBD3B26D7 /* App */,
+				6A1B2C3D4E5F60718293A4C3 /* Widget */,
 				C302B2C0422A60F265392FDB /* Config */,
 				4CAACE3FED78F046D5DEE595 /* Products */,
 			);
@@ -77,6 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				424EDE54FF4883822BFF9DE2 /* Vassoura.app */,
+				6A1B2C3D4E5F60718293A4C2 /* VassouraWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -92,10 +137,12 @@
 				88FC96C859518F66D1C88C8B /* Frameworks */,
 				8409353F4B662D4506033060 /* Resources */,
 				A1B2C3D4E5F60718293A4B03 /* Embed Launch Agents */,
+				6A1B2C3D4E5F60718293A4CA /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				6A1B2C3D4E5F60718293A4CC /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8AE237A8A08A7F0BBD3B26D7 /* App */,
@@ -107,6 +154,25 @@
 			productName = Vassoura;
 			productReference = 424EDE54FF4883822BFF9DE2 /* Vassoura.app */;
 			productType = "com.apple.product-type.application";
+		};
+		6A1B2C3D4E5F60718293A4C1 /* VassouraWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A1B2C3D4E5F60718293A4C7 /* Build configuration list for PBXNativeTarget "VassouraWidget" */;
+			buildPhases = (
+				6A1B2C3D4E5F60718293A4C4 /* Sources */,
+				6A1B2C3D4E5F60718293A4C5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6A1B2C3D4E5F60718293A4C3 /* Widget */,
+			);
+			name = VassouraWidget;
+			productName = VassouraWidget;
+			productReference = 6A1B2C3D4E5F60718293A4C2 /* VassouraWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -146,6 +212,7 @@
 			projectRoot = "";
 			targets = (
 				20DBAF48312D767A22518B6F /* Vassoura */,
+				6A1B2C3D4E5F60718293A4C1 /* VassouraWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -162,6 +229,13 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		E7FA638D481A1700B9294245 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A1B2C3D4E5F60718293A4C4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -243,6 +317,62 @@
 			};
 			name = Release;
 		};
+		6A1B2C3D4E5F60718293A4C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VASSOURA_WIDGET_ENTITLEMENTS)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.gutoglup.Vassoura.Widget;
+				PRODUCT_NAME = VassouraWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		6A1B2C3D4E5F60718293A4C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "$(VASSOURA_WIDGET_ENTITLEMENTS)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.gutoglup.Vassoura.Widget;
+				PRODUCT_NAME = VassouraWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -260,6 +390,15 @@
 			buildConfigurations = (
 				DAAE163E6FC5BE4CDF3961C0 /* Debug */,
 				75F45A81705986C07E32F7D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6A1B2C3D4E5F60718293A4C7 /* Build configuration list for PBXNativeTarget "VassouraWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6A1B2C3D4E5F60718293A4C8 /* Debug */,
+				6A1B2C3D4E5F60718293A4C9 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
