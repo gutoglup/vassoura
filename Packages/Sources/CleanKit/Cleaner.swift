@@ -22,6 +22,8 @@ struct Cleaner: Sendable {
   var granted: @Sendable () -> [URL]? = { nil }
   /// The disk a folder is on, or `nil` when it can't be told.
   var device: @Sendable (URL) -> UInt64? = { FolderSnapshot.device(of: $0) }
+  /// The folders the person keeps. Throws when the list can't be read.
+  var kept: @Sendable () throws -> [URL] = { [] }
 
   func clean(_ item: CleanItem) async -> CleanOutcome {
     var outcome = CleanOutcome(item: item)
@@ -43,6 +45,7 @@ struct Cleaner: Sendable {
 
   private func perform(_ item: CleanItem, _ outcome: inout CleanOutcome) async throws(CleanRefusal) {
     guard !isRoot() else { throw .runningAsRoot }
+    try checkKept(item.folder)
     let found = verdict(item.folder)
     guard found.status != .protected, item.offeredAs != .protected else { throw .protected }
     try await confirm(item, found)
@@ -53,6 +56,19 @@ struct Cleaner: Sendable {
     case .trash, .deletePermanently:
       try await remove(item, found, &outcome)
     }
+  }
+
+  /// A kept folder is never cleaned, whoever asks. The list is read again here,
+  /// and when it can't be read nothing is cleaned.
+  func checkKept(_ folder: URL) throws(CleanRefusal) {
+    let kept: [URL]
+    do {
+      kept = try self.kept()
+    } catch {
+      ModuleLog.cleanup.failure("The kept folders can't be read, so nothing was cleaned", error)
+      throw .keptUnreadable
+    }
+    if let other = KeptFolders.overlaps(folder, kept) { throw .kept(folder: other.lastPathComponent) }
   }
 
   /// The folder must still deserve what it was offered as.

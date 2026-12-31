@@ -966,6 +966,90 @@
           }
         }
       }
+    },
+    "clean.refusal.kept" : {
+      "comment" : "Why a folder was not cleaned: the person chose to keep it. The argument is the name of the kept folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ is kept by you, so it is never suggested or cleaned. Stop keeping it to clean it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ está guardada por você, então nunca é sugerida nem limpa. Deixe de guardá-la para limpá-la."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ la guardas tú, así que nunca se sugiere ni se limpia. Deja de conservarla para limpiarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ est gardé par vous : elle n’est jamais proposée ni nettoyée. Arrêtez de la garder pour la nettoyer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ behältst du selbst, daher wird sie nie vorgeschlagen oder bereinigt. Hör auf, sie zu behalten, um sie zu bereinigen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ はご自身で保持しているため、提案も削除もしません。削除するには保持を解除してください。"
+          }
+        }
+      }
+    },
+    "clean.refusal.keptUnreadable" : {
+      "comment" : "Why nothing was cleaned: the list of folders the person keeps could not be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list of folders you keep can't be read, so nothing was removed."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A lista de pastas que você guarda não pode ser lida, então nada foi removido."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede leer la lista de carpetas que conservas, así que no se eliminó nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La liste des dossiers que vous gardez ne peut pas être lue, rien n’a donc été supprimé."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Liste der Ordner, die du behältst, kann nicht gelesen werden, deshalb wurde nichts entfernt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保持するフォルダのリストを読み込めないため、何も削除していません。"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

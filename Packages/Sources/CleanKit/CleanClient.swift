@@ -52,6 +52,7 @@ extension CleanClient: DependencyKey {
     @Dependency(\.folderAccess) var folderAccess
     let home = HomeFolder.real
     let history = CleanHistory(file: CleanHistory.defaultFile)
+    let kept = KeptFolders(file: KeptFolders.defaultFile)
     let cleaner = Cleaner(
       protection: Protection(home: home, userDataFolders: UserData.folders(home: home)),
       history: history,
@@ -64,7 +65,8 @@ extension CleanClient: DependencyKey {
       delete: { try FileManager.default.removeItem(at: $0) },
       now: { Date() },
       isRoot: { geteuid() == 0 },
-      granted: { [folderAccess] in folderAccess.isSandboxed() ? folderAccess.open() : nil }
+      granted: { [folderAccess] in folderAccess.isSandboxed() ? folderAccess.open() : nil },
+      kept: { try kept.load() }
     )
     let commandStop = CommandStop()
     return Self(
