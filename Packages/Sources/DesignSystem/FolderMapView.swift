@@ -58,21 +58,23 @@ public struct FolderMapView: View {
         .padding(4)
       }
       .accessibilityElement(children: .ignore)
-      .accessibilityLabel("\(item.name), \(item.status.title)")
+      .accessibilityLabel(item.name)
+      .accessibilityValue(item.status.title)
   }
 }
 
-/// A sample tree for the prototype, so the map can be shown without a scan.
+/// A sample tree for the prototype, so the map can be shown without a scan. Its names are
+/// those of folders on disk, the same in every language.
 public enum FolderMapSample {
   public static let items: [FolderMapItem] = [
     FolderMapItem(id: "derived", name: "DerivedData", size: 14_200_000_000, status: .canSweep),
-    FolderMapItem(id: "photos", name: "Photos Library", size: 9_800_000_000, status: .protected),
-    FolderMapItem(id: "downloads", name: "Downloads", size: 6_100_000_000, status: .review),
-    FolderMapItem(id: "caches", name: "Caches", size: 4_300_000_000, status: .canSweep),
-    FolderMapItem(id: "projects", name: "Projects", size: 3_700_000_000, status: .protected),
+    FolderMapItem(id: "photos", name: "photos-2026", size: 9_800_000_000, status: .protected),
+    FolderMapItem(id: "installers", name: "old-installers", size: 6_100_000_000, status: .review),
+    FolderMapItem(id: "modules", name: "node_modules", size: 4_300_000_000, status: .canSweep),
+    FolderMapItem(id: "shop", name: "web-shop", size: 3_700_000_000, status: .protected),
     FolderMapItem(id: "simulators", name: "CoreSimulator", size: 2_900_000_000, status: .canSweep),
-    FolderMapItem(id: "logs", name: "Logs", size: 900_000_000, status: .canSweep),
-    FolderMapItem(id: "misc", name: "Misc", size: 400_000_000, status: .review),
+    FolderMapItem(id: "support", name: "DeviceSupport", size: 900_000_000, status: .canSweep),
+    FolderMapItem(id: "demo", name: "ios-demo", size: 400_000_000, status: .review),
   ]
 }
 
