@@ -100,6 +100,32 @@
           "~/app/CachedExtensionVSIXs"
         ]
       }
+    },
+    {
+      "id": "vscode.cache",
+      "owner": "VS Code",
+      "kind": "cache",
+      "risk": "manual",
+      "paths": [
+        "~/Library/Application Support/Code/Cache",
+        "~/Library/Application Support/Code/CachedData",
+        "~/Library/Application Support/Code/Code Cache",
+        "~/Library/Application Support/Code/GPUCache"
+      ],
+      "explanation": "rules.vscode.cache.explanation",
+      "examples": {
+        "matching": [
+          "~/Library/Application Support/Code/Cache/data_1",
+          "~/Library/Application Support/Code/GPUCache"
+        ],
+        "other": [
+          "~/Library/Application Support/Code",
+          "~/Library/Application Support/Code/User",
+          "~/Library/Application Support/Code/User/workspaceStorage",
+          "~/Library/Application Support/Code/CachedExtensionVSIXs",
+          "~/Library/Application Support/Code/logs"
+        ]
+      }
     }
   ]
 }

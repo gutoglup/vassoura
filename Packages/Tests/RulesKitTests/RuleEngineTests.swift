@@ -60,7 +60,7 @@ struct RuleEngineTests {
 
   /// A suggested command is copied to a terminal, so it is held to known tools.
   @Test func commandsOnlyCallKnownTools() throws {
-    let tools: Set = ["brew", "docker", "npm", "pnpm", "pod", "xcrun", "yarn"]
+    let tools: Set = ["brew", "docker", "go", "npm", "pip", "pnpm", "pod", "uv", "xcrun", "yarn"]
     for command in try RuleEngine.builtInRules().compactMap(\.command) {
       #expect(tools.contains(String(command.prefix { $0 != " " })), "\(command)")
       #expect(!command.contains { ";|&$`\n\\".contains($0) }, "\(command)")
@@ -90,6 +90,20 @@ struct RuleEngineTests {
     for rule in try RuleEngine.builtInRules() where rule.kind == .userData {
       #expect(rule.risk != .safe, "\(rule.id)")
     }
+  }
+
+  /// An editor's caches are Review until a person has seen them come back; its settings and extensions are never matched.
+  @Test func editorCachesAreReviewAndLeaveTheUserFolderAlone() throws {
+    let rules = try RuleEngine.builtInRules()
+    #expect(rules.first { $0.id == "vscode.cache" }?.risk == .manual)
+    #expect(try engine().verdict(for: url("~/Library/Application Support/Code/User/settings.json")).ruleID == nil)
+    #expect(try engine().verdict(for: url("~/Library/Application Support/Code/User/workspaceStorage/a")).ruleID == nil)
+  }
+
+  /// Bundler's and RubyGems' settings and credentials are not caches.
+  @Test func gemSettingsAndCredentialsAreNotCaches() throws {
+    #expect(try engine().verdict(for: url("~/.bundle/config")).ruleID == nil)
+    #expect(try engine().verdict(for: url("~/.gem/credentials")).ruleID == nil)
   }
 
   @Test func archivesAndVirtualDevicesAreNeverAutomatic() throws {

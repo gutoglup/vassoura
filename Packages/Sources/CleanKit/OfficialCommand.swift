@@ -31,6 +31,10 @@ public struct OfficialCommand: Equatable, Sendable {
     "cocoapods.cache": Self(name: "pod", arguments: ["cache", "clean", "--all"]),
     "homebrew.cache": Self(name: "brew", arguments: ["cleanup"]),
     "docker.data": Self(name: "docker", arguments: ["system", "prune", "--force"]),
+    "go.modcache": Self(name: "go", arguments: ["clean", "-modcache"]),
+    "go.build": Self(name: "go", arguments: ["clean", "-cache"]),
+    "pip.cache": Self(name: "pip", arguments: ["cache", "purge"]),
+    "uv.cache": Self(name: "uv", arguments: ["cache", "clean"]),
   ]
 }
 
