@@ -30,7 +30,7 @@ extension ScanIndex {
     let database = try open()
     // One transaction: a failure or a cancel leaves the stored scan as it was.
     try database.execute("BEGIN IMMEDIATE")
-    var update = Update(database: database, root: scan.root)
+    var update = Update(database: database, root: scan.root, largeFileThreshold: largeFileThreshold)
 
     // A folder that couldn't be read may be readable now, and says nothing.
     var subtrees = changes.subtrees
@@ -71,7 +71,7 @@ extension ScanIndex {
     guard try database.integer("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sync'") > 0
     else { return .needsFullScan }
     try database.execute("BEGIN IMMEDIATE")
-    var update = Update(database: database, root: scan.root)
+    var update = Update(database: database, root: scan.root, largeFileThreshold: largeFileThreshold)
 
     for path in cleaned.sorted(by: { $0.count < $1.count }) where !path.isEmpty {
       try Task.checkCancellation()
@@ -96,13 +96,15 @@ extension ScanIndex {
 private struct Update {
   let database: SQLiteDatabase
   let root: URL
+  let largeFileThreshold: Int64
   /// Folders whose totals may be wrong now, with their depth.
   private var dirty: [Int64: Int] = [:]
   private(set) var hasChanges = false
 
-  init(database: SQLiteDatabase, root: URL) {
+  init(database: SQLiteDatabase, root: URL, largeFileThreshold: Int64) {
     self.database = database
     self.root = root
+    self.largeFileThreshold = largeFileThreshold
   }
 
   /// Reads the folder at `path`, or the closest stored folder above it that is
@@ -259,6 +261,8 @@ private struct Update {
       own.lastModified = Scanner.modified(info)
     }
     var counted = try counted()
+    try database.run("DELETE FROM large_file WHERE folder_id = ?", [.integer(id)])
+    let listsLargeFiles = try !insidePackage(id)
     for entry in files {
       var bytes = entry.allocatedBytes
       if entry.kind == .file, entry.linkCount > 1 {
@@ -275,6 +279,15 @@ private struct Update {
       } else {
         own.ownBytes += bytes
         if entry.mayShareBlocks { own.approximateBytes += bytes }
+        if entry.kind == .file, bytes >= largeFileThreshold, listsLargeFiles {
+          try ScanIndex.insertLargeFile(
+            LargeFile(
+              folderID: 0, name: entry.name, allocatedBytes: bytes,
+              lastModified: entry.modified, lastAccessed: entry.accessed
+            ),
+            folder: id, in: database
+          )
+        }
       }
       own.lastModified = [own.lastModified, entry.modified].compactMap { $0 }.max()
       own.lastAccessed = [own.lastAccessed, entry.accessed].compactMap { $0 }.max()
@@ -326,6 +339,7 @@ private struct Update {
       try remove(child)
     }
     try database.run("DELETE FROM link WHERE folder_id = ?", [.integer(id)])
+    try database.run("DELETE FROM large_file WHERE folder_id = ?", [.integer(id)])
     try database.run(
       """
       UPDATE folder SET own_bytes = 0, own_approximate_bytes = 0, own_purgeable_bytes = 0, file_count = 0,
@@ -335,6 +349,21 @@ private struct Update {
       [.integer(id)]
     )
     if try summary(of: id) != before { hasChanges = true }
+  }
+
+  /// Whether the folder `id` is a package or lies inside one. Packages are
+  /// stored, but their files are not listed.
+  private func insidePackage(_ id: Int64) throws -> Bool {
+    var current = id
+    while current != 0 {
+      let row = try database.rows("SELECT parent_id, name FROM folder WHERE id = ?", [.integer(current)]) {
+        (parent: $0.integer(0), name: $0.text(1))
+      }
+      guard let folder = row.first else { return false }
+      if isPackageName(folder.name) { return true }
+      current = folder.parent
+    }
+    return false
   }
 
   private func counted() throws -> Set<FileKey> {
@@ -353,6 +382,7 @@ private struct Update {
     let ids = try database.rows("\(below) SELECT id FROM below", [.integer(id)]) { $0.integer(0) }
     for removed in ids { dirty[removed] = nil }
     try database.run("\(below) DELETE FROM link WHERE folder_id IN below", [.integer(id)])
+    try database.run("\(below) DELETE FROM large_file WHERE folder_id IN below", [.integer(id)])
     try database.run("\(below) DELETE FROM folder WHERE id IN below", [.integer(id)])
     hasChanges = true
   }
@@ -375,7 +405,8 @@ private struct Update {
     }
     var request = ScanRequest(root: url, skipsMediaLibraries: true)
     request.rootPath = relative
-    let tree = try Scanner(request: request) { _ in }.walk(counted: counted())
+    request.largeFileThreshold = largeFileThreshold
+    var tree = try Scanner(request: request) { _ in }.walk(counted: counted())
     let first = Int(try database.rows("SELECT MAX(id) FROM folder") { $0.integer(0) }.first ?? 0) + 1
     let insert = try database.prepare(ScanIndex.insertFolder)
     for folder in tree.folders {
@@ -386,6 +417,8 @@ private struct Update {
         )
       )
     }
+    // The subtree is stored, but a file inside a package is not listed.
+    if try insidePackage(parent) || isPackageName(url.lastPathComponent) { tree.largeFiles = [] }
     try ScanIndex.markUnreadableAndLinks(of: tree, firstID: first, in: database)
     hasChanges = true
   }

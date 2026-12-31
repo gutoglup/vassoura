@@ -18,6 +18,8 @@ public struct ScanRequest: Equatable, Sendable {
   public var skipsMediaLibraries: Bool
   /// Where `root` is below the folder an update started from.
   var rootPath: [String] = []
+  /// Files at least this big (allocated bytes) are kept in the result. Tests lower it.
+  var largeFileThreshold: Int64 = LargeFile.threshold
 
   public init(
     root: URL,
@@ -96,6 +98,39 @@ extension [FolderNode] {
   }
 }
 
+/// A file big enough to explain the space of its folder. Only files outside
+/// packages are kept, and only regular files that are not purgeable.
+public struct LargeFile: Equatable, Sendable {
+  /// 500 MB, in allocated bytes. Smaller files are not listed.
+  public static let threshold: Int64 = 500_000_000
+
+  public let folderID: FolderNode.ID
+  public let name: String
+  public let allocatedBytes: Int64
+  public let lastModified: Date?
+  public let lastAccessed: Date?
+
+  public init(
+    folderID: FolderNode.ID, name: String, allocatedBytes: Int64, lastModified: Date?, lastAccessed: Date?
+  ) {
+    self.folderID = folderID
+    self.name = name
+    self.allocatedBytes = allocatedBytes
+    self.lastModified = lastModified
+    self.lastAccessed = lastAccessed
+  }
+}
+
+/// Folders that macOS shows as one item: their inside is not listed as files.
+func isPackageName(_ name: String) -> Bool {
+  packageExtensions.contains((name as NSString).pathExtension.lowercased())
+}
+
+private let packageExtensions: Set<String> = [
+  "app", "bundle", "framework", "pkg", "xcarchive", "photoslibrary", "musiclibrary", "tvlibrary",
+  "imovielibrary", "fcpbundle", "logicx", "band", "vmwarevm", "pvm", "utm",
+]
+
 struct OwnValues: Equatable, Sendable {
   var approximateBytes: Int64 = 0
   var purgeableBytes: Int64 = 0
@@ -146,6 +181,8 @@ public struct ScanResult: Equatable, Sendable {
   public let fileCount: Int
   public let duration: Duration
   var links: [LinkClaim] = []
+  /// Large files, in discovery order. Sorted by the caller when shown.
+  var largeFiles: [LargeFile] = []
 
   public var rootNode: FolderNode? { folders.first }
   /// Where a folder of this scan is. Built on each call.
