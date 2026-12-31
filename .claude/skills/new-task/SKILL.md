@@ -41,15 +41,22 @@ Reply to the person in Portuguese. `CLAUDE.md` and `CONTRIBUTING.md` hold the ru
 - If the branch depends on one that is not merged, set that branch as the PR base and say which one to merge first.
 - **Never push to `main`, and never merge unless asked.**
 - Use `Closes #$ARGUMENTS` only if the whole issue is done, otherwise `Part of #$ARGUMENTS`.
-- Run the `pr-report` agent with the PR number only when the person asks for the report. It publishes lint, tests and snapshots as a PR artifact (public, like the repository). Say what it published. A failed report does not hold the PR.
-- Its snapshots cover only the Folders view (`scripts/pr-report/`). If the PR needs other screenshots, say where the files are and that they must be attached before merging.
 
 ## 6. CI
 - Watch the run with one background command (`gh run watch <id> --exit-status > /dev/null`). Don't poll with `sleep`: each check rereads the whole session.
 - `The job was not acquired by Runner` means no macOS runner was available: nothing was tested. Do not call it a code failure. The `Rerun CI` workflow reruns it, up to 8 attempts; only after those, rerun it yourself (`gh run rerun <id> --failed`).
 - Any other failure: send `gh run view <id> --log-failed` to a file, search it, fix the cause, run step 4 again and push. After two failed fixes, stop and explain.
 
-## 7. Finish
-- Report last, in a few lines: what was done, what was checked, what was not, the limits, and the PR link.
+## 7. Report
+Every PR gets the verification report as an artifact, in its Artifacts tab, like #202: lint, tests, CI checks and snapshots of what changed. No need to ask. It is public, like the repository.
+- Do this once CI passes, or once a run ends because no runner took the job. A push after it makes the report old: run it again, and it replaces the previous one.
+- If the PR changes what a screen shows, write the scenes in `/tmp/pr-scenes-$ARGUMENTS.swift`, with `scripts/pr-report/FoldersSnapshots.swift` as the model: a suite `PRSnapshotTests` that calls `PRSnapshot.draw` once for each state the PR adds or changes. Made-up data only. Don't commit it. A change only in the Folders view that the model already shows needs no file.
+- Run the `pr-report` agent with the PR number, the scenes file and what each scene shows. It runs `scripts/pr-report.sh`, looks at the images and publishes.
+- If the scenes don't build or draw, fix them and run it again. After two failed fixes, run it without them and say which screens have no snapshot.
+- Snapshots don't show the toolbar, menus or animations. Say so if the PR changes them.
+- A report that can't be published does not hold the PR. Say why: `gh pr-artifact` missing means `gh extension install github/gh-pr-artifact`.
+
+## 8. Finish
+- Report last, in a few lines: what was done, what was checked, what was not, the limits, and the links to the PR and its report.
 - Don't check or wait for the merge: a separate agent follows merged pull requests and their issues.
 - Tell the person to `/clear` before the next issue.
