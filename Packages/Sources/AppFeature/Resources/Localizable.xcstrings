@@ -14413,6 +14413,258 @@
         }
       }
     },
+    "shortcuts.freeSpace.answer" : {
+      "comment" : "Answer of the free space action. The argument is the size, such as 120 GB.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ frei auf der Startfestplatte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ free on the startup disk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ libres en el disco de arranque."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ libres sur le disque de démarrage."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起動ディスクの空き容量は %@ です。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ livres no disco de inicialização."
+          }
+        }
+      }
+    },
+    "shortcuts.freeSpace.unavailable" : {
+      "comment" : "Answer of the free space action when the volume can't be read.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura kann den freien Speicherplatz der Startfestplatte nicht lesen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura can't read the free space of the startup disk."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura no puede leer el espacio libre del disco de arranque."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura ne peut pas lire l'espace libre du disque de démarrage."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura は起動ディスクの空き容量を読み取れません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Vassoura não consegue ler o espaço livre do disco de inicialização."
+          }
+        }
+      }
+    },
+    "shortcuts.scan.started" : {
+      "comment" : "Answer of the scan action: the scan runs in the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura prüft jetzt. Die neue Summe erscheint in der App."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura is scanning now. The new total will show in the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura está analizando ahora. El nuevo total aparecerá en la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura analyse maintenant. Le nouveau total s'affichera dans l'app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura がスキャンしています。新しい合計はアプリに表示されます。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Vassoura está analisando agora. O novo total aparecerá no app."
+          }
+        }
+      }
+    },
+    "shortcuts.sweep.answer" : {
+      "comment" : "Answer of the sweep action. First argument is the size that can be swept, second the date of the scan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ können entfernt werden, gemessen am %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ can be swept, measured on %2$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ se pueden limpiar, medidos el %2$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ peuvent être nettoyés, mesurés le %2$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ を削除できます。測定日: %2$@。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ podem ser limpos, medidos em %2$@."
+          }
+        }
+      }
+    },
+    "shortcuts.sweep.noScan" : {
+      "comment" : "Answer of the sweep action when no scan has been saved yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt noch keine Prüfung. Öffne Vassoura und prüfe zuerst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no scan yet. Open Vassoura and scan first."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todavía no hay un análisis. Abre Vassoura y analiza primero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il n'y a pas encore d'analyse. Ouvrez Vassoura et analysez d'abord."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだスキャンがありません。Vassoura を開いて先にスキャンしてください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há uma análise. Abra a Vassoura e analise antes."
+          }
+        }
+      }
+    },
+    "shortcuts.sweep.notMeasured" : {
+      "comment" : "Answer of the sweep action when the newest scan has no measure of what can be swept. First argument is the date, second the size in use.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Prüfung am %1$@: %2$@ belegt. Was entfernt werden kann, wurde noch nicht gemessen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last scan on %1$@: %2$@ in use. What can be swept hasn't been measured yet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último análisis el %1$@: %2$@ en uso. Lo que se puede limpiar aún no se ha medido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière analyse le %1$@ : %2$@ utilisés. Ce qui peut être nettoyé n'a pas encore été mesuré."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ の最後のスキャン: %2$@ を使用中。削除できる量はまだ測定されていません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última análise em %1$@: %2$@ em uso. O que pode ser limpo ainda não foi medido."
+          }
+        }
+      }
+    },
     "suggestions.group.buildOutput" : {
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",

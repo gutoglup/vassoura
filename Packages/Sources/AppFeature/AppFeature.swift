@@ -194,11 +194,17 @@ public struct AppFeature: Sendable {
         }
 
       case .becameActive:
+        // A Shortcuts action may have asked for a screen or a scan while the app was closed.
+        @Shared(.appStorage(ShortcutRequest.storageKey)) var shortcutRequest = ""
+        let request = ShortcutRequest(rawValue: shortcutRequest)
+        $shortcutRequest.withLock { $0 = "" }
+        if request == .sweep { state.section = .sweep }
         return .merge(
           .run { [diskAccess] send in
             await send(.diskAccessChecked(diskAccess.status()))
           },
-          updateScan(state)
+          updateScan(state),
+          request == .scan ? .send(.scanButtonTapped) : .none
         )
 
       case let .diskAccessChecked(status):
