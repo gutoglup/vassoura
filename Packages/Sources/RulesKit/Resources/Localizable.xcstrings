@@ -1849,6 +1849,48 @@
         }
       }
     },
+    "rules.vscode.extensionInstallers.explanation" : {
+      "comment" : "Why the folders of the rule vscode.extension-installers are there, shown under the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installationsdateien der Erweiterungen, die VS Code heruntergeladen hat. Installierte Erweiterungen funktionieren weiter, und VS Code lädt eine Datei erneut, wenn es sie braucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installers of the extensions VS Code downloaded. Installed extensions keep working, and VS Code downloads an installer again when it needs one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instaladores de las extensiones que VS Code descargó. Las extensiones instaladas siguen funcionando, y VS Code vuelve a descargar un instalador cuando lo necesita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programmes d’installation des extensions téléchargées par VS Code. Les extensions installées continuent de fonctionner, et VS Code retélécharge un programme d’installation quand il en a besoin."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VS Code がダウンロードした拡張機能のインストーラ。インストール済みの拡張機能はそのまま使え、必要になると VS Code が再びダウンロードします。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instaladores das extensões que o VS Code baixou. As extensões instaladas continuam funcionando, e o VS Code baixa um instalador de novo quando precisa dele."
+          }
+        }
+      }
+    },
     "rules.xcode.archives.explanation" : {
       "comment" : "Why the folders of the rule xcode.archives are there, shown under the folder.",
       "extractionState" : "manual",

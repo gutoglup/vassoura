@@ -9,6 +9,8 @@ public struct ScanIndexClient: Sendable {
   public var load: @Sendable () async throws -> IndexedScan?
   /// The folders inside the one reached by `path` from the scan root.
   public var children: @Sendable (_ path: [String]) async throws -> [IndexedFolder]
+  /// The large files under the folder reached by `path`, largest first.
+  public var largeFiles: @Sendable (_ path: [String]) async throws -> [IndexedLargeFile]
   /// Searches the whole stored scan.
   public var find: @Sendable (_ visit: @escaping @Sendable ([String]) -> FolderVisit) async throws -> [FoundFolder]
   public var save: @Sendable (_ result: ScanResult, _ finishedAt: Date, _ cursor: EventCursor?) async throws -> Void
@@ -26,6 +28,7 @@ extension ScanIndexClient: DependencyKey {
     return Self(
       load: { try await index.load() },
       children: { try await index.children(of: $0) },
+      largeFiles: { try await index.largeFiles(under: $0) },
       find: { try await index.find($0) },
       save: { try await index.save($0, finishedAt: $1, cursor: $2) },
       cursor: { try await index.cursor() },
@@ -35,7 +38,7 @@ extension ScanIndexClient: DependencyKey {
   }
 
   public static let previewValue = Self(
-    load: { nil }, children: { _ in [] }, find: { _ in [] }, save: { _, _, _ in },
+    load: { nil }, children: { _ in [] }, largeFiles: { _ in [] }, find: { _ in [] }, save: { _, _, _ in },
     cursor: { nil }, update: { _, _ in .unchanged }, refresh: { _, _, _ in .unchanged }
   )
 

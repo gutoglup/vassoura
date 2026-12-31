@@ -22,6 +22,8 @@ public struct HistoryFeature {
     public var changes: [String: ScanComparison] = [:]
     public var compare: Compare?
     public var export: Export?
+    /// Why an item could not be put back, by its original path.
+    public var putBackNotes: [String: String] = [:]
 
     public init() {}
 
@@ -63,6 +65,8 @@ public struct HistoryFeature {
     case exportSaved
     case exportCancelled
     case scanTapped
+    case putBackTapped(CleanRecord)
+    case putBackFinished(CleanRecord, PutBackRefusal?)
     case delegate(Delegate)
   }
 
@@ -127,12 +131,43 @@ public struct HistoryFeature {
       case .scanTapped:
         return .send(.delegate(.scanRequested))
 
+      case let .putBackTapped(record):
+        return .run { [cleaner] send in
+          let refusal: PutBackRefusal?
+          switch await cleaner.putBack(record) {
+          case .success: refusal = nil
+          case .failure(let reason): refusal = reason
+          }
+          await send(.putBackFinished(record, refusal))
+        }
+
+      case let .putBackFinished(record, refusal):
+        guard let refusal else {
+          state.putBackNotes[record.path] = nil
+          return load()
+        }
+        state.putBackNotes[record.path] = Self.message(for: refusal)
+        return .none
+
       case .delegate:
         return .none
 
       default:
         return export(action, &state)
       }
+    }
+  }
+
+  /// What the person is told when an item can't go back.
+  static func message(for refusal: PutBackRefusal) -> String {
+    switch refusal {
+    case .notRecorded: String(localized: .historyPutBackRefusalNotRecorded)
+    case .trashEmptied: String(localized: .historyPutBackRefusalTrashEmptied)
+    case .changedInTrash: String(localized: .historyPutBackRefusalChangedInTrash)
+    case .placeTaken: String(localized: .historyPutBackRefusalPlaceTaken)
+    case .parentMissing: String(localized: .historyPutBackRefusalParentMissing)
+    case .throughLink: String(localized: .historyPutBackRefusalThroughLink)
+    case .failed: String(localized: .historyPutBackRefusalFailed)
     }
   }
 
@@ -154,9 +189,12 @@ public struct HistoryFeature {
         failed = true
       }
       let home = homeFolder()
+      // A put-back line written after the removal means it is no longer to put back.
+      let restored = records.filter { $0.result == .putBack }
       let items = records.map { record in
         CleanedItem(
-          record, verdict: rules.verdict(URL(filePath: record.path, directoryHint: .isDirectory)), home: home
+          record, verdict: rules.verdict(URL(filePath: record.path, directoryHint: .isDirectory)), home: home,
+          putBackDone: restored.contains { $0.path == record.path && $0.date >= record.date }
         )
       }
       await send(.loaded(items, scans, failed: failed))

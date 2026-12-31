@@ -89,7 +89,7 @@ struct HistoryRow: View {
     switch entry.kind {
     case let .cleanup(items):
       ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-        CleanedItemRow(item: item)
+        CleanedItemRow(store: store, item: item)
       }
     case let .scan(_, previous):
       if previous == nil {
@@ -112,6 +112,7 @@ struct HistoryRow: View {
 }
 
 private struct CleanedItemRow: View {
+  let store: StoreOf<HistoryFeature>
   let item: CleanedItem
 
   var body: some View {
@@ -119,8 +120,15 @@ private struct CleanedItemRow: View {
       VStack(alignment: .leading) {
         Text(item.name)
         Text(item.detail).detailStyle().textSelection(.enabled)
+        if let note = item.putBack.flatMap({ store.putBackNotes[$0.path] }) {
+          Text(note).detailStyle().foregroundStyle(Palette.destructive)
+        }
       }
       Spacer()
+      if let record = item.putBack {
+        Button(.historyPutBackButton) { store.send(.putBackTapped(record)) }
+          .controlSize(.small)
+      }
       Label(label.0, systemImage: label.1)
         .foregroundStyle(
           item.result == .deletedPermanently ? AnyShapeStyle(Palette.destructive) : AnyShapeStyle(.secondary)
@@ -138,6 +146,7 @@ private struct CleanedItemRow: View {
     case .officialCommand: (String(localized: .historyRowItemCommand), "terminal")
     case .deletedPermanently: (String(localized: .historyRowItemDeleted), "exclamationmark.triangle")
     case .notCleaned: (String(localized: .historyRowItemNotCleaned), "pause.circle")
+    case .putBack: (String(localized: .historyRowItemPutBack), "arrow.uturn.backward")
     }
   }
 }

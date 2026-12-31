@@ -12,12 +12,16 @@ public struct CleanedItem: Equatable, Sendable {
   public var result: CleanRecord.Result
   public var freedBytes: Int64
   public var trashedBytes: Int64
+  /// The record to put back, when the app moved it to the Trash and it has not
+  /// been put back since.
+  public var putBack: CleanRecord?
 
   public var bytes: Int64 { freedBytes + trashedBytes }
 
-  init(_ record: CleanRecord, verdict: FolderVerdict, home: URL) {
+  init(_ record: CleanRecord, verdict: FolderVerdict, home: URL, putBackDone: Bool = false) {
     let folder = URL(filePath: record.path, directoryHint: .isDirectory)
     date = record.date
+    putBack = record.result == .movedToTrash && record.trashed != nil && !putBackDone ? record : nil
     result = record.result
     freedBytes = record.freedBytes
     trashedBytes = record.trashedBytes
@@ -29,7 +33,7 @@ public struct CleanedItem: Equatable, Sendable {
       detail = OfficialCommand.forRule(verdict.ruleID)?.line ?? HomePath.short(record.path, home: home)
     case .notCleaned:
       detail = HomePath.scrub(record.note ?? "", home: home)
-    case .movedToTrash, .deletedPermanently:
+    case .movedToTrash, .deletedPermanently, .putBack:
       detail = HomePath.short(record.path, home: home)
     }
   }

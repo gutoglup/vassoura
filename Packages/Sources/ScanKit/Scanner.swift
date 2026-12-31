@@ -31,6 +31,10 @@ struct Scanner: Sendable {
     var progress = ScanProgress()
     var seenLinks: Set<FileKey> = []
     var links: [LinkClaim] = []
+    var largeFiles: [LargeFile] = []
+    /// Folders that are a package, or lie inside one: nothing below is listed.
+    var packageFolders: Set<FolderNode.ID> = []
+    let largeFileThreshold: Int64
     let rootDevice: UInt32?
     let crossesVolumes: Bool
     let skipsMediaLibraries: Bool
@@ -86,6 +90,7 @@ struct Scanner: Sendable {
         child.lastModified = entry.modified
         folders.append(child)
         folders[folderID].childIDs.append(id)
+        if isPackageName(entry.name) || packageFolders.contains(folderID) { packageFolders.insert(id) }
         if skipsMediaLibraries, let library = mediaLibrary(entry.name, in: folder) {
           unreadable.append(UnreadableFolder(url: library, reason: .permissionDenied, folderID: id))
         } else {
@@ -127,6 +132,12 @@ struct Scanner: Sendable {
       node.lastModified = max(node.lastModified, entry.modified)
       node.lastAccessed = max(node.lastAccessed, entry.accessed)
       folders[folderID] = node
+      if entry.kind == .file, !entry.isPurgeable, bytes >= largeFileThreshold, !packageFolders.contains(folderID) {
+        largeFiles.append(LargeFile(
+          folderID: folderID, name: entry.name, allocatedBytes: bytes,
+          lastModified: entry.modified, lastAccessed: entry.accessed
+        ))
+      }
     }
   }
 
@@ -155,6 +166,7 @@ struct Scanner: Sendable {
     var state = State(
       root: rootURL,
       folders: [root],
+      largeFileThreshold: request.largeFileThreshold,
       rootDevice: Self.device(of: rootURL.path),
       crossesVolumes: request.crossesVolumes,
       skipsMediaLibraries: request.skipsMediaLibraries,
@@ -178,7 +190,8 @@ struct Scanner: Sendable {
       purgeableBytes: root.purgeableBytes,
       fileCount: state.progress.filesScanned,
       duration: duration,
-      links: state.links
+      links: state.links,
+      largeFiles: state.largeFiles
     )
   }
 

@@ -148,4 +148,18 @@ struct HistoryFeatureTests {
     #expect(cleaned.detail == "Failed at ~/x")
     #expect(HomePath.short("/Users/sample/x", home: URL(filePath: "/Users/sample/")) == "~/x")
   }
+
+  @Test func putBackRefusalIsSaidAndKeptOnTheItem() async {
+    let record = record("a", at: 10)
+    let store = TestStore(initialState: loaded) {
+      HistoryFeature()
+    } withDependencies: {
+      $0.cleaner.putBack = { _ in .failure(.placeTaken) }
+    }
+
+    await store.send(.putBackTapped(record))
+    await store.receive(\.putBackFinished) {
+      $0.putBackNotes[record.path] = String(localized: .historyPutBackRefusalPlaceTaken)
+    }
+  }
 }

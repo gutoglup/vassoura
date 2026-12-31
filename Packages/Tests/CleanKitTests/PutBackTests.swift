@@ -35,7 +35,7 @@ struct PutBackTests {
 
   /// The refusal, or `nil` when it was put back.
   func putBack(_ record: CleanRecord) -> PutBackRefusal? {
-    switch PutBack().perform(record) {
+    switch PutBack(boundary: home.path(percentEncoded: false)).perform(record) {
     case .success: nil
     case .failure(let refusal): refusal
     }
@@ -94,6 +94,17 @@ struct PutBackTests {
     #expect(putBack(record) == .throughLink)
   }
 
+  @Test func refusesWhenAnAncestorIsALink() throws {
+    defer { cleanUp() }
+    var record = try trashed()
+    let real = home.appending(path: "real", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: real.appending(path: "work"), withIntermediateDirectories: true)
+    try FileManager.default.createSymbolicLink(at: home.appending(path: "link"), withDestinationURL: real)
+    record.path = home.appending(path: "link/work/build", directoryHint: .isDirectory).path(percentEncoded: false)
+
+    #expect(putBack(record) == .throughLink)
+  }
+
   @Test func refusesAnOldRecordWithoutIdentity() throws {
     defer { cleanUp() }
     var record = try trashed()
@@ -111,5 +122,18 @@ struct PutBackTests {
     let records = try history.records()
     #expect(records.count == 1)
     #expect(records.first?.trashed == nil)
+  }
+
+  @Test func aDamagedLineIsSkippedAndTheOthersLoad() throws {
+    defer { cleanUp() }
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    let good = #"{"date":0,"path":"/x","result":"movedToTrash","freedBytes":0,"trashedBytes":5}"#
+    let other = #"{"date":0,"path":"/z","result":"deletedPermanently","freedBytes":0,"trashedBytes":0}"#
+    let damaged = #"{"date":0,"path":"/y","result":"mov"#
+    try Data([good, damaged, other].joined(separator: "\n").appending("\n").utf8)
+      .write(to: root.appending(path: "history.jsonl"))
+
+    let records = try history.records()
+    #expect(records.map(\.result) == [.deletedPermanently, .movedToTrash])
   }
 }

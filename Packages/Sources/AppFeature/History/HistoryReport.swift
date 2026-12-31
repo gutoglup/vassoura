@@ -61,6 +61,7 @@ struct HistoryReport {
       case .officialCommand: String(localized: .historyReportResultCommand)
       case .deletedPermanently: String(localized: .historyReportResultDeleted)
       case .notCleaned: String(localized: .historyReportResultNotCleaned)
+      case .putBack: String(localized: .historyReportResultPutBack)
       }
     let detail = item.result == .notCleaned ? "\(item.name): \(item.detail)" : item.detail
     // A folder left alone was not measured.
