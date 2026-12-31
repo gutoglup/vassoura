@@ -17580,29 +17580,77 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
+"variations" : {
+            "plural" : {
+            "one" : {
+            "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld folder kept by you"
+            }
+            },
+            "other" : {
+            "stringUnit" : {
             "state" : "translated",
             "value" : "%(count)lld folders kept by you"
-          }
-        },
+            }
+            }
+            }
+            }
+          },
         "de" : {
-          "stringUnit" : {
+"variations" : {
+            "plural" : {
+            "one" : {
+            "stringUnit" : {
             "state" : "translated",
             "value" : "%(count)lld Ordner von dir behalten"
-          }
-        },
+            }
+            },
+            "other" : {
+            "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld Ordner von dir behalten"
+            }
+            }
+            }
+            }
+          },
         "es" : {
-          "stringUnit" : {
+"variations" : {
+            "plural" : {
+            "one" : {
+            "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld carpeta guardada por ti"
+            }
+            },
+            "other" : {
+            "stringUnit" : {
             "state" : "translated",
             "value" : "%(count)lld carpetas guardadas por ti"
-          }
-        },
+            }
+            }
+            }
+            }
+          },
         "fr" : {
-          "stringUnit" : {
+"variations" : {
+            "plural" : {
+            "one" : {
+            "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld dossier conservé par vous"
+            }
+            },
+            "other" : {
+            "stringUnit" : {
             "state" : "translated",
             "value" : "%(count)lld dossiers conservés par vous"
-          }
-        },
+            }
+            }
+            }
+            }
+          },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17610,11 +17658,23 @@
           }
         },
         "pt-BR" : {
-          "stringUnit" : {
+"variations" : {
+            "plural" : {
+            "one" : {
+            "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(count)lld pasta mantida por você"
+            }
+            },
+            "other" : {
+            "stringUnit" : {
             "state" : "translated",
             "value" : "%(count)lld pastas mantidas por você"
+            }
+            }
+            }
+            }
           }
-        }
       }
     },
     "sweep.kept.show.button" : {

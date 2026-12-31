@@ -90,8 +90,11 @@ struct LocalizationTests {
   @Test func argumentsKeepTheOrderOfEnglish() throws {
     for path in try ["App/Localizable.xcstrings"] + Self.moduleCatalogs() {
       for (key, entry) in try Self.load(Catalog.self, path).strings {
-        let names = entry.localizations.compactMapValues { localization in
-          localization.stringUnit.map { $0.value.matches(of: /%\((\w+)\)/).map { String($0.1) } }
+        // A plural's "one" form may have no placeholder, so take the first form that has one.
+        let names = entry.localizations.mapValues { localization in
+          localization.units
+            .map { $0.value.matches(of: /%\((\w+)\)/).map { String($0.1) } }
+            .first { !$0.isEmpty } ?? []
         }
         for (language, order) in names {
           #expect(order == names["en"], "\(language): \(key)")
