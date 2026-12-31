@@ -23,6 +23,28 @@ public struct ScanSnapshot: Equatable, Identifiable, Sendable {
   }
 }
 
+/// Which scans to forget. The newest `limit` are kept; older ones are kept
+/// only as the newest scan of their folder on their day, for `days` days.
+enum ScanRetention {
+  static func forgotten(
+    _ scans: [ScanSnapshot], limit: Int, days: Int, now: Date, calendar: Calendar = .current
+  ) -> [Int64] {
+    let sorted = scans.sorted { $0.finishedAt > $1.finishedAt }
+    var seenDays: Set<String> = []
+    var forgotten: [Int64] = []
+    for (index, scan) in sorted.enumerated() {
+      if index < limit { continue }
+      let age = now.timeIntervalSince(scan.finishedAt)
+      let day = calendar.startOfDay(for: scan.finishedAt)
+      let key = "\(scan.root.path(percentEncoded: false))|\(day.timeIntervalSinceReferenceDate)"
+      if age > TimeInterval(days) * 86_400 || !seenDays.insert(key).inserted {
+        forgotten.append(scan.id)
+      }
+    }
+    return forgotten
+  }
+}
+
 /// Past scans, in a local SQLite file only the person can read.
 ///
 /// Unlike the scan index it can't be rebuilt, so a damaged file is never
@@ -32,11 +54,14 @@ actor ScanHistory {
   /// Smaller folders are not kept: they can't change by enough to be listed.
   let minimumFolderBytes: Int64
   let limit: Int
+  /// Past `limit`, one scan per folder and day is kept for this many days.
+  let dailyDays: Int
 
-  init(file: URL, minimumFolderBytes: Int64 = 10_000_000, limit: Int = 60) {
+  init(file: URL, minimumFolderBytes: Int64 = 10_000_000, limit: Int = 60, dailyDays: Int = 90) {
     self.file = file
     self.minimumFolderBytes = minimumFolderBytes
     self.limit = limit
+    self.dailyDays = dailyDays
   }
 
   static var defaultFile: URL {
@@ -79,8 +104,8 @@ actor ScanHistory {
     )
     let id = try database.rows("SELECT last_insert_rowid()") { $0.integer(0) }.first ?? 0
     try insertFolders(of: result, scan: id, into: database)
-    for old in try read(database).dropFirst(limit) {
-      try remove(old.id, from: database)
+    for old in ScanRetention.forgotten(try read(database), limit: limit, days: dailyDays, now: finishedAt) {
+      try remove(old, from: database)
     }
     try database.execute("COMMIT")
   }

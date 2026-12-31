@@ -89,7 +89,7 @@ struct ScanHistoryTests {
   }
 
   @Test func forgetsTheOldestScansPastTheLimit() async throws {
-    let history = ScanHistory(file: file, limit: 2)
+    let history = ScanHistory(file: file, limit: 2, dailyDays: 0)
     for step in 1...3 {
       try await history.record(result(Int64(step) * gigabyte), finishedAt: start + Double(step))
     }
@@ -103,5 +103,54 @@ struct ScanHistoryTests {
     let history = ScanHistory(file: file)
     await #expect(throws: (any Error).self) { try await history.record(result(gigabyte), finishedAt: start) }
     #expect(try Data(contentsOf: file) == contents)
+  }
+}
+
+@Suite("ScanRetention and ScanBaseline")
+struct ScanRetentionTests {
+  private let day: TimeInterval = 86_400
+  private let now = Date(timeIntervalSinceReferenceDate: 10_000_000)
+  private var utc: Calendar {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .current
+    return calendar
+  }
+
+  private func scan(_ id: Int64, _ root: String = "/tmp/home", daysAgo: Double, hours: Double = 0) -> ScanSnapshot {
+    ScanSnapshot(
+      id: id, finishedAt: now.addingTimeInterval(-daysAgo * day - hours * 3600),
+      root: URL(filePath: root, directoryHint: .isDirectory), totalBytes: 0
+    )
+  }
+
+  @Test func keepsOneScanPerDayPastTheRecentLimit() {
+    // Two recent scans, then three older ones on two days, and one from long ago.
+    let scans = [
+      scan(1, daysAgo: 0), scan(2, daysAgo: 0.1),
+      scan(3, daysAgo: 5, hours: 1), scan(4, daysAgo: 5, hours: 3), scan(5, daysAgo: 6),
+      scan(6, daysAgo: 200),
+    ]
+    let forgotten = ScanRetention.forgotten(scans, limit: 2, days: 90, now: now, calendar: utc)
+    #expect(Set(forgotten) == [4, 6])
+  }
+
+  @Test func keepsTheDailyScanOfEachFolderSeparately() {
+    let scans = [scan(1, daysAgo: 0), scan(2, daysAgo: 3, hours: 1), scan(3, "/tmp/other", daysAgo: 3, hours: 1)]
+    #expect(ScanRetention.forgotten(scans, limit: 1, days: 90, now: now, calendar: utc).isEmpty)
+  }
+
+  @Test func baselineIsTheScanClosestToAWeekBefore() {
+    let scans = [scan(1, daysAgo: 0), scan(2, daysAgo: 5), scan(3, daysAgo: 7.5), scan(4, daysAgo: 30)]
+    #expect(ScanBaseline.pick(for: scans[0], in: scans)?.id == 3)
+  }
+
+  @Test func baselineIsTheOldestScanWhenHistoryIsShort() {
+    let scans = [scan(1, daysAgo: 0), scan(2, daysAgo: 2), scan(3, daysAgo: 1)]
+    #expect(ScanBaseline.pick(for: scans[0], in: scans)?.id == 2)
+  }
+
+  @Test func baselineIgnoresOtherFoldersAndNeedsAnEarlierScan() {
+    let scans = [scan(1, daysAgo: 0), scan(2, "/tmp/other", daysAgo: 8)]
+    #expect(ScanBaseline.pick(for: scans[0], in: scans) == nil)
   }
 }
