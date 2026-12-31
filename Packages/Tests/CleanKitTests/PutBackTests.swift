@@ -123,4 +123,17 @@ struct PutBackTests {
     #expect(records.count == 1)
     #expect(records.first?.trashed == nil)
   }
+
+  @Test func aDamagedLineIsSkippedAndTheOthersLoad() throws {
+    defer { cleanUp() }
+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    let good = #"{"date":0,"path":"/x","result":"movedToTrash","freedBytes":0,"trashedBytes":5}"#
+    let other = #"{"date":0,"path":"/z","result":"deletedPermanently","freedBytes":0,"trashedBytes":0}"#
+    let damaged = #"{"date":0,"path":"/y","result":"mov"#
+    try Data([good, damaged, other].joined(separator: "\n").appending("\n").utf8)
+      .write(to: root.appending(path: "history.jsonl"))
+
+    let records = try history.records()
+    #expect(records.map(\.result) == [.deletedPermanently, .movedToTrash])
+  }
 }
