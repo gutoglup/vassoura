@@ -14,6 +14,7 @@ default_platform(:mac)
 
 ROOT = File.expand_path("..", __dir__)
 PACKAGE_FLAGS = "-skipMacroValidation -skipPackagePluginValidation"
+RELEASES_URL = "https://github.com/gutoglup/vassoura/releases"
 
 def setting(name)
   value = ENV[name].to_s
@@ -52,6 +53,36 @@ def ensure_build_number_is_higher
   return if current > previous
 
   UI.user_error!("CURRENT_PROJECT_VERSION is #{current}, but an earlier release has build #{previous}: raise it")
+end
+
+# Sparkle's tools, unpacked by Xcode with the package (the same version the app links).
+def sparkle_tool(output, name)
+  tool = Dir.glob(File.join(output, "derived/SourcePackages/artifacts/sparkle/Sparkle/bin", name)).first
+  UI.user_error!("Sparkle's #{name} is missing: build the Vassoura Direct scheme first") unless tool
+  tool
+end
+
+# The public key in the app must be the one of the private key in the Keychain of the
+# person who releases; the private key itself is never written to disk or to the repository.
+def ensure_update_key_matches(output)
+  info = File.join(output, "Vassoura.app/Contents/Info.plist")
+  shipped = sh("plutil", "-extract", "SUPublicEDKey", "raw", info, log: false).strip
+  kept = sh(sparkle_tool(output, "generate_keys"), "-p", log: false).strip
+  UI.user_error!("the update key in the Keychain is not the one in the app") unless kept == shipped
+end
+
+# The appcast is a release asset: it is served once the draft is public, because
+# GitHub's "latest" release is the one that gets its assets from /releases/latest/download.
+def make_appcast(zip, version, output)
+  folder = File.join(output, "appcast")
+  FileUtils.rm_rf(folder)
+  FileUtils.mkdir_p(folder)
+  FileUtils.cp(zip, folder)
+  sh(sparkle_tool(output, "generate_appcast"),
+     "--download-url-prefix", "#{RELEASES_URL}/download/v#{version}/", folder)
+  appcast = File.join(folder, "appcast.xml")
+  UI.user_error!("generate_appcast wrote no appcast") unless File.exist?(appcast)
+  appcast
 end
 
 def api_key
@@ -123,7 +154,7 @@ platform :mac do
     output = File.join(ROOT, "build/direct")
     app = build_app(
       workspace: File.join(ROOT, "Vassoura.xcworkspace"),
-      scheme: "Vassoura",
+      scheme: "Vassoura Direct",
       configuration: "Release",
       destination: "generic/platform=macOS",
       clean: true,
@@ -139,6 +170,7 @@ platform :mac do
     )
     app = File.join(output, "Vassoura.app")
     verify_direct_app(app)
+    ensure_update_key_matches(output)
 
     if build_only
       UI.success("Built and signed, not notarized: #{app}")
@@ -154,6 +186,7 @@ platform :mac do
     sh("ditto", "-c", "-k", "--keepParent", app, zip)
     checksum = "#{zip}.sha256"
     File.write(checksum, sh("cd #{output.shellescape} && shasum -a 256 #{File.basename(zip).shellescape}", log: false))
+    appcast = make_appcast(zip, version, output)
 
     notes = <<~NOTES
       Direct download edition of Vassoura #{version}. Requires macOS 26 or later.
@@ -161,7 +194,7 @@ platform :mac do
       Unzip it and move Vassoura to the Applications folder. There is no automatic
       update yet: to update, download the new release and replace the app.
     NOTES
-    sh("gh", "release", "create", tag, zip, checksum, "--draft", "--target", commit,
+    sh("gh", "release", "create", tag, zip, checksum, appcast, "--draft", "--target", commit,
        "--title", "Vassoura #{version}", "--notes", notes, "--generate-notes")
 
     UI.important("Nothing is public yet. Download the zip from the draft in a browser, " \
