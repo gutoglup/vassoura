@@ -103,6 +103,14 @@ Store edition asks you to pick folders instead.
 **Do I need AI?** No. It only explains folders that no rule recognizes, and it
 never selects or removes anything.
 
+**Does it find duplicate files?** No, and it is not planned. On an APFS disk a
+copy made in Finder is usually a clone that takes almost no space, so removing
+it frees little. Deciding which copy to keep is also hard to do safely. The
+investigation is in [docs/duplicate-files.md](docs/duplicate-files.md). The
+space that would come back was measured only on test files, not on real Macs,
+and people's choice of copy was not measured, so the rule for building it (5 GB
+back on most Macs, and people knowing which copy to keep) was not met.
+
 ## For developers
 
 <details>
