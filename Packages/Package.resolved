@@ -1,5 +1,5 @@
 {
-  "originHash" : "1ef66a07715d46e1ed67d52008a9dcbda797cd5f45862f5beb32e43e6437ac6b",
+  "originHash" : "48e85c4c36a90579f8c92fbea5db563bf329250090e6cd36d751b04488df1d24",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -17,6 +17,15 @@
       "state" : {
         "revision" : "0aff16288f8dc1e3dab35cbf5cf45979673fd3df",
         "version" : "4.6.1"
+      }
+    },
+    {
+      "identity" : "opencombine",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/OpenCombine/OpenCombine.git",
+      "state" : {
+        "revision" : "8576f0d579b27020beccbccc3ea6844f3ddfc2c2",
+        "version" : "0.14.0"
       }
     },
     {
@@ -51,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-composable-architecture",
       "state" : {
-        "revision" : "be32229361c456bf5a4edf51b2a9f2eefaf8e998",
-        "version" : "1.27.0"
+        "revision" : "c4dad0517b008811670a2a6a984b6334d044d070",
+        "version" : "1.27.1"
       }
     },
     {
