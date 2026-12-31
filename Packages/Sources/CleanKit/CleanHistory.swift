@@ -8,6 +8,8 @@ public struct CleanRecord: Codable, Equatable, Sendable {
     case officialCommand
     case deletedPermanently
     case notCleaned
+    /// The item was moved back from the Trash by Put Back.
+    case putBack
   }
 
   public var date: Date
@@ -19,6 +21,19 @@ public struct CleanRecord: Codable, Equatable, Sendable {
   public var note: String?
   /// Set when the app moved the item to the Trash. Older lines have none.
   public var trashed: TrashedItem?
+
+  public init(
+    date: Date, path: String, result: Result, freedBytes: Int64 = 0, trashedBytes: Int64 = 0,
+    note: String? = nil, trashed: TrashedItem? = nil
+  ) {
+    self.date = date
+    self.path = path
+    self.result = result
+    self.freedBytes = freedBytes
+    self.trashedBytes = trashedBytes
+    self.note = note
+    self.trashed = trashed
+  }
 }
 
 /// What was cleaned, when and how much was freed: one JSON object per line,

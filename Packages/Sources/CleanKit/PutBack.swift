@@ -34,6 +34,10 @@ public enum PutBackRefusal: Error, Equatable, Sendable {
 /// moving, and never overwrites.
 struct PutBack: Sendable {
   var move: @Sendable (URL, URL) throws -> Void = { try FileManager.default.moveItem(at: $0, to: $1) }
+  /// Folders above this one are checked for links, down to (not including) it.
+  /// Home by default: links above home are system ones (`/var`, `/tmp`) and
+  /// would refuse everything.
+  var boundary: String = NSHomeDirectory()
 
   func perform(_ record: CleanRecord) -> Result<Void, PutBackRefusal> {
     let outcome = check(record).flatMap { trash in
@@ -60,8 +64,24 @@ struct PutBack: Sendable {
     guard let folder = FileIdentity(path: parent) else { return .failure(.parentMissing) }
     guard !folder.isLink, folder.device == inTrash.device else { return .failure(.throughLink) }
     guard folder.isDirectory else { return .failure(.parentMissing) }
+    guard !hasLinkAbove(record.path) else { return .failure(.throughLink) }
     guard FileIdentity(path: record.path) == nil else { return .failure(.placeTaken) }
     return .success(trashed)
+  }
+}
+
+extension PutBack {
+  /// Whether any folder between the item and `boundary` is a link.
+  func hasLinkAbove(_ path: String) -> Bool {
+    let base = boundary.withoutTrailingSlash
+    var current = URL(fileURLWithPath: path).deletingLastPathComponent()
+      .path(percentEncoded: false).withoutTrailingSlash
+    while current.hasPrefix(base + "/"), current != base {
+      if FileIdentity(path: current)?.isLink == true { return true }
+      current = URL(fileURLWithPath: current).deletingLastPathComponent()
+        .path(percentEncoded: false).withoutTrailingSlash
+    }
+    return false
   }
 }
 

@@ -96,7 +96,17 @@ extension CleanClient: DependencyKey {
         }
       },
       trash: { await cleaner.trash($0) },
-      putBack: { record in PutBack().perform(record) },
+      putBack: { record in
+        let result = PutBack().perform(record)
+        if case .success = result {
+          // Its own line, so the history says it was put back.
+          try? history.append(
+            CleanRecord(
+              date: Date(), path: record.path, result: .putBack, freedBytes: 0,
+              trashedBytes: 0, note: nil, trashed: nil))
+        }
+        return result
+      },
       history: { try history.records() }
     )
   }
