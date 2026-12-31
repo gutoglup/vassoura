@@ -125,6 +125,7 @@ struct HistoryFeatureTests {
     } withDependencies: {
       $0.scanHistory.folders = { id in ["grown": id == 1 ? gigabyte : 3 * gigabyte] }
       $0.rules.verdict = { _ in .unrecognized }
+      $0.scanHistory.snapshots = { [] }
       $0.date = .constant(start)
       $0.secrets.read = { _ in
         reads.withValue { $0 += 1 }

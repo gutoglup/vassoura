@@ -41,6 +41,7 @@ struct FoldersMotionTests {
       $0.volume.freeBytes = { _ in 500 }
       $0.scanIndex.children = { children[$0] ?? [] }
       $0.rules.verdict = { _ in .unrecognized }
+      $0.scanHistory.snapshots = { [] }
       $0.continuousClock = TestClock()
     }
     store.exhaustivity = .off
