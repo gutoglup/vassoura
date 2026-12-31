@@ -53,6 +53,10 @@ public enum CleanRefusal: Error, Equatable, Sendable {
   case commandStopped(String)
   case historyUnavailable
   case failed(String)
+  /// The person keeps this folder, or one inside it or around it.
+  case kept(folder: String)
+  /// The list of kept folders can't be read: nothing is cleaned without the person.
+  case keptUnreadable
 
   public var message: String {
     switch self {
@@ -80,6 +84,8 @@ public enum CleanRefusal: Error, Equatable, Sendable {
     case .commandStopped(let name): String(localized: .cleanRefusalCommandStopped(command: name))
     case .historyUnavailable: String(localized: .cleanRefusalHistoryUnavailable)
     case .failed(let reason): String(localized: .cleanRefusalFailed(reason: reason))
+    case .kept(let folder): String(localized: .cleanRefusalKept(folder: folder))
+    case .keptUnreadable: String(localized: .cleanRefusalKeptUnreadable)
     }
   }
 

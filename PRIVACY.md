@@ -15,7 +15,9 @@ análise de uso nem telemetria. O desenvolvedor não recebe nada do seu Mac.
 pastas que você permite, e partes de projetos de código para saber quando foram
 usados e se há alterações pendentes. Ele guarda no próprio Mac o índice e o
 histórico das análises, o histórico de limpezas, as configurações, as respostas
-da IA e o registro do que foi enviado a ela. Chaves de API ficam no Keychain.
+da IA, o registro do que foi enviado a ela e a lista de pastas que você escolheu
+nunca sugerir. Chaves de API ficam no Keychain. A lista de pastas mantidas fica
+só no seu Mac e não é enviada a ninguém.
 
 **IA opcional.** A IA vem desligada. Se você configurar um provedor, o app envia
 a ele, sobre uma pasta que nenhuma regra reconhece: o caminho (com a sua pasta
@@ -49,7 +51,8 @@ or telemetry. The developer receives nothing from your Mac.
 the folders you allow, and parts of code projects to tell when they were last
 used and whether they have uncommitted changes. It stores on your Mac the scan
 index and history, the cleanup history, your settings, the AI's answers and a
-log of what was sent to it. API keys are kept in the Keychain.
+log of what was sent to it, and the list of folders you chose to never suggest.
+The list stays on your Mac and is sent to no one. API keys are kept in the Keychain.
 
 **Optional AI.** AI is off by default. If you set up a provider, the app sends
 it, about a folder no rule recognizes: the path (with your home folder written
