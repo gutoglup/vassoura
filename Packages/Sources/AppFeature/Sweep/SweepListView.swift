@@ -4,6 +4,7 @@ import SwiftUI
 
 struct SweepListView: View {
   let store: StoreOf<SweepFeature>
+  @Environment(\.openSettings) private var openSettings
 
   var body: some View {
     let selected = store.selected
@@ -20,6 +21,17 @@ struct SweepListView: View {
           Spacer()
           Button(.sweepKeepUndoButton) { store.send(.undoKeepTapped) }
         }
+        .padding(.horizontal, Spacing.large)
+        .padding(.bottom, Spacing.small)
+      }
+      if store.keptCount > 0 {
+        HStack {
+          Text(.sweepKeptSummary(count: store.keptCount))
+          Spacer()
+          // The list of kept folders is in Settings, under General.
+          Button(.sweepKeptShowButton) { openSettings() }
+        }
+        .foregroundStyle(.secondary)
         .padding(.horizontal, Spacing.large)
         .padding(.bottom, Spacing.small)
       }

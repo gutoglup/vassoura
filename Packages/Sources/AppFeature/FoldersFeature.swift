@@ -27,6 +27,8 @@ public struct FoldersFeature {
     public var isUnreadable = false
     /// Its contents couldn't be loaded, which is not the same as having none.
     public var loadFailed = false
+    /// The person kept this folder for good, so it is never suggested.
+    public var isKept = false
 
     public var id: Path { path }
     public var name: String { path.last ?? "" }
@@ -123,6 +125,7 @@ public struct FoldersFeature {
     /// Many folders read at once, to show what a filter or a search found.
     case branchesLoaded([Path: [IndexedFolder]], failed: Set<Path>)
     case retryLoadTapped(Path)
+    case suggestAgainTapped(Path)
     case sweepableFound([FoundFolder])
     case projectInspected(FoundFolder, NodeProject)
     case buildInspected(FoundFolder, BuildProject)
@@ -168,6 +171,7 @@ public struct FoldersFeature {
   @Dependency(\.fileActions) var fileActions
   @Dependency(\.continuousClock) var clock
   @Dependency(\.cleaner) var cleaner
+  @Dependency(\.keptFolders) var keptFolders
 
   enum CancelID { case nameSearch }
 
@@ -227,6 +231,10 @@ public struct FoldersFeature {
         state.loadFailed.remove(path)
         rebuild(&state)
         return load(path)
+
+      case let .suggestAgainTapped(path):
+        suggestAgain(path, &state)
+        return .none
 
       case let .sweepableFound(found):
         state.sweepable = found

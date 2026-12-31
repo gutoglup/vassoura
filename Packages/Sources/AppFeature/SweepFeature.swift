@@ -115,6 +115,8 @@ public struct SweepFeature {
     public var review: [Planned]?
     /// The suggestion the person just kept, until Undo or the next action.
     public var justKept: Item?
+    /// Folders the person kept for good, shown at the end of the list.
+    public var keptCount = 0
     var searchedScan: Date?
 
     public init(scan: IndexedScan? = nil) {
@@ -225,6 +227,7 @@ public struct SweepFeature {
 
       case let .found(items):
         state.items = visible(items)
+        state.keptCount = keptTotal()
         return .none
 
       case let .commandOnlyFound(items):
@@ -268,12 +271,14 @@ public struct SweepFeature {
         do { try keptFolders.keep(item.url) } catch { return .none }
         state.forget(path)
         state.justKept = item
+        state.keptCount = keptTotal()
         return .none
 
       case .undoKeepTapped:
         guard let item = state.justKept else { return .none }
         state.justKept = nil
         do { try keptFolders.stopKeeping(item.url) } catch { return .none }
+        state.keptCount = keptTotal()
         state.items.append(item)
         return checkBlocked([item])
 

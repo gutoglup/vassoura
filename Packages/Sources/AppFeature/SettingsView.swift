@@ -56,6 +56,7 @@ struct GeneralSettingsView: View {
   var body: some View {
     Form {
       notifications
+      KeptFoldersSection()
       Section(.settingsGeneralAdvancedTitle) {
         Text(.settingsGeneralAdvancedRunnerDetail)
           .detailStyle()

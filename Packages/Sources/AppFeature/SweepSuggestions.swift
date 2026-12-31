@@ -36,6 +36,11 @@ extension SweepFeature {
     return items.filter { KeptFolders.overlaps($0.url, kept) == nil }
   }
 
+  /// Zero while the list can't be read: the count is only for the line on the screen.
+  func keptTotal() -> Int {
+    (try? keptFolders.load())?.count ?? 0
+  }
+
   static func larger(_ first: Item, _ second: Item) -> Bool {
     (first.sizeInBytes, second.url.path) > (second.sizeInBytes, first.url.path)
   }
