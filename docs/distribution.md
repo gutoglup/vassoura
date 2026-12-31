@@ -43,6 +43,17 @@ release is only made from a clean checkout of `origin/main`.
 
 Publishing the draft and submitting for review are done by hand.
 
+### Updates of the direct download
+
+- The release lane signs an `appcast.xml` with Sparkle's `generate_appcast`, using the EdDSA
+  key in the Keychain of the person who releases (`generate_keys -p` must match the key in the app),
+  and attaches it to the draft. The app reads `releases/latest/download/appcast.xml`, so the
+  appcast goes live only when the draft is published as the latest release.
+- The private key is never in the repository, and is backed up by its owner. Losing it means
+  the next releases cannot reach existing installs.
+- The build number (`CURRENT_PROJECT_VERSION`) must rise on every release: Sparkle compares it.
+- Versions 1.1.0 and earlier have no updater: their users download the release by hand once.
+
 ## What the sandbox changes
 
 Measured on 2026-12-23 with a small ad-hoc signed app, sandboxed with
@@ -141,7 +152,7 @@ quits.
 
 ## Issues to revisit
 
-- #26, automatic updates: the App Store does them there; the direct download has none yet.
+- #26, automatic updates: the App Store does them there. The direct download checks with Sparkle, after the person agrees (#221).
 - #45, first run: an onboarding with the folder choices replaces the Full Disk Access guide (#81).
 - #32, command line tool and MCP server: can't be installed by the app.
 - #55, finding official commands: no longer applies once commands are gone.

@@ -231,8 +231,11 @@ platform :mac do
     notes = <<~NOTES
       Direct download edition of Vassoura #{version}. Requires macOS 26 or later.
 
-      Unzip it and move Vassoura to the Applications folder. There is no automatic
-      update yet: to update, download the new release and replace the app.
+      Unzip it and move Vassoura to the Applications folder.
+
+      Updates: once you agree, Vassoura checks for new versions and shows what
+      changed. It installs one only when you click. Versions 1.1.0 and earlier
+      cannot update themselves: download this release once, by hand.
     NOTES
     sh("gh", "release", "create", tag, zip, checksum, appcast, "--draft", "--target", commit,
        "--title", "Vassoura #{version}", "--notes", notes, "--generate-notes")
