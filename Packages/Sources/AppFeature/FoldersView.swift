@@ -357,6 +357,17 @@ private struct TreeRow: View {
         .padding(.leading, Spacing.large + Spacing.xSmall)
         .padding(.top, Spacing.xSmall)
       }
+      if row.isKept {
+        HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
+          Text(.foldersRowKept)
+            .foregroundStyle(.secondary)
+          Button(.foldersRowSuggestAgainButton) { store.send(.suggestAgainTapped(row.path)) }
+            .buttonStyle(.link)
+        }
+        .font(.callout)
+        .padding(.leading, Spacing.large + Spacing.xSmall)
+        .padding(.top, Spacing.xSmall)
+      }
       Reveal(isOpen: isSelected, animation: motion) {
         FolderDetail(store: store, row: row, isSelected: isSelected)
           .padding(.top, Spacing.small)

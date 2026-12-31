@@ -1,3 +1,4 @@
+import CleanKit
 import ComposableArchitecture
 import Foundation
 import RulesKit
@@ -26,6 +27,18 @@ extension SweepFeature {
 
   static func url(of path: Path, in root: URL) -> URL {
     path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
+  }
+
+  /// Without the folders the person keeps, and without anything inside or
+  /// around one. An unreadable list shows everything: the cleaner refuses.
+  func visible(_ items: [Item]) -> [Item] {
+    guard let kept = try? keptFolders.load() else { return items }
+    return items.filter { KeptFolders.overlaps($0.url, kept) == nil }
+  }
+
+  /// Zero while the list can't be read: the count is only for the line on the screen.
+  func keptTotal() -> Int {
+    (try? keptFolders.load())?.count ?? 0
   }
 
   static func larger(_ first: Item, _ second: Item) -> Bool {

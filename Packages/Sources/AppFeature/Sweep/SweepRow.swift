@@ -65,6 +65,9 @@ struct SweepRow: View {
     }
     .padding(.vertical, Spacing.xSmall)
     .padding(.leading, Spacing.large)
+    .contextMenu {
+      Button(.sweepRowKeepMenu) { store.send(.keepTapped(item.path)) }
+    }
   }
 
   private func explanation(_ method: CleanMethod) -> String {

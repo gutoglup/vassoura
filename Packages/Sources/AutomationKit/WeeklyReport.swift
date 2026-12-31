@@ -20,6 +20,9 @@ public struct AutomationRun: Codable, Equatable, Sendable {
 
   public var date: Date
   public var skippedForRunner: Bool
+  /// The run did not start because the list of kept folders can't be read.
+  /// Optional so reports saved before this existed still decode.
+  public var skippedForKept: Bool?
   public var removals: [Removal]
   /// Bytes each category held when the run ended, by its raw value.
   public var used: [String: Int64]
@@ -27,11 +30,12 @@ public struct AutomationRun: Codable, Equatable, Sendable {
   public var simulatorBytes: Int64?
 
   public init(
-    date: Date, skippedForRunner: Bool = false, removals: [Removal] = [], used: [String: Int64] = [:],
-    simulatorBytes: Int64? = nil
+    date: Date, skippedForRunner: Bool = false, skippedForKept: Bool? = nil, removals: [Removal] = [],
+    used: [String: Int64] = [:], simulatorBytes: Int64? = nil
   ) {
     self.date = date
     self.skippedForRunner = skippedForRunner
+    self.skippedForKept = skippedForKept
     self.removals = removals
     self.used = used
     self.simulatorBytes = simulatorBytes

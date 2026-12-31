@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import LogKit
 import RulesKit
 import ScanKit
 
@@ -10,6 +11,19 @@ extension FoldersFeature {
     var state: State
     var matches: NameMatches?
     var now: Date
+    var kept: [URL]
+  }
+
+  /// Puts a kept folder back among the suggestions. Nothing else changes.
+  func suggestAgain(_ path: Path, _ state: inout State) {
+    guard let url = state.rows.first(where: { $0.path == path })?.url else { return }
+    do {
+      try keptFolders.stopKeeping(url)
+    } catch {
+      ModuleLog.app.failure("The kept folder couldn't be changed", error)
+      return
+    }
+    rebuild(&state)
   }
 
   func rebuild(_ state: inout State) {
@@ -17,9 +31,10 @@ extension FoldersFeature {
       state.rows = []
       return
     }
+    // An unreadable list marks nothing: the cleaner refuses the folders anyway.
     state.rows = rows(
       of: scan.folders, under: [], at: scan.root,
-      in: Listing(state: state, matches: NameMatches(state), now: date.now)
+      in: Listing(state: state, matches: NameMatches(state), now: date.now, kept: (try? keptFolders.load()) ?? [])
     )
   }
 
@@ -29,6 +44,7 @@ extension FoldersFeature {
     of folders: [IndexedFolder], under parent: Path, at url: URL, in listing: Listing
   ) -> [Row] {
     let (state, matches, now) = (listing.state, listing.matches, listing.now)
+    let kept = listing.kept
     let branches = folders.map { folder -> [Row] in
       let path = parent + [folder.name]
       let folderURL = url.appending(path: folder.name, directoryHint: .isDirectory)
@@ -70,7 +86,8 @@ extension FoldersFeature {
         isExpanded: isExpanded,
         motion: motion(of: path, state),
         isUnreadable: folder.isUnreadable,
-        loadFailed: loadFailed
+        loadFailed: loadFailed,
+        isKept: kept.contains { $0.standardizedFileURL.path == folderURL.standardizedFileURL.path }
       )
       let passes = isMatch
         && (!state.onlySweepable || row.verdict.status == .canSweep)

@@ -61,7 +61,7 @@ public struct KeptFolders: Sendable {
   }
 
   /// Whether the folder is a kept one, inside one, or contains one.
-  static func overlaps(_ folder: URL, _ kept: [URL]) -> URL? {
+  public static func overlaps(_ folder: URL, _ kept: [URL]) -> URL? {
     let path = key(folder)
     return kept.first { other in
       let otherKey = key(other)
