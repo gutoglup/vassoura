@@ -210,6 +210,37 @@ class CheckTests(unittest.TestCase):
         problems = self.run_check('Text("app.kept")\n', [("app.kept", 1, 6)], ["app.kept", "app.old"])
         self.assertEqual(problems, ["App/Localizable.xcstrings: no code uses the entry 'app.old'"])
 
+    def run_phrases(self, phrases, extracted=("Open ${applicationName}",)):
+        self.write("App/AppShortcuts.xcstrings", json.dumps({"strings": phrases}))
+        swift = 'AppShortcut(phrases: ["Open \\(.applicationName)"])\n'
+        return self.run_check(swift + 'Text("app.kept")\n', [("app.kept", 2, 6), *((key, 9, 9) for key in extracted)], ["app.kept"])
+
+    def phrase(self, **changed):
+        texts = dict.fromkeys(["english", "portuguese", "spanish", "german", "japanese", "french"], "Go ${applicationName}")
+        return self.entry(**{**texts, **changed})
+
+    def test_accepts_a_phrase_of_siri_in_its_catalog(self):
+        self.assertEqual(self.run_phrases({"Open ${applicationName}": self.phrase()}), [])
+
+    def test_refuses_a_phrase_that_is_in_no_catalog(self):
+        problems = self.run_phrases({})
+        self.assertEqual(len(problems), 2, problems)
+        self.assertIn("not in the catalog", problems[0])
+        self.assertIn("shown as written", problems[1])
+
+    def test_requires_the_languages_and_the_app_name_of_a_phrase(self):
+        problems = self.run_phrases({"Open ${applicationName}": self.phrase(german=None, french="Ouvrir")})
+        self.assertEqual(len(problems), 2, problems)
+        self.assertIn("not translated to de", problems[0])
+        self.assertIn("needs ${applicationName} once in fr", problems[1])
+
+    def test_reports_a_phrase_no_code_uses(self):
+        phrases = {"Open ${applicationName}": self.phrase(), "Close ${applicationName}": self.phrase()}
+        self.assertEqual(
+            self.run_phrases(phrases),
+            ["App/AppShortcuts.xcstrings: no code uses the entry 'Close ${applicationName}'"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

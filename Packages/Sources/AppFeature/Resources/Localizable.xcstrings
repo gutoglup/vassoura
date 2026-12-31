@@ -14420,37 +14420,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ frei auf der Startfestplatte."
+            "value" : "%(size)@ frei auf der Startfestplatte."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ free on the startup disk."
+            "value" : "%(size)@ free on the startup disk."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ libres en el disco de arranque."
+            "value" : "%(size)@ libres en el disco de arranque."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ libres sur le disque de démarrage."
+            "value" : "%(size)@ libres sur le disque de démarrage."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "起動ディスクの空き容量は %@ です。"
+            "value" : "起動ディスクの空き容量は %(size)@ です。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ livres no disco de inicialização."
+            "value" : "%(size)@ livres no disco de inicialização."
           }
         }
       }
@@ -14546,37 +14546,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ können entfernt werden, gemessen am %2$@."
+            "value" : "%(size)@ können entfernt werden, gemessen am %(date)@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ can be swept, measured on %2$@."
+            "value" : "%(size)@ can be swept, measured on %(date)@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ se pueden limpiar, medidos el %2$@."
+            "value" : "%(size)@ se pueden limpiar, medidos el %(date)@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ peuvent être nettoyés, mesurés le %2$@."
+            "value" : "%(size)@ peuvent être nettoyés, mesurés le %(date)@."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ を削除できます。測定日: %2$@。"
+            "value" : "%(size)@ を削除できます。測定日: %(date)@。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ podem ser limpos, medidos em %2$@."
+            "value" : "%(size)@ podem ser limpos, medidos em %(date)@."
           }
         }
       }
@@ -14630,37 +14630,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Letzte Prüfung am %1$@: %2$@ belegt. Was entfernt werden kann, wurde noch nicht gemessen."
+            "value" : "Letzte Prüfung am %(date)@: %(size)@ belegt. Was entfernt werden kann, wurde noch nicht gemessen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Last scan on %1$@: %2$@ in use. What can be swept hasn't been measured yet."
+            "value" : "Last scan on %(date)@: %(size)@ in use. What can be swept hasn't been measured yet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Último análisis el %1$@: %2$@ en uso. Lo que se puede limpiar aún no se ha medido."
+            "value" : "Último análisis el %(date)@: %(size)@ en uso. Lo que se puede limpiar aún no se ha medido."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dernière analyse le %1$@ : %2$@ utilisés. Ce qui peut être nettoyé n'a pas encore été mesuré."
+            "value" : "Dernière analyse le %(date)@ : %(size)@ utilisés. Ce qui peut être nettoyé n'a pas encore été mesuré."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ の最後のスキャン: %2$@ を使用中。削除できる量はまだ測定されていません。"
+            "value" : "%(date)@ の最後のスキャン: %(size)@ を使用中。削除できる量はまだ測定されていません。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Última análise em %1$@: %2$@ em uso. O que pode ser limpo ainda não foi medido."
+            "value" : "Última análise em %(date)@: %(size)@ em uso. O que pode ser limpo ainda não foi medido."
           }
         }
       }
