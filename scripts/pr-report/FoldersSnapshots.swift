@@ -1,6 +1,6 @@
 // Copied by scripts/pr-report.sh into a temporary checkout of a pull request. Made-up folders only.
+// Also the model for the scenes of another view: keep the suite name, change the state and the view.
 @testable import AppFeature
-import AppKit
 import ComposableArchitecture
 import Foundation
 import RulesKit
@@ -30,12 +30,12 @@ import Testing
   }
 
   @Test func render() async throws {
-    guard let output = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"] else { return }
-    for scene in ["size", "name", "search"] {
+    let scenes = [("size", "1-ordered-by-size"), ("name", "2-ordered-by-name"), ("search", "3-search-for-cach")]
+    for (scene, name) in scenes {
       let state = await state(for: scene)
-      for (mode, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
-        try await draw(state, appearance, to: URL(filePath: "\(output)/\(scene)-\(mode).png"))
-      }
+      // An empty reducer: the view can send what it likes, nothing runs.
+      let store = Store(initialState: state) { EmptyReducer<AppFeature.State, AppFeature.Action>() }
+      try await PRSnapshot.draw(name) { FoldersView(store: store) }
     }
   }
 
@@ -97,26 +97,5 @@ import Testing
   private func settle(_ store: TestStoreOf<FoldersFeature>) async {
     await store.finish()
     await store.skipReceivedActions(strict: false)
-  }
-
-  private func draw(_ state: AppFeature.State, _ appearance: NSAppearance.Name, to file: URL) async throws {
-    // An empty reducer: the view can send what it likes, nothing runs.
-    let store = Store(initialState: state) { EmptyReducer<AppFeature.State, AppFeature.Action>() }
-    let size = NSRect(x: 0, y: 0, width: 900, height: 560)
-    let window = NSWindow(contentRect: size, styleMask: [.titled], backing: .buffered, defer: false)
-    window.isReleasedWhenClosed = false
-    window.appearance = NSAppearance(named: appearance)
-    let host = NSHostingView(
-      rootView: FoldersView(store: store)
-        .frame(width: size.width, height: size.height)
-        .background(Color(nsColor: .windowBackgroundColor))
-    )
-    window.contentView = host
-    host.layoutSubtreeIfNeeded()
-    try await Task.sleep(for: .seconds(1))
-    let bitmap = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
-    host.cacheDisplay(in: host.bounds, to: bitmap)
-    try #require(bitmap.representation(using: .png, properties: [:])).write(to: file)
-    window.close()
   }
 }
