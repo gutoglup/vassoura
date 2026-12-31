@@ -50,7 +50,10 @@ struct FreeSpaceWidgetView: View {
                 Text(ByteCountFormatter.string(fromByteCount: summary.freeBytes, countStyle: .file))
                     .font(.title2.bold())
                 if let swept = summary.sweepableBytes {
-                    Text("\(ByteCountFormatter.string(fromByteCount: swept, countStyle: .file)) can be swept")
+                    Text(String(
+                        format: String(localized: "widget.sweepable"),
+                        ByteCountFormatter.string(fromByteCount: swept, countStyle: .file)
+                    ))
                         .font(.caption)
                 }
                 if let date = summary.scanDate {
@@ -59,7 +62,7 @@ struct FreeSpaceWidgetView: View {
                         .foregroundStyle(.secondary)
                 }
             } else {
-                Text("No scan yet")
+                Text("widget.noScan")
                     .font(.caption)
             }
         }
@@ -74,8 +77,8 @@ struct FreeSpaceWidget: Widget {
         StaticConfiguration(kind: kind, provider: FreeSpaceProvider()) { entry in
             FreeSpaceWidgetView(entry: entry)
         }
-        .configurationDisplayName("Vassoura")
-        .description("Free space and what can be swept.")
+        .configurationDisplayName("widget.name")
+        .description("widget.description")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
