@@ -87,9 +87,15 @@ jobs:
 
   test:
     name: Build and test
-    needs: changes
-    # If "Changes" fails there is no answer, and the tests run.
-    if: ${{ !cancelled() && github.event_name != 'push' && needs.changes.outputs.code != 'false' }}
+    # After "Lint", which takes seconds: when it fails, no macOS runner is spent on code
+    # that has to change anyway. A skipped job passes as a required check, but "Lint" is
+    # required too, so the merge stays blocked.
+    needs: [changes, lint]
+    # If "Changes" fails there is no answer, and the tests run: it isn't a required check,
+    # so skipping them would let untested code be merged.
+    if: >-
+      ${{ !cancelled() && github.event_name != 'push' &&
+      needs.lint.result == 'success' && needs.changes.outputs.code != 'false' }}
     runs-on: xcode-27
     timeout-minutes: 40
     env:
