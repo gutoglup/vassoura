@@ -40,6 +40,16 @@ public struct CleanClient: Sendable {
   public var trash: @Sendable (_ review: FolderReview) async -> CleanOutcome = { review in
     CleanOutcome(item: review.item, refusal: .protected)
   }
+
+  /// Looks over a large file picked by hand, for the person to confirm.
+  public var reviewFile:
+    @Sendable (_ file: URL, _ scanRoot: URL) async -> Result<FileReview, CleanRefusal> = { _, _ in
+      .failure(.protected)
+    }
+  /// Moves a confirmed file to the Trash, after checking it again. It never deletes.
+  public var trashFile: @Sendable (_ review: FileReview) async -> CleanOutcome = { review in
+    CleanOutcome(item: review.item, refusal: .protected)
+  }
   /// Moves an item the app took to the Trash back to where it was. Never overwrites.
   public var putBack: @Sendable (CleanRecord) async -> Result<Void, PutBackRefusal> = { _ in .failure(.notRecorded) }
   /// Newest first.
@@ -96,6 +106,14 @@ extension CleanClient: DependencyKey {
         }
       },
       trash: { await cleaner.trash($0) },
+      reviewFile: { file, scanRoot in
+        do throws(CleanRefusal) {
+          return .success(try cleaner.reviewFile(file, scanRoot: scanRoot))
+        } catch {
+          return .failure(error)
+        }
+      },
+      trashFile: { await cleaner.trashFile($0) },
       putBack: { record in
         let result = PutBack().perform(record)
         if case .success = result {

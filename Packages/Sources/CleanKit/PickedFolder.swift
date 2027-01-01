@@ -155,7 +155,7 @@ extension Cleaner {
   }
 
   /// Everything that can be told without looking inside the folder.
-  private func allowedByPath(_ folder: URL, scanRoot: URL) throws(CleanRefusal) -> FolderVerdict {
+  func allowedByPath(_ folder: URL, scanRoot: URL) throws(CleanRefusal) -> FolderVerdict {
     guard !isRoot() else { throw .runningAsRoot }
     try checkKept(folder)
     try checkPlace(folder, scanRoot: scanRoot)
