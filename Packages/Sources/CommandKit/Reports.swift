@@ -56,14 +56,19 @@ enum Inspector {
 
   static func report(_ root: URL, limit: Int) async throws -> ScanReport {
     @Dependency(\.rules) var rules
+    @Dependency(\.keptFolders) var keptFolders
     let result = try await scan(root)
+    // The folders the person keeps leave the report, as they leave Sweep. An unreadable list leaves them in.
+    let kept = (try? keptFolders.load()) ?? []
     let folders = Dictionary(uniqueKeysWithValues: result.folders.map { ($0.id, $0) })
     let top = (result.rootNode?.childIDs ?? []).compactMap { folders[$0] }
+      .filter { KeptFolders.overlaps(result.url(of: $0.id), kept) == nil }
 
     var recognized: [FolderReport] = []
     var pending = top
     while let folder = pending.popLast() {
       let url = result.url(of: folder.id)
+      if KeptFolders.overlaps(url, kept) != nil { continue }
       let verdict = rules.verdict(url)
       if verdict.status == .protected { continue }
       if verdict.ruleID != nil {
