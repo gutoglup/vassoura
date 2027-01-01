@@ -367,6 +367,7 @@ extension SweepFeatureTests {
       $0.date = .constant(now)
       $0.volume.freeBytes = { _ in 1_000 }
       $0.rules.verdict = { Self.verdict($0) }
+      $0.scanHistory.snapshots = { [] }
       $0.nodeProjects.inspect = { _ in nil }
       $0.cleaner.appCheck = { { _ in nil } }
       $0.cleaner.canRun = { _ in true }

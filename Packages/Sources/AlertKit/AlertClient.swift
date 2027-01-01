@@ -16,11 +16,28 @@ public struct LowSpaceAlert: Equatable, Sendable {
   public var limitGB: Int
   /// `nil` until something has looked for what can be swept.
   public var sweepableBytes: Int64?
+  /// The folder that grew most, when that is known and recent. Named by its
+  /// folder only: growth is not attributed to anyone.
+  public var cause: Cause?
 
-  public init(freeBytes: Int64, limitGB: Int, sweepableBytes: Int64? = nil) {
+  public init(freeBytes: Int64, limitGB: Int, sweepableBytes: Int64? = nil, cause: Cause? = nil) {
     self.freeBytes = freeBytes
     self.limitGB = limitGB
     self.sweepableBytes = sweepableBytes
+    self.cause = cause
+  }
+
+  public struct Cause: Equatable, Sendable {
+    public let folderName: String
+    public let grownBytes: Int64
+    /// The day the growth is compared with.
+    public let since: Date
+
+    public init(folderName: String, grownBytes: Int64, since: Date) {
+      self.folderName = folderName
+      self.grownBytes = grownBytes
+      self.since = since
+    }
   }
 
   public static let title = String(localized: .alertLowSpaceTitle)
@@ -31,6 +48,11 @@ public struct LowSpaceAlert: Equatable, Sendable {
     if let sweepableBytes, sweepableBytes > 0 {
       let sweepable = sweepableBytes.formatted(.byteCount(style: .file))
       text += " " + String(localized: .alertLowSpaceSweepable(size: sweepable))
+    }
+    if let cause {
+      let grown = cause.grownBytes.formatted(.byteCount(style: .file))
+      let date = cause.since.formatted(date: .abbreviated, time: .omitted)
+      text += " " + String(localized: .alertLowSpaceCause(folder: cause.folderName, size: grown, date: date))
     }
     return text
   }

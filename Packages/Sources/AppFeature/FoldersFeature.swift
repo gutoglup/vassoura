@@ -59,6 +59,10 @@ public struct FoldersFeature {
     /// Folders just closed by hand, whose rows stay until they have shrunk.
     public var closing: Set<Path> = []
     public var selection: Path?
+    /// What grew since about a week ago, once compared. `nil` when there is nothing to compare.
+    public var growth: ScanGrowth?
+    /// The list of what grew, while it is open.
+    public var isShowingGrowth = false
     public var onlySweepable = false
     public var onlyOld = false
     /// How folders at the same level are ordered.
@@ -142,6 +146,10 @@ public struct FoldersFeature {
     case opened(Path)
     case closed(Path)
     case rowSelected(Path?)
+    case growthLoaded(ScanGrowth?)
+    case growthTapped
+    case growthDismissed
+    case growthFolderTapped(Path)
     case onlySweepableToggled(Bool)
     case onlyOldToggled(Bool)
     case orderSelected(Order)
@@ -172,6 +180,7 @@ public struct FoldersFeature {
 
   @Dependency(\.scanIndex) var scanIndex
   @Dependency(\.rules) var rules
+  @Dependency(\.scanHistory) var scanHistory
   @Dependency(\.volume) var volume
   @Dependency(\.space) var space
   @Dependency(\.date) var date
@@ -191,21 +200,7 @@ public struct FoldersFeature {
     Reduce { state, action in
       switch action {
       case .scanChanged:
-        guard let scan = state.scan else { return .none }
-        let root = scan.root
-        // What is closed now may have changed by the time it is opened again.
-        let open = state.expanded.union(state.revealed)
-        state.children = state.children.filter { open.contains($0.key) }
-        rebuild(&state)
-        return .merge(
-          .send(.guess(.scanChanged(scan.finishedAt))),
-          .run { [volume] send in await send(.freeSpaceLoaded(volume.freeBytes(root))) },
-          // Open folders stay open: read their new contents.
-          loadTogether(state.expanded.union(state.revealed)),
-          searchByName(state),
-          // The selected folder may have changed, or its app may have quit.
-          state.removal?.status == .reviewing ? .none : checkRemoval(&state)
-        )
+        return reduceScanChanged(&state)
 
       case let .freeSpaceLoaded(bytes):
         state.freeBytes = bytes
@@ -315,6 +310,9 @@ public struct FoldersFeature {
         close(path, &state)
         return .none
 
+      case .growthLoaded, .growthTapped, .growthDismissed, .growthFolderTapped:
+        return reduceGrowth(action, &state)
+
       case let .rowSelected(path):
         state.selection = path
         return .merge(
@@ -377,7 +375,7 @@ public struct FoldersFeature {
 
   /// Reads many folders and shows them at once: each time the list changes, all of it is
   /// built again, which froze the app when every folder did it on its own.
-  private func loadTogether(_ paths: Set<Path>) -> Effect<Action> {
+  func loadTogether(_ paths: Set<Path>) -> Effect<Action> {
     guard !paths.isEmpty else { return .none }
     return .run { [scanIndex] send in
       var children: [Path: [IndexedFolder]] = [:]
@@ -394,7 +392,7 @@ public struct FoldersFeature {
     }
   }
 
-  private func load(_ path: Path) -> Effect<Action> {
+  func load(_ path: Path) -> Effect<Action> {
     .run { [scanIndex] send in
       do {
         await send(.childrenLoaded(path, try await scanIndex.children(path)))
@@ -407,44 +405,6 @@ public struct FoldersFeature {
 }
 
 /// Looking at what can be swept.
-extension FoldersFeature {
-  /// With "Only sweepable" on or a name searched, opens the way to every match.
-  func reveal(_ state: inout State) -> Effect<Action> {
-    var wanted: Set<Path> = []
-    if state.onlySweepable {
-      let now = date.now
-      for folder in state.sweepable ?? [] where !state.onlyOld || isOld(lastUsed(folder, state), now: now) {
-        for length in 1..<max(folder.path.count, 1) {
-          wanted.insert(Array(folder.path.prefix(length)))
-        }
-      }
-    }
-    wanted.formUnion(revealMatches(&state))
-    state.revealed = wanted
-    rebuild(&state)
-    return loadTogether(wanted.filter { state.children[$0] == nil })
-  }
-
-  /// For project packages only the project's activity counts.
-  func lastUsed(_ folder: FoundFolder, _ state: State) -> Date? {
-    if let project = state.projects[folder.path] { return project.lastActive }
-    if let build = state.buildProjects[folder.path] { return build.lastActive }
-    return [folder.lastModified, folder.lastAccessed].compactMap { $0 }.max()
-  }
-
-  func isOld(_ lastUsed: Date?, now: Date) -> Bool {
-    lastUsed.map { now.timeIntervalSince($0) > Self.oldAfter } ?? false
-  }
-
-  /// A `node_modules` that no rule speaks for.
-  static func isProjectPackages(_ path: Path, _ verdict: FolderVerdict) -> Bool {
-    path.last == "node_modules" && verdict.ruleID == nil
-  }
-
-  static func url(of path: Path, in root: URL) -> URL {
-    path.reduce(root) { $0.appending(path: $1, directoryHint: .isDirectory) }
-  }
-}
 
 /// Rows that take time to come and go.
 extension FoldersFeature {

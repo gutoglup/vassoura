@@ -63,6 +63,7 @@ struct FoldersSearchTests {
       }
       $0.cleaner.refusalToTrash = { _, _ in nil }
       $0.nodeProjects.inspect = { _ in nil }
+      $0.scanHistory.snapshots = { [] }
       $0.rules.verdict = { url in
         if let verdict { return verdict() }
         return url.lastPathComponent == "Caches"

@@ -59,6 +59,7 @@ struct ProjectSearchTests {
       $0.volume.freeBytes = { _ in 500 }
       $0.scanHistory.setSweepable = { _, _ in }
       $0.rules.verdict = { Self.verdict($0) }
+      $0.scanHistory.snapshots = { [] }
       $0.cleaner.appCheck = { { _ in nil } }
       $0.cleaner.canRun = { _ in true }
       $0.scanIndex.find = { visit in

@@ -10,7 +10,7 @@ struct FoldersView: View {
   let store: StoreOf<AppFeature>
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-  private var folders: StoreOf<FoldersFeature> {
+  var folders: StoreOf<FoldersFeature> {
     store.scope(state: \.folders, action: \.folders)
   }
 
@@ -169,39 +169,49 @@ struct FoldersView: View {
   }
 
   private func header(_ scan: IndexedScan) -> some View {
-    HStack(spacing: Spacing.small) {
-      Button {
-        folders.send(.spaceExplanationPresented(true))
-      } label: {
-        SummaryCard(
-          String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
-          systemImage: "internaldrive", tint: Palette.freeSpace
-        )
+    VStack(alignment: .leading, spacing: Spacing.small) {
+      HStack(spacing: Spacing.small) {
+        headerCards(scan)
       }
-      .buttonStyle(.plain)
-      .help(String(localized: .foldersSpaceExplainLabel))
-      .popover(
-        isPresented: Binding(
-          get: { folders.isExplainingSpace },
-          set: { folders.send(.spaceExplanationPresented($0)) }
-        )
-      ) {
-        SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
-      }
-      SummaryCard(
-        String(localized: .foldersHeaderSweepableTitle), value: folders.sweepableBytes.map(size),
-        systemImage: "sparkles", tint: Palette.canSweep
-      )
-      SummaryCard(
-        String(localized: .foldersHeaderScannedTitle), value: size(scan.totalBytes),
-        detail: scan.updatedAt.formatted(RelativeDate.style),
-        systemImage: "clock", tint: Palette.scannedSpace
-      )
-      if scan.unreadableCount > 0 { unreadCard(scan.unreadableCount) }
+      // All as tall as the tallest.
+      .fixedSize(horizontal: false, vertical: true)
+      if let growth = folders.growth, growth.grew.isEmpty { growthNothing(growth) }
     }
-    // All as tall as the tallest.
-    .fixedSize(horizontal: false, vertical: true)
     .padding(Spacing.medium)
+    .sheet(isPresented: growthListShown) { growthList }
+  }
+
+  @ViewBuilder
+  private func headerCards(_ scan: IndexedScan) -> some View {
+    Button {
+      folders.send(.spaceExplanationPresented(true))
+    } label: {
+      SummaryCard(
+        String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
+        systemImage: "internaldrive", tint: Palette.freeSpace
+      )
+    }
+    .buttonStyle(.plain)
+    .help(String(localized: .foldersSpaceExplainLabel))
+    .popover(
+      isPresented: Binding(
+        get: { folders.isExplainingSpace },
+        set: { folders.send(.spaceExplanationPresented($0)) }
+      )
+    ) {
+      SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
+    }
+    SummaryCard(
+      String(localized: .foldersHeaderSweepableTitle), value: folders.sweepableBytes.map(size),
+      systemImage: "sparkles", tint: Palette.canSweep
+    )
+    SummaryCard(
+      String(localized: .foldersHeaderScannedTitle), value: size(scan.totalBytes),
+      detail: scan.updatedAt.formatted(RelativeDate.style),
+      systemImage: "clock", tint: Palette.scannedSpace
+    )
+    if scan.unreadableCount > 0 { unreadCard(scan.unreadableCount) }
+    if let growth = folders.growth { growthCard(growth) }
   }
 
   /// In the window's toolbar, so that the list keeps the room.
@@ -293,7 +303,7 @@ struct FoldersView: View {
     }
   }
 
-  private func size(_ bytes: Int64) -> String {
+  func size(_ bytes: Int64) -> String {
     bytes.formatted(.byteCount(style: .file))
   }
 
