@@ -18,6 +18,18 @@ public struct WidgetSummary: Codable, Equatable, Sendable {
   }
 }
 
+extension WidgetSummary {
+  /// After a measure: the same figures as the history, and the date they were taken.
+  public static func measured(freeBytes: Int64, sweepableBytes: Int64, scanDate: Date) -> WidgetSummary {
+    WidgetSummary(freeBytes: freeBytes, sweepableBytes: sweepableBytes, scanDate: scanDate)
+  }
+
+  /// After a scheduled cleanup: free space is fresh, but what can be swept is no longer measured.
+  public static func afterCleanup(freeBytes: Int64) -> WidgetSummary {
+    WidgetSummary(freeBytes: freeBytes, sweepableBytes: nil, scanDate: nil)
+  }
+}
+
 public enum WidgetSummaryFile {
   public static let appGroup = "group.io.github.gutoglup.Vassoura"
   public static let fileName = "widget-summary.json"
