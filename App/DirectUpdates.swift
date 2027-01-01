@@ -66,34 +66,39 @@ struct DirectUpdateCommands: Commands {
   }
 }
 
-/// The "Updates" group in Settings > General.
-struct DirectUpdateSettingsSection: View {
+/// The "Updates" tab in Settings.
+struct DirectUpdateSettingsView: View {
   @State private var automatic = DirectUpdates.updater.automaticallyChecksForUpdates
 
   var body: some View {
-    Section(UpdateText.settingsTitle) {
-      Toggle(UpdateText.settingsAutomatic, isOn: Binding(
-        get: { automatic },
-        set: { value in
-          automatic = value
-          DirectUpdates.updater.automaticallyChecksForUpdates = value
-          if value { DirectUpdates.startIfNeeded() }
+    Form {
+      Section {
+        LabeledContent(UpdateText.settingsVersion) {
+          Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
         }
-      ))
-      LabeledContent(UpdateText.settingsVersion) {
-        Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
-      }
-      LabeledContent(UpdateText.settingsLastChecked) {
-        if let date = DirectUpdates.updater.lastUpdateCheckDate {
-          Text(date, style: .date)
-        } else {
-          Text(UpdateText.settingsNever)
+        LabeledContent(UpdateText.settingsLastChecked) {
+          if let date = DirectUpdates.updater.lastUpdateCheckDate {
+            Text(date, style: .date)
+          } else {
+            Text(UpdateText.settingsNever)
+          }
+        }
+        Button(UpdateText.settingsCheckNow) {
+          DirectUpdates.checkByHand()
         }
       }
-      Button(UpdateText.settingsCheckNow) {
-        DirectUpdates.checkByHand()
+      Section {
+        Toggle(UpdateText.settingsAutomatic, isOn: Binding(
+          get: { automatic },
+          set: { value in
+            automatic = value
+            DirectUpdates.updater.automaticallyChecksForUpdates = value
+            if value { DirectUpdates.startIfNeeded() }
+          }
+        ))
       }
     }
+    .formStyle(.grouped)
   }
 }
 #endif

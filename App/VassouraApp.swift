@@ -64,7 +64,11 @@ struct VassouraApp: App {
 
     Settings {
       #if DIRECT
-      SettingsRootView(extraGeneral: AnyView(DirectUpdateSettingsSection()))
+      SettingsRootView(
+        extraTab: SettingsExtraTab(UpdateText.settingsTitle, systemImage: "arrow.triangle.2.circlepath") {
+          DirectUpdateSettingsView()
+        }
+      )
       #else
       SettingsRootView()
       #endif

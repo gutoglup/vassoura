@@ -4,6 +4,19 @@ import DesignSystem
 import FolderAccessKit
 import SwiftUI
 
+/// A tab of Settings given by the app target: the direct download adds its updates.
+public struct SettingsExtraTab {
+  let title: String
+  let systemImage: String
+  let content: AnyView
+
+  public init(_ title: String, systemImage: String, @ViewBuilder content: () -> some View) {
+    self.title = title
+    self.systemImage = systemImage
+    self.content = AnyView(content())
+  }
+}
+
 /// The Settings window. The app target only needs to put it in a `Settings` scene.
 public struct SettingsRootView: View {
   @State private var store = Store(initialState: AISettingsFeature.State()) {
@@ -19,11 +32,10 @@ public struct SettingsRootView: View {
   }
   @Dependency(\.folderAccess) private var folderAccess
 
-  /// Extra rows of General, given by the app target: the direct download adds its updates there.
-  private let extraGeneral: AnyView?
+  private let extraTab: SettingsExtraTab?
 
-  public init(extraGeneral: AnyView? = nil) {
-    self.extraGeneral = extraGeneral
+  public init(extraTab: SettingsExtraTab? = nil) {
+    self.extraTab = extraTab
   }
 
   public var body: some View {
@@ -36,10 +48,6 @@ public struct SettingsRootView: View {
               .frame(height: 360)
           }
           GeneralSettingsView()
-          if let extraGeneral {
-            Form { extraGeneral }
-              .formStyle(.grouped)
-          }
           Text(Edition.current(isSandboxed: folderAccess.isSandboxed()).title)
             .detailStyle()
             .padding(Spacing.large)
@@ -50,6 +58,11 @@ public struct SettingsRootView: View {
       }
       Tab(.settingsAutomationTab, systemImage: "clock") {
         AutomationSettingsView(store: automation)
+      }
+      if let extraTab {
+        Tab(extraTab.title, systemImage: extraTab.systemImage) {
+          extraTab.content
+        }
       }
     }
     .frame(width: 640, height: 680)
