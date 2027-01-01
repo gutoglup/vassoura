@@ -133,6 +133,8 @@ public struct AppFeature: Sendable {
     case accessGuideDismissed
     case cancelScanTapped
     case sectionSelected(Section)
+    /// A vassoura:// link, for example from the widget.
+    case openedURL(URL)
     case indexLoaded(IndexedScan?)
     case scanButtonTapped
     case scanProgressed(ScanProgress)
@@ -250,6 +252,10 @@ public struct AppFeature: Sendable {
         state.section = section
         return .none
 
+      case let .openedURL(url):
+        if let section = WidgetLink.section(for: url) { state.section = section }
+        return .none
+
       case let .indexLoaded(scan):
         state.lastScan = scan
         // Refresh in the background. The first scan waits for the person to
@@ -345,6 +351,7 @@ public struct AppFeature: Sendable {
     // After an update the totals in the history are older than what is swept.
     guard let scan = state.sweep.scan, scan.updatedAt == scan.finishedAt else { return .none }
     let bytes = state.sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes }
+    let limit = WidgetSummaryLimit.chosen
     return .run { [scanHistory, widgetSummary, volume] _ in
       do {
         try await scanHistory.setSweepable(bytes, scan.finishedAt)
@@ -355,7 +362,9 @@ public struct AppFeature: Sendable {
       if let free = volume.freeBytes(HomeFolder.real) {
         do {
           try widgetSummary.write(
-            WidgetSummary.measured(freeBytes: free, sweepableBytes: bytes, scanDate: scan.finishedAt)
+            WidgetSummary.measured(
+              freeBytes: free, sweepableBytes: bytes, scanDate: scan.finishedAt, limitGB: limit
+            )
           )
         } catch {
           ModuleLog.app.failure("The widget summary couldn't be saved", error)

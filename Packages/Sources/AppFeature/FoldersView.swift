@@ -414,6 +414,9 @@ private struct FolderDetail: View {
       HStack {
         Button(.foldersDetailRevealButton) { store.send(.revealTapped(row.url)) }
         Button(.foldersDetailCopyPathButton) { store.send(.copyPathTapped(row.url)) }
+        if !row.isKept {
+          Button(.foldersDetailKeepButton) { store.send(.keepTapped(row.path)) }
+        }
       }
       if isSelected {
         RemovalSection(

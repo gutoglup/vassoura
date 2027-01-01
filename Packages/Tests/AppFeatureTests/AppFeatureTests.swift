@@ -349,3 +349,32 @@ struct AppFeatureScanIndexTests {
     await store.receive(.fullScanNeeded) { $0.isScanning = true }
   }
 }
+
+@MainActor
+@Suite("Widget links")
+struct WidgetLinkTests {
+  @Test func sweepLinkOpensSweep() {
+    #expect(WidgetLink.section(for: WidgetLink.sweep) == .sweep)
+  }
+
+  @Test func otherLinksOpenNothing() {
+    #expect(WidgetLink.section(for: URL(string: "vassoura://history")!) == nil)
+    #expect(WidgetLink.section(for: URL(string: "https://example.com/sweep")!) == nil)
+  }
+
+  @Test func openingTheLinkSelectsSweep() async {
+    let store = TestStore(initialState: AppFeature.State()) {
+      AppFeature()
+    }
+    await store.send(.openedURL(WidgetLink.sweep)) {
+      $0.section = .sweep
+    }
+  }
+
+  @Test func anUnknownLinkChangesNothing() async {
+    let store = TestStore(initialState: AppFeature.State()) {
+      AppFeature()
+    }
+    await store.send(.openedURL(URL(string: "vassoura://history")!))
+  }
+}

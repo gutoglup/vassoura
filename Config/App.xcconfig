@@ -12,6 +12,8 @@ SWIFT_VERSION = 6.0
 SWIFT_STRICT_CONCURRENCY = complete
 
 GENERATE_INFOPLIST_FILE = YES
+// Adds the vassoura:// URL type (the widget opens Sweep through it).
+INFOPLIST_FILE = Config/App-Info.plist
 INFOPLIST_KEY_CFBundleDisplayName = Vassoura
 INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
 // Only the system's cryptography is used (HTTPS, Keychain, hashing).

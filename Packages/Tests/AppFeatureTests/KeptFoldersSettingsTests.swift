@@ -20,6 +20,17 @@ struct KeptFoldersSettingsTests {
     #expect(KeptFoldersSection.displayPath(URL(filePath: "/", directoryHint: .isDirectory)) == "/")
   }
 
+  @Test func aKeptFolderThatIsGoneIsMissingAndOneOnDiskIsNot() throws {
+    let root = FileManager.default.temporaryDirectory
+      .appending(path: "kept-missing-\(UUID().uuidString)", directoryHint: .isDirectory)
+    let present = root.appending(path: "ios-demo", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: present, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: root) }
+
+    #expect(!KeptFoldersSection.isMissing(present))
+    #expect(KeptFoldersSection.isMissing(root.appending(path: "gone", directoryHint: .isDirectory)))
+  }
+
   /// The Sweep line is a plural: "1 folder kept by you" and "2 folders kept by you".
   /// Swift picks the form from the catalog, so this checks the English catalog has both forms.
   @Test func sweepKeptSummaryHasSingularAndPluralEnglishForms() throws {

@@ -71,17 +71,25 @@ struct PutBack: Sendable {
 }
 
 extension PutBack {
-  /// Whether any folder between the item and `boundary` is a link.
+  /// Whether any folder between the item and `boundary` is a link. Outside
+  /// `boundary` (another volume, for example) the walk goes up to the mount
+  /// point of the item's volume, so a link there is seen too.
   func hasLinkAbove(_ path: String) -> Bool {
     let base = boundary.withoutTrailingSlash
-    var current = URL(fileURLWithPath: path).deletingLastPathComponent()
-      .path(percentEncoded: false).withoutTrailingSlash
-    while current.hasPrefix(base + "/"), current != base {
-      if FileIdentity(path: current)?.isLink == true { return true }
-      current = URL(fileURLWithPath: current).deletingLastPathComponent()
-        .path(percentEncoded: false).withoutTrailingSlash
+    let underBoundary = path.hasPrefix(base + "/")
+    var current = Self.parent(of: path)
+    while current != "/", !underBoundary || current.hasPrefix(base + "/") {
+      guard let folder = FileIdentity(path: current) else { return false }
+      if folder.isLink { return true }
+      let above = Self.parent(of: current)
+      if !underBoundary, FileIdentity(path: above)?.device != folder.device { return false }
+      current = above
     }
     return false
+  }
+
+  static func parent(of path: String) -> String {
+    URL(fileURLWithPath: path).deletingLastPathComponent().path(percentEncoded: false).withoutTrailingSlash
   }
 }
 

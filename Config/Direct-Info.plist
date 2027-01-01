@@ -2,6 +2,19 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.github.gutoglup.Vassoura</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>vassoura</string>
+			</array>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+		</dict>
+	</array>
 	<!-- Sparkle 2 checks this key against the signature of each update. The private half is not in the repository. -->
 	<!-- The appcast is the release asset of the latest release, published with the release. -->
 	<key>SUFeedURL</key>

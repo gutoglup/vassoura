@@ -14,10 +14,16 @@ public enum NightlyCleanup {
       guard case .finished = try await NightlyRun.live().run() else { return }
       // What was swept is no longer measured: the widget shows free space and no date.
       if let free = VolumeClient.liveValue.freeBytes(HomeFolder.real) {
-        try WidgetSummaryClient.liveValue.write(WidgetSummary.afterCleanup(freeBytes: free))
+        let summary = WidgetSummary.afterCleanup(freeBytes: free, limitGB: WidgetSummaryLimit.chosen)
+        try WidgetSummaryClient.liveValue.write(summary)
       }
     } catch {
       ModuleLog.app.failure("The scheduled cleanup failed", error)
     }
   }
+}
+
+/// The low space limit the person chose in the menu bar, read from the same storage.
+enum WidgetSummaryLimit {
+  static var chosen: Int { UserDefaults.standard.object(forKey: "lowSpaceLimitGB") as? Int ?? 20 }
 }
