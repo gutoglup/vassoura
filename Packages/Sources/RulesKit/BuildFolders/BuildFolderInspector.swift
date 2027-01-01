@@ -57,6 +57,16 @@ struct BuildFolderInspector: Sendable {
     "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb",
   ]
 
+  /// What `venv` and `uv venv` write at the top of a virtual environment. `bin`, `Scripts`
+  /// and `lib` hold what the interpreter and installs put there.
+  private static let venvEntries: Set<String> = [
+    "pyvenv.cfg", "bin", "Scripts", "lib", "lib64", "include", ".gitignore", ".DS_Store",
+  ]
+
+  /// Lockfiles that pin the packages a virtual environment is installed from, and the
+  /// tool that installs them again.
+  private static let pythonLockfiles = ["uv.lock", "poetry.lock", "Pipfile.lock", "pdm.lock"]
+
   /// Quick enough to ask of every folder of a scan.
   func recognize(_ folder: URL) -> BuildProject.Tool? {
     // Most folders end here, at the price of three lookups.
@@ -71,6 +81,9 @@ struct BuildFolderInspector: Sendable {
     }
     if type(of: folder.appending(path: "BUILD_ID")) == .typeRegular {
       return isNextJS(folder) ? .nextjs : nil
+    }
+    if type(of: folder.appending(path: "pyvenv.cfg")) == .typeRegular {
+      return isPython(folder) ? .python : nil
     }
     return nil
   }
@@ -96,6 +109,8 @@ struct BuildFolderInspector: Sendable {
       evidence = (parent, "Cargo.toml")
     case .nextjs:
       evidence = (parent, "package.json")
+    case .python:
+      evidence = (parent, pythonLockfile(of: parent) ?? "pyproject.toml")
     }
 
     // Committed files are not build output: building again may not bring them back.
@@ -170,6 +185,30 @@ struct BuildFolderInspector: Sendable {
       Self.lockfiles.contains(where: { type(of: parent.appending(path: $0)) == .typeRegular })
     else { return false }
     return holdsOnly(folder) { Self.nextEntries.contains($0) }
+  }
+
+  /// A virtual environment: tagged by its `pyvenv.cfg`, in a project with a lockfile to
+  /// install it again from. Its own tool brings it back.
+  private func isPython(_ folder: URL) -> Bool {
+    guard type(of: folder) == .typeDirectory,
+      hasHome(folder.appending(path: "pyvenv.cfg")),
+      pythonLockfile(of: folder.deletingLastPathComponent()) != nil
+    else { return false }
+    return holdsOnly(folder) { Self.venvEntries.contains($0) }
+  }
+
+  /// The first lockfile of `pythonLockfiles` that sits in the project.
+  private func pythonLockfile(of project: URL) -> String? {
+    Self.pythonLockfiles.first { type(of: project.appending(path: $0)) == .typeRegular }
+  }
+
+  /// Whether a `pyvenv.cfg` names the interpreter the environment was made from.
+  private func hasHome(_ config: URL) -> Bool {
+    guard let text = try? String(contentsOf: config, encoding: .utf8) else { return false }
+    return text.split(separator: "\n").contains { line in
+      let parts = line.split(separator: "=", maxSplits: 1)
+      return parts.count == 2 && parts[0].trimmingCharacters(in: .whitespaces) == "home"
+    }
   }
 
   /// Whether a `package.json` lists next as a dependency.
