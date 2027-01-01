@@ -111,10 +111,12 @@ struct NightlyRunTests {
     status: FolderVerdict.Status = .canSweep,
     isInstalled: Bool = true,
     keptUnreadable: Bool = false,
+    kept: [String] = [],
     change: (inout AutomationPolicy) -> Void = { _ in }
   ) async throws -> NightlyRun.Result {
     let keptFile = FileManager.default.temporaryDirectory.appending(path: "kept-\(UUID().uuidString).json")
-    try (keptUnreadable ? "not a list" : "[]").write(to: keptFile, atomically: true, encoding: .utf8)
+    let keptText = keptUnreadable ? "not a list" : "[" + kept.map { "\"\($0)\"" }.joined(separator: ",") + "]"
+    try keptText.write(to: keptFile, atomically: true, encoding: .utf8)
     defer { try? FileManager.default.removeItem(at: keptFile) }
     var settings = AutomationSettings()
     settings.policy.isEnabled = enabled
@@ -187,6 +189,13 @@ struct NightlyRunTests {
     #expect(try await run(keptUnreadable: true) == .keptUnreadable)
     #expect(asked.value.isEmpty)
     #expect(recorded.value.map(\.skippedForKept) == [true])
+  }
+
+  @Test func neverDeletesAKeptFolderInTheScheduledCleanup() async throws {
+    _ = try await run(kept: ["/tmp/fake-home/npm"])
+    #expect(asked.value.map(\.folder.lastPathComponent) == ["DerivedData", "_diag"])
+    #expect(!asked.value.contains { $0.folder.lastPathComponent == "npm" })
+    #expect(recorded.value.flatMap(\.removals).allSatisfy { $0.name != "npm" })
   }
 
   @Test func neverDeletesWithoutAccessToAnyFolder() async throws {
