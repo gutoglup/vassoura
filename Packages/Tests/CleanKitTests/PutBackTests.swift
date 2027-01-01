@@ -136,4 +136,68 @@ struct PutBackTests {
     let records = try history.records()
     #expect(records.map(\.result) == [.deletedPermanently, .movedToTrash])
   }
+
+  // MARK: Another volume
+
+  /// A folder on a volume other than the boot one, from `VASSOURA_TEST_VOLUME`.
+  /// Its own Trash is used, as the app does. Without it, these tests are skipped.
+  static let otherVolume = ProcessInfo.processInfo.environment["VASSOURA_TEST_VOLUME"]
+    .map { URL(fileURLWithPath: $0, isDirectory: true) }
+
+  /// A new folder `work/` on the other volume, removed by the caller.
+  func makeOnOtherVolume() throws -> URL {
+    let volume = try #require(Self.otherVolume)
+    let root = volume.appending(path: "vassoura-putback-\(UUID().uuidString)", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: root.appending(path: "work"), withIntermediateDirectories: true)
+    return root
+  }
+
+  /// Moves `root/work/build` to the Trash of its volume, as the app does, and returns the record.
+  func trashedBySystem(in root: URL) throws -> CleanRecord {
+    let original = root.appending(path: "work/build", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: original, withIntermediateDirectories: true)
+    try Data(repeating: 1, count: 100).write(to: original.appending(path: "a"))
+    let identity = try #require(FileIdentity(path: original.path(percentEncoded: false)))
+    var inTrash: NSURL?
+    try FileManager.default.trashItem(at: original, resultingItemURL: &inTrash)
+    let trashed = try #require(inTrash as URL?)
+    return CleanRecord(
+      date: Date(), path: original.path(percentEncoded: false), result: .movedToTrash,
+      freedBytes: 0, trashedBytes: 100, note: nil,
+      trashed: TrashedItem(
+        trashPath: trashed.path(percentEncoded: false), device: identity.device, fileID: identity.fileID))
+  }
+
+  /// The refusal, or `nil` when it was put back. The app's own boundary is used: home.
+  func putBackWithTheAppBoundary(_ record: CleanRecord) -> PutBackRefusal? {
+    switch PutBack().perform(record) {
+    case .success: nil
+    case .failure(let refusal): refusal
+    }
+  }
+
+  @Test(.enabled(if: PutBackTests.otherVolume != nil, "Needs VASSOURA_TEST_VOLUME"))
+  func putsBackOnAnotherVolume() throws {
+    let root = try makeOnOtherVolume()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let record = try trashedBySystem(in: root)
+
+    #expect(putBackWithTheAppBoundary(record) == nil)
+    #expect(FileManager.default.fileExists(atPath: record.path))
+  }
+
+  @Test(.enabled(if: PutBackTests.otherVolume != nil, "Needs VASSOURA_TEST_VOLUME"))
+  func refusesAnAncestorLinkOnAnotherVolume() throws {
+    let root = try makeOnOtherVolume()
+    defer { try? FileManager.default.removeItem(at: root) }
+    var record = try trashedBySystem(in: root)
+    defer { try? FileManager.default.removeItem(atPath: record.trashed?.trashPath ?? "") }
+    let real = root.appending(path: "real", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: real.appending(path: "work"), withIntermediateDirectories: true)
+    try FileManager.default.createSymbolicLink(at: root.appending(path: "link"), withDestinationURL: real)
+    record.path = root.appending(path: "link/work/build", directoryHint: .isDirectory).path(percentEncoded: false)
+
+    #expect(putBackWithTheAppBoundary(record) == .throughLink)
+    #expect(FileManager.default.fileExists(atPath: try #require(record.trashed).trashPath))
+  }
 }
