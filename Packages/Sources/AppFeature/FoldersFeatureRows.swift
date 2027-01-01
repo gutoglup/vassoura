@@ -14,11 +14,20 @@ extension FoldersFeature {
     var kept: [URL]
   }
 
+  /// Keeps a folder for good: no cleanup removes it, and it is not suggested again.
+  func keep(_ path: Path, _ state: inout State) {
+    change(path, &state) { try keptFolders.keep($0) }
+  }
+
   /// Puts a kept folder back among the suggestions. Nothing else changes.
   func suggestAgain(_ path: Path, _ state: inout State) {
+    change(path, &state) { try keptFolders.stopKeeping($0) }
+  }
+
+  private func change(_ path: Path, _ state: inout State, _ write: (URL) throws -> Void) {
     guard let url = state.rows.first(where: { $0.path == path })?.url else { return }
     do {
-      try keptFolders.stopKeeping(url)
+      try write(url)
     } catch {
       ModuleLog.app.failure("The kept folder couldn't be changed", error)
       return
