@@ -19,7 +19,12 @@ public struct SettingsRootView: View {
   }
   @Dependency(\.folderAccess) private var folderAccess
 
-  public init() {}
+  /// Extra rows of General, given by the app target: the direct download adds its updates there.
+  private let extraGeneral: AnyView?
+
+  public init(extraGeneral: AnyView? = nil) {
+    self.extraGeneral = extraGeneral
+  }
 
   public var body: some View {
     TabView {
@@ -31,6 +36,10 @@ public struct SettingsRootView: View {
               .frame(height: 360)
           }
           GeneralSettingsView()
+          if let extraGeneral {
+            Form { extraGeneral }
+              .formStyle(.grouped)
+          }
           Text(Edition.current(isSandboxed: folderAccess.isSandboxed()).title)
             .detailStyle()
             .padding(Spacing.large)

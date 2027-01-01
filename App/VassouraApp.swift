@@ -6,6 +6,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
     false
   }
+
+  #if DIRECT
+  @MainActor
+  func applicationDidFinishLaunching(_ notification: Notification) {
+    DirectUpdates.launch()
+  }
+  #endif
 }
 
 /// Starts the app, or only the nightly cleanup when the launch agent asks.
@@ -32,7 +39,12 @@ struct VassouraApp: App {
       RootView()
     }
     .windowToolbarStyle(.unified)
-    .commands { AppCommands() }
+    .commands {
+      AppCommands()
+      #if DIRECT
+      DirectUpdateCommands()
+      #endif
+    }
 
     Window("app.window.sentLog.title", id: SentLogRootView.windowID) {
       SentLogRootView()
@@ -51,7 +63,11 @@ struct VassouraApp: App {
     }
 
     Settings {
+      #if DIRECT
+      SettingsRootView(extraGeneral: AnyView(DirectUpdateSettingsSection()))
+      #else
       SettingsRootView()
+      #endif
     }
 
     MenuBarExtra {
