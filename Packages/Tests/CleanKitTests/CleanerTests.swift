@@ -104,6 +104,22 @@ struct CleanerTests {
     #expect(try sandbox.history.records().map(\.result) == [.movedToTrash])
   }
 
+  /// The scheduled cleanup uses the same Cleaner, so its records must put back too.
+  @Test func anItemMovedToTheTrashGoesBackFromTheHistory() async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file("\(derivedData)/app/build.o")
+
+    _ = await sandbox.cleaner()
+      .clean(CleanItem(folder: sandbox.folder(derivedData), offeredAs: .canSweep))
+
+    let record = try #require(try sandbox.history.records().first)
+    #expect(record.result == .movedToTrash)
+    #expect(record.trashed != nil)
+    _ = try PutBack(boundary: sandbox.home.path(percentEncoded: false)).perform(record).get()
+    #expect(sandbox.exists(derivedData))
+  }
+
   @Test func deletesForGoodOnlyWhenAsked() async throws {
     let sandbox = try Sandbox()
     defer { sandbox.cleanUp() }
