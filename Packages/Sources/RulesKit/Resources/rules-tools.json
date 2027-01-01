@@ -108,22 +108,26 @@
       "risk": "manual",
       "paths": [
         "~/Library/Application Support/Code/Cache",
-        "~/Library/Application Support/Code/CachedData",
-        "~/Library/Application Support/Code/Code Cache",
-        "~/Library/Application Support/Code/GPUCache"
+        "~/Library/Application Support/Code/CachedData"
       ],
       "explanation": "rules.vscode.cache.explanation",
       "examples": {
         "matching": [
-          "~/Library/Application Support/Code/Cache/data_1",
-          "~/Library/Application Support/Code/GPUCache"
+          "~/Library/Application Support/Code/Cache/Cache_Data/data_1",
+          "~/Library/Application Support/Code/CachedData/88e44fa0e00b08f7758b4f6d05632e4fd5e4df6f"
         ],
         "other": [
           "~/Library/Application Support/Code",
           "~/Library/Application Support/Code/User",
-          "~/Library/Application Support/Code/User/workspaceStorage",
+          "~/Library/Application Support/Code/User/CachedData",
+          "~/Library/Application Support/Code/User/workspaceStorage/a/Cache",
+          "~/Library/Application Support/Code/User/settings.json",
+          "~/Library/Application Support/Code/Code Cache",
+          "~/Library/Application Support/Code/GPUCache",
           "~/Library/Application Support/Code/CachedExtensionVSIXs",
-          "~/Library/Application Support/Code/logs"
+          "~/Library/Application Support/Code/Backups",
+          "~/Library/Application Support/Code/logs",
+          "~/app/Cache"
         ]
       }
     }
