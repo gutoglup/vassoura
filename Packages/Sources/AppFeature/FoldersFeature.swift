@@ -247,20 +247,20 @@ public struct FoldersFeature {
         return .none
 
       case let .sweepableFound(found):
-        state.sweepable = found
+        state.sweepable = withoutKept(found, state)
         return reveal(&state)
 
       case let .projectInspected(folder, project):
         state.projects[folder.path] = project
         if project.verdict(now: date.now).status == .canSweep {
-          state.sweepable = (state.sweepable ?? []) + [folder]
+          state.sweepable = (state.sweepable ?? []) + withoutKept([folder], state)
         }
         return reveal(&state)
 
       case let .buildInspected(folder, build):
         state.buildProjects[folder.path] = build
         if build.verdict(now: date.now).status == .canSweep {
-          state.sweepable = (state.sweepable ?? []) + [folder]
+          state.sweepable = (state.sweepable ?? []) + withoutKept([folder], state)
         }
         return reveal(&state)
 

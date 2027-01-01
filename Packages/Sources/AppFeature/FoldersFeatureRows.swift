@@ -1,3 +1,4 @@
+import CleanKit
 import ComposableArchitecture
 import Foundation
 import LogKit
@@ -15,8 +16,16 @@ extension FoldersFeature {
   }
 
   /// Keeps a folder for good: no cleanup removes it, and it is not suggested again.
+  /// It leaves the sweepable total at once, as it leaves the Sweep list.
   func keep(_ path: Path, _ state: inout State) {
-    change(path, &state) { try keptFolders.keep($0) }
+    guard change(path, &state, { try keptFolders.keep($0) }) else { return }
+    state.sweepable?.removeAll { $0.path == path }
+  }
+
+  /// The folders the person keeps are not in the sweepable total. An unreadable list leaves them in.
+  func withoutKept(_ found: [FoundFolder], _ state: State) -> [FoundFolder] {
+    guard let root = state.scan?.root, let kept = try? keptFolders.load() else { return found }
+    return found.filter { KeptFolders.overlaps(SweepFeature.url(of: $0.path, in: root), kept) == nil }
   }
 
   /// Puts a kept folder back among the suggestions. Nothing else changes.
@@ -24,15 +33,18 @@ extension FoldersFeature {
     change(path, &state) { try keptFolders.stopKeeping($0) }
   }
 
-  private func change(_ path: Path, _ state: inout State, _ write: (URL) throws -> Void) {
-    guard let url = state.rows.first(where: { $0.path == path })?.url else { return }
+  /// Writes the list for the folder at `path` and rebuilds the rows. False when nothing was written.
+  @discardableResult
+  private func change(_ path: Path, _ state: inout State, _ write: (URL) throws -> Void) -> Bool {
+    guard let url = state.rows.first(where: { $0.path == path })?.url else { return false }
     do {
       try write(url)
     } catch {
       ModuleLog.app.failure("The kept folder couldn't be changed", error)
-      return
+      return false
     }
     rebuild(&state)
+    return true
   }
 
   func rebuild(_ state: inout State) {
