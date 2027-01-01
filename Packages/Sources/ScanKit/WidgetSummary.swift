@@ -10,23 +10,26 @@ public struct WidgetSummary: Codable, Equatable, Sendable {
   public var sweepableBytes: Int64?
   /// When the measure was taken, so that an old number is shown as old.
   public var scanDate: Date?
+  /// The low space limit the person chose, in GB, or zero when the alert is off.
+  public var limitGB: Int
 
-  public init(freeBytes: Int64, sweepableBytes: Int64?, scanDate: Date?) {
+  public init(freeBytes: Int64, sweepableBytes: Int64?, scanDate: Date?, limitGB: Int = 0) {
     self.freeBytes = freeBytes
     self.sweepableBytes = sweepableBytes
     self.scanDate = scanDate
+    self.limitGB = limitGB
   }
 }
 
 extension WidgetSummary {
   /// After a measure: the same figures as the history, and the date they were taken.
-  public static func measured(freeBytes: Int64, sweepableBytes: Int64, scanDate: Date) -> WidgetSummary {
-    WidgetSummary(freeBytes: freeBytes, sweepableBytes: sweepableBytes, scanDate: scanDate)
+  public static func measured(freeBytes: Int64, sweepableBytes: Int64, scanDate: Date, limitGB: Int) -> WidgetSummary {
+    WidgetSummary(freeBytes: freeBytes, sweepableBytes: sweepableBytes, scanDate: scanDate, limitGB: limitGB)
   }
 
   /// After a scheduled cleanup: free space is fresh, but what can be swept is no longer measured.
-  public static func afterCleanup(freeBytes: Int64) -> WidgetSummary {
-    WidgetSummary(freeBytes: freeBytes, sweepableBytes: nil, scanDate: nil)
+  public static func afterCleanup(freeBytes: Int64, limitGB: Int) -> WidgetSummary {
+    WidgetSummary(freeBytes: freeBytes, sweepableBytes: nil, scanDate: nil, limitGB: limitGB)
   }
 }
 
