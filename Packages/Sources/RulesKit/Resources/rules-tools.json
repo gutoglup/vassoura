@@ -114,7 +114,7 @@
       "examples": {
         "matching": [
           "~/Library/Application Support/Code/Cache/Cache_Data/data_1",
-          "~/Library/Application Support/Code/CachedData/88e44fa0e00b08f7758b4f6d05632e4fd5e4df6f"
+          "~/Library/Application Support/Code/CachedData/<id>"
         ],
         "other": [
           "~/Library/Application Support/Code",
@@ -126,8 +126,7 @@
           "~/Library/Application Support/Code/GPUCache",
           "~/Library/Application Support/Code/CachedExtensionVSIXs",
           "~/Library/Application Support/Code/Backups",
-          "~/Library/Application Support/Code/logs",
-          "~/app/Cache"
+          "~/Library/Application Support/Code/logs"
         ]
       }
     }
