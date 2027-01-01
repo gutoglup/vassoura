@@ -14,7 +14,7 @@ public enum NightlyCleanup {
       guard case .finished = try await NightlyRun.live().run() else { return }
       // What was swept is no longer measured: the widget shows free space and no date.
       if let free = VolumeClient.liveValue.freeBytes(HomeFolder.real) {
-        try WidgetSummaryClient.liveValue.write(WidgetSummary(freeBytes: free, sweepableBytes: nil, scanDate: nil))
+        try WidgetSummaryClient.liveValue.write(WidgetSummary.afterCleanup(freeBytes: free))
       }
     } catch {
       ModuleLog.app.failure("The scheduled cleanup failed", error)

@@ -54,4 +54,14 @@ struct WidgetSummaryTests {
 
     #expect(WidgetSummaryFile.read(from: url) == nil)
   }
+
+  @Test func afterAMeasureCarriesTheSameFiguresAndDate() {
+    let date = Date(timeIntervalSince1970: 1_700_000_000)
+    let summary = WidgetSummary.measured(freeBytes: 5, sweepableBytes: 3, scanDate: date)
+    #expect(summary == WidgetSummary(freeBytes: 5, sweepableBytes: 3, scanDate: date))
+  }
+
+  @Test func afterACleanupDropsTheOldMeasure() {
+    #expect(WidgetSummary.afterCleanup(freeBytes: 9) == WidgetSummary(freeBytes: 9, sweepableBytes: nil, scanDate: nil))
+  }
 }

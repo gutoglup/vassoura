@@ -354,7 +354,9 @@ public struct AppFeature: Sendable {
       // The widget shows the same figures, and the date they were measured.
       if let free = volume.freeBytes(HomeFolder.real) {
         do {
-          try widgetSummary.write(WidgetSummary(freeBytes: free, sweepableBytes: bytes, scanDate: scan.finishedAt))
+          try widgetSummary.write(
+            WidgetSummary.measured(freeBytes: free, sweepableBytes: bytes, scanDate: scan.finishedAt)
+          )
         } catch {
           ModuleLog.app.failure("The widget summary couldn't be saved", error)
         }
