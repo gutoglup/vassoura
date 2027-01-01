@@ -135,6 +135,7 @@ public struct FoldersFeature {
     /// Many folders read at once, to show what a filter or a search found.
     case branchesLoaded([Path: [IndexedFolder]], failed: Set<Path>)
     case retryLoadTapped(Path)
+    case keepTapped(Path)
     case suggestAgainTapped(Path)
     case sweepableFound([FoundFolder])
     case projectInspected(FoundFolder, NodeProject)
@@ -238,6 +239,8 @@ public struct FoldersFeature {
         state.loadFailed.remove(path)
         rebuild(&state)
         return load(path)
+
+      case let .keepTapped(path): keep(path, &state); return .none
 
       case let .suggestAgainTapped(path):
         suggestAgain(path, &state)

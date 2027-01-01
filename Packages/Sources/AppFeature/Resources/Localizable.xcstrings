@@ -17659,6 +17659,48 @@
         }
       }
     },
+    "folders.detail.keep.button" : {
+      "comment" : "Keeps the folder for good: no cleanup removes it, and it is not suggested.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep for good"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für immer behalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar para siempre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conserver définitivement"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ずっと残す"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter para sempre"
+          }
+        }
+      }
+    },
     "folders.row.kept" : {
       "comment" : "Shown under a folder the person kept for good.",
       "extractionState" : "manual",
