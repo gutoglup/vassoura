@@ -29,12 +29,14 @@ struct RunningApps: Sendable {
     "simulators": [simulator, xcode],
     "nextjs": [Owner(name: "Next.js", processes: ["next (build|dev|start)"])],
     "cocoapods": [Owner(name: "CocoaPods", processes: ["pod (install|update) "])],
+    "python": [Owner(name: "Python", processes: ["(uv|poetry|pipenv|pdm) (pip )?(install|sync|add|lock|run) "])],
     "gradle": [Owner(name: "Gradle", processes: ["GradleDaemon"])],
     "android": [Owner(name: "Android Studio", bundleIDs: ["com.google.android.studio"])],
     "vscode": [Owner(name: "VS Code", bundleIDs: ["com.microsoft.VSCode"])],
     "go": [Owner(name: "Go", processes: ["gopls", "go (build|test|run|install|get|mod) "])],
     "pip": [Owner(name: "pip", processes: ["pip3? (install|download) "])],
     "uv": [Owner(name: "uv", processes: ["uv (pip|sync|add|run|lock) "])],
+    "ollama": [Owner(name: "Ollama", processes: ["ollama (serve|runner)"])],
   ]
 
   private static func owners(of ruleID: String) -> [Owner] {

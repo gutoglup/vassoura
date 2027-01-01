@@ -35,6 +35,7 @@ public struct OfficialCommand: Equatable, Sendable {
     "go.build": Self(name: "go", arguments: ["clean", "-cache"]),
     "pip.cache": Self(name: "pip", arguments: ["cache", "purge"]),
     "uv.cache": Self(name: "uv", arguments: ["cache", "clean"]),
+    "huggingface.hub": Self(name: "hf", arguments: ["cache", "prune"]),
   ]
 }
 

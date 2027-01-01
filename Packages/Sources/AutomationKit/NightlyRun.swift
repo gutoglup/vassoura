@@ -47,13 +47,13 @@ public struct NightlyRun: Sendable {
       return .runnerBusy
     }
     // An unreadable list is never taken as an empty one: nothing is cleaned without the person.
-    guard (try? kept.load()) != nil else {
+    guard let keptList = try? kept.load() else {
       keep(AutomationRun(date: started, skippedForKept: true))
       return .keptUnreadable
     }
 
     var outcomes: [CleanOutcome] = []
-    let found = try await candidates()
+    let found = try await candidates(kept: keptList)
     for category in AutomationPolicy.Category.allCases {
       let limit = saved.policy[category]
       guard limit.isOn else { continue }
@@ -92,7 +92,7 @@ public struct NightlyRun: Sendable {
     }
     var left: [Candidate] = []
     do {
-      left = try await candidates()
+      left = try await candidates(kept: kept.load())
     } catch {
       ModuleLog.automation.failure("What is left to sweep couldn't be read", error)
     }
@@ -102,7 +102,9 @@ public struct NightlyRun: Sendable {
     }
     var simulators: [Candidate] = []
     do {
+      let keptNow = try kept.load()
       simulators = try await folders { $0.hasPrefix("simulators.") }
+        .filter { KeptFolders.overlaps($0.url, keptNow) == nil }
     } catch {
       ModuleLog.automation.failure("The simulators couldn't be read", error)
     }
@@ -125,10 +127,11 @@ public struct NightlyRun: Sendable {
     let ruleID: String
   }
 
-  /// The folders of the last scan that one of the categories covers.
-  private func candidates() async throws -> [Candidate] {
+  /// The folders of the last scan that one of the categories covers, without the kept ones.
+  private func candidates(kept keptList: [URL]) async throws -> [Candidate] {
     let allowed = AutomationPolicy.Category.allCases.reduce(into: Set<String>()) { $0.formUnion($1.ruleIDs) }
-    return try await folders(onlySweepable: true) { allowed.contains($0) }
+    let found = try await folders(onlySweepable: true) { allowed.contains($0) }
+    return found.filter { KeptFolders.overlaps($0.url, keptList) == nil }
   }
 
   private func folders(

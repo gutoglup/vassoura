@@ -62,6 +62,16 @@ struct BuildFolderInspector: Sendable {
     "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb",
   ]
 
+  /// What `venv` and `uv venv` write at the top of a virtual environment. `bin`, `Scripts`
+  /// and `lib` hold what the interpreter and installs put there.
+  private static let venvEntries: Set<String> = [
+    "pyvenv.cfg", "bin", "Scripts", "lib", "lib64", "include", ".gitignore", ".DS_Store",
+  ]
+
+  /// Lockfiles that pin the packages a virtual environment is installed from, and the
+  /// tool that installs them again.
+  private static let pythonLockfiles = ["uv.lock", "poetry.lock", "Pipfile.lock", "pdm.lock"]
+
   /// Quick enough to ask of every folder of a scan.
   func recognize(_ folder: URL) -> BuildProject.Tool? {
     // Most folders end here, at the price of a few lookups.
@@ -80,6 +90,9 @@ struct BuildFolderInspector: Sendable {
     if type(of: folder.appending(path: "Manifest.lock")) == .typeRegular {
       return isCocoaPods(folder) ? .cocoapods : nil
     }
+    if type(of: folder.appending(path: "pyvenv.cfg")) == .typeRegular {
+      return isPython(folder) ? .python : nil
+    }
     return nil
   }
 
@@ -91,22 +104,7 @@ struct BuildFolderInspector: Sendable {
     let repository = state.repository(of: parent)
     guard let top = resolved(repository?.top ?? parent) else { return nil }
 
-    // What git must know for the repository to be this project's.
-    let evidence: (folder: URL, tracked: String)
-    switch tool {
-    case .xcode:
-      // It must be this project that built it: work in another says nothing here.
-      guard let workspace = workspace(of: folder).flatMap(resolved), isInside(workspace, top) else { return nil }
-      evidence = (workspace.deletingLastPathComponent(), ".")
-    case .swiftPM:
-      evidence = (parent, "Package.swift")
-    case .rust:
-      evidence = (parent, "Cargo.toml")
-    case .nextjs:
-      evidence = (parent, "package.json")
-    case .cocoapods:
-      evidence = (parent, "Podfile.lock")
-    }
+    guard let evidence = evidence(of: tool, for: folder, in: top) else { return nil }
 
     // Committed files are not build output: building again may not bring them back.
     if repository != nil {
@@ -126,6 +124,24 @@ struct BuildFolderInspector: Sendable {
     let names = folder.pathComponents.dropFirst(top.pathComponents.count)
     let name = ([top.lastPathComponent] + names).joined(separator: "/")
     return BuildProject(tool: tool, name: name, lastActive: lastActive, changes: changes)
+  }
+
+  /// What git must know for the repository to be this project's.
+  private func evidence(
+    of tool: BuildProject.Tool, for folder: URL, in top: URL
+  ) -> (folder: URL, tracked: String)? {
+    let parent = folder.deletingLastPathComponent()
+    switch tool {
+    case .xcode:
+      // It must be this project that built it: work in another says nothing here.
+      guard let workspace = workspace(of: folder).flatMap(resolved), isInside(workspace, top) else { return nil }
+      return (workspace.deletingLastPathComponent(), ".")
+    case .swiftPM: return (parent, "Package.swift")
+    case .rust: return (parent, "Cargo.toml")
+    case .nextjs: return (parent, "package.json")
+    case .cocoapods: return (parent, "Podfile.lock")
+    case .python: return (parent, pythonLockfile(of: parent) ?? "pyproject.toml")
+    }
   }
 
   // MARK: Contents
@@ -199,9 +215,10 @@ struct BuildFolderInspector: Sendable {
 
   /// The root name of each pod in the `PODS:` section of a `Podfile.lock`: `Pods` has a folder per pod.
   private func podNames(in lock: Data) -> Set<String> {
+    guard let text = String(bytes: lock, encoding: .utf8) else { return [] }
     var names: Set<String> = []
     var inPods = false
-    for line in String(decoding: lock, as: UTF8.self).split(separator: "\n") {
+    for line in text.split(separator: "\n") {
       guard line.hasPrefix(" ") else {
         inPods = line == "PODS:"
         continue
@@ -211,6 +228,30 @@ struct BuildFolderInspector: Sendable {
       if let root = entry.split(separator: "/").first { names.insert(String(root)) }
     }
     return names
+  }
+
+  /// A virtual environment: tagged by its `pyvenv.cfg`, in a project with a lockfile to
+  /// install it again from. Its own tool brings it back.
+  private func isPython(_ folder: URL) -> Bool {
+    guard type(of: folder) == .typeDirectory,
+      hasHome(folder.appending(path: "pyvenv.cfg")),
+      pythonLockfile(of: folder.deletingLastPathComponent()) != nil
+    else { return false }
+    return holdsOnly(folder) { Self.venvEntries.contains($0) }
+  }
+
+  /// The first lockfile of `pythonLockfiles` that sits in the project.
+  private func pythonLockfile(of project: URL) -> String? {
+    Self.pythonLockfiles.first { type(of: project.appending(path: $0)) == .typeRegular }
+  }
+
+  /// Whether a `pyvenv.cfg` names the interpreter the environment was made from.
+  private func hasHome(_ config: URL) -> Bool {
+    guard let text = try? String(contentsOf: config, encoding: .utf8) else { return false }
+    return text.split(separator: "\n").contains { line in
+      let parts = line.split(separator: "=", maxSplits: 1)
+      return parts.count == 2 && parts[0].trimmingCharacters(in: .whitespaces) == "home"
+    }
   }
 
   /// Whether a `package.json` lists next as a dependency.

@@ -14665,6 +14665,90 @@
         }
       }
     },
+    "suggestions.group.aiModels" : {
+      "comment" : "Name of a group of folders to clean: local AI models.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Modelle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI models"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de IA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèles d’IA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI モデル"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de IA"
+          }
+        }
+      }
+    },
+    "suggestions.group.downloadedModels" : {
+      "comment" : "Subtitle of the group of local AI models: what the folders hold.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heruntergeladene Modelle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded models"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos descargados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèles téléchargés"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロード済みのモデル"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos baixados"
+          }
+        }
+      }
+    },
     "suggestions.group.buildOutput" : {
       "comment" : "Name of a group of folders to clean.",
       "extractionState" : "manual",
@@ -16563,6 +16647,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(freed)@ Esvaziar o Lixo libera mais %(size)@."
+          }
+        }
+      }
+    },
+    "sweep.result.gapSnapshots" : {
+      "comment" : "Explanation after a cleanup, when the free space rose less than it freed: local snapshots are the evidence. The arguments are a count and a date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are %(count)lld Time Machine snapshots on this Mac, the oldest from %(since)@. They may hold what you removed until macOS deletes them."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Mac gibt es %(count)lld Time-Machine-Snapshots, der älteste von %(since)@. Sie können das Entfernte festhalten, bis macOS sie löscht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay %(count)lld instantáneas de Time Machine en este Mac, la más antigua de %(since)@. Pueden retener lo que eliminaste hasta que macOS las borre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce Mac compte %(count)lld instantanés Time Machine, le plus ancien du %(since)@. Ils peuvent conserver ce que vous avez supprimé jusqu'à ce que macOS les efface."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacには%(count)lld件のTime Machineスナップショットがあり、最も古いのは%(since)@です。macOSが削除するまで、削除したものを保持している可能性があります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há %(count)lld instantâneos do Time Machine neste Mac, o mais antigo de %(since)@. Eles podem guardar o que você removeu até o macOS apagá-los."
+          }
+        }
+      }
+    },
+    "sweep.result.gapWait" : {
+      "comment" : "Explanation after a cleanup, when the free space rose less than it freed and there is no evidence why.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS may take a while to show the space that was freed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS braucht möglicherweise eine Weile, um den freigegebenen Speicher anzuzeigen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS puede tardar un poco en mostrar el espacio liberado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS peut mettre un peu de temps à afficher l'espace libéré."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解放された容量が表示されるまで、macOSに少し時間がかかる場合があります。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O macOS pode levar um tempo para mostrar o espaço liberado."
           }
         }
       }

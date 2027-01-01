@@ -10,7 +10,7 @@ import Testing
 @Suite("SweepFeature")
 struct SweepFeatureTests {
   private let now = Date(timeIntervalSinceReferenceDate: 100_000_000)
-  private let derived = ["DerivedData"]
+  let derived = ["DerivedData"]
   private let archives = ["Archives"]
   private let brew = ["Homebrew"]
 
@@ -36,7 +36,7 @@ struct SweepFeatureTests {
     }
   }
 
-  private var usual: [(path: [String], bytes: Int64)] {
+  var usual: [(path: [String], bytes: Int64)] {
     [(derived, 30), (archives, 20), (brew, 10)]
   }
 
@@ -359,7 +359,7 @@ extension SweepFeatureTests {
     await store.finish()
   }
 
-  private func store(
+  func store(
     _ folders: [(path: [String], bytes: Int64)],
     configure: @escaping (inout DependencyValues) -> Void = { _ in }
   ) async -> TestStoreOf<SweepFeature> {
