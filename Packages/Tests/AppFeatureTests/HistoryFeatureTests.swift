@@ -163,4 +163,40 @@ struct HistoryFeatureTests {
       $0.putBackNotes[record.path] = String(localized: .historyPutBackRefusalPlaceTaken)
     }
   }
+
+  @Test func putBackAllTriesEveryItemOfTheCleanup() async {
+    let first = record("a", at: 10)
+    let second = record("b", at: 10)
+    let store = TestStore(initialState: loaded) {
+      HistoryFeature()
+    } withDependencies: {
+      $0.cleaner.putBack = { _ in .failure(.placeTaken) }
+    }
+
+    await store.send(.putBackAll([first, second]))
+    await store.receive(\.putBackTapped)
+    await store.receive(\.putBackTapped)
+    await store.receive(\.putBackFinished) {
+      $0.putBackNotes[first.path] = String(localized: .historyPutBackRefusalPlaceTaken)
+    }
+    await store.receive(\.putBackFinished) {
+      $0.putBackNotes[second.path] = String(localized: .historyPutBackRefusalPlaceTaken)
+    }
+  }
+
+  @Test func aPutBackTellsTheRestoredPathsSoTheTotalsAreRead() async {
+    let record = record("a", at: 10)
+    let store = TestStore(initialState: loaded) {
+      HistoryFeature()
+    } withDependencies: {
+      $0.cleaner.putBack = { _ in .success(()) }
+      $0.cleaner.history = { [] }
+      $0.scanHistory.snapshots = { [] }
+    }
+    store.exhaustivity = .off
+
+    await store.send(.putBackTapped(record))
+    await store.receive(\.putBackFinished)
+    await store.receive(\.delegate.restored)
+  }
 }

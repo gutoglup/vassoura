@@ -67,12 +67,16 @@ public struct HistoryFeature {
     case scanTapped
     case putBackTapped(CleanRecord)
     case putBackFinished(CleanRecord, PutBackRefusal?)
+    /// Every item of one cleanup that is still in the Trash.
+    case putBackAll([CleanRecord])
     case delegate(Delegate)
   }
 
   @CasePathable
   public enum Delegate: Equatable {
     case scanRequested
+    /// Items were put back, so the last scan is out of date at `paths` (full paths).
+    case restored(paths: [String])
   }
 
   @Dependency(\.cleaner) var cleaner
@@ -141,10 +145,13 @@ public struct HistoryFeature {
           await send(.putBackFinished(record, refusal))
         }
 
+      case let .putBackAll(records):
+        return .merge(records.map { .send(.putBackTapped($0)) })
+
       case let .putBackFinished(record, refusal):
         guard let refusal else {
           state.putBackNotes[record.path] = nil
-          return load()
+          return .merge(load(), .send(.delegate(.restored(paths: [record.path]))))
         }
         state.putBackNotes[record.path] = Self.message(for: refusal)
         return .none

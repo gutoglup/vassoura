@@ -10,7 +10,7 @@ One code base, two builds:
 | App Sandbox | Off | On |
 | Access | Full Disk Access | The folders the person picks (#81) |
 | Official commands | Run by the app | Move to Trash, or a command to copy (#62) |
-| Scheduled cleanup | As today | The same agent; moves to the Trash |
+| Scheduled cleanup | As today | The same agent; moves to the Trash, and Put Back works for it |
 | Runner hooks | Created by the app | A command to copy and run in Terminal |
 | Updates | By hand, for now | The App Store |
 
@@ -120,6 +120,12 @@ Decided for [#83](https://github.com/gutoglup/vassoura/issues/83).
   (guideline 2.4.5(iii)). It opens the saved folder access before reading
   anything, and does nothing when there is none. It can't run official commands,
   so everything it takes goes to the Trash.
+- **Put Back works for scheduled cleanup in both builds.** Each item a night
+  moves to the Trash is recorded with where it went, so History offers Put Back
+  for it like any other item, and Put Back All for a whole night. Nothing in the
+  sandbox changes that path: it needs the folder access the person already gave
+  and the Trash entry, not a command. Not tried: Put Back of an item the agent
+  moved while the app was not running, on a second volume.
 - **The app writes no hook scripts.** Another program runs them (2.4.5(ii)), so
   the app shows a command that creates them, to copy and run in Terminal, as for
   official commands. Reading the job notes in `~/.vassoura` needs the home

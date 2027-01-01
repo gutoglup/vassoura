@@ -282,6 +282,20 @@ public struct AppFeature: Sendable {
       case let .sweep(.delegate(.cleaned(folders, movedToTrash))):
         return refreshCleaned(&state, folders: folders, movedToTrash: movedToTrash)
 
+      case let .sweep(.delegate(.restored(folders))):
+        return refreshCleaned(&state, folders: folders, movedToTrash: false)
+
+      case let .history(.delegate(.restored(paths))):
+        // History keeps full paths; the scan keeps components below its root.
+        guard let root = state.lastScan?.root.pathComponents else { return .none }
+        let folders = paths.compactMap { path -> [String]? in
+          let components = URL(filePath: path).pathComponents
+          guard components.count > root.count, components.starts(with: root) else { return nil }
+          return Array(components.dropFirst(root.count))
+        }
+        guard !folders.isEmpty else { return .none }
+        return refreshCleaned(&state, folders: folders, movedToTrash: false)
+
       case let .folders(.delegate(.trashed(path))):
         state.sweep.forget(path)
         return refreshCleaned(&state, folders: [path], movedToTrash: true)
