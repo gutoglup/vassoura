@@ -21,7 +21,7 @@ struct KeptFoldersSection: View {
       }
       ForEach(kept, id: \.self) { folder in
         HStack {
-          Text(folder.path(percentEncoded: false))
+          Text(KeptFoldersSection.displayPath(folder))
             .lineLimit(1)
             .truncationMode(.middle)
           Spacer()
@@ -51,5 +51,14 @@ struct KeptFoldersSection: View {
       return
     }
     reload()
+  }
+
+  /// The folder's path without the trailing slash that `URL` adds to directories.
+  static func displayPath(_ folder: URL) -> String {
+    var path = folder.path(percentEncoded: false)
+    while path.count > 1, path.hasSuffix("/") {
+      path.removeLast()
+    }
+    return path
   }
 }

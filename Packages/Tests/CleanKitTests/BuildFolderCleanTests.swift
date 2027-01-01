@@ -131,4 +131,18 @@ struct BuildFolderCleanTests {
     #expect(apps.owner("swiftpm.build-folder") == "Swift Package Manager")
     #expect(apps.owner("node_modules") == nil)
   }
+
+  /// A Go build or a pip install may be reading the cache that is about to go.
+  @Test func aGoBuildOrAPipInstallHoldsBackItsCache() {
+    let processes = ProcessList(entries: { [
+      .init(userID: getuid(), name: "go", command: "/opt/homebrew/bin/go build ./..."),
+      .init(userID: getuid(), name: "python3", command: "/usr/bin/python3 -m pip install requests"),
+    ] })
+    let apps = RunningApps.live(processes: processes)
+
+    #expect(apps.owner("go.modcache") == "Go")
+    #expect(apps.owner("go.build") == "Go")
+    #expect(apps.owner("pip.cache") == "pip")
+    #expect(apps.owner("uv.cache") == nil)
+  }
 }

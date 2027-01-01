@@ -70,6 +70,10 @@ public struct FoldersFeature {
     /// How many matches the list leaves out, so that it stays usable.
     public var hiddenMatches = 0
     public var freeBytes: Int64?
+    /// What the explanation of the used space was read from, when it was opened.
+    public var spaceReading: SpaceReading?
+    /// True while the explanation of the used space is open.
+    public var isExplainingSpace = false
     /// Every folder of the scan that can be swept, found anywhere in the tree.
     public var sweepable: [FoundFolder]?
     /// Folders opened by the filter or the search to show what it found. Kept apart from
@@ -95,7 +99,6 @@ public struct FoldersFeature {
       self.scan = scan
     }
 
-    /// Space in everything that can be swept. `nil` while still looking.
     public var sweepableBytes: Int64? {
       sweepable?.reduce(0) { $0 + $1.totalBytes }
     }
@@ -120,6 +123,9 @@ public struct FoldersFeature {
   public enum Action: Equatable {
     case scanChanged
     case freeSpaceLoaded(Int64?)
+    /// The explanation of the used space was opened, or closed (`false`).
+    case spaceExplanationPresented(Bool)
+    case spaceLoaded(SpaceReading)
     case childrenLoaded(Path, [IndexedFolder])
     case childrenFailed(Path)
     /// Many folders read at once, to show what a filter or a search found.
@@ -167,6 +173,7 @@ public struct FoldersFeature {
   @Dependency(\.scanIndex) var scanIndex
   @Dependency(\.rules) var rules
   @Dependency(\.volume) var volume
+  @Dependency(\.space) var space
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
   @Dependency(\.continuousClock) var clock
@@ -203,6 +210,11 @@ public struct FoldersFeature {
       case let .freeSpaceLoaded(bytes):
         state.freeBytes = bytes
         return .none
+
+      case let .spaceExplanationPresented(isPresented):
+        state.isExplainingSpace = isPresented; return isPresented ? readSpace(state.scan?.root) : .none
+
+      case let .spaceLoaded(reading): state.spaceReading = reading; return .none
 
       case let .childrenLoaded(path, folders):
         state.children[path] = folders
@@ -391,20 +403,6 @@ public struct FoldersFeature {
         await send(.childrenFailed(path))
       }
     }
-  }
-}
-
-/// What the app's search of the scan found.
-extension FoldersFeature.State {
-  /// A search is starting. A project may have changed since: forget until it is read again.
-  mutating func forgetProjects() {
-    let inspected = projects
-    let builds = buildProjects
-    sweepable?.removeAll { inspected[$0.path] != nil || builds[$0.path] != nil }
-    projects = [:]
-    buildProjects = [:]
-    isInspectingProjects = true
-    FoldersFeature().rebuild(&self)
   }
 }
 

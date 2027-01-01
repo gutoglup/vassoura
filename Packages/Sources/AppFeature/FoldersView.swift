@@ -170,10 +170,24 @@ struct FoldersView: View {
 
   private func header(_ scan: IndexedScan) -> some View {
     HStack(spacing: Spacing.small) {
-      SummaryCard(
-        String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
-        systemImage: "internaldrive", tint: Palette.freeSpace
-      )
+      Button {
+        folders.send(.spaceExplanationPresented(true))
+      } label: {
+        SummaryCard(
+          String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
+          systemImage: "internaldrive", tint: Palette.freeSpace
+        )
+      }
+      .buttonStyle(.plain)
+      .help(String(localized: .foldersSpaceExplainLabel))
+      .popover(
+        isPresented: Binding(
+          get: { folders.isExplainingSpace },
+          set: { folders.send(.spaceExplanationPresented($0)) }
+        )
+      ) {
+        SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
+      }
       SummaryCard(
         String(localized: .foldersHeaderSweepableTitle), value: folders.sweepableBytes.map(size),
         systemImage: "sparkles", tint: Palette.canSweep
