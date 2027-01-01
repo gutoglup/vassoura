@@ -345,6 +345,7 @@ public struct AppFeature: Sendable {
     // After an update the totals in the history are older than what is swept.
     guard let scan = state.sweep.scan, scan.updatedAt == scan.finishedAt else { return .none }
     let bytes = state.sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes }
+    let limit = WidgetSummaryLimit.chosen
     return .run { [scanHistory, widgetSummary, volume] _ in
       do {
         try await scanHistory.setSweepable(bytes, scan.finishedAt)
@@ -355,7 +356,9 @@ public struct AppFeature: Sendable {
       if let free = volume.freeBytes(HomeFolder.real) {
         do {
           try widgetSummary.write(
-            WidgetSummary.measured(freeBytes: free, sweepableBytes: bytes, scanDate: scan.finishedAt)
+            WidgetSummary.measured(
+              freeBytes: free, sweepableBytes: bytes, scanDate: scan.finishedAt, limitGB: limit
+            )
           )
         } catch {
           ModuleLog.app.failure("The widget summary couldn't be saved", error)

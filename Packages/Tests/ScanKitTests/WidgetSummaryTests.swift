@@ -34,12 +34,12 @@ struct WidgetSummaryTests {
   @Test func holdsOnlyNumbersAndDates() throws {
     let url = temporaryFile()
     defer { try? FileManager.default.removeItem(at: url) }
-    let summary = WidgetSummary(freeBytes: 1, sweepableBytes: 2, scanDate: .now)
+    let summary = WidgetSummary(freeBytes: 1, sweepableBytes: 2, scanDate: .now, limitGB: 20)
 
     try WidgetSummaryFile.write(summary, to: url)
 
     let object = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
-    #expect(Set((object ?? [:]).keys) == ["freeBytes", "sweepableBytes", "scanDate"])
+    #expect(Set((object ?? [:]).keys) == ["freeBytes", "sweepableBytes", "scanDate", "limitGB"])
     #expect(object?.values.allSatisfy { !($0 is String) } == true)
   }
 
@@ -57,11 +57,12 @@ struct WidgetSummaryTests {
 
   @Test func afterAMeasureCarriesTheSameFiguresAndDate() {
     let date = Date(timeIntervalSince1970: 1_700_000_000)
-    let summary = WidgetSummary.measured(freeBytes: 5, sweepableBytes: 3, scanDate: date)
-    #expect(summary == WidgetSummary(freeBytes: 5, sweepableBytes: 3, scanDate: date))
+    let summary = WidgetSummary.measured(freeBytes: 5, sweepableBytes: 3, scanDate: date, limitGB: 20)
+    #expect(summary == WidgetSummary(freeBytes: 5, sweepableBytes: 3, scanDate: date, limitGB: 20))
   }
 
   @Test func afterACleanupDropsTheOldMeasure() {
-    #expect(WidgetSummary.afterCleanup(freeBytes: 9) == WidgetSummary(freeBytes: 9, sweepableBytes: nil, scanDate: nil))
+    let expected = WidgetSummary(freeBytes: 9, sweepableBytes: nil, scanDate: nil, limitGB: 10)
+    #expect(WidgetSummary.afterCleanup(freeBytes: 9, limitGB: 10) == expected)
   }
 }

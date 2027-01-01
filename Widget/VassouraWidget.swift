@@ -6,6 +6,14 @@ struct WidgetSummary: Codable, Equatable {
     var freeBytes: Int64
     var sweepableBytes: Int64?
     var scanDate: Date?
+    /// Optional so that a summary written before the limit existed still reads.
+    var limitGB: Int?
+
+    /// Free space is shown in color only below the limit the person chose, never as an alarm.
+    var isBelowLimit: Bool {
+        guard let limitGB, limitGB > 0 else { return false }
+        return freeBytes < Int64(limitGB) * 1_000_000_000
+    }
 }
 
 struct FreeSpaceEntry: TimelineEntry {
@@ -43,27 +51,35 @@ struct FreeSpaceProvider: TimelineProvider {
 
 struct FreeSpaceWidgetView: View {
     let entry: FreeSpaceEntry
+    @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            if let summary = entry.summary {
-                Text(ByteCountFormatter.string(fromByteCount: summary.freeBytes, countStyle: .file))
-                    .font(.title2.bold())
-                if let swept = summary.sweepableBytes {
-                    Text(String(
-                        format: String(localized: "widget.sweepable"),
-                        ByteCountFormatter.string(fromByteCount: swept, countStyle: .file)
-                    ))
-                        .font(.caption)
-                }
-                if let date = summary.scanDate {
-                    Text(date, style: .date)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-            } else {
-                Text("widget.noScan")
-                    .font(.caption)
+        if let summary = entry.summary {
+            measured(summary)
+        } else {
+            Text("widget.noScan")
+                .font(.caption)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func measured(_ summary: WidgetSummary) -> some View {
+        let free = ByteCountFormatter.string(fromByteCount: summary.freeBytes, countStyle: .file)
+        return VStack(alignment: .leading, spacing: 4) {
+            Text(String(format: String(localized: "widget.free"), free))
+                .font(.title2.bold())
+                .foregroundStyle(summary.isBelowLimit ? Color.orange : Color.primary)
+            if let swept = summary.sweepableBytes {
+                Text(String(
+                    format: String(localized: "widget.sweepable"),
+                    ByteCountFormatter.string(fromByteCount: swept, countStyle: .file)
+                ))
+                .font(.caption)
+            }
+            if let date = summary.scanDate {
+                Text(String(format: String(localized: "widget.measured"), date.formatted(date: .abbreviated, time: .omitted)))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
