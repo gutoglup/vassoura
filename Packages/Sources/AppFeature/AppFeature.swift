@@ -395,6 +395,7 @@ extension AppFeature {
     }
     state.isScanning = true
     state.scanFailed = false
+    let access = ScanAccess(state.diskAccess)
     return .run { [scanClient, scanIndex, scanHistory, fileEvents, date] send in
       // Taken before reading, so that what changes during the scan is read again.
       // With part of the home folder, the history can't say what an update needs.
@@ -408,7 +409,7 @@ extension AppFeature {
           try await scanIndex.save(result, finishedAt, cursor)
           // A history that can't be written doesn't fail the scan.
           do {
-            try await scanHistory.record(result, finishedAt)
+            try await scanHistory.record(result, finishedAt, access)
           } catch {
             ModuleLog.app.failure("The scan couldn't be added to the history", error)
           }
@@ -420,5 +421,16 @@ extension AppFeature {
       await send(.scanFailed)
     }
     .cancellable(id: CancelID.scan, cancelInFlight: true)
+  }
+}
+
+extension ScanAccess {
+  /// What the scan can be compared by: the access Vassoura had when it ran.
+  init(_ status: DiskAccessStatus) {
+    switch status {
+    case .unknown: self = .unknown
+    case .granted: self = .granted
+    case .limited: self = .limited
+    }
   }
 }

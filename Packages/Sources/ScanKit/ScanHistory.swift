@@ -1,5 +1,14 @@
 import Foundation
 
+/// How much of the disk Vassoura could read during a scan. Two scans with
+/// different access are not compared: what was readable changed.
+public enum ScanAccess: String, Equatable, Sendable {
+  /// Not checked when the scan ran, so it can't be compared with anything.
+  case unknown
+  case granted
+  case limited
+}
+
 /// The totals of one finished scan.
 public struct ScanSnapshot: Equatable, Identifiable, Sendable {
   public let id: Int64
@@ -9,10 +18,14 @@ public struct ScanSnapshot: Equatable, Identifiable, Sendable {
   /// What could be swept then, once the rules have looked at the scan.
   public let sweepableBytes: Int64?
   public let unreadableCount: Int
+  public let access: ScanAccess
+  /// Bytes that may be shared with other files (clones), so the total is approximate.
+  public let approximateBytes: Int64
 
   public init(
     id: Int64, finishedAt: Date, root: URL, totalBytes: Int64,
-    sweepableBytes: Int64? = nil, unreadableCount: Int = 0
+    sweepableBytes: Int64? = nil, unreadableCount: Int = 0, access: ScanAccess = .unknown,
+    approximateBytes: Int64 = 0
   ) {
     self.id = id
     self.finishedAt = finishedAt
@@ -20,6 +33,8 @@ public struct ScanSnapshot: Equatable, Identifiable, Sendable {
     self.totalBytes = totalBytes
     self.sweepableBytes = sweepableBytes
     self.unreadableCount = unreadableCount
+    self.access = access
+    self.approximateBytes = approximateBytes
   }
 }
 
@@ -85,21 +100,26 @@ actor ScanHistory {
 
   /// Adds a scan. One that says the same as the scan of the last hour takes
   /// its place, so that reopening the app doesn't fill the history.
-  func record(_ result: ScanResult, finishedAt: Date) throws {
+  func record(_ result: ScanResult, finishedAt: Date, access: ScanAccess = .unknown) throws {
     let database = try open()
     let root = result.root.path(percentEncoded: false)
     let previous = try read(database).first { $0.root.path(percentEncoded: false) == root }
 
     try database.execute("BEGIN IMMEDIATE")
     if let previous, finishedAt.timeIntervalSince(previous.finishedAt) < 3600,
+      previous.access == access,
       abs(result.totalBytes - previous.totalBytes) < ScanComparison.minimumChange {
       try remove(previous.id, from: database)
     }
     try database.run(
-      "INSERT INTO scan (root, finished_at, total_bytes, unreadable_count) VALUES (?, ?, ?, ?)",
+      """
+      INSERT INTO scan (root, finished_at, total_bytes, unreadable_count, access, approximate_bytes)
+      VALUES (?, ?, ?, ?, ?, ?)
+      """,
       [
         .text(root), .date(finishedAt), .integer(result.totalBytes),
-        .integer(Int64(result.unreadable.count)),
+        .integer(Int64(result.unreadable.count)), .text(access.rawValue),
+        .integer(result.approximateBytes),
       ]
     )
     let id = try database.rows("SELECT last_insert_rowid()") { $0.integer(0) }.first ?? 0
@@ -135,7 +155,8 @@ actor ScanHistory {
   private func read(_ database: SQLiteDatabase) throws -> [ScanSnapshot] {
     try database.rows(
       """
-      SELECT id, finished_at, root, total_bytes, sweepable_bytes, unreadable_count
+      SELECT id, finished_at, root, total_bytes, sweepable_bytes, unreadable_count, access,
+        approximate_bytes
       FROM scan ORDER BY finished_at DESC
       """
     ) { row in
@@ -145,7 +166,9 @@ actor ScanHistory {
         root: URL(filePath: row.text(2), directoryHint: .isDirectory),
         totalBytes: row.integer(3),
         sweepableBytes: row.isNull(4) ? nil : row.integer(4),
-        unreadableCount: Int(row.integer(5))
+        unreadableCount: Int(row.integer(5)),
+        access: ScanAccess(rawValue: row.text(6)) ?? .unknown,
+        approximateBytes: row.integer(7)
       )
     }
   }
@@ -182,6 +205,14 @@ actor ScanHistory {
       CREATE INDEX IF NOT EXISTS folder_by_scan ON folder (scan_id)
       """
     )
+    // Scans kept before access was recorded are "unknown", so they are never compared.
+    let columns = try database.rows("SELECT name FROM pragma_table_info('scan')") { $0.text(0) }
+    if !columns.contains("access") {
+      try database.execute("ALTER TABLE scan ADD COLUMN access TEXT NOT NULL DEFAULT 'unknown'")
+    }
+    if !columns.contains("approximate_bytes") {
+      try database.execute("ALTER TABLE scan ADD COLUMN approximate_bytes INTEGER NOT NULL DEFAULT 0")
+    }
     return database
   }
 }

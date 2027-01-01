@@ -79,6 +79,14 @@ struct ScanHistoryTests {
     #expect(permissions == 0o600)
   }
 
+  @Test func keepsTheAccessOfEachScan() async throws {
+    let history = ScanHistory(file: file)
+    try await history.record(result(gigabyte), finishedAt: start, access: .limited)
+    // Same size, within the hour, but with other access: both are kept.
+    try await history.record(result(gigabyte), finishedAt: start + 60, access: .granted)
+    #expect(try await history.snapshots().map(\.access) == [.granted, .limited])
+  }
+
   @Test func aScanThatSaysTheSameWithinTheHourTakesItsPlace() async throws {
     let history = ScanHistory(file: file)
     try await history.record(result(gigabyte), finishedAt: start)
@@ -116,10 +124,12 @@ struct ScanRetentionTests {
     return calendar
   }
 
-  private func scan(_ id: Int64, _ root: String = "/tmp/home", daysAgo: Double, hours: Double = 0) -> ScanSnapshot {
+  private func scan(
+    _ id: Int64, _ root: String = "/tmp/home", daysAgo: Double, hours: Double = 0, access: ScanAccess = .granted
+  ) -> ScanSnapshot {
     ScanSnapshot(
       id: id, finishedAt: now.addingTimeInterval(-daysAgo * day - hours * 3600),
-      root: URL(filePath: root, directoryHint: .isDirectory), totalBytes: 0
+      root: URL(filePath: root, directoryHint: .isDirectory), totalBytes: 0, access: access
     )
   }
 
@@ -147,6 +157,27 @@ struct ScanRetentionTests {
   @Test func baselineIsTheOldestScanWhenHistoryIsShort() {
     let scans = [scan(1, daysAgo: 0), scan(2, daysAgo: 2), scan(3, daysAgo: 1)]
     #expect(ScanBaseline.pick(for: scans[0], in: scans)?.id == 2)
+  }
+
+  @Test func baselineNeedsTheSameAccess() {
+    var limited = scan(2, daysAgo: 7)
+    limited = ScanSnapshot(
+      id: 2, finishedAt: limited.finishedAt, root: limited.root, totalBytes: 0, access: .limited
+    )
+    let granted = ScanSnapshot(
+      id: 1, finishedAt: now, root: limited.root, totalBytes: 0, access: .granted
+    )
+    #expect(ScanBaseline.pick(for: granted, in: [granted, limited]) == nil)
+    let sameAccess = ScanSnapshot(
+      id: 3, finishedAt: now.addingTimeInterval(-7 * day), root: limited.root, totalBytes: 0,
+      access: .granted
+    )
+    #expect(ScanBaseline.pick(for: granted, in: [granted, limited, sameAccess])?.id == 3)
+  }
+
+  @Test func unknownAccessIsNeverCompared() {
+    let scans = [scan(1, daysAgo: 0, access: .unknown), scan(2, daysAgo: 7, access: .unknown)]
+    #expect(ScanBaseline.pick(for: scans[0], in: scans) == nil)
   }
 
   @Test func baselineIgnoresOtherFoldersAndNeedsAnEarlierScan() {

@@ -9,7 +9,8 @@ public struct ScanHistoryClient: Sendable {
   public var snapshots: @Sendable () async throws -> [ScanSnapshot]
   /// Folder sizes of one scan, by path from the root joined by "/".
   public var folders: @Sendable (_ id: Int64) async throws -> [String: Int64]
-  public var record: @Sendable (_ result: ScanResult, _ finishedAt: Date) async throws -> Void
+  public var record:
+    @Sendable (_ result: ScanResult, _ finishedAt: Date, _ access: ScanAccess) async throws -> Void
   public var setSweepable: @Sendable (_ bytes: Int64, _ finishedAt: Date) async throws -> Void
 }
 
@@ -19,13 +20,13 @@ extension ScanHistoryClient: DependencyKey {
     return Self(
       snapshots: { try await history.snapshots() },
       folders: { try await history.folders(of: $0) },
-      record: { try await history.record($0, finishedAt: $1) },
+      record: { try await history.record($0, finishedAt: $1, access: $2) },
       setSweepable: { try await history.setSweepable($0, finishedAt: $1) }
     )
   }
 
   public static let previewValue = Self(
-    snapshots: { [] }, folders: { _ in [:] }, record: { _, _ in }, setSweepable: { _, _ in }
+    snapshots: { [] }, folders: { _ in [:] }, record: { _, _, _ in }, setSweepable: { _, _ in }
   )
 
   public static let testValue = Self()
