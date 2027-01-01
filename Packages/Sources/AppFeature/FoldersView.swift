@@ -183,29 +183,7 @@ struct FoldersView: View {
 
   @ViewBuilder
   private func headerCards(_ scan: IndexedScan) -> some View {
-    let freeCard = SummaryCard(
-      String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
-      systemImage: "internaldrive", tint: Palette.freeSpace
-    )
-    if folders.isSpaceExplanationOffered {
-      Button {
-        folders.send(.spaceExplanationPresented(true))
-      } label: {
-        freeCard
-      }
-      .buttonStyle(.plain)
-      .help(String(localized: .foldersSpaceExplainLabel))
-      .popover(
-        isPresented: Binding(
-          get: { folders.isExplainingSpace },
-          set: { folders.send(.spaceExplanationPresented($0)) }
-        )
-      ) {
-        SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
-      }
-    } else {
-      freeCard
-    }
+    FoldersFreeSpaceCard(folders: folders, value: folders.freeBytes.map(size))
     SummaryCard(
       String(localized: .foldersHeaderSweepableTitle), value: folders.sweepableBytes.map(size),
       systemImage: "sparkles", tint: Palette.canSweep
@@ -215,7 +193,9 @@ struct FoldersView: View {
       detail: scan.updatedAt.formatted(RelativeDate.style),
       systemImage: "clock", tint: Palette.scannedSpace
     )
-    if scan.unreadableCount > 0 { unreadCard(scan.unreadableCount) }
+    if scan.unreadableCount > 0 {
+      FoldersUnreadCard(store: store, count: scan.unreadableCount)
+    }
     if let growth = folders.growth { growthCard(growth) }
   }
 
@@ -284,28 +264,6 @@ struct FoldersView: View {
     }
     .help(Text(title))
     .disabled(!store.canScanAgain)
-  }
-
-  /// In limited mode it leads to the access guide.
-  @ViewBuilder
-  private func unreadCard(_ count: Int) -> some View {
-    if store.isLimitedMode {
-      Button {
-        store.send(.accessGuideTapped)
-      } label: {
-        SummaryCard(
-          String(localized: .foldersSkippedTitle), value: count.formatted(),
-          systemImage: "lock.shield", tint: Palette.review
-        )
-      }
-      .buttonStyle(.plain)
-      .help(.foldersSkippedNeedsAccess)
-    } else {
-      SummaryCard(
-        String(localized: .foldersSkippedNotReadable), value: count.formatted(),
-        systemImage: "eye.slash", tint: Palette.review
-      )
-    }
   }
 
   func size(_ bytes: Int64) -> String {
