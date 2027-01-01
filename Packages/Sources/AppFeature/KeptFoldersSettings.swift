@@ -1,5 +1,6 @@
 import CleanKit
 import Dependencies
+import Foundation
 import SwiftUI
 
 /// The folders the person kept for good, with a way to suggest each one again.
@@ -24,6 +25,10 @@ struct KeptFoldersSection: View {
           Text(KeptFoldersSection.displayPath(folder))
             .lineLimit(1)
             .truncationMode(.middle)
+          if KeptFoldersSection.isMissing(folder) {
+            Text(.settingsKeptNotFound)
+              .foregroundStyle(.red)
+          }
           Spacer()
           Button(.settingsKeptSuggestAgainButton) { suggestAgain(folder) }
             .buttonStyle(.link)
@@ -51,6 +56,11 @@ struct KeptFoldersSection: View {
       return
     }
     reload()
+  }
+
+  /// A kept folder that is gone: nothing is there to keep, and it can be taken off the list.
+  static func isMissing(_ folder: URL) -> Bool {
+    !FileManager.default.fileExists(atPath: folder.path(percentEncoded: false))
   }
 
   /// The folder's path without the trailing slash that `URL` adds to directories.
