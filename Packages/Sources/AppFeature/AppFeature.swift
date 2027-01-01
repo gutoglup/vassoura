@@ -3,6 +3,7 @@ import DiskAccessKit
 import FolderAccessKit
 import Foundation
 import LogKit
+import RulesKit
 import ScanKit
 
 /// The root of the app: one window with Folders, Sweep and History, and the
@@ -156,6 +157,8 @@ public struct AppFeature: Sendable {
   @Dependency(\.scanHistory) var scanHistory
   @Dependency(\.folderAccess) var folderAccess
   @Dependency(\.homeFolder) var homeFolder
+  @Dependency(\.volume) var volume
+  @Dependency(\.widgetSummary) var widgetSummary
 
   public init() {}
 
@@ -342,11 +345,19 @@ public struct AppFeature: Sendable {
     // After an update the totals in the history are older than what is swept.
     guard let scan = state.sweep.scan, scan.updatedAt == scan.finishedAt else { return .none }
     let bytes = state.sweep.items.filter { $0.verdict.status == .canSweep }.reduce(0) { $0 + $1.sizeInBytes }
-    return .run { [scanHistory] _ in
+    return .run { [scanHistory, widgetSummary, volume] _ in
       do {
         try await scanHistory.setSweepable(bytes, scan.finishedAt)
       } catch {
         ModuleLog.app.failure("The sweepable total couldn't be saved", error)
+      }
+      // The widget shows the same figures, and the date they were measured.
+      if let free = volume.freeBytes(HomeFolder.real) {
+        do {
+          try widgetSummary.write(WidgetSummary(freeBytes: free, sweepableBytes: bytes, scanDate: scan.finishedAt))
+        } catch {
+          ModuleLog.app.failure("The widget summary couldn't be saved", error)
+        }
       }
     }
   }
