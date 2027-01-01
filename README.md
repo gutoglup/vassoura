@@ -61,6 +61,7 @@ A sandboxed Mac App Store edition is on its way
 | **Xcode** | DerivedData, also inside projects, device support files, archives |
 | **Swift** | A package's `.build` folder |
 | **Rust** | A Cargo `target` folder, for projects with a `Cargo.lock` |
+| **Python** | A `.venv` or `venv` folder, for projects with a lockfile (uv, Poetry, Pipenv or PDM) |
 | **Simulators** | Caches, devices, old runtimes |
 | **JavaScript** | Old `node_modules`; npm, pnpm and Yarn caches |
 | **Other tools** | Homebrew, CocoaPods, Gradle, Kotlin/Native, Android virtual devices, Docker data, VS Code extension installers |

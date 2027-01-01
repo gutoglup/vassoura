@@ -12,6 +12,8 @@ public struct BuildProject: Equatable, Sendable {
     case rust
     /// The `.next` folder of Next.js, which `next build` writes.
     case nextjs
+    /// A virtual environment of Python, made by `venv` or `uv venv`.
+    case python
 
     public var owner: String {
       switch self {
@@ -19,6 +21,7 @@ public struct BuildProject: Equatable, Sendable {
       case .swiftPM: "Swift Package Manager"
       case .rust: "Cargo"
       case .nextjs: "Next.js"
+      case .python: "Python"
       }
     }
 
@@ -28,6 +31,7 @@ public struct BuildProject: Equatable, Sendable {
       case .swiftPM: "swiftpm.build-folder"
       case .rust: "cargo.build-folder"
       case .nextjs: "nextjs.build-folder"
+      case .python: "python.build-folder"
       }
     }
   }
