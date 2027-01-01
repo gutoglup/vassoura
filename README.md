@@ -45,8 +45,11 @@ explains each folder in plain words and lets you sweep what you choose.
 (macOS 26 or later). Unzip it and move Vassoura to the Applications folder. It
 is signed and notarized by Apple.
 
-There is no automatic update yet. To be told about new releases, click
-**Watch → Custom → Releases** at the top of this page.
+The direct download can update itself. Once you agree, it checks for new versions
+and shows what changed; it installs one only when you click. You can check at any
+time with **Vassoura → Check for Updates…**. Versions 1.1.0 and earlier cannot update
+themselves: download this release once, by hand. To be told about new releases
+without the app, click **Watch → Custom → Releases** at the top of this page.
 
 A sandboxed Mac App Store edition is on its way
 ([how the two differ](docs/distribution.md)).

@@ -8,6 +8,12 @@
 
 Esta política vale para o app Vassoura para macOS.
 
+**Verificação de atualizações.** A edição baixada do site verifica novas versões
+somente se você concordar, e também quando você escolher "Verificar atualizações…".
+A verificação consulta o GitHub, onde a lista de versões é publicada: o GitHub vê o
+endereço IP do seu Mac, como em qualquer acesso à internet. Nada é enviado sobre
+você, e nada é instalado sem o seu clique.
+
 **Não coletamos seus dados.** O Vassoura não tem servidor, conta, anúncios,
 análise de uso nem telemetria. O desenvolvedor não recebe nada do seu Mac.
 
@@ -43,6 +49,11 @@ inclua dados pessoais. Mudanças nesta política aparecem nesta página.
 ## English
 
 This policy covers the Vassoura app for macOS.
+
+**Update checks.** The direct download checks for new versions only if you agree, and
+when you choose "Check for Updates…". The check contacts GitHub, which publishes the list
+of versions: GitHub sees your Mac's IP address, as with any internet request. Nothing about
+you is sent, and nothing is installed without your click.
 
 **We do not collect your data.** Vassoura has no server, account, ads, analytics
 or telemetry. The developer receives nothing from your Mac.

@@ -14,6 +14,7 @@ default_platform(:mac)
 
 ROOT = File.expand_path("..", __dir__)
 PACKAGE_FLAGS = "-skipMacroValidation -skipPackagePluginValidation"
+RELEASES_URL = "https://github.com/gutoglup/vassoura/releases"
 
 def setting(name)
   value = ENV[name].to_s
@@ -54,6 +55,36 @@ def ensure_build_number_is_higher
   UI.user_error!("CURRENT_PROJECT_VERSION is #{current}, but an earlier release has build #{previous}: raise it")
 end
 
+# Sparkle's tools, unpacked by Xcode with the package (the same version the app links).
+def sparkle_tool(output, name)
+  tool = Dir.glob(File.join(output, "derived/SourcePackages/artifacts/sparkle/Sparkle/bin", name)).first
+  UI.user_error!("Sparkle's #{name} is missing: build the Vassoura Direct scheme first") unless tool
+  tool
+end
+
+# The public key in the app must be the one of the private key in the Keychain of the
+# person who releases; the private key itself is never written to disk or to the repository.
+def ensure_update_key_matches(output)
+  info = File.join(output, "Vassoura.app/Contents/Info.plist")
+  shipped = sh("plutil", "-extract", "SUPublicEDKey", "raw", info, log: false).strip
+  kept = sh(sparkle_tool(output, "generate_keys"), "-p", log: false).strip
+  UI.user_error!("the update key in the Keychain is not the one in the app") unless kept == shipped
+end
+
+# The appcast is a release asset: it is served once the draft is public, because
+# GitHub's "latest" release is the one that gets its assets from /releases/latest/download.
+def make_appcast(zip, version, output)
+  folder = File.join(output, "appcast")
+  FileUtils.rm_rf(folder)
+  FileUtils.mkdir_p(folder)
+  FileUtils.cp(zip, folder)
+  sh(sparkle_tool(output, "generate_appcast"),
+     "--download-url-prefix", "#{RELEASES_URL}/download/v#{version}/", folder)
+  appcast = File.join(folder, "appcast.xml")
+  UI.user_error!("generate_appcast wrote no appcast") unless File.exist?(appcast)
+  appcast
+end
+
 def api_key
   app_store_connect_api_key(
     key_id: setting("ASC_KEY_ID"),
@@ -81,6 +112,30 @@ def ensure_tag_is_free(tag)
   UI.user_error!("#{tag} exists (it may be a draft): raise MARKETING_VERSION")
 end
 
+# The public half of the EdDSA key that signs the updates. It is public, and pinned here so
+# that a changed key is a deliberate change to this file.
+UPDATE_PUBLIC_KEY = "8YlpERuGPOjDd7ikkzMVKZ+kf/17FRM54hAt05AbnsU="
+
+def plist_value(app, key)
+  sh("plutil", "-extract", key, "raw", File.join(app, "Contents/Info.plist"), log: false).strip
+rescue StandardError
+  nil
+end
+
+# Sparkle's own code, which runs the update: each piece must be signed with the hardened runtime.
+def verify_sparkle_signed(app)
+  sparkle = File.join(app, "Contents/Frameworks/Sparkle.framework")
+  UI.user_error!("Sparkle is missing from the direct app") unless File.directory?(sparkle)
+  parts = Dir.glob(File.join(sparkle, "Versions/B/{Sparkle,Autoupdate}")) +
+          Dir.glob(File.join(sparkle, "Versions/B/**/*.{xpc,app}"))
+  UI.user_error!("Sparkle's helpers are missing") if parts.size < 3
+  parts.each do |part|
+    details = sh("codesign", "-dvv", part, log: false)
+    UI.user_error!("#{File.basename(part)} is not signed with Developer ID") unless details.include?("Developer ID Application")
+    UI.user_error!("#{File.basename(part)} lacks the hardened runtime") unless details.match?(/flags=.*runtime/)
+  end
+end
+
 def verify_direct_app(app)
   sh("codesign", "--verify", "--deep", "--strict", app)
   signature = sh("codesign", "-dvv", app, log: false)
@@ -93,6 +148,24 @@ def verify_direct_app(app)
   UI.user_error!("the direct download must not be sandboxed") if entitlements.include?("app-sandbox")
   UI.user_error!("get-task-allow would fail notarization") if entitlements.include?("get-task-allow")
   UI.user_error!("wrong icon: #{icon}") unless icon == "AppIconDirect"
+  widget = File.join(app, "Contents/PlugIns/VassouraWidget.appex")
+  UI.user_error!("the widget is missing from the direct app") unless File.directory?(widget)
+
+  feed = plist_value(app, "SUFeedURL").to_s
+  UI.user_error!("the update feed must be HTTPS: #{feed}") unless feed.start_with?("https://")
+  UI.user_error!("the update key is not the expected one") unless plist_value(app, "SUPublicEDKey") == UPDATE_PUBLIC_KEY
+  UI.user_error!("system profiling must stay off") if plist_value(app, "SUEnableSystemProfiling") == "true"
+  verify_sparkle_signed(app)
+end
+
+# The App Store build has no updater: the store updates it, and Sparkle must not ship there.
+def verify_no_sparkle(app)
+  leftovers = Dir.glob(File.join(app, "**/*Sparkle*"))
+  UI.user_error!("the App Store build contains Sparkle: #{leftovers.first}") unless leftovers.empty?
+  Dir.glob(File.join(app, "Contents/MacOS/*")).each do |binary|
+    linked = sh("otool", "-L", binary, log: false)
+    UI.user_error!("#{File.basename(binary)} links Sparkle") if linked.match?(/sparkle/i)
+  end
 end
 
 # Xcode signs the packages' resource bundles with the development certificate
@@ -123,7 +196,7 @@ platform :mac do
     output = File.join(ROOT, "build/direct")
     app = build_app(
       workspace: File.join(ROOT, "Vassoura.xcworkspace"),
-      scheme: "Vassoura",
+      scheme: "Vassoura Direct",
       configuration: "Release",
       destination: "generic/platform=macOS",
       clean: true,
@@ -139,6 +212,7 @@ platform :mac do
     )
     app = File.join(output, "Vassoura.app")
     verify_direct_app(app)
+    ensure_update_key_matches(output)
 
     if build_only
       UI.success("Built and signed, not notarized: #{app}")
@@ -154,14 +228,18 @@ platform :mac do
     sh("ditto", "-c", "-k", "--keepParent", app, zip)
     checksum = "#{zip}.sha256"
     File.write(checksum, sh("cd #{output.shellescape} && shasum -a 256 #{File.basename(zip).shellescape}", log: false))
+    appcast = make_appcast(zip, version, output)
 
     notes = <<~NOTES
       Direct download edition of Vassoura #{version}. Requires macOS 26 or later.
 
-      Unzip it and move Vassoura to the Applications folder. There is no automatic
-      update yet: to update, download the new release and replace the app.
+      Unzip it and move Vassoura to the Applications folder.
+
+      Updates: once you agree, Vassoura checks for new versions and shows what
+      changed. It installs one only when you click. Versions 1.1.0 and earlier
+      cannot update themselves: download this release once, by hand.
     NOTES
-    sh("gh", "release", "create", tag, zip, checksum, "--draft", "--target", commit,
+    sh("gh", "release", "create", tag, zip, checksum, appcast, "--draft", "--target", commit,
        "--title", "Vassoura #{version}", "--notes", notes, "--generate-notes")
 
     UI.important("Nothing is public yet. Download the zip from the draft in a browser, " \
@@ -209,6 +287,7 @@ platform :mac do
 
     # Archive, fix the archive, then export it.
     build_app(**settings, clean: true, skip_package_pkg: true)
+    verify_no_sparkle(File.join(archive, "Products/Applications/Vassoura.app"))
     unsign_resource_bundles(File.join(archive, "Products/Applications/Vassoura.app"))
     build_app(**settings, skip_build_archive: true)
 

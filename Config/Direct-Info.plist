@@ -3,6 +3,12 @@
 <plist version="1.0">
 <dict>
 	<!-- Sparkle 2 checks this key against the signature of each update. The private half is not in the repository. -->
+	<!-- The appcast is the release asset of the latest release, published with the release. -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/gutoglup/vassoura/releases/latest/download/appcast.xml</string>
+	<!-- Off: the person agrees to automatic checks in the app first (DirectUpdates). -->
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
 	<key>SUPublicEDKey</key>
 	<string>8YlpERuGPOjDd7ikkzMVKZ+kf/17FRM54hAt05AbnsU=</string>
 </dict>
