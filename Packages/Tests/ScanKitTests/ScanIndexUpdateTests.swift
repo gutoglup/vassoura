@@ -235,6 +235,19 @@ struct ScanIndexUpdateTests {
     #expect(try await index.load()?.totalBytes == scan().totalBytes)
   }
 
+  @Test func theOtherNameCountsTheFileOnceItsFirstNameGoes() async throws {
+    defer { cleanUp() }
+    try write("a/file", 100_000)
+    try write("b/other", 10)
+    try FileManager.default.linkItem(at: home.appending(path: "a/file"), to: home.appending(path: "b/link"))
+    try await save()
+
+    try remove("a/file")
+    _ = try await update([["a"], ["b"]])
+
+    #expect(try await index.load()?.totalBytes == scan().totalBytes)
+  }
+
   @Test func theHistoryOfARealFolderBringsTheIndexUpToDate() async throws {
     defer { cleanUp() }
     try write("a/b/file", 10_000)
