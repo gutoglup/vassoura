@@ -183,23 +183,28 @@ struct FoldersView: View {
 
   @ViewBuilder
   private func headerCards(_ scan: IndexedScan) -> some View {
-    Button {
-      folders.send(.spaceExplanationPresented(true))
-    } label: {
-      SummaryCard(
-        String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
-        systemImage: "internaldrive", tint: Palette.freeSpace
-      )
-    }
-    .buttonStyle(.plain)
-    .help(String(localized: .foldersSpaceExplainLabel))
-    .popover(
-      isPresented: Binding(
-        get: { folders.isExplainingSpace },
-        set: { folders.send(.spaceExplanationPresented($0)) }
-      )
-    ) {
-      SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
+    let freeCard = SummaryCard(
+      String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
+      systemImage: "internaldrive", tint: Palette.freeSpace
+    )
+    if folders.isSpaceExplanationOffered {
+      Button {
+        folders.send(.spaceExplanationPresented(true))
+      } label: {
+        freeCard
+      }
+      .buttonStyle(.plain)
+      .help(String(localized: .foldersSpaceExplainLabel))
+      .popover(
+        isPresented: Binding(
+          get: { folders.isExplainingSpace },
+          set: { folders.send(.spaceExplanationPresented($0)) }
+        )
+      ) {
+        SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
+      }
+    } else {
+      freeCard
     }
     SummaryCard(
       String(localized: .foldersHeaderSweepableTitle), value: folders.sweepableBytes.map(size),
