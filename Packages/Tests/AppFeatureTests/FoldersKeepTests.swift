@@ -55,4 +55,27 @@ struct FoldersKeepTests {
     #expect(kept.value.isEmpty)
     #expect(store.state.rows.map(\.isKept) == [false])
   }
+
+  /// A kept folder is not in the sweepable total, whether it was kept before the search or from Folders.
+  @Test func keptFoldersLeaveTheSweepableTotal() async {
+    let kept = LockIsolated<[URL]>([URL(filePath: "/tmp/fake-home/Projects", directoryHint: .isDirectory)])
+    let store = store([folder("Projects", bytes: 90, daysAgo: 1), folder("Cache", bytes: 40, daysAgo: 1)])
+    store.dependencies.keptFolders.load = { kept.value }
+    store.dependencies.keptFolders.keep = { url in kept.withValue { $0.append(url) } }
+    store.dependencies.keptFolders.stopKeeping = { url in kept.withValue { $0.removeAll { $0 == url } } }
+    let projects = FoundFolder(path: ["Projects"], totalBytes: 90, lastModified: nil, lastAccessed: nil)
+    let cache = FoundFolder(path: ["Cache"], totalBytes: 40, lastModified: nil, lastAccessed: nil)
+
+    await store.send(.sweepableFound([projects, cache]))
+    #expect(store.state.sweepableBytes == 40)
+
+    kept.setValue([])
+    await store.send(.sweepableFound([projects, cache]))
+    #expect(store.state.sweepableBytes == 130)
+
+    kept.setValue([URL(filePath: "/tmp/fake-home/Projects", directoryHint: .isDirectory)])
+    await store.send(.sweepableFound([projects, cache]))
+    await store.send(.keepTapped(["Cache"]))
+    #expect(store.state.sweepableBytes == 0)
+  }
 }
