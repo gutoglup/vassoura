@@ -12,6 +12,8 @@ public struct BuildProject: Equatable, Sendable {
     case rust
     /// The `.next` folder of Next.js, which `next build` writes.
     case nextjs
+    /// The `Pods` folder of CocoaPods, which `pod install` writes.
+    case cocoapods
 
     public var owner: String {
       switch self {
@@ -19,6 +21,7 @@ public struct BuildProject: Equatable, Sendable {
       case .swiftPM: "Swift Package Manager"
       case .rust: "Cargo"
       case .nextjs: "Next.js"
+      case .cocoapods: "CocoaPods"
       }
     }
 
@@ -28,6 +31,7 @@ public struct BuildProject: Equatable, Sendable {
       case .swiftPM: "swiftpm.build-folder"
       case .rust: "cargo.build-folder"
       case .nextjs: "nextjs.build-folder"
+      case .cocoapods: "cocoapods.build-folder"
       }
     }
   }

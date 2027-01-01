@@ -28,6 +28,7 @@ struct RunningApps: Sendable {
     "swiftpm": [swiftPM],
     "simulators": [simulator, xcode],
     "nextjs": [Owner(name: "Next.js", processes: ["next (build|dev|start)"])],
+    "cocoapods": [Owner(name: "CocoaPods", processes: ["pod (install|update) "])],
     "gradle": [Owner(name: "Gradle", processes: ["GradleDaemon"])],
     "android": [Owner(name: "Android Studio", bundleIDs: ["com.google.android.studio"])],
     "vscode": [Owner(name: "VS Code", bundleIDs: ["com.microsoft.VSCode"])],

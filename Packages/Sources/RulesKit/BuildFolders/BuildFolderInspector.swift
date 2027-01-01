@@ -41,6 +41,11 @@ struct BuildFolderInspector: Sendable {
     # This file is a cache directory tag created by cargo.
     """
 
+  /// What CocoaPods writes at the top of `Pods`, besides one folder per pod.
+  private static let podsEntries: Set<String> = [
+    "Manifest.lock", "Pods.xcodeproj", "Headers", "Local Podspecs", "Target Support Files", ".DS_Store",
+  ]
+
   /// What Next.js writes at the top of its build folder (`.next` by default), as `next build`
   /// leaves it. `standalone` and `export` are left out: people ship or keep those.
   private static let nextEntries: Set<String> = [
@@ -59,7 +64,7 @@ struct BuildFolderInspector: Sendable {
 
   /// Quick enough to ask of every folder of a scan.
   func recognize(_ folder: URL) -> BuildProject.Tool? {
-    // Most folders end here, at the price of three lookups.
+    // Most folders end here, at the price of a few lookups.
     if type(of: folder.appending(path: "ModuleCache.noindex")) == .typeDirectory {
       return isXcode(folder) ? .xcode : nil
     }
@@ -71,6 +76,9 @@ struct BuildFolderInspector: Sendable {
     }
     if type(of: folder.appending(path: "BUILD_ID")) == .typeRegular {
       return isNextJS(folder) ? .nextjs : nil
+    }
+    if type(of: folder.appending(path: "Manifest.lock")) == .typeRegular {
+      return isCocoaPods(folder) ? .cocoapods : nil
     }
     return nil
   }
@@ -96,6 +104,8 @@ struct BuildFolderInspector: Sendable {
       evidence = (parent, "Cargo.toml")
     case .nextjs:
       evidence = (parent, "package.json")
+    case .cocoapods:
+      evidence = (parent, "Podfile.lock")
     }
 
     // Committed files are not build output: building again may not bring them back.
@@ -170,6 +180,37 @@ struct BuildFolderInspector: Sendable {
       Self.lockfiles.contains(where: { type(of: parent.appending(path: $0)) == .typeRegular })
     else { return false }
     return holdsOnly(folder) { Self.nextEntries.contains($0) }
+  }
+
+  /// CocoaPods' `Pods`: written by `pod install`, beside the `Podfile` and the `Podfile.lock`
+  /// it wrote. Its `Manifest.lock` is a copy of that lockfile, which is what makes it this install's.
+  private func isCocoaPods(_ folder: URL) -> Bool {
+    let project = folder.deletingLastPathComponent()
+    guard type(of: folder) == .typeDirectory,
+      type(of: project.appending(path: "Podfile")) == .typeRegular,
+      type(of: project.appending(path: "Podfile.lock")) == .typeRegular,
+      let lock = try? Data(contentsOf: project.appending(path: "Podfile.lock")),
+      let manifest = try? Data(contentsOf: folder.appending(path: "Manifest.lock")),
+      manifest == lock
+    else { return false }
+    let pods = podNames(in: lock)
+    return holdsOnly(folder) { Self.podsEntries.contains($0) || pods.contains($0) }
+  }
+
+  /// The root name of each pod in the `PODS:` section of a `Podfile.lock`: `Pods` has a folder per pod.
+  private func podNames(in lock: Data) -> Set<String> {
+    var names: Set<String> = []
+    var inPods = false
+    for line in String(decoding: lock, as: UTF8.self).split(separator: "\n") {
+      guard line.hasPrefix(" ") else {
+        inPods = line == "PODS:"
+        continue
+      }
+      guard inPods, line.hasPrefix("  - ") else { continue }
+      let entry = line.dropFirst(4).prefix { $0 != " " && $0 != ":" }
+      if let root = entry.split(separator: "/").first { names.insert(String(root)) }
+    }
+    return names
   }
 
   /// Whether a `package.json` lists next as a dependency.
