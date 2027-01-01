@@ -65,6 +65,19 @@ struct CommandKitTests {
     }
   }
 
+  /// A folder the person keeps is not in the report, neither as recognized nor among the largest.
+  @Test func leavesKeptFoldersOutOfTheReport() async throws {
+    try await inSampleFolder { root in
+      try await withDependencies {
+        $0.keptFolders.load = { [root.appending(path: "cache", directoryHint: .isDirectory)] }
+      } operation: {
+        let report = try await Inspector.report(root, limit: 20)
+        #expect(report.recognized.isEmpty)
+        #expect(report.largest.map { URL(filePath: $0.path).lastPathComponent }.sorted() == ["other", "secret"])
+      }
+    }
+  }
+
   @Test(arguments: [nil, "", "y", "no", "YES"])
   func neverDeletesWithoutTheWordYes(answer: String?) async throws {
     try await inSampleFolder { root in
