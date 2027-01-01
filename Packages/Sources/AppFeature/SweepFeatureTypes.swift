@@ -77,6 +77,11 @@ extension SweepFeature {
     /// Set once Undo has run. `undoNotes` says why each item could not go back.
     public var undone = false
     public var undoNotes: [String] = []
+    /// The free space before the run, when it was known. Nil for a retry, which
+    /// is not explained.
+    public var freeBefore: Int64?
+    /// What the result says about the free space after the run.
+    public var spaceGap = CleanupSpaceGap.none
 
     public var current: Planned? { done < batch.count ? batch[done] : nil }
     public var cleaned: [Report] { reports.filter { $0.outcome.refusal == nil } }

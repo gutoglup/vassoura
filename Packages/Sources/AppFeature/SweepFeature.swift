@@ -77,6 +77,8 @@ public struct SweepFeature {
     /// The screen came into view: apps may have been opened or closed.
     case appeared
     case freeSpaceLoaded(Int64?)
+    /// What the result says about the free space after a cleanup.
+    case cleanupSpaceLoaded(CleanupSpaceGap)
     case found([Item])
     case commandOnlyFound([Item])
     case copyCommandTapped(String)
@@ -120,6 +122,7 @@ public struct SweepFeature {
 
   @Dependency(\.cleaner) var cleaner
   @Dependency(\.volume) var volume
+  @Dependency(\.space) var space
   @Dependency(\.date) var date
   @Dependency(\.fileActions) var fileActions
   @Dependency(\.keptFolders) var keptFolders
@@ -225,7 +228,9 @@ public struct SweepFeature {
       case .confirmTapped:
         guard let batch = state.review else { return .none }
         state.review = nil
-        return start(Run(batch: batch), &state)
+        var run = Run(batch: batch)
+        run.freeBefore = state.freeBytes
+        return start(run, &state)
 
       case .stopTapped:
         guard case var .cleaning(run) = state.phase else { return .none }
@@ -260,6 +265,12 @@ public struct SweepFeature {
         state.phase = .result(run)
         let restored = run.cleaned.filter { $0.outcome.trashed != nil }.map(\.id)
         return .send(.delegate(.restored(folders: restored)))
+
+      case let .cleanupSpaceLoaded(gap):
+        guard case .result(var run) = state.phase else { return .none }
+        run.spaceGap = gap
+        state.phase = .result(run)
+        return .none
 
       case .delegate:
         return .none
@@ -303,6 +314,8 @@ public struct SweepFeature {
     guard !run.cleaned.isEmpty else { return .none }
     // What failed may have been removed in part, so it is read again too.
     let movedToTrash = run.cleaned.contains { $0.planned.method == .trash }
-    return .send(.delegate(.cleaned(folders: run.reports.map(\.id), movedToTrash: movedToTrash)))
+    return .merge(
+      .send(.delegate(.cleaned(folders: run.reports.map(\.id), movedToTrash: movedToTrash))),
+      explainGap(run, root: state.scan?.root))
   }
 }
