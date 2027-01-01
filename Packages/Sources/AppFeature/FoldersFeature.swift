@@ -12,29 +12,6 @@ public struct FoldersFeature {
   /// Folder names from the scan root. Stable across rescans, unlike index ids.
   public typealias Path = [String]
 
-  public struct Row: Equatable, Identifiable, Sendable {
-    public var path: Path
-    public var url: URL
-    public var sizeInBytes: Int64
-    public var lastUsed: Date?
-    public var verdict: FolderVerdict
-    public var project: NodeProject?
-    public var buildProject: BuildProject?
-    public var isExpandable: Bool
-    public var isExpanded: Bool
-    /// Set for the short time a row takes to come or go.
-    public var motion: RowMotion?
-    public var isUnreadable = false
-    /// Its contents couldn't be loaded, which is not the same as having none.
-    public var loadFailed = false
-    /// The person kept this folder for good, so it is never suggested.
-    public var isKept = false
-
-    public var id: Path { path }
-    public var name: String { path.last ?? "" }
-    public var depth: Int { path.count - 1 }
-  }
-
   /// Age from which a folder counts as old.
   public static let oldAfter: TimeInterval = 30 * 24 * 60 * 60
 
@@ -78,6 +55,9 @@ public struct FoldersFeature {
     public var spaceReading: SpaceReading?
     /// True while the explanation of the used space is open.
     public var isExplainingSpace = false
+    /// False on a disk other than the startup disk: its Trash and snapshots are not
+    /// read, so the explanation is not offered there.
+    public var isSpaceExplanationOffered = true
     /// Every folder of the scan that can be swept, found anywhere in the tree.
     public var sweepable: [FoundFolder]?
     /// Folders opened by the filter or the search to show what it found. Kept apart from
@@ -208,7 +188,8 @@ public struct FoldersFeature {
         return .none
 
       case let .spaceExplanationPresented(isPresented):
-        state.isExplainingSpace = isPresented; return isPresented ? readSpace(state.scan?.root) : .none
+        state.isExplainingSpace = isPresented && state.isSpaceExplanationOffered
+        return state.isExplainingSpace ? readSpace(state.scan?.root) : .none
 
       case let .spaceLoaded(reading): state.spaceReading = reading; return .none
 

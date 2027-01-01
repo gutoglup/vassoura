@@ -114,7 +114,8 @@ extension VolumeClient: DependencyKey {
     volumes: { Volume.connected() }
   )
   public static let previewValue = liveValue
-  public static let testValue = Self()
+  public static let testValue = Self(
+    freeBytes: { _ in nil }, space: { _ in nil }, volumes: { [] })
 }
 
 extension DependencyValues {

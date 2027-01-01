@@ -75,7 +75,7 @@ struct FoldersView: View {
         }
         header(scan)
         Divider()
-        if store.scanFailed, !store.isScanning { failedRefresh(scan) }
+        if store.scanFailed, !store.isScanning { FoldersFailedRefresh(store: store, scan: scan) }
         list
           .frame(maxWidth: .infinity, maxHeight: .infinity)
         if folders.hiddenMatches > 0, !folders.rows.isEmpty { limitedMatches }
@@ -183,24 +183,7 @@ struct FoldersView: View {
 
   @ViewBuilder
   private func headerCards(_ scan: IndexedScan) -> some View {
-    Button {
-      folders.send(.spaceExplanationPresented(true))
-    } label: {
-      SummaryCard(
-        String(localized: .foldersHeaderFreeTitle), value: folders.freeBytes.map(size),
-        systemImage: "internaldrive", tint: Palette.freeSpace
-      )
-    }
-    .buttonStyle(.plain)
-    .help(String(localized: .foldersSpaceExplainLabel))
-    .popover(
-      isPresented: Binding(
-        get: { folders.isExplainingSpace },
-        set: { folders.send(.spaceExplanationPresented($0)) }
-      )
-    ) {
-      SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
-    }
+    FoldersFreeSpaceCard(folders: folders, value: folders.freeBytes.map(size))
     SummaryCard(
       String(localized: .foldersHeaderSweepableTitle), value: folders.sweepableBytes.map(size),
       systemImage: "sparkles", tint: Palette.canSweep
@@ -210,7 +193,9 @@ struct FoldersView: View {
       detail: scan.updatedAt.formatted(RelativeDate.style),
       systemImage: "clock", tint: Palette.scannedSpace
     )
-    if scan.unreadableCount > 0 { unreadCard(scan.unreadableCount) }
+    if scan.unreadableCount > 0 {
+      FoldersUnreadCard(store: store, count: scan.unreadableCount)
+    }
     if let growth = folders.growth { growthCard(growth) }
   }
 
@@ -281,50 +266,8 @@ struct FoldersView: View {
     .disabled(!store.canScanAgain)
   }
 
-  /// In limited mode it leads to the access guide.
-  @ViewBuilder
-  private func unreadCard(_ count: Int) -> some View {
-    if store.isLimitedMode {
-      Button {
-        store.send(.accessGuideTapped)
-      } label: {
-        SummaryCard(
-          String(localized: .foldersSkippedTitle), value: count.formatted(),
-          systemImage: "lock.shield", tint: Palette.review
-        )
-      }
-      .buttonStyle(.plain)
-      .help(.foldersSkippedNeedsAccess)
-    } else {
-      SummaryCard(
-        String(localized: .foldersSkippedNotReadable), value: count.formatted(),
-        systemImage: "eye.slash", tint: Palette.review
-      )
-    }
-  }
-
   func size(_ bytes: Int64) -> String {
     bytes.formatted(.byteCount(style: .file))
-  }
-
-  /// The previous results stay on screen: this says how old they are.
-  private func failedRefresh(_ scan: IndexedScan) -> some View {
-    let when = scan.updatedAt.formatted(date: .abbreviated, time: .shortened)
-    var text = AttributedString(String(localized: .foldersScanFailedTitle))
-    text.inlinePresentationIntent = .stronglyEmphasized
-    text += AttributedString(" " + String(localized: .foldersScanFailedDetail(date: when)))
-    return HStack(spacing: Spacing.medium) {
-      Image(systemName: "info.circle")
-        .foregroundStyle(Palette.secondaryText)
-        .accessibilityHidden(true)
-      Text(text)
-        .fixedSize(horizontal: false, vertical: true)
-      Spacer(minLength: Spacing.large)
-      Button(.foldersScanRetryButton) { store.send(.scanButtonTapped) }
-    }
-    .padding(Spacing.medium)
-    .background(Palette.secondaryText.opacity(0.08), in: RoundedRectangle(cornerRadius: Spacing.small))
-    .padding([.horizontal, .top], Spacing.medium)
   }
 }
 
