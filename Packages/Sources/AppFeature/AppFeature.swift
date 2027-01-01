@@ -133,6 +133,8 @@ public struct AppFeature: Sendable {
     case accessGuideDismissed
     case cancelScanTapped
     case sectionSelected(Section)
+    /// A vassoura:// link, for example from the widget.
+    case openedURL(URL)
     case indexLoaded(IndexedScan?)
     case scanButtonTapped
     case scanProgressed(ScanProgress)
@@ -248,6 +250,10 @@ public struct AppFeature: Sendable {
 
       case let .sectionSelected(section):
         state.section = section
+        return .none
+
+      case let .openedURL(url):
+        if let section = WidgetLink.section(for: url) { state.section = section }
         return .none
 
       case let .indexLoaded(scan):

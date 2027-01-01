@@ -10,5 +10,6 @@ public struct RootView: View {
 
   public var body: some View {
     AppView(store: store)
+      .onOpenURL { store.send(.openedURL($0)) }
   }
 }

@@ -91,7 +91,9 @@ struct FreeSpaceWidget: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: FreeSpaceProvider()) { entry in
+            // Opens Sweep in the app. Must match WidgetLink in AppFeature.
             FreeSpaceWidgetView(entry: entry)
+                .widgetURL(URL(string: "vassoura://sweep"))
         }
         .configurationDisplayName("widget.name")
         .description("widget.description")
