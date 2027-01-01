@@ -44,7 +44,7 @@ extension FoldersFeature {
 }
 
 extension FoldersFeature {
-  /// The scan changed: reads again what is open and the free space.
+  /// The scan changed: reads again what is open, the free space and what grew.
   func reduceScanChanged(_ state: inout State) -> Effect<Action> {
     guard let scan = state.scan else { return .none }
     let root = scan.root
@@ -58,6 +58,8 @@ extension FoldersFeature {
       // Open folders stay open: read their new contents.
       loadTogether(state.expanded.union(state.revealed)),
       searchByName(state),
+      // After the list is shown: comparing with a week ago reads the history.
+      loadGrowth(root),
       // The selected folder may have changed, or its app may have quit.
       state.removal?.status == .reviewing ? .none : checkRemoval(&state)
     )

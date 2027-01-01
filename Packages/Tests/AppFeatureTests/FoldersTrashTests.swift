@@ -43,6 +43,7 @@ struct FoldersTrashTests {
       $0.scanIndex.children = { _ in [] }
       $0.nodeProjects.inspect = { _ in nil }
       $0.rules.verdict = { _ in .unrecognized }
+      $0.scanHistory.snapshots = { [] }
       $0.cleaner.refusalToTrash = { _, _ in refusal }
       $0.cleaner.review = { _, _, _ in reviewed }
       $0.cleaner.trash = { review in

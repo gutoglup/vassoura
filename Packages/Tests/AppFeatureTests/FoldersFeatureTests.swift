@@ -38,6 +38,7 @@ struct FoldersFeatureTests {
       // Selecting a row asks whether it could go to the Trash.
       $0.cleaner.refusalToTrash = { _, _ in nil }
       $0.nodeProjects.inspect = { _ in nil }
+      $0.scanHistory.snapshots = { [] }
       $0.rules.verdict = { url in
         url.lastPathComponent == "Caches"
           ? FolderVerdict(status: .canSweep, owner: "Tests", explanation: "Rebuilt when needed.")
@@ -67,6 +68,7 @@ struct FoldersFeatureTests {
       $0.scanHistory.setSweepable = { _, _ in }
       $0.cleaner.appCheck = { { _ in nil } }
       $0.nodeProjects.inspect = { _ in nil }
+      $0.scanHistory.snapshots = { [] }
       $0.rules.verdict = { url in
         url.lastPathComponent == "Caches"
           ? FolderVerdict(status: .canSweep, owner: "Tests", explanation: "Rebuilt.", ruleID: "tests.caches")

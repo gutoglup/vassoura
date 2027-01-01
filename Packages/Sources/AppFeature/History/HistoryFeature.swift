@@ -248,7 +248,7 @@ public struct HistoryFeature {
   }
 
   /// A folder a rule knows, or a project's packages, is listed as a whole.
-  private static func comparison(
+  static func comparison(
     _ from: ScanSnapshot, _ to: ScanSnapshot, _ scanHistory: ScanHistoryClient, _ rules: RulesClient
   ) async throws -> ScanComparison {
     let before = try await scanHistory.folders(from.id)

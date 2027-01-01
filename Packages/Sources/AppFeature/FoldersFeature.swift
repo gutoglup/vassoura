@@ -59,6 +59,10 @@ public struct FoldersFeature {
     /// Folders just closed by hand, whose rows stay until they have shrunk.
     public var closing: Set<Path> = []
     public var selection: Path?
+    /// What grew since about a week ago, once compared. `nil` when there is nothing to compare.
+    public var growth: ScanGrowth?
+    /// The list of what grew, while it is open.
+    public var isShowingGrowth = false
     public var onlySweepable = false
     public var onlyOld = false
     /// How folders at the same level are ordered.
@@ -142,6 +146,10 @@ public struct FoldersFeature {
     case opened(Path)
     case closed(Path)
     case rowSelected(Path?)
+    case growthLoaded(ScanGrowth?)
+    case growthTapped
+    case growthDismissed
+    case growthFolderTapped(Path)
     case onlySweepableToggled(Bool)
     case onlyOldToggled(Bool)
     case orderSelected(Order)
@@ -172,6 +180,7 @@ public struct FoldersFeature {
 
   @Dependency(\.scanIndex) var scanIndex
   @Dependency(\.rules) var rules
+  @Dependency(\.scanHistory) var scanHistory
   @Dependency(\.volume) var volume
   @Dependency(\.space) var space
   @Dependency(\.date) var date
@@ -301,6 +310,9 @@ public struct FoldersFeature {
         close(path, &state)
         return .none
 
+      case .growthLoaded, .growthTapped, .growthDismissed, .growthFolderTapped:
+        return reduceGrowth(action, &state)
+
       case let .rowSelected(path):
         state.selection = path
         return .merge(
@@ -380,7 +392,7 @@ public struct FoldersFeature {
     }
   }
 
-  private func load(_ path: Path) -> Effect<Action> {
+  func load(_ path: Path) -> Effect<Action> {
     .run { [scanIndex] send in
       do {
         await send(.childrenLoaded(path, try await scanIndex.children(path)))
