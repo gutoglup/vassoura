@@ -60,7 +60,7 @@ struct RuleEngineTests {
 
   /// A suggested command is copied to a terminal, so it is held to known tools.
   @Test func commandsOnlyCallKnownTools() throws {
-    let tools: Set = ["brew", "docker", "go", "npm", "pip", "pnpm", "pod", "uv", "xcrun", "yarn"]
+    let tools: Set = ["brew", "docker", "go", "hf", "npm", "pip", "pnpm", "pod", "uv", "xcrun", "yarn"]
     for command in try RuleEngine.builtInRules().compactMap(\.command) {
       #expect(tools.contains(String(command.prefix { $0 != " " })), "\(command)")
       #expect(!command.contains { ";|&$`\n\\".contains($0) }, "\(command)")

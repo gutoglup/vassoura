@@ -34,6 +34,7 @@ struct RunningApps: Sendable {
     "go": [Owner(name: "Go", processes: ["gopls", "go (build|test|run|install|get|mod) "])],
     "pip": [Owner(name: "pip", processes: ["pip3? (install|download) "])],
     "uv": [Owner(name: "uv", processes: ["uv (pip|sync|add|run|lock) "])],
+    "ollama": [Owner(name: "Ollama", processes: ["ollama (serve|runner)"])],
   ]
 
   private static func owners(of ruleID: String) -> [Owner] {

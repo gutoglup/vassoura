@@ -44,6 +44,13 @@ struct OfficialCommandTests {
     }
   }
 
+  /// Hugging Face's own prune is the only command for models; Ollama and LM Studio have none for the whole folder.
+  @Test func aModelToolHasOnlyItsOwnCommandIfAnyOne() {
+    #expect(OfficialCommand.forRule("huggingface.hub")?.line == "hf cache prune")
+    #expect(OfficialCommand.forRule("ollama.models") == nil)
+    #expect(OfficialCommand.forRule("lmstudio.models") == nil)
+  }
+
   @Test func asksThePersonToTypeADockerPruneThatStillConfirms() {
     #expect(OfficialCommand.forRule("docker.data")?.lineToType == "docker system prune")
     #expect(OfficialCommand.forRule("npm.cache")?.lineToType == "npm cache clean --force")

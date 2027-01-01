@@ -29,6 +29,7 @@
         "~/.cache/huggingface/hub"
       ],
       "explanation": "rules.huggingface.hub.explanation",
+      "command": "hf cache prune",
       "examples": {
         "matching": [
           "~/.cache/huggingface/hub/models--org--name"

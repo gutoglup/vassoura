@@ -314,7 +314,8 @@ struct CleanerTests {
       return ["removeItem(", "trashItem(", "unlink(", "rmdir("].contains { text.contains($0) }
     }
 
-    // ScanIndex rebuilds its own damaged cache file.
-    #expect(Set(removing.map(\.lastPathComponent)) == ["CleanClient.swift", "ScanIndex.swift"])
+    // ScanIndex rebuilds its own damaged cache file. FolderRemoval clears the owner bits of read-only
+    // folders (Go's module cache) before it removes them.
+    #expect(Set(removing.map(\.lastPathComponent)) == ["CleanClient.swift", "ScanIndex.swift", "FolderRemoval.swift"])
   }
 }
