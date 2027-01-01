@@ -14,6 +14,7 @@ struct MenuBarFeatureTests {
     let store = TestStore(initialState: MenuBarFeature.State()) {
       MenuBarFeature()
     } withDependencies: {
+        $0.scanHistory.snapshots = { [] }
       $0.volume.freeBytes = { _ in free.value }
       $0.continuousClock = clock
       $0.alerts.post = { _ in true }
@@ -48,6 +49,7 @@ struct MenuBarFeatureTests {
     let store = TestStore(initialState: MenuBarFeature.State()) {
       MenuBarFeature()
     } withDependencies: {
+        $0.scanHistory.snapshots = { [] }
       $0.alerts.post = { alert in
         posted.withValue { $0.append(alert) }
         return true
@@ -86,6 +88,7 @@ struct MenuBarFeatureTests {
     let store = TestStore(initialState: MenuBarFeature.State()) {
       MenuBarFeature()
     } withDependencies: {
+        $0.scanHistory.snapshots = { [] }
       $0.alerts.post = { _ in false }
       $0.date = .constant(.now)
     }
@@ -104,6 +107,7 @@ struct MenuBarFeatureTests {
     let store = TestStore(initialState: MenuBarFeature.State()) {
       MenuBarFeature()
     } withDependencies: {
+        $0.scanHistory.snapshots = { [] }
       $0.volume.freeBytes = { _ in nil }
       $0.continuousClock = TestClock()
       $0.alerts.responses = { answers.stream() }

@@ -43,6 +43,48 @@
         }
       }
     },
+    "alert.lowSpace.cause" : {
+      "comment" : "Second line of the low space alert, when a folder grew recently. %(folder)@ is the folder name, %(size)@ the growth, %(date)@ the date compared with.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ grew %(size)@ since %(date)@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ cresceu %(size)@ desde %(date)@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ creció %(size)@ desde %(date)@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ a grandi de %(size)@ depuis %(date)@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ ist um %(size)@ seit %(date)@ gewachsen."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(folder)@ は %(size)@ 増えました（%(date)@ 以降）。"
+          }
+        }
+      }
+    },
     "alert.lowSpace.open.button" : {
       "comment" : "Button of the low space notification that opens the app. Vassoura is the app's name.",
       "extractionState" : "manual",
