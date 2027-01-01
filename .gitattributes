@@ -1,0 +1,4 @@
+# Collapsed in pull requests, one click away. They are most of the lines, and
+# hide the code. New texts are listed in the pull request instead.
+*.xcstrings linguist-generated
+Package.resolved linguist-generated

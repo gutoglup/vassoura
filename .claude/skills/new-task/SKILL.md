@@ -19,6 +19,9 @@ Reply to the person in Portuguese. `CLAUDE.md` and `CONTRIBUTING.md` hold the ru
 - List open PRs with only what you need: `gh pr list --json number,title,headRefName`. Always give `gh` `--json` and `--jq`, and read a PR's diff one file at a time.
 - If a dependency is not merged, say what can be delivered without it and go on with that. Ask only if nothing can.
 
+- Plan the parts before writing code. Each does one thing with its tests, and has at most 400 lines to review; aim for 200. Say the plan in a few lines: what each part holds, and which needs which. Read "Size" and "Stacks" in `docs/workflow.md` when there is more than one.
+- Do at most 4 parts now. If the issue needs more, the rest is for a later task.
+
 ## 2. Branch
 - `git fetch origin`, then `scripts/clean-worktrees.sh`: it removes the worktrees of closed issues, and keeps any with unsaved work.
 - Work in a new worktree, `vassoura-worktrees/issue-$ARGUMENTS`, in the folder where `git worktree list` shows the others, on a branch `<type>/issue-$ARGUMENTS-<slug>` from `origin/main`. If the session already started in a worktree for this issue, use that one.
@@ -29,7 +32,11 @@ Reply to the person in Portuguese. `CLAUDE.md` and `CONTRIBUTING.md` hold the ru
 - Add tests (TestStore for features). Add new test targets to the `Vassoura` scheme, or CI will not run them.
 - While working, run only the modules you changed: `scripts/verify.sh CleanKit AppFeature`.
 
+- Finish a part, commit it, then start the next: `git switch -c <next branch>` if it needs this one, or from `origin/main` if it doesn't.
+- Run `scripts/pr-size.sh <branch below>` before each commit that ends a part. Over 400: split it now, while it is easy.
+
 ## 4. Verify
+- In a stack, run step 4 on each part, from the bottom: each one must pass alone.
 - Run `scripts/verify.sh` once the work is complete, as a background command. It runs what CI runs and prints only the failures; open its logs only by searching them.
 - For UI changes, run the app and look at it, in light and dark mode.
 - Use a temporary sample folder. Do not scan the real home folder without asking.
@@ -38,9 +45,11 @@ Reply to the person in Portuguese. `CLAUDE.md` and `CONTRIBUTING.md` hold the ru
 
 ## 5. Publish
 - Once step 4 passes and the work is committed, push the branch and open the PR without asking, using `.github/pull_request_template.md`. If a check fails, do not open it: say what failed.
-- If the branch depends on one that is not merged, set that branch as the PR base and say which one to merge first.
+- List each new text in English and Portuguese in the PR: translations are collapsed in the diff.
+- Open one PR for each part. A part that needs another goes on its branch (`gh pr create --base <branch below>`). Then join them, from the bottom: `gh stack link <PR> <PR> <PR>`. `gh stack` missing means `gh extension install github/gh-stack`.
+- To fix a lower part, commit on its branch, then `gh stack init <branches, from the bottom>` if this worktree doesn't follow the stack yet, `gh stack rebase --upstack` and `gh stack push`.
 - **Never push to `main`, and never merge unless asked.**
-- Use `Closes #$ARGUMENTS` only if the whole issue is done, otherwise `Part of #$ARGUMENTS`.
+- Use `Closes #$ARGUMENTS` only if the whole issue is done, in a stack only in the top PR. Otherwise `Part of #$ARGUMENTS`, and never "close", "fix" or "resolve" before the number, not even in "does not close": GitHub closes the issue anyway.
 
 ## 6. Snapshots
 If the PR changes what a screen shows, publish snapshots of it as an artifact, in the PR's Artifacts tab. Do it right after opening the PR, without waiting for CI and without asking. They are public, like the repository. A PR that changes no screen gets no artifact. Lint and test results don't go there: CI shows them.
