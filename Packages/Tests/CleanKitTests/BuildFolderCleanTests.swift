@@ -145,4 +145,15 @@ struct BuildFolderCleanTests {
     #expect(apps.owner("pip.cache") == "pip")
     #expect(apps.owner("uv.cache") == nil)
   }
+
+  /// A model server that is running may be reading the models it serves.
+  @Test func aRunningModelServerHoldsBackItsModels() {
+    let processes = ProcessList(entries: { [
+      .init(userID: getuid(), name: "ollama", command: "/Applications/Ollama.app/Contents/Resources/ollama serve"),
+    ] })
+    let apps = RunningApps.live(processes: processes)
+
+    #expect(apps.owner("ollama.models") == "Ollama")
+    #expect(apps.owner("huggingface.hub") == nil)
+  }
 }

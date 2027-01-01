@@ -1898,37 +1898,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pakete und Python-Builds, die uv für Installationen behält. uv lädt sie erneut, wenn sie gebraucht werden."
+            "value" : "Pakete und Python-Builds, die uv für Installationen behält. uv lädt sie erneut, wenn sie gebraucht werden. Projekte können dieselben Dateien teilen, daher kann das Entfernen weniger Platz freigeben, als die Größe zeigt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Packages and Python builds uv keeps for installs. uv downloads them again when they are needed."
+            "value" : "Packages and Python builds uv keeps for installs. uv downloads them again when they are needed. Projects can share these files, so removing them may free less space than the size shown."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paquetes y builds de Python que uv guarda para las instalaciones. uv los vuelve a descargar cuando hagan falta."
+            "value" : "Paquetes y builds de Python que uv guarda para las instalaciones. uv los vuelve a descargar cuando hagan falta. Los proyectos pueden compartir estos archivos, así que al borrarlos puede liberarse menos espacio que el tamaño mostrado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paquets et builds Python conservés par uv pour les installations. uv les retélécharge quand ils sont nécessaires."
+            "value" : "Paquets et builds Python conservés par uv pour les installations. uv les retélécharge quand ils sont nécessaires. Des projets peuvent partager ces fichiers : les supprimer peut libérer moins d’espace que la taille affichée."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "uv がインストール用に保持しているパッケージと Python ビルド。必要になると uv が再びダウンロードします。"
+            "value" : "uv がインストール用に保持しているパッケージと Python ビルド。必要になると uv が再びダウンロードします。 プロジェクトがこれらのファイルを共有している場合があり、削除しても表示されたサイズより少ない容量しか空かないことがあります。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pacotes e builds do Python que o uv guarda para instalações. O uv os baixa de novo quando forem necessários."
+            "value" : "Pacotes e builds do Python que o uv guarda para instalações. O uv os baixa de novo quando forem necessários. Projetos podem compartilhar esses arquivos, então apagá-los pode liberar menos espaço do que o tamanho mostrado."
           }
         }
       }

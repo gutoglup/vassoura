@@ -49,6 +49,20 @@ struct GoModuleCacheTests {
     #expect(FileManager.default.fileExists(atPath: moved))
   }
 
+  /// Plain removal is refused by the read-only folders, so the cache is unlocked before it is deleted.
+  @Test func aReadOnlyModuleCacheIsDeletedForGood() throws {
+    let root = FileManager.default.temporaryDirectory.appending(
+      path: "vassoura-go-\(UUID().uuidString)", directoryHint: .isDirectory
+    )
+    defer { release(root) }
+    let mod = try makeModuleCache(in: root)
+    #expect(throws: (any Error).self) { try FileManager.default.removeItem(at: mod) }
+
+    try FolderRemoval.remove(mod)
+
+    #expect(!FileManager.default.fileExists(atPath: mod.path(percentEncoded: false)))
+  }
+
   @Test func theModuleCacheRuleCoversTheWholeFolder() throws {
     let rule = try #require(RuleEngine.builtInRules().first { $0.id == "go.modcache" })
     #expect(rule.paths == ["~/go/pkg/mod"])

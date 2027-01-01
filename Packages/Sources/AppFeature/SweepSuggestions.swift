@@ -50,17 +50,34 @@ extension SweepFeature {
     let subtitle: String
   }
 
-  static func groupName(_ item: Item) -> GroupName {
-    let owner = item.verdict.owner ?? "Node.js"
-    let ruleID = item.verdict.ruleID ?? ""
-    if item.project != nil {
-      return GroupName(title: owner, subtitle: String(localized: .suggestionsGroupOldNodeModules))
+  /// Local AI models. Each one can be downloaded again, but they are large, so they get a group of their own.
+  static let modelRules: Set<String> = ["ollama.models", "huggingface.hub", "lmstudio.models"]
+
+  /// Rules whose group does not depend on the owner.
+  private static func fixedGroup(ruleID: String) -> GroupName? {
+    if modelRules.contains(ruleID) {
+      return GroupName(
+        title: String(localized: .suggestionsGroupAiModels),
+        subtitle: String(localized: .suggestionsGroupDownloadedModels)
+      )
     }
     if packageCaches.contains(ruleID) {
       return GroupName(
         title: String(localized: .suggestionsGroupPackageManagers),
         subtitle: String(localized: .suggestionsGroupDownloadedPackages)
       )
+    }
+    return nil
+  }
+
+  static func groupName(_ item: Item) -> GroupName {
+    let owner = item.verdict.owner ?? "Node.js"
+    let ruleID = item.verdict.ruleID ?? ""
+    if item.project != nil {
+      return GroupName(title: owner, subtitle: String(localized: .suggestionsGroupOldNodeModules))
+    }
+    if let fixed = fixedGroup(ruleID: ruleID) {
+      return fixed
     }
     let subtitle =
       switch ruleID.split(separator: ".").first {

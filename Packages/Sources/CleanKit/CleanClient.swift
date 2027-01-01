@@ -68,7 +68,7 @@ extension CleanClient: DependencyKey {
         try FileManager.default.trashItem(at: $0, resultingItemURL: &inTrash)
         return inTrash as URL?
       },
-      delete: { try FileManager.default.removeItem(at: $0) },
+      delete: { try FolderRemoval.remove($0) },
       now: { Date() },
       isRoot: { geteuid() == 0 },
       granted: { [folderAccess] in folderAccess.isSandboxed() ? folderAccess.open() : nil },
