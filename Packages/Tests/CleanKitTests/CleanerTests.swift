@@ -305,6 +305,22 @@ struct CleanerTests {
     #expect(sandbox.exists("\(derivedData)/a"))
   }
 
+  /// Stop while the folder is measured answers at once and leaves every file in place.
+  @Test func stopWhileMeasuringRemovesNothing() async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file("\(derivedData)/app/build.o")
+    var cleaner = sandbox.cleaner()
+    cleaner.isStopRequested = { true }
+
+    let outcome = await cleaner.clean(CleanItem(folder: sandbox.folder(derivedData), offeredAs: .canSweep))
+
+    #expect(outcome.refusal == .stoppedWhileMeasuring)
+    #expect(outcome.trashedBytes == 0)
+    #expect(sandbox.exists("\(derivedData)/app/build.o"))
+    #expect(try sandbox.history.records().map(\.result) == [.notCleaned])
+  }
+
   @Test func neverRemovesAsRoot() async throws {
     let sandbox = try Sandbox()
     defer { sandbox.cleanUp() }

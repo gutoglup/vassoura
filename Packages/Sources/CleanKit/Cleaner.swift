@@ -98,9 +98,11 @@ struct Cleaner: Sendable {
       throw .noOfficialCommand
     }
     if let app = apps.owner(ruleID) { throw .appRunning(app) }
-    let before = Self.size(of: item.folder)
+    guard let before = Self.size(of: item.folder, stopped: isStopRequested) else {
+      throw .stoppedWhileMeasuring
+    }
     try commands.run(command, isStopRequested)
-    outcome.freedBytes = max(0, before - Self.size(of: item.folder))
+    outcome.freedBytes = max(0, before - (Self.size(of: item.folder) ?? before))
   }
 
   private func remove(
@@ -119,7 +121,10 @@ struct Cleaner: Sendable {
     let ruleID = found.ruleID ?? builds.recognize(item.folder)?.ruleID ?? ""
     if let app = apps.owner(ruleID) { throw .appRunning(app) }
 
-    let size = Self.size(of: item.folder)
+    // Stop while measuring leaves the folder where it is.
+    guard let size = Self.size(of: item.folder, stopped: isStopRequested) else {
+      throw .stoppedWhileMeasuring
+    }
     let identity = FileIdentity(path: item.folder.path(percentEncoded: false))
     // Once more, in case the folder was swapped for a link meanwhile.
     try protection.check(item.folder)
@@ -183,11 +188,13 @@ struct Cleaner: Sendable {
 
   /// What removing the folder frees: the allocated bytes of the files below it
   /// that keep no name outside. Symbolic links are not followed.
-  private static func size(of folder: URL) -> Int64 {
+  /// The allocated size of the files in a folder, or `nil` when `stopped` answers yes first.
+  private static func size(of folder: URL, stopped: @Sendable () -> Bool = { false }) -> Int64? {
     let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .isRegularFileKey]
     let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: Array(keys))
     var freed = FreedBytes()
     while let url = files?.nextObject() as? URL {
+      if stopped() { return nil }
       let values = try? url.resourceValues(forKeys: keys)
       var info = stat()
       guard values?.isRegularFile == true, lstat(url.path(percentEncoded: false), &info) == 0 else { continue }
