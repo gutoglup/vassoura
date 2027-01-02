@@ -92,6 +92,56 @@ struct ScanIndexTests {
     #expect(inside.map(\.path) == [["a", "cache"], ["a", "cache", "cache"]])
   }
 
+  @Test func aSearchWithNoMatchReadsEveryFolderAndFindsNothing() async throws {
+    defer { cleanUp() }
+    let index = ScanIndex(file: file)
+    try await index.save(deepTree(depth: 3), finishedAt: .now)
+
+    let visited = Counter()
+    let found = try await index.find { _ in
+      visited.value += 1
+      return .descend
+    }
+
+    #expect(found.isEmpty)
+    #expect(visited.value == 3)
+  }
+
+  @Test func aCancelledSearchStopsAtTheNextFolder() async throws {
+    defer { cleanUp() }
+    let index = ScanIndex(file: file)
+    try await index.save(deepTree(depth: 3), finishedAt: .now)
+
+    let visited = Counter()
+    let search = Task {
+      try await index.find { _ in
+        visited.value += 1
+        withUnsafeCurrentTask { $0?.cancel() }
+        return .descend
+      }
+    }
+
+    await #expect(throws: CancellationError.self) { try await search.value }
+    #expect(visited.value == 1)
+  }
+
+  private final class Counter: @unchecked Sendable {
+    var value = 0
+  }
+
+  /// A single chain of folders, `depth` long, under the root.
+  private func deepTree(depth: Int) -> ScanResult {
+    let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
+    var folders = [FolderNode(id: 0, parentID: nil, name: root.lastPathComponent)]
+    for level in 1...depth {
+      folders.append(FolderNode(id: level, parentID: level - 1, name: "level\(level)"))
+    }
+    return ScanResult(
+      root: root, folders: folders, unreadable: [],
+      totalBytes: 0, approximateBytes: 0, purgeableBytes: 0, fileCount: 0, duration: .zero
+    )
+  }
+
   @Test func readsOneLevelByPath() async throws {
     defer { cleanUp() }
     let root = URL(filePath: "/tmp/fake-home", directoryHint: .isDirectory)
