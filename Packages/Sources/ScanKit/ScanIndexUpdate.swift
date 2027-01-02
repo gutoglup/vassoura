@@ -30,7 +30,7 @@ extension ScanIndex {
     let database = try open()
     // One transaction: a failure or a cancel leaves the stored scan as it was.
     try database.execute("BEGIN IMMEDIATE")
-    var update = Update(database: database, root: scan.root, largeFileThreshold: largeFileThreshold)
+    var update = try Update(database: database, root: scan.root, largeFileThreshold: largeFileThreshold)
 
     // A folder that couldn't be read may be readable now, and says nothing.
     var subtrees = changes.subtrees
@@ -71,7 +71,7 @@ extension ScanIndex {
     guard try database.integer("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sync'") > 0
     else { return .needsFullScan }
     try database.execute("BEGIN IMMEDIATE")
-    var update = Update(database: database, root: scan.root, largeFileThreshold: largeFileThreshold)
+    var update = try Update(database: database, root: scan.root, largeFileThreshold: largeFileThreshold)
 
     for path in cleaned.sorted(by: { $0.count < $1.count }) where !path.isEmpty {
       try Task.checkCancellation()
@@ -100,11 +100,16 @@ private struct Update {
   /// Folders whose totals may be wrong now, with their depth.
   private var dirty: [Int64: Int] = [:]
   private(set) var hasChanges = false
+  /// Files with a link in the index, read once: a folder can't load them again.
+  private var counted: Set<FileKey>
 
-  init(database: SQLiteDatabase, root: URL, largeFileThreshold: Int64) {
+  init(database: SQLiteDatabase, root: URL, largeFileThreshold: Int64) throws {
     self.database = database
     self.root = root
     self.largeFileThreshold = largeFileThreshold
+    counted = Set(try database.rows("SELECT device, file_id FROM link") {
+      FileKey(device: UInt32(truncatingIfNeeded: $0.integer(0)), fileID: UInt64(bitPattern: $0.integer(1)))
+    })
   }
 
   /// Reads the folder at `path`, or the closest stored folder above it that is
@@ -237,7 +242,7 @@ private struct Update {
 
   private mutating func store(_ entries: [RawEntry], in id: Int64, at url: URL, everything: Bool) throws {
     let before = try summary(of: id)
-    try database.run("DELETE FROM link WHERE folder_id = ?", [.integer(id)])
+    try deleteLinks("folder_id = ?", [.integer(id)])
     let device = Scanner.device(of: root.path(percentEncoded: false))
     var folders: [String: UInt64] = [:]
     var files: [RawEntry] = []
@@ -254,13 +259,12 @@ private struct Update {
   }
 
   /// What the folder holds itself.
-  private func storeFiles(_ files: [RawEntry], in id: Int64, at url: URL) throws {
+  private mutating func storeFiles(_ files: [RawEntry], in id: Int64, at url: URL) throws {
     var own = FolderNode(id: 0, parentID: nil, name: url.lastPathComponent)
     var info = stat()
     if lstat(url.path(percentEncoded: false), &info) == 0 {
       own.lastModified = Scanner.modified(info)
     }
-    var counted = try counted()
     try database.run("DELETE FROM large_file WHERE folder_id = ?", [.integer(id)])
     let listsLargeFiles = try !insidePackage(id)
     for entry in files {
@@ -338,7 +342,7 @@ private struct Update {
     for child in try database.rows("SELECT id FROM folder WHERE parent_id = ?", [.integer(id)], { $0.integer(0) }) {
       try remove(child)
     }
-    try database.run("DELETE FROM link WHERE folder_id = ?", [.integer(id)])
+    try deleteLinks("folder_id = ?", [.integer(id)])
     try database.run("DELETE FROM large_file WHERE folder_id = ?", [.integer(id)])
     try database.run(
       """
@@ -366,10 +370,13 @@ private struct Update {
     return false
   }
 
-  private func counted() throws -> Set<FileKey> {
-    Set(try database.rows("SELECT device, file_id FROM link") {
+  /// Deletes the links matching `condition`, and forgets their files in `counted`.
+  private mutating func deleteLinks(_ condition: String, _ arguments: [SQLiteValue], with common: String = "") throws {
+    let keys = try database.rows("\(common) SELECT device, file_id FROM link WHERE \(condition)", arguments) {
       FileKey(device: UInt32(truncatingIfNeeded: $0.integer(0)), fileID: UInt64(bitPattern: $0.integer(1)))
-    })
+    }
+    for key in keys { counted.remove(key) }
+    try database.run("\(common) DELETE FROM link WHERE \(condition)", arguments)
   }
 
   /// Forgets a folder and everything stored below it. Only the index changes.
@@ -381,7 +388,7 @@ private struct Update {
       """
     let ids = try database.rows("\(below) SELECT id FROM below", [.integer(id)]) { $0.integer(0) }
     for removed in ids { dirty[removed] = nil }
-    try database.run("\(below) DELETE FROM link WHERE folder_id IN below", [.integer(id)])
+    try deleteLinks("folder_id IN below", [.integer(id)], with: below)
     try database.run("\(below) DELETE FROM large_file WHERE folder_id IN below", [.integer(id)])
     try database.run("\(below) DELETE FROM folder WHERE id IN below", [.integer(id)])
     hasChanges = true
@@ -406,7 +413,7 @@ private struct Update {
     var request = ScanRequest(root: url, skipsMediaLibraries: true)
     request.rootPath = relative
     request.largeFileThreshold = largeFileThreshold
-    var tree = try Scanner(request: request) { _ in }.walk(counted: counted())
+    var tree = try Scanner(request: request) { _ in }.walk(counted: counted)
     let first = Int(try database.rows("SELECT MAX(id) FROM folder") { $0.integer(0) }.first ?? 0) + 1
     let insert = try database.prepare(ScanIndex.insertFolder)
     for folder in tree.folders {
@@ -420,6 +427,7 @@ private struct Update {
     // The subtree is stored, but a file inside a package is not listed.
     if try insidePackage(parent) || isPackageName(url.lastPathComponent) { tree.largeFiles = [] }
     try ScanIndex.markUnreadableAndLinks(of: tree, firstID: first, in: database)
+    counted.formUnion(tree.links.map(\.file))
     hasChanges = true
   }
 }
