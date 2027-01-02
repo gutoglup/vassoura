@@ -1387,48 +1387,6 @@
         }
       }
     },
-    "rules.rubygems.specs.explanation" : {
-      "comment" : "Why the folders of this rule are there, shown under the folder.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Verzeichnis der Gem-Versionen, das RubyGems von den Gem-Servern speichert. RubyGems lädt es erneut herunter, wenn es gebraucht wird."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The index of gem versions RubyGems keeps from the gem servers. RubyGems downloads it again when it is needed."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El índice de versiones de gems que RubyGems guarda de los servidores. RubyGems lo vuelve a descargar cuando lo necesita."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'index des versions de gems que RubyGems conserve depuis les serveurs. RubyGems le retélécharge quand il en a besoin."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "gem サーバーから保存している gem のバージョン一覧。必要になると RubyGems が再びダウンロードします。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O índice de versões de gems que o RubyGems guarda dos servidores. O RubyGems o baixa de novo quando precisa."
-          }
-        }
-      }
-    },
     "rules.runner.diag.explanation" : {
       "comment" : "Why the folders of the rule runner.diag are there, shown under the folder.",
       "extractionState" : "manual",

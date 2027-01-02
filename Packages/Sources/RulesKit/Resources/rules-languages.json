@@ -142,25 +142,6 @@
           "~/.bundle/config"
         ]
       }
-    },
-    {
-      "id": "rubygems.specs",
-      "owner": "RubyGems",
-      "kind": "cache",
-      "risk": "safe",
-      "paths": [
-        "~/.gem/specs"
-      ],
-      "explanation": "rules.rubygems.specs.explanation",
-      "examples": {
-        "matching": [
-          "~/.gem/specs"
-        ],
-        "other": [
-          "~/.gem",
-          "~/.gem/credentials"
-        ]
-      }
     }
   ]
 }
