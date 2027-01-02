@@ -1,5 +1,6 @@
 @testable import AppFeature
 import ComposableArchitecture
+import FolderAccessKit
 import Foundation
 import ScanKit
 import Testing
@@ -88,5 +89,51 @@ struct AppFeatureReturnTests {
     await store.receive(.indexUpdated(updated))
     await store.receive(.indexUpdateFinished) { $0.isUpdating = false }
     #expect(reads.value == 1)
+  }
+
+  /// Sandboxed with only some folders granted, and no list of changes: right
+  /// after a scan, activating does not read the granted folders again.
+  @Test func sandboxedPartialAccessDoesNotRescanRightAfterAScan() async {
+    let scans = LockIsolated(0)
+    var state = AppFeature.State(diskAccess: .granted)
+    state.isSandboxed = true
+    state.lastScan = scan(finishedAt: now.addingTimeInterval(-60))
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.diskAccess.status = { .granted }
+      $0.folderAccess.open = { [URL(filePath: "/tmp/fake-home/.npm", directoryHint: .isDirectory)] }
+      $0.folderAccess.isSandboxed = { true }
+      $0.scanIndex.cursor = { nil }
+      $0.scanClient.scan = { _ in
+        scans.withValue { $0 += 1 }
+        return AsyncThrowingStream { $0.finish() }
+      }
+      $0.date = .constant(now)
+    }
+    await store.send(.becameActive) { $0.isUpdating = true }
+    await store.receive(.diskAccessChecked(.granted))
+    await store.receive(.indexUpdateFinished) { $0.isUpdating = false }
+    #expect(scans.value == 0)
+  }
+
+  /// Sandboxed with no folder granted, after the interval: activating must not
+  /// open the folder-access sheet on its own. The person asks for a scan.
+  @Test func returningAfterTheIntervalDoesNotAskForFoldersByItself() async {
+    var state = AppFeature.State(diskAccess: .granted)
+    state.isSandboxed = true
+    state.lastScan = scan(finishedAt: now.addingTimeInterval(-AppFeature.fullScanInterval))
+    let store = TestStore(initialState: state) {
+      AppFeature()
+    } withDependencies: {
+      $0.diskAccess.status = { .granted }
+      $0.folderAccess.open = { [] }
+      $0.folderAccess.isSandboxed = { true }
+      $0.scanIndex.cursor = { nil }
+      $0.date = .constant(now)
+    }
+    await store.send(.becameActive) { $0.isUpdating = true }
+    await store.receive(.diskAccessChecked(.granted))
+    await store.receive(.indexUpdateFinished) { $0.isUpdating = false }
   }
 }

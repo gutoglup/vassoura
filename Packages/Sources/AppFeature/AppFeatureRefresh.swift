@@ -80,13 +80,16 @@ extension AppFeature {
     state.isUpdating = true
     let root = scan.root
     let finishedAt = scan.finishedAt
+    // Returning to the app never opens the folder-access sheet: a full scan
+    // it would start waits for a request when no folder is granted.
+    let canScan = scanRequest(state) != nil
     return .run { [self] send in
       guard let cursor = try await scanIndex.cursor() else {
         // Without a list of changes, a full scan is the only way to be sure.
         // Done again only once the last one is old: it reads everything.
         try Task.checkCancellation()
         await send(.indexUpdateFinished)
-        if date.now.timeIntervalSince(finishedAt) >= Self.fullScanInterval {
+        if canScan, date.now.timeIntervalSince(finishedAt) >= Self.fullScanInterval {
           await send(.fullScanNeeded)
         }
         return
@@ -97,7 +100,7 @@ extension AppFeature {
       guard !(error is CancellationError) else { return }
       ModuleLog.app.failure("The stored scan couldn't be updated", error)
       await send(.indexUpdateFinished)
-      await send(.fullScanNeeded)
+      if canScan { await send(.fullScanNeeded) }
     }
     .cancellable(id: CancelID.scan)
   }
