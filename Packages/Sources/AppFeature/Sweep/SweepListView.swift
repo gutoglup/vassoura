@@ -24,17 +24,6 @@ struct SweepListView: View {
         .padding(.horizontal, Spacing.large)
         .padding(.bottom, Spacing.small)
       }
-      if store.keptCount > 0 {
-        HStack {
-          Text(.sweepKeptSummary(count: store.keptCount))
-          Spacer()
-          // The list of kept folders is in Settings, under General.
-          Button(.sweepKeptShowButton) { openSettings() }
-        }
-        .foregroundStyle(.secondary)
-        .padding(.horizontal, Spacing.large)
-        .padding(.bottom, Spacing.small)
-      }
       Divider()
       List {
         ForEach(store.groups) { group in
@@ -59,6 +48,18 @@ struct SweepListView: View {
             }
           }
         }
+      }
+      if store.keptCount > 0 {
+        // At the end of the list: a quiet line that opens the kept folders in Settings.
+        HStack {
+          Text(.sweepKeptSummary(count: store.keptCount))
+          Spacer()
+          // The list of kept folders is in Settings, under General.
+          Button(.sweepKeptShowButton) { openSettings() }
+        }
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, Spacing.large)
+        .padding(.vertical, Spacing.small)
       }
       BottomBar {
         Text(.sweepListConfirmNotice)
