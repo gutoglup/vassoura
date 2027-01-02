@@ -38,8 +38,8 @@ struct OfficialCommandTests {
     #expect(OfficialCommand.forRule("go.build")?.line == "go clean -cache")
     #expect(OfficialCommand.forRule("pip.cache")?.line == "pip cache purge")
     #expect(OfficialCommand.forRule("uv.cache")?.line == "uv cache clean")
-    // Bundler, RubyGems, Cargo and Maven have no command that empties their caches.
-    for ruleID in ["bundler.cache", "rubygems.specs", "cargo.registry", "maven.repository", "vscode.cache"] {
+    // Bundler, Cargo and Maven have no command that empties their caches.
+    for ruleID in ["bundler.cache", "cargo.registry", "maven.repository", "vscode.cache"] {
       #expect(OfficialCommand.forRule(ruleID) == nil, "\(ruleID)")
     }
   }
