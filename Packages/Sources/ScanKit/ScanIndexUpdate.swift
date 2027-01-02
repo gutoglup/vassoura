@@ -20,8 +20,8 @@ extension ScanIndex {
   /// Beyond this, scanning everything is as quick.
   static let maxChangedFolders = 5_000
 
-  func update(_ changes: FileChanges, at date: Date) throws -> IndexUpdate {
-    guard try cursor() != nil, let scan = try load() else { return .needsFullScan }
+  func update(_ changes: FileChanges, at date: Date) async throws -> IndexUpdate {
+    guard try await cursor() != nil, let scan = try await load() else { return .needsFullScan }
     guard date.timeIntervalSince(scan.finishedAt) < Self.fullScanAfter,
       !changes.subtrees.contains([]),
       changes.folders.count + changes.subtrees.count <= Self.maxChangedFolders
@@ -64,8 +64,8 @@ extension ScanIndex {
   ///
   /// Nothing above a cleaned folder is listed, so the app is never led to a
   /// folder it may not read. The place to read changes from is left as it is.
-  func refresh(cleaned: [[String]], trash: [String]?, at date: Date) throws -> IndexUpdate {
-    guard let scan = try load() else { return .needsFullScan }
+  func refresh(cleaned: [[String]], trash: [String]?, at date: Date) async throws -> IndexUpdate {
+    guard let scan = try await load() else { return .needsFullScan }
     let database = try open()
     // An index from before updates has nowhere to say that it changed.
     guard try database.integer("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sync'") > 0

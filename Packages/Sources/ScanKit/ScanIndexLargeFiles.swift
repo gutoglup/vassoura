@@ -24,7 +24,7 @@ public struct IndexedLargeFile: Equatable, Identifiable, Sendable {
 extension ScanIndex {
   /// The large files in the folder reached by `path` and in all folders below
   /// it, largest first. Empty if the stored scan has no such folder.
-  func largeFiles(under path: [String]) throws -> [IndexedLargeFile] {
+  nonisolated func largeFiles(under path: [String]) async throws -> [IndexedLargeFile] {
     guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return [] }
     let database = try open()
     guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return [] }
