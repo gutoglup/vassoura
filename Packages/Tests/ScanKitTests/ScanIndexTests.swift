@@ -130,36 +130,35 @@ struct ScanIndexTests {
     #expect(try await index.load()?.folders.map(\.name) == ["a"])
   }
 
-  @Test func aReadDuringAWriteWaitsForIt() async throws {
+  @Test func aReadDuringAWriteDoesNotWait() async throws {
     defer { cleanUp() }
     let index = ScanIndex(file: file)
     try await index.save(result([("a", 1)]), finishedAt: .now)
 
-    // The lock a writer holds while it puts its changes in the file.
+    // A writer holds its lock while it changes the file, and has not saved yet.
     let writer = try SQLiteDatabase(path: file.path(percentEncoded: false))
     try writer.execute("BEGIN EXCLUSIVE")
     try writer.execute("UPDATE folder SET name = 'b' WHERE id = 1")
-    async let scan = index.load()
-    try await Task.sleep(for: .milliseconds(300))
+    // Reads the last saved scan at once, instead of waiting for the writer.
+    #expect(try await index.load()?.folders.map(\.name) == ["a"])
     try writer.execute("COMMIT")
 
-    #expect(try await scan?.folders.map(\.name) == ["b"])
+    #expect(try await index.load()?.folders.map(\.name) == ["b"])
   }
 
-  @Test func aWriteDuringAReadWaitsForIt() async throws {
+  @Test func aWriteDuringAReadDoesNotWait() async throws {
     defer { cleanUp() }
     let index = ScanIndex(file: file)
     try await index.save(result([("old", 1)]), finishedAt: .distantPast)
 
-    // A transaction keeps the read lock until it ends.
+    // A reader keeps its own view of the file until its transaction ends.
     let reader = try SQLiteDatabase(path: file.path(percentEncoded: false))
     try reader.execute("BEGIN")
-    _ = try reader.integer("SELECT COUNT(*) FROM folder")
-    async let saved: Void = index.save(result([("new", 2)]), finishedAt: .now)
-    try await Task.sleep(for: .milliseconds(300))
+    #expect(try reader.rows("SELECT name FROM folder WHERE id = 1") { $0.text(0) } == ["old"])
+    try await index.save(result([("new", 2)]), finishedAt: .now)
+    #expect(try reader.rows("SELECT name FROM folder WHERE id = 1") { $0.text(0) } == ["old"])
     try reader.execute("COMMIT")
 
-    try await saved
     #expect(try await index.load()?.folders.map(\.name) == ["new"])
   }
 

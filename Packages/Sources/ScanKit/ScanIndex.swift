@@ -103,7 +103,7 @@ actor ScanIndex {
     URL.applicationSupportDirectory.appending(path: "Vassoura/scan-index.sqlite")
   }
 
-  func load() throws -> IndexedScan? {
+  nonisolated func load() async throws -> IndexedScan? {
     guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return nil }
     let database = try open()
     guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return nil }
@@ -127,7 +127,7 @@ actor ScanIndex {
 
   /// The folders inside the one reached by following `path` from the root,
   /// largest first. Empty if the stored scan has no such folder.
-  func children(of path: [String]) throws -> [IndexedFolder] {
+  nonisolated func children(of path: [String]) async throws -> [IndexedFolder] {
     guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return [] }
     let database = try open()
     guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return [] }
@@ -148,7 +148,7 @@ actor ScanIndex {
   /// The index is read in one query and walked outside the actor, so a long
   /// search neither blocks the list nor holds the file while a scan is saved.
   nonisolated func find(_ visit: @Sendable ([String]) -> FolderVisit) async throws -> [FoundFolder] {
-    let children = try await allFolders()
+    let children = try allFolders()
     var found: [FoundFolder] = []
     var pending: [(id: Int64, path: [String])] = [(0, [])]
     while let parent = pending.popLast() {
@@ -173,7 +173,7 @@ actor ScanIndex {
   }
 
   /// Every folder of the stored scan, grouped by parent.
-  private func allFolders() throws -> [Int64: [IndexedFolder]] {
+  nonisolated private func allFolders() throws -> [Int64: [IndexedFolder]] {
     guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return [:] }
     let database = try open()
     guard try database.integer("PRAGMA user_version") == Self.schemaVersion else { return [:] }
@@ -197,7 +197,7 @@ actor ScanIndex {
     return Dictionary(grouping: rows, by: \.parent).mapValues { $0.map(\.folder) }
   }
 
-  func children(of parent: Int64, in database: SQLiteDatabase) throws -> [IndexedFolder] {
+  nonisolated func children(of parent: Int64, in database: SQLiteDatabase) throws -> [IndexedFolder] {
     try database.rows(
       """
       SELECT id, name, total_bytes, last_modified, last_accessed,
@@ -230,7 +230,7 @@ actor ScanIndex {
   }
 
   /// Where to read changes from. `nil` if the stored scan can't be updated.
-  func cursor() throws -> EventCursor? {
+  nonisolated func cursor() async throws -> EventCursor? {
     guard FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else { return nil }
     let database = try open()
     guard try database.integer("PRAGMA user_version") == Self.schemaVersion, try hasCursor(database) else {
@@ -241,7 +241,7 @@ actor ScanIndex {
     }.first
   }
 
-  private func hasCursor(_ database: SQLiteDatabase) throws -> Bool {
+  nonisolated private func hasCursor(_ database: SQLiteDatabase) throws -> Bool {
     try database.integer("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sync'") > 0
   }
 
@@ -402,7 +402,7 @@ actor ScanIndex {
     )
   }
 
-  func open() throws -> SQLiteDatabase {
+  nonisolated func open() throws -> SQLiteDatabase {
     var directory = file.deletingLastPathComponent()
     try FileManager.default.createDirectory(
       at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700]
@@ -412,6 +412,9 @@ actor ScanIndex {
     try directory.setResourceValues(values)
 
     let database = try SQLiteDatabase(path: file.path(percentEncoded: false))
+    // In WAL mode a reader and a writer don't wait for each other: a read
+    // sees the last saved scan while a save or an update is in progress.
+    try database.execute("PRAGMA journal_mode = WAL")
     try FileManager.default.setAttributes(
       [.posixPermissions: 0o600], ofItemAtPath: file.path(percentEncoded: false)
     )
