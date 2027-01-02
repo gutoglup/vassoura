@@ -25,6 +25,9 @@ struct Cleaner: Sendable {
   var device: @Sendable (URL) -> UInt64? = { FolderSnapshot.device(of: $0) }
   /// The folders the person keeps. Throws when the list can't be read.
   var kept: @Sendable () throws -> [URL] = { [] }
+  /// Runs once the folder is measured, before the last checks. Tests use it to
+  /// change the folder while it is being measured.
+  var afterMeasuring: @Sendable (URL) -> Void = { _ in }
 
   func clean(_ item: CleanItem) async -> CleanOutcome {
     var outcome = CleanOutcome(item: item)
@@ -119,17 +122,24 @@ struct Cleaner: Sendable {
     let ruleID = found.ruleID ?? builds.recognize(item.folder)?.ruleID ?? ""
     if let app = apps.owner(ruleID) { throw .appRunning(app) }
 
+    let path = item.folder.path(percentEncoded: false)
+    guard let before = FolderState(path: path) else { throw .missing }
     let size = Self.size(of: item.folder)
-    let identity = FileIdentity(path: item.folder.path(percentEncoded: false))
+    afterMeasuring(item.folder)
+    // Measuring takes time, so the last checks come after it, right before
+    // removing. When in doubt, the folder stays.
+    if let app = apps.owner(ruleID) { throw .appRunning(app) }
+    guard FolderState(path: path) == before else { throw .changedWhileMeasured }
     // Once more, in case the folder was swapped for a link meanwhile.
     try protection.check(item.folder)
     do {
       if item.method == .trash {
         let inTrash = try moveToTrash(item.folder)
         outcome.trashedBytes = size
-        if let inTrash, let identity {
+        if let inTrash {
           outcome.trashed = TrashedItem(
-            trashPath: inTrash.path(percentEncoded: false), device: identity.device, fileID: identity.fileID)
+            trashPath: inTrash.path(percentEncoded: false),
+            device: before.identity.device, fileID: before.identity.fileID)
         }
       } else {
         try delete(item.folder)
@@ -194,5 +204,19 @@ struct Cleaner: Sendable {
       freed.add(info, bytes: Int64(values?.totalFileAllocatedSize ?? 0))
     }
     return freed.total
+  }
+}
+
+/// What a folder is, as `lstat` tells it: its identity, and when its entries
+/// last changed. A folder replaced at the same path, or by a link, differs.
+struct FolderState: Equatable {
+  let identity: FileIdentity
+  let modified: Int64
+
+  init?(path: String) {
+    var info = stat()
+    guard let identity = FileIdentity(path: path), lstat(path, &info) == 0 else { return nil }
+    self.identity = identity
+    modified = Int64(info.st_mtimespec.tv_sec) * 1_000_000_000 + Int64(info.st_mtimespec.tv_nsec)
   }
 }
