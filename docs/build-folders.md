@@ -17,4 +17,4 @@ Conclusion: there is no safe evidence that a Gradle `build` folder holds no stor
 
 ## App Store edition
 
-Not checked in this part. Folders inside granted folders have not been verified in the App Store build; see the Cargo, Next.js, CocoaPods and Python parts for the test coverage, which runs in the default edition only.
+Not checked in this part: how the App Store edition handles build folders inside granted folders is still to be verified on a real build.
