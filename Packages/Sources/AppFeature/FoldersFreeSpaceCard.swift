@@ -13,24 +13,20 @@ struct FoldersFreeSpaceCard: View {
       String(localized: .foldersHeaderFreeTitle), value: value,
       systemImage: "internaldrive", tint: Palette.freeSpace
     )
-    if folders.isSpaceExplanationOffered {
-      Button {
-        folders.send(.spaceExplanationPresented(true))
-      } label: {
-        freeCard
-      }
-      .buttonStyle(.plain)
-      .help(String(localized: .foldersSpaceExplainLabel))
-      .popover(
-        isPresented: Binding(
-          get: { folders.isExplainingSpace },
-          set: { folders.send(.spaceExplanationPresented($0)) }
-        )
-      ) {
-        SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
-      }
-    } else {
+    Button {
+      folders.send(.spaceExplanationPresented(true))
+    } label: {
       freeCard
+    }
+    .buttonStyle(.plain)
+    .help(String(localized: .foldersSpaceExplainLabel))
+    .popover(
+      isPresented: Binding(
+        get: { folders.isExplainingSpace },
+        set: { folders.send(.spaceExplanationPresented($0)) }
+      )
+    ) {
+      SpaceAccountView(reading: folders.spaceReading, account: folders.spaceAccount)
     }
   }
 }

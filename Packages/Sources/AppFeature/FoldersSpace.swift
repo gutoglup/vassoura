@@ -11,14 +11,16 @@ extension FoldersFeature {
     let volume = volume, space = space
     return .run { send in
       let disk = volume.space(root)
-      let isStartup = disk?.isStartupDisk ?? false
-      let trash = HomeFolder.real.appending(path: ".Trash", directoryHint: .isDirectory)
+      let trash = disk.flatMap {
+        TrashFolder.url(on: $0, home: HomeFolder.real, user: getuid())
+      }
       await send(
         .spaceLoaded(
           SpaceReading(
             volume: disk,
-            trashBytes: isStartup ? space.trashBytes(trash) : nil,
-            snapshotDates: isStartup ? space.snapshotDates() : nil)))
+            trashBytes: trash.flatMap { space.trashBytes($0) },
+            snapshotDates: disk?.isStartupDisk == true ? space.snapshotDates() : nil,
+            trashFolder: trash)))
     }
   }
 }

@@ -11,7 +11,7 @@ public struct SpaceAccount: Equatable, Sendable {
   public let usedBytes: Int64
   /// The folders Vassoura can see, from the last scan.
   public let foldersBytes: Int64
-  /// Bytes in the Trash, when it could be read.
+  /// Bytes in the Trash of this disk, when it could be read.
   public let trashBytes: Int64?
   /// Bytes macOS can free by itself: important free space minus plain free space.
   public let purgeableBytes: Int64?
@@ -21,8 +21,8 @@ public struct SpaceAccount: Equatable, Sendable {
   public let oldestSnapshot: Date?
   /// Folders that could not be read, so their size is unknown.
   public let unreadableFolders: Int
-  /// The Trash and snapshots belong to the startup disk only. On other disks
-  /// these lines are not offered.
+  /// Local snapshots belong to the startup disk only: on other disks that line
+  /// is not offered.
   public let isStartupDisk: Bool
 
   public init(
@@ -40,10 +40,6 @@ public struct SpaceAccount: Equatable, Sendable {
     self.isStartupDisk = isStartupDisk
   }
 
-  /// The Trash line is offered on the startup disk, where its value may still
-  /// be unavailable.
-  public var offersTrash: Bool { isStartupDisk }
-
   /// The snapshot line is left out when there are none, when they could not be
   /// listed (as in the App Store edition), and on other disks.
   public var offersSnapshots: Bool { isStartupDisk && (snapshotCount ?? 0) > 0 }
@@ -58,7 +54,7 @@ public struct SpaceAccount: Equatable, Sendable {
   ) -> SpaceAccount {
     SpaceAccount(
       usedBytes: volume.usedBytes, foldersBytes: foldersBytes,
-      trashBytes: volume.isStartupDisk ? trashBytes.map { max(0, $0) } : nil,
+      trashBytes: trashBytes.map { max(0, $0) },
       purgeableBytes: purgeable(
         importantFree: volume.importantFreeBytes, plainFree: volume.plainFreeBytes),
       snapshotCount: snapshotDates?.count, oldestSnapshot: snapshotDates?.min(),

@@ -55,9 +55,6 @@ public struct FoldersFeature {
     public var spaceReading: SpaceReading?
     /// True while the explanation of the used space is open.
     public var isExplainingSpace = false
-    /// False on a disk other than the startup disk: its Trash and snapshots are not
-    /// read, so the explanation is not offered there.
-    public var isSpaceExplanationOffered = true
     /// Every folder of the scan that can be swept, found anywhere in the tree.
     public var sweepable: [FoundFolder]?
     /// Folders opened by the filter or the search to show what it found. Kept apart from
@@ -188,7 +185,7 @@ public struct FoldersFeature {
         return .none
 
       case let .spaceExplanationPresented(isPresented):
-        state.isExplainingSpace = isPresented && state.isSpaceExplanationOffered
+        state.isExplainingSpace = isPresented
         return state.isExplainingSpace ? readSpace(state.scan?.root) : .none
 
       case let .spaceLoaded(reading): state.spaceReading = reading; return .none

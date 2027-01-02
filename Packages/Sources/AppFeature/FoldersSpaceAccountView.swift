@@ -23,10 +23,10 @@ struct SpaceAccountView: View {
       }
     }
 
-    func open() {
+    func open(trash: URL?) {
       switch self {
       case .openTrash:
-        _ = NSWorkspace.shared.open(HomeFolder.real.appending(path: ".Trash", directoryHint: .isDirectory))
+        if let trash { _ = NSWorkspace.shared.open(trash) }
       case .grantAccess:
         _ = NSWorkspace.shared.open(DiskAccessClient.settingsURL)
       case .openTimeMachine:
@@ -67,12 +67,10 @@ struct SpaceAccountView: View {
     row(
       String(localized: .foldersSpaceFoldersTitle),
       detail: String(localized: .foldersSpaceFoldersDetail), value: size(account.foldersBytes))
-    if account.offersTrash {
-      row(
-        String(localized: .foldersSpaceTrashTitle),
-        detail: String(localized: .foldersSpaceTrashDetail),
-        value: account.trashBytes.map(size) ?? unavailable, way: .openTrash)
-    }
+    row(
+      String(localized: .foldersSpaceTrashTitle),
+      detail: String(localized: .foldersSpaceTrashDetail),
+      value: account.trashBytes.map(size) ?? unavailable, way: .openTrash)
     row(
       String(localized: .foldersSpacePurgeableTitle),
       detail: String(localized: .foldersSpacePurgeableDetail),
@@ -113,7 +111,7 @@ struct SpaceAccountView: View {
           .foregroundStyle(Palette.secondaryText)
           .fixedSize(horizontal: false, vertical: true)
         if let way {
-          Button(way.title) { way.open() }
+          Button(way.title) { way.open(trash: reading?.trashFolder) }
             .buttonStyle(.link)
             .padding(.top, 2)
         }

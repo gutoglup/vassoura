@@ -47,7 +47,6 @@ struct SpaceExplanationTests {
     let account = SpaceAccount.make(
       volume: volume(), foldersBytes: 200, trashBytes: nil, snapshotDates: nil, unreadableFolders: 0)
     #expect(account.trashBytes == nil)
-    #expect(account.offersTrash)
   }
 
   @Test func noSnapshotsLeavesTheSnapshotLineOut() {
@@ -88,12 +87,11 @@ struct SpaceExplanationTests {
     #expect(account.restBytes == 0)
   }
 
-  @Test func externalDiskOffersNoTrashNorSnapshots() {
+  @Test func externalDiskOffersItsTrashButNoSnapshots() {
     let account = SpaceAccount.make(
       volume: volume(startup: false), foldersBytes: 200, trashBytes: 50,
       snapshotDates: [Date(timeIntervalSince1970: 1_000)], unreadableFolders: 0)
-    #expect(account.trashBytes == nil)
-    #expect(!account.offersTrash)
+    #expect(account.trashBytes == 50)
     #expect(!account.offersSnapshots)
   }
 
