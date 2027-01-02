@@ -8,11 +8,16 @@ public struct SpaceReading: Equatable, Sendable {
   public var volume: VolumeSpace?
   public var trashBytes: Int64?
   public var snapshotDates: [Date]?
+  /// The Trash that was read, so that it can be opened.
+  public var trashFolder: URL?
 
-  public init(volume: VolumeSpace?, trashBytes: Int64?, snapshotDates: [Date]?) {
+  public init(
+    volume: VolumeSpace?, trashBytes: Int64?, snapshotDates: [Date]?, trashFolder: URL? = nil
+  ) {
     self.volume = volume
     self.trashBytes = trashBytes
     self.snapshotDates = snapshotDates
+    self.trashFolder = trashFolder
   }
 }
 
@@ -28,7 +33,10 @@ public struct SpaceClient: Sendable {
 
 extension SpaceClient: DependencyKey {
   public static let liveValue = Self(
-    trashBytes: { trash in SpaceReader.allocatedBytes(in: trash) },
+    // A Trash that was never created holds nothing: that is known, not unavailable.
+    trashBytes: { trash in
+      FileManager.default.fileExists(atPath: trash.path) ? SpaceReader.allocatedBytes(in: trash) : 0
+    },
     snapshotDates: { SpaceReader.localSnapshotDates() }
   )
   public static let previewValue = liveValue

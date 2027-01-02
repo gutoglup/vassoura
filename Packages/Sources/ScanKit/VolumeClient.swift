@@ -60,15 +60,20 @@ public struct VolumeSpace: Equatable, Sendable {
   public var totalBytes: Int64
   public var importantFreeBytes: Int64
   public var plainFreeBytes: Int64
-  /// True for the startup disk: the Trash and Time Machine snapshots are read
-  /// from it only.
+  /// True for the startup disk: the Time Machine snapshots are read from it only.
   public var isStartupDisk: Bool
+  /// Where the disk is mounted, such as `/Volumes/Backup`. `nil` when unknown.
+  public var mountPoint: URL?
 
-  public init(totalBytes: Int64, importantFreeBytes: Int64, plainFreeBytes: Int64, isStartupDisk: Bool) {
+  public init(
+    totalBytes: Int64, importantFreeBytes: Int64, plainFreeBytes: Int64, isStartupDisk: Bool,
+    mountPoint: URL? = nil
+  ) {
     self.totalBytes = totalBytes
     self.importantFreeBytes = importantFreeBytes
     self.plainFreeBytes = plainFreeBytes
     self.isStartupDisk = isStartupDisk
+    self.mountPoint = mountPoint
   }
 
   /// The used space as the disk counts it: total minus plain free space, so
@@ -94,7 +99,7 @@ extension VolumeClient: DependencyKey {
     space: { folder in
       let keys: Set<URLResourceKey> = [
         .volumeTotalCapacityKey, .volumeAvailableCapacityKey,
-        .volumeAvailableCapacityForImportantUsageKey, .volumeUUIDStringKey,
+        .volumeAvailableCapacityForImportantUsageKey, .volumeUUIDStringKey, .volumeURLKey,
       ]
       guard let values = try? folder.resourceValues(forKeys: keys),
         let total = values.volumeTotalCapacity,
@@ -108,7 +113,8 @@ extension VolumeClient: DependencyKey {
         totalBytes: Int64(total),
         importantFreeBytes: Int64(values.volumeAvailableCapacityForImportantUsage ?? 0),
         plainFreeBytes: Int64(plain),
-        isStartupDisk: homeVolume != nil && values.volumeUUIDString == homeVolume
+        isStartupDisk: homeVolume != nil && values.volumeUUIDString == homeVolume,
+        mountPoint: values.volume
       )
     },
     volumes: { Volume.connected() }

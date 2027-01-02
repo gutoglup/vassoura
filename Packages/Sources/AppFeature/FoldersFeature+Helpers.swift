@@ -51,8 +51,6 @@ extension FoldersFeature {
     // What is closed now may have changed by the time it is opened again.
     let open = state.expanded.union(state.revealed)
     state.children = state.children.filter { open.contains($0.key) }
-    // Only a known other disk turns the explanation off: an unknown one keeps it.
-    state.isSpaceExplanationOffered = volume.space(root)?.isStartupDisk != false
     rebuild(&state)
     return .merge(
       .send(.guess(.scanChanged(scan.finishedAt))),
