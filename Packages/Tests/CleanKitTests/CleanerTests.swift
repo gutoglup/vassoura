@@ -32,7 +32,10 @@ struct Sandbox {
 
   var history: CleanHistory { CleanHistory(file: root.appending(path: "history.jsonl")) }
 
-  func cleaner(running: String? = nil, project: NodeProject? = nil) -> Cleaner {
+  func cleaner(
+    running: String? = nil, project: NodeProject? = nil,
+    commands: CommandRunner? = nil, delete: (@Sendable (URL) throws -> Void)? = nil
+  ) -> Cleaner {
     let engine = RuleEngine.builtIn(home: home)
     let trash = trash
     let ran = ran
@@ -40,7 +43,7 @@ struct Sandbox {
       protection: Protection(home: home, userDataFolders: UserData.folders(home: home)),
       history: history,
       apps: RunningApps { _ in running },
-      commands: CommandRunner { command, _ in ran.append(command.name) },
+      commands: commands ?? CommandRunner { command, _ in ran.append(command.name) },
       verdict: { engine.verdict(for: $0) },
       project: { _ in project },
       moveToTrash: {
@@ -48,7 +51,7 @@ struct Sandbox {
         try FileManager.default.moveItem(at: $0, to: target)
         return target
       },
-      delete: { try FileManager.default.removeItem(at: $0) },
+      delete: delete ?? { try FileManager.default.removeItem(at: $0) },
       now: { Date(timeIntervalSinceReferenceDate: 100_000_000) },
       isRoot: { false }
     )
@@ -262,6 +265,45 @@ struct CleanerTests {
     #expect(outcome.refusal?.message == CleanRefusal.appRunning("Xcode").message)
     #expect(sandbox.exists("\(derivedData)/a"))
     #expect(try sandbox.history.records().map(\.result) == [.notCleaned])
+  }
+
+  /// A deletion that stops after one file records the bytes already removed.
+  @Test func aDeletionThatStopsHalfwayRecordsWhatWasRemoved() async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    for name in ["a", "b", "c"] { try sandbox.file("\(derivedData)/\(name)") }
+    let stopping: @Sendable (URL) throws -> Void = { folder in
+      try FileManager.default.removeItem(at: folder.appending(path: "a"))
+      throw CocoaError(.fileWriteNoPermission)
+    }
+
+    let outcome = await sandbox.cleaner(delete: stopping).clean(
+      CleanItem(folder: sandbox.folder(derivedData), method: .deletePermanently, offeredAs: .canSweep)
+    )
+
+    #expect(outcome.refusal != nil)
+    #expect(outcome.freedBytes >= 4096)
+    #expect(try sandbox.history.records().map(\.freedBytes) == [outcome.freedBytes])
+  }
+
+  /// A command that frees space and then fails records the space it freed.
+  @Test func aCommandThatFailsAfterFreeingSpaceRecordsIt() async throws {
+    let sandbox = try Sandbox()
+    defer { sandbox.cleanUp() }
+    try sandbox.file(".npm/_cacache/a")
+    try sandbox.file(".npm/_cacache/b")
+    let failing = CommandRunner { command, _ throws(CleanRefusal) in
+      try? FileManager.default.removeItem(at: sandbox.folder(".npm/_cacache/a"))
+      throw .commandFailed(command.name)
+    }
+
+    let outcome = await sandbox.cleaner(commands: failing).clean(
+      CleanItem(folder: sandbox.folder(".npm/_cacache"), method: .officialCommand, offeredAs: .canSweep)
+    )
+
+    #expect(outcome.refusal == .commandFailed("npm"))
+    #expect(outcome.freedBytes >= 4096)
+    #expect(try sandbox.history.records().map(\.freedBytes) == [outcome.freedBytes])
   }
 
   @Test func runsOnlyTheCommandKnownForTheFolder() async throws {

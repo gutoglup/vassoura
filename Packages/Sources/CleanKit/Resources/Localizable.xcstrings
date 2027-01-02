@@ -127,6 +127,48 @@
         }
       }
     },
+    "clean.refusal.changedWhileMeasured" : {
+      "comment" : "Why a folder was not cleaned: it was replaced or changed while Vassoura measured it, so it was kept.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Ordner hat sich geändert, während Vassoura ihn gemessen hat, daher wurde er behalten. Scanne erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder changed while Vassoura measured it, so it was kept. Scan again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carpeta cambió mientras Vassoura la medía, así que se conservó. Vuelve a analizar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dossier a changé pendant que Vassoura le mesurait, il a donc été conservé. Relancez l’analyse."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vassoura が計測している間にフォルダが変わったため、残しました。もう一度スキャンしてください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pasta mudou enquanto o Vassoura a media, então ela foi mantida. Analise de novo."
+          }
+        }
+      }
+    },
     "clean.refusal.commandFailed" : {
       "comment" : "Why a folder was not cleaned. The argument is the name of a command line tool.",
       "extractionState" : "manual",

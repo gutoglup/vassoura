@@ -25,6 +25,9 @@ struct Cleaner: Sendable {
   var device: @Sendable (URL) -> UInt64? = { FolderSnapshot.device(of: $0) }
   /// The folders the person keeps. Throws when the list can't be read.
   var kept: @Sendable () throws -> [URL] = { [] }
+  /// Runs once the folder is measured, before the last checks. Tests use it to
+  /// change the folder while it is being measured.
+  var afterMeasuring: @Sendable (URL) -> Void = { _ in }
 
   func clean(_ item: CleanItem) async -> CleanOutcome {
     var outcome = CleanOutcome(item: item)
@@ -101,7 +104,13 @@ struct Cleaner: Sendable {
     guard let before = Self.size(of: item.folder, stopped: isStopRequested) else {
       throw .stoppedWhileMeasuring
     }
-    try commands.run(command, isStopRequested)
+    do {
+      try commands.run(command, isStopRequested)
+    } catch {
+      // The command may have freed space before it failed, timed out or stopped.
+      outcome.freedBytes = max(0, before - (Self.size(of: item.folder) ?? before))
+      throw error
+    }
     outcome.freedBytes = max(0, before - (Self.size(of: item.folder) ?? before))
   }
 
@@ -121,20 +130,19 @@ struct Cleaner: Sendable {
     let ruleID = found.ruleID ?? builds.recognize(item.folder)?.ruleID ?? ""
     if let app = apps.owner(ruleID) { throw .appRunning(app) }
 
-    // Stop while measuring leaves the folder where it is.
-    guard let size = Self.size(of: item.folder, stopped: isStopRequested) else {
-      throw .stoppedWhileMeasuring
-    }
-    let identity = FileIdentity(path: item.folder.path(percentEncoded: false))
+    let path = item.folder.path(percentEncoded: false)
+    guard let before = FolderState(path: path) else { throw .missing }
+    let size = try measureUnchanged(item, ruleID, path, before)
     // Once more, in case the folder was swapped for a link meanwhile.
     try protection.check(item.folder)
     do {
       if item.method == .trash {
         let inTrash = try moveToTrash(item.folder)
         outcome.trashedBytes = size
-        if let inTrash, let identity {
+        if let inTrash {
           outcome.trashed = TrashedItem(
-            trashPath: inTrash.path(percentEncoded: false), device: identity.device, fileID: identity.fileID)
+            trashPath: inTrash.path(percentEncoded: false),
+            device: before.identity.device, fileID: before.identity.fileID)
         }
       } else {
         try delete(item.folder)
@@ -142,8 +150,28 @@ struct Cleaner: Sendable {
       }
     } catch {
       ModuleLog.cleanup.failure("An item couldn't be removed", error)
+      // A removal that stopped halfway has already freed what it removed.
+      if item.method == .deletePermanently {
+        outcome.freedBytes = max(0, size - (Self.size(of: item.folder) ?? size))
+      }
       throw .failed(error.localizedDescription)
     }
+  }
+
+  /// Measures the folder, then checks that it is still the one read before.
+  /// Stop while measuring leaves the folder where it is.
+  private func measureUnchanged(
+    _ item: CleanItem, _ ruleID: String, _ path: String, _ before: FolderState
+  ) throws(CleanRefusal) -> Int64 {
+    guard let size = Self.size(of: item.folder, stopped: isStopRequested) else {
+      throw .stoppedWhileMeasuring
+    }
+    afterMeasuring(item.folder)
+    // Measuring takes time, so the last checks come after it, right before
+    // removing. When in doubt, the folder stays.
+    if let app = apps.owner(ruleID) { throw .appRunning(app) }
+    guard FolderState(path: path) == before else { throw .changedWhileMeasured }
+    return size
   }
 
   func record(_ outcome: CleanOutcome) {
@@ -201,5 +229,19 @@ struct Cleaner: Sendable {
       freed.add(info, bytes: Int64(values?.totalFileAllocatedSize ?? 0))
     }
     return freed.total
+  }
+}
+
+/// What a folder is, as `lstat` tells it: its identity, and when its entries
+/// last changed. A folder replaced at the same path, or by a link, differs.
+struct FolderState: Equatable {
+  let identity: FileIdentity
+  let modified: Int64
+
+  init?(path: String) {
+    var info = stat()
+    guard let identity = FileIdentity(path: path), lstat(path, &info) == 0 else { return nil }
+    self.identity = identity
+    modified = Int64(info.st_mtimespec.tv_sec) * 1_000_000_000 + Int64(info.st_mtimespec.tv_nsec)
   }
 }
