@@ -87,7 +87,8 @@ public struct NightlyRun: Sendable {
           ? verdict.owner ?? folder.lastPathComponent
           : folder.pathComponents.suffix(2).joined(separator: "/"),
         command: isCommand ? verdict.ruleID.flatMap(OfficialCommand.forRule)?.line : nil,
-        freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes
+        freedBytes: outcome.freedBytes, trashedBytes: outcome.trashedBytes,
+        path: folder.path(percentEncoded: false), trashed: outcome.trashed
       )
     }
     var left: [Candidate] = []

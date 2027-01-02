@@ -1,4 +1,5 @@
 import AutomationKit
+import CleanKit
 import ComposableArchitecture
 import DesignSystem
 import SwiftUI
@@ -10,15 +11,22 @@ public struct WeeklyReportFeature {
   public struct State: Equatable {
     public var report: WeeklyReport?
     public var policy = AutomationPolicy()
+    /// The trash paths of the folders put back from this report.
+    public var restored: Set<String> = []
+    /// Why a folder could not go back, by its trash path.
+    public var notes: [String: String] = [:]
 
     public init() {}
   }
 
   public enum Action: Equatable {
     case appeared
+    case putBackTapped(CleanRecord)
+    case putBackFinished(CleanRecord, PutBackRefusal?)
   }
 
   @Dependency(\.automation) var automation
+  @Dependency(\.cleaner) var cleaner
   @Dependency(\.date) var date
   @Dependency(\.calendar) var calendar
 
@@ -30,6 +38,26 @@ public struct WeeklyReportFeature {
       case .appeared:
         state.policy = automation.policy()
         state.report = WeeklyReport(runs: automation.runs(), now: date.now, calendar: calendar)
+        return .none
+
+      case let .putBackTapped(record):
+        return .run { [cleaner] send in
+          let refusal: PutBackRefusal?
+          switch await cleaner.putBack(record) {
+          case .success: refusal = nil
+          case .failure(let reason): refusal = reason
+          }
+          await send(.putBackFinished(record, refusal))
+        }
+
+      case let .putBackFinished(record, refusal):
+        let key = record.trashed?.trashPath ?? record.path
+        if let refusal {
+          state.notes[key] = HistoryFeature.message(for: refusal)
+        } else {
+          state.restored.insert(key)
+          state.notes[key] = nil
+        }
         return .none
       }
     }
@@ -54,7 +82,7 @@ public struct WeeklyReportRootView: View {
     VStack(spacing: 0) {
       ScrollView {
         if let report = store.report {
-          WeeklyReportView(report: report, policy: store.policy)
+          WeeklyReportView(report: report, policy: store.policy, store: store)
             .padding(Spacing.xLarge)
         }
       }
@@ -76,6 +104,7 @@ public struct WeeklyReportRootView: View {
 struct WeeklyReportView: View {
   let report: WeeklyReport
   let policy: AutomationPolicy
+  let store: StoreOf<WeeklyReportFeature>
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.large) {
@@ -132,16 +161,47 @@ struct WeeklyReportView: View {
           Label(.reportNightSkippedKept, systemImage: "lock.slash")
         }
         ForEach(Array(run.removals.enumerated()), id: \.offset) { _, removal in
-          HStack {
-            Text(removal.name)
-            Spacer()
-            Label(
-              removal.command ?? String(localized: .reportRemovedTrashed),
-              systemImage: removal.command == nil ? "trash" : "terminal"
-            )
-              .foregroundStyle(.secondary)
-            Text(size(removal.freedBytes + removal.trashedBytes)).monospacedDigit()
-          }
+          removalRow(removal, of: run)
+        }
+      }
+    }
+  }
+
+  private func removalRow(_ removal: AutomationRun.Removal, of run: AutomationRun) -> some View {
+    VStack(alignment: .leading, spacing: Spacing.xSmall) {
+      HStack {
+        Text(removal.name)
+        Spacer()
+        Label(
+          removal.command ?? String(localized: .reportRemovedTrashed),
+          systemImage: removal.command == nil ? "trash" : "terminal"
+        )
+          .foregroundStyle(.secondary)
+        Text(size(removal.freedBytes + removal.trashedBytes)).monospacedDigit()
+      }
+      if let trashed = removal.trashed, let path = removal.path {
+        putBack(trashed, path: path, removal, run)
+      }
+    }
+  }
+
+  /// Offered for what went to the Trash, with the identity the Trash gave it.
+  @ViewBuilder
+  private func putBack(
+    _ trashed: TrashedItem, path: String, _ removal: AutomationRun.Removal, _ run: AutomationRun
+  ) -> some View {
+    if store.restored.contains(trashed.trashPath) {
+      Label(.historyRowItemPutBack, systemImage: "arrow.uturn.backward").detailStyle()
+    } else {
+      HStack {
+        Button(.historyPutBackButton) {
+          store.send(.putBackTapped(CleanRecord(
+            date: run.date, path: path, result: .movedToTrash,
+            freedBytes: removal.freedBytes, trashedBytes: removal.trashedBytes, note: nil, trashed: trashed
+          )))
+        }
+        if let note = store.notes[trashed.trashPath] {
+          Text(note).detailStyle()
         }
       }
     }

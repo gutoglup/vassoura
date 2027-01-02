@@ -103,6 +103,16 @@ struct NightlyRunTests {
   private let asked = LockIsolated<[CleanItem]>([])
   private let recorded = LockIsolated<[AutomationRun]>([])
 
+  /// What a folder moved to the Trash looks like once the cleaner has done it.
+  private static func outcome(of item: CleanItem) -> CleanOutcome {
+    var outcome = CleanOutcome(item: item)
+    if item.method == .trash {
+      outcome.trashed = TrashedItem(
+        trashPath: "/tmp/fake-trash/" + item.folder.lastPathComponent, device: 7, fileID: 42)
+    }
+    return outcome
+  }
+
   private func run(
     enabled: Bool = true,
     runnerBusy: Bool = false,
@@ -130,7 +140,7 @@ struct NightlyRunTests {
     cleaner.clean = { items in
       asked.withValue { $0 += items }
       return AsyncStream { continuation in
-        for item in items { continuation.yield(CleanOutcome(item: item)) }
+        for item in items { continuation.yield(Self.outcome(of: item)) }
         continuation.finish()
       }
     }
@@ -177,6 +187,16 @@ struct NightlyRunTests {
   @Test func movesToTheTrashWhenTheCommandIsNotInstalled() async throws {
     _ = try await run(isInstalled: false)
     #expect(asked.value.map(\.method) == [.trash, .trash, .trash])
+  }
+
+  @Test func keepsWhereAFolderWentToTheTrashForPutBack() async throws {
+    _ = try await run(isInstalled: false)
+    let removals = recorded.value.flatMap(\.removals)
+    #expect(removals.count == 3)
+    for (removal, item) in zip(removals, asked.value) {
+      #expect(removal.path == item.folder.path(percentEncoded: false))
+      #expect(removal.trashed?.trashPath == "/tmp/fake-trash/" + item.folder.lastPathComponent)
+    }
   }
 
   @Test func neverDeletesWhenItIsOffOrARunnerJobIsInProgress() async throws {
@@ -260,5 +280,22 @@ struct NightlyRunTests {
     defer { try? FileManager.default.removeItem(at: file) }
     try Data("{".utf8).write(to: file)
     #expect(!AutomationStore.file(file).load().policy.isEnabled)
+  }
+}
+
+struct AutomationRunRemovalTests {
+  @Test func readsRemovalsSavedBeforeThePutBackFields() throws {
+    let old = #"{"name":"npm","freedBytes":5,"trashedBytes":2}"#
+    let removal = try JSONDecoder().decode(AutomationRun.Removal.self, from: Data(old.utf8))
+    #expect(removal.name == "npm")
+    #expect(removal.path == nil)
+    #expect(removal.trashed == nil)
+  }
+
+  @Test func keepsThePlaceAndTheTrashIdentity() throws {
+    let trashed = TrashedItem(trashPath: "/Users/me/.Trash/build", device: 7, fileID: 42)
+    let removal = AutomationRun.Removal(name: "build", path: "/Users/me/app/build", trashed: trashed)
+    let back = try JSONDecoder().decode(AutomationRun.Removal.self, from: JSONEncoder().encode(removal))
+    #expect(back == removal)
   }
 }

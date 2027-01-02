@@ -1,6 +1,7 @@
 @testable import AlertKit
 @testable import AppFeature
 import AutomationKit
+import CleanKit
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -59,5 +60,40 @@ struct WeeklyReportTests {
     let store = store(firstRunDaysAgo: 2, posted: LockIsolated([]))
 
     await store.send(.alertAnswered(.openReport)) { $0.reportRequests = 1 }
+  }
+}
+
+@MainActor
+struct WeeklyReportPutBackTests {
+  private let record = CleanRecord(
+    date: Date(timeIntervalSinceReferenceDate: 800_000_000), path: "/Users/me/app/build", result: .movedToTrash,
+    trashed: TrashedItem(trashPath: "/Users/me/.Trash/build", device: 7, fileID: 42)
+  )
+
+  @Test func marksTheFolderRestoredWhenItWentBack() async {
+    let store = TestStore(initialState: WeeklyReportFeature.State()) {
+      WeeklyReportFeature()
+    } withDependencies: {
+      $0.cleaner.putBack = { _ in .success(()) }
+    }
+
+    await store.send(.putBackTapped(record))
+    await store.receive(\.putBackFinished) {
+      $0.restored = ["/Users/me/.Trash/build"]
+    }
+  }
+
+  @Test func saysWhyAFolderCouldNotGoBack() async {
+    let store = TestStore(initialState: WeeklyReportFeature.State()) {
+      WeeklyReportFeature()
+    } withDependencies: {
+      $0.cleaner.putBack = { _ in .failure(.placeTaken) }
+    }
+
+    await store.send(.putBackTapped(record))
+    await store.receive(\.putBackFinished) {
+      $0.notes = ["/Users/me/.Trash/build": HistoryFeature.message(for: .placeTaken)]
+    }
+    #expect(store.state.restored.isEmpty)
   }
 }
