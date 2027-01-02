@@ -389,7 +389,7 @@ extension AppFeature {
   static let fullScanInterval: TimeInterval = 6 * 60 * 60
 
   /// What a full scan reads, or `nil` if the sandbox allows none of it.
-  private func scanRequest(_ state: State) -> ScanRequest? {
+  func scanRequest(_ state: State) -> ScanRequest? {
     // With Full Disk Access nothing is asked, so everything is measured.
     // Asking to measure the libraries is accepting the question too.
     @Shared(.appStorage("measuresMediaLibraries")) var isAskedFor = false
