@@ -101,15 +101,17 @@ struct Cleaner: Sendable {
       throw .noOfficialCommand
     }
     if let app = apps.owner(ruleID) { throw .appRunning(app) }
-    let before = Self.size(of: item.folder)
+    guard let before = Self.size(of: item.folder, stopped: isStopRequested) else {
+      throw .stoppedWhileMeasuring
+    }
     do {
       try commands.run(command, isStopRequested)
     } catch {
       // The command may have freed space before it failed, timed out or stopped.
-      outcome.freedBytes = max(0, before - Self.size(of: item.folder))
+      outcome.freedBytes = max(0, before - (Self.size(of: item.folder) ?? before))
       throw error
     }
-    outcome.freedBytes = max(0, before - Self.size(of: item.folder))
+    outcome.freedBytes = max(0, before - (Self.size(of: item.folder) ?? before))
   }
 
   private func remove(
@@ -130,12 +132,7 @@ struct Cleaner: Sendable {
 
     let path = item.folder.path(percentEncoded: false)
     guard let before = FolderState(path: path) else { throw .missing }
-    let size = Self.size(of: item.folder)
-    afterMeasuring(item.folder)
-    // Measuring takes time, so the last checks come after it, right before
-    // removing. When in doubt, the folder stays.
-    if let app = apps.owner(ruleID) { throw .appRunning(app) }
-    guard FolderState(path: path) == before else { throw .changedWhileMeasured }
+    let size = try measureUnchanged(item, ruleID, path, before)
     // Once more, in case the folder was swapped for a link meanwhile.
     try protection.check(item.folder)
     do {
@@ -155,10 +152,26 @@ struct Cleaner: Sendable {
       ModuleLog.cleanup.failure("An item couldn't be removed", error)
       // A removal that stopped halfway has already freed what it removed.
       if item.method == .deletePermanently {
-        outcome.freedBytes = max(0, size - Self.size(of: item.folder))
+        outcome.freedBytes = max(0, size - (Self.size(of: item.folder) ?? size))
       }
       throw .failed(error.localizedDescription)
     }
+  }
+
+  /// Measures the folder, then checks that it is still the one read before.
+  /// Stop while measuring leaves the folder where it is.
+  private func measureUnchanged(
+    _ item: CleanItem, _ ruleID: String, _ path: String, _ before: FolderState
+  ) throws(CleanRefusal) -> Int64 {
+    guard let size = Self.size(of: item.folder, stopped: isStopRequested) else {
+      throw .stoppedWhileMeasuring
+    }
+    afterMeasuring(item.folder)
+    // Measuring takes time, so the last checks come after it, right before
+    // removing. When in doubt, the folder stays.
+    if let app = apps.owner(ruleID) { throw .appRunning(app) }
+    guard FolderState(path: path) == before else { throw .changedWhileMeasured }
+    return size
   }
 
   func record(_ outcome: CleanOutcome) {
@@ -203,11 +216,13 @@ struct Cleaner: Sendable {
 
   /// What removing the folder frees: the allocated bytes of the files below it
   /// that keep no name outside. Symbolic links are not followed.
-  private static func size(of folder: URL) -> Int64 {
+  /// The allocated size of the files in a folder, or `nil` when `stopped` answers yes first.
+  private static func size(of folder: URL, stopped: @Sendable () -> Bool = { false }) -> Int64? {
     let keys: Set<URLResourceKey> = [.totalFileAllocatedSizeKey, .isRegularFileKey]
     let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: Array(keys))
     var freed = FreedBytes()
     while let url = files?.nextObject() as? URL {
+      if stopped() { return nil }
       let values = try? url.resourceValues(forKeys: keys)
       var info = stat()
       guard values?.isRegularFile == true, lstat(url.path(percentEncoded: false), &info) == 0 else { continue }

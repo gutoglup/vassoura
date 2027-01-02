@@ -295,6 +295,48 @@
         }
       }
     },
+    "clean.refusal.stoppedWhileMeasuring" : {
+      "comment" : "Why a folder was not cleaned: the person pressed Stop while its size was being measured, so nothing was removed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet, während der Ordner gemessen wurde. Es wurde nichts entfernt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped while the folder was being measured. Nothing was removed."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detenido mientras se medía la carpeta. No se eliminó nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêté pendant la mesure du dossier. Rien n’a été supprimé."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダのサイズを測定中に停止しました。何も削除されていません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parado enquanto a pasta era medida. Nada foi removido."
+          }
+        }
+      }
+    },
     "clean.refusal.commandTimedOut" : {
       "comment" : "Why a folder was not cleaned: the command took too long and the app ended it. The argument is the name of a command line tool.",
       "extractionState" : "manual",

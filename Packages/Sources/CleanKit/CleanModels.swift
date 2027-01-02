@@ -53,6 +53,8 @@ public enum CleanRefusal: Error, Equatable, Sendable {
   case commandTimedOut(String, output: String = "")
   /// The person pressed Stop while it ran.
   case commandStopped(String)
+  /// The person pressed Stop while the folder was being measured; nothing was removed.
+  case stoppedWhileMeasuring
   case historyUnavailable
   case failed(String)
   /// The person keeps this folder, or one inside it or around it.
@@ -85,6 +87,7 @@ public enum CleanRefusal: Error, Equatable, Sendable {
     case let .commandTimedOut(name, output):
       Self.quoting(output, after: String(localized: .cleanRefusalCommandTimedOut(command: name)))
     case .commandStopped(let name): String(localized: .cleanRefusalCommandStopped(command: name))
+    case .stoppedWhileMeasuring: String(localized: .cleanRefusalStoppedWhileMeasuring)
     case .historyUnavailable: String(localized: .cleanRefusalHistoryUnavailable)
     case .failed(let reason): String(localized: .cleanRefusalFailed(reason: reason))
     case .kept(let folder): String(localized: .cleanRefusalKept(folder: folder))
