@@ -63,6 +63,7 @@ A sandboxed Mac App Store edition is on its way
 | **Rust** | A Cargo `target` folder, for projects with a `Cargo.lock` |
 | **CocoaPods** | A `Pods` folder, for projects whose `Manifest.lock` matches the `Podfile.lock` |
 | **Python** | A `.venv` or `venv` folder, for projects with a lockfile (uv, Poetry, Pipenv or PDM) |
+| **Next.js** | A `.next` folder, for projects whose `package.json` names `next` |
 | **Simulators** | Caches, devices, old runtimes |
 | **JavaScript** | Old `node_modules`; npm, pnpm and Yarn caches |
 | **Other tools** | Homebrew, CocoaPods, Gradle, Kotlin/Native, Android virtual devices, Docker data, VS Code extension installers |
