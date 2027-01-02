@@ -1,3 +1,4 @@
+import CleanKit
 import Foundation
 import LogKit
 
@@ -9,12 +10,21 @@ public struct AutomationRun: Codable, Equatable, Sendable {
     public var command: String?
     public var freedBytes: Int64
     public var trashedBytes: Int64
+    /// Where the folder was before it went to the Trash. `nil` for a command, and
+    /// for runs saved before this existed: Put Back needs both fields.
+    public var path: String?
+    public var trashed: TrashedItem?
 
-    public init(name: String, command: String? = nil, freedBytes: Int64 = 0, trashedBytes: Int64 = 0) {
+    public init(
+      name: String, command: String? = nil, freedBytes: Int64 = 0, trashedBytes: Int64 = 0,
+      path: String? = nil, trashed: TrashedItem? = nil
+    ) {
       self.name = name
       self.command = command
       self.freedBytes = freedBytes
       self.trashedBytes = trashedBytes
+      self.path = path
+      self.trashed = trashed
     }
   }
 
