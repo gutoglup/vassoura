@@ -30,6 +30,8 @@ extension AppFeature {
     pending.needsFullScan = pending.needsFullScan || state.isScanning
     state.refresh = pending
     state.isScanning = false
+    // The update cancelled below is not running any more.
+    state.isUpdating = false
     state.progress = nil
     state.scanFailed = false
 
@@ -62,5 +64,41 @@ extension AppFeature {
       // command, so nothing else changed.
       try await readChanges(below: root, since: cursor, send)
     }
+  }
+}
+
+extension AppFeature {
+  /// Reads again only what changed since the stored scan. A full scan
+  /// cancels this, and replaces whatever it did. An update already running
+  /// is left to finish, so coming back to the app doesn't start it over.
+  func updateScan(_ state: inout State) -> Effect<Action> {
+    guard let scan = state.lastScan, !state.isScanning, !state.isUpdating else { return .none }
+    // What is being cleaned is scanned again when it ends.
+    if case .cleaning = state.sweep.phase { return .none }
+    // The refresh after a cleanup reads the changes itself.
+    guard state.refresh == nil else { return .none }
+    state.isUpdating = true
+    let root = scan.root
+    let finishedAt = scan.finishedAt
+    return .run { [self] send in
+      guard let cursor = try await scanIndex.cursor() else {
+        // Without a list of changes, a full scan is the only way to be sure.
+        // Done again only once the last one is old: it reads everything.
+        try Task.checkCancellation()
+        await send(.indexUpdateFinished)
+        if date.now.timeIntervalSince(finishedAt) >= Self.fullScanInterval {
+          await send(.fullScanNeeded)
+        }
+        return
+      }
+      try await readChanges(below: root, since: cursor, send)
+      await send(.indexUpdateFinished)
+    } catch: { error, send in
+      guard !(error is CancellationError) else { return }
+      ModuleLog.app.failure("The stored scan couldn't be updated", error)
+      await send(.indexUpdateFinished)
+      await send(.fullScanNeeded)
+    }
+    .cancellable(id: CancelID.scan)
   }
 }

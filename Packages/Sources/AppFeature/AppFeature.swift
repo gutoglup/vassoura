@@ -29,6 +29,8 @@ public struct AppFeature: Sendable {
     }
     public var hasLoadedIndex = false
     public var isScanning = false
+    /// Reading the changes since the stored scan, until it ends.
+    public var isUpdating = false
     public var progress: ScanProgress?
     /// What is being read again after a cleanup, until it is up to date.
     public var refresh: Refresh?
@@ -141,6 +143,7 @@ public struct AppFeature: Sendable {
     case scanSaved(IndexedScan?)
     case scanFailed
     case indexUpdated(IndexedScan?)
+    case indexUpdateFinished
     case fullScanNeeded
     case refreshFinished
     case folders(FoldersFeature.Action)
@@ -208,7 +211,7 @@ public struct AppFeature: Sendable {
           .run { [diskAccess] send in
             await send(.diskAccessChecked(diskAccess.status()))
           },
-          updateScan(state),
+          updateScan(&state),
           request == .scan ? .send(.scanButtonTapped) : .none
         )
 
@@ -245,6 +248,7 @@ public struct AppFeature: Sendable {
 
       case .cancelScanTapped:
         state.isScanning = false
+        state.isUpdating = false
         state.progress = nil
         return .cancel(id: CancelID.scan)
 
@@ -260,10 +264,14 @@ public struct AppFeature: Sendable {
         state.lastScan = scan
         // Refresh in the background. The first scan waits for the person to
         // ask, so macOS doesn't prompt for folders as soon as the app opens.
-        return updateScan(state)
+        return updateScan(&state)
 
       case let .indexUpdated(scan):
         state.lastScan = scan
+        return .none
+
+      case .indexUpdateFinished:
+        state.isUpdating = false
         return .none
 
       case .fullScanNeeded:
@@ -372,34 +380,14 @@ public struct AppFeature: Sendable {
       }
     }
   }
-
-  /// Reads again only what changed since the stored scan. A full scan
-  /// cancels this, and replaces whatever it did.
-  private func updateScan(_ state: State) -> Effect<Action> {
-    guard let root = state.lastScan?.root, !state.isScanning else { return .none }
-    // What is being cleaned is scanned again when it ends.
-    if case .cleaning = state.sweep.phase { return .none }
-    // The refresh after a cleanup reads the changes itself.
-    guard state.refresh == nil else { return .none }
-    return .run { [self] send in
-      guard let cursor = try await scanIndex.cursor() else {
-        // Without a complete list of changes, only a full scan is right.
-        try Task.checkCancellation()
-        await send(.fullScanNeeded)
-        return
-      }
-      try await readChanges(below: root, since: cursor, send)
-    } catch: { error, send in
-      guard !(error is CancellationError) else { return }
-      ModuleLog.app.failure("The stored scan couldn't be updated", error)
-      await send(.fullScanNeeded)
-    }
-    .cancellable(id: CancelID.scan, cancelInFlight: true)
-  }
 }
 
 /// Reading the disk from the start.
 extension AppFeature {
+  /// Without a list of changes, a full scan is done again only this long
+  /// after the last one: returning to the app must not read everything.
+  static let fullScanInterval: TimeInterval = 6 * 60 * 60
+
   /// What a full scan reads, or `nil` if the sandbox allows none of it.
   private func scanRequest(_ state: State) -> ScanRequest? {
     // With Full Disk Access nothing is asked, so everything is measured.
@@ -430,6 +418,8 @@ extension AppFeature {
       return .none
     }
     state.isScanning = true
+    // The scan cancels an update still running.
+    state.isUpdating = false
     state.scanFailed = false
     let access = ScanAccess(state.diskAccess)
     return .run { [scanClient, scanIndex, scanHistory, fileEvents, date] send in

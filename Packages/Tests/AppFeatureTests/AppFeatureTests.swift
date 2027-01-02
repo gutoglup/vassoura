@@ -116,7 +116,9 @@ struct AppFeatureScanIndexTests {
     await store.receive(.diskAccessChecked(.granted)) { $0.diskAccess = .granted }
     await store.receive(.indexLoaded(previous)) {
       $0.lastScan = previous
+      $0.isUpdating = true
     }
+    await store.receive(.indexUpdateFinished) { $0.isUpdating = false }
     await store.receive(.fullScanNeeded) { $0.isScanning = true }
     await store.finish()
     #expect(requested.value == [previous.root])
@@ -311,9 +313,10 @@ struct AppFeatureScanIndexTests {
     }
 
     // No full scan: `scanClient` is left unimplemented.
-    await store.send(.becameActive)
+    await store.send(.becameActive) { $0.isUpdating = true }
     await store.receive(.diskAccessChecked(.granted))
     await store.receive(.indexUpdated(updated)) { $0.lastScan = updated }
+    await store.receive(.indexUpdateFinished) { $0.isUpdating = false }
   }
 
   @Test func nothingIsUpdatedWhileCleaning() async {
@@ -344,9 +347,13 @@ struct AppFeatureScanIndexTests {
       $0.date = .constant(.now)
     }
 
-    await store.send(.becameActive)
+    await store.send(.becameActive) { $0.isUpdating = true }
     await store.receive(.diskAccessChecked(.granted))
-    await store.receive(.fullScanNeeded) { $0.isScanning = true }
+    await store.receive(.fullScanNeeded) {
+      $0.isScanning = true
+      $0.isUpdating = false
+    }
+    await store.receive(.indexUpdateFinished)
   }
 }
 
