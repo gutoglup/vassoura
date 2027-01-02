@@ -99,7 +99,13 @@ struct Cleaner: Sendable {
     }
     if let app = apps.owner(ruleID) { throw .appRunning(app) }
     let before = Self.size(of: item.folder)
-    try commands.run(command, isStopRequested)
+    do {
+      try commands.run(command, isStopRequested)
+    } catch {
+      // The command may have freed space before it failed, timed out or stopped.
+      outcome.freedBytes = max(0, before - Self.size(of: item.folder))
+      throw error
+    }
     outcome.freedBytes = max(0, before - Self.size(of: item.folder))
   }
 
@@ -137,6 +143,10 @@ struct Cleaner: Sendable {
       }
     } catch {
       ModuleLog.cleanup.failure("An item couldn't be removed", error)
+      // A removal that stopped halfway has already freed what it removed.
+      if item.method == .deletePermanently {
+        outcome.freedBytes = max(0, size - Self.size(of: item.folder))
+      }
       throw .failed(error.localizedDescription)
     }
   }
