@@ -36,6 +36,8 @@ public enum CleanRefusal: Error, Equatable, Sendable {
   case userData
   case repository
   case changedSinceReview
+  /// The folder was replaced, or its contents changed, while it was measured.
+  case changedWhileMeasured
   /// The home folder, the scanned folder, or one that contains them.
   case wholeFolder
   case containsProtected
@@ -68,6 +70,7 @@ public enum CleanRefusal: Error, Equatable, Sendable {
     case .userData: String(localized: .cleanRefusalUserData)
     case .repository: String(localized: .cleanRefusalRepository)
     case .changedSinceReview: String(localized: .cleanRefusalChangedSinceReview)
+    case .changedWhileMeasured: String(localized: .cleanRefusalChangedWhileMeasured)
     case .wholeFolder: String(localized: .cleanRefusalWholeFolder)
     case .containsProtected: String(localized: .cleanRefusalContainsProtected)
     case .inTrash: String(localized: .cleanRefusalInTrash)
