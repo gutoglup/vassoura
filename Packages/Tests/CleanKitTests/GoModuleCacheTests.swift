@@ -33,19 +33,22 @@ struct GoModuleCacheTests {
     try? manager.removeItem(at: root)
   }
 
-  @Test func aReadOnlyModuleCacheMovesAwayAsOneFolder() throws {
+  /// "Move to Trash" calls `trashItem`, as `CleanClient` does. The Trash copy is read-only too, so it is unlocked
+  /// before it is removed, and the real Trash keeps nothing from the test.
+  @Test func aReadOnlyModuleCacheGoesToTheTrashAsOneFolder() throws {
     let root = FileManager.default.temporaryDirectory.appending(
       path: "vassoura-go-\(UUID().uuidString)", directoryHint: .isDirectory
     )
     defer { release(root) }
     let mod = try makeModuleCache(in: root)
-    let trash = root.appending(path: "Trash", directoryHint: .isDirectory)
-    try FileManager.default.createDirectory(at: trash, withIntermediateDirectories: true)
 
-    try FileManager.default.moveItem(at: mod, to: trash.appending(path: "mod"))
+    var inTrash: NSURL?
+    try FileManager.default.trashItem(at: mod, resultingItemURL: &inTrash)
+    let trashed = try #require(inTrash as URL?)
+    defer { try? FolderRemoval.remove(trashed) }
 
     #expect(!FileManager.default.fileExists(atPath: mod.path(percentEncoded: false)))
-    let moved = trash.appending(path: "mod/github.com/x/y@v1.0.0/sub/b.go").path(percentEncoded: false)
+    let moved = trashed.appending(path: "github.com/x/y@v1.0.0/sub/b.go").path(percentEncoded: false)
     #expect(FileManager.default.fileExists(atPath: moved))
   }
 
